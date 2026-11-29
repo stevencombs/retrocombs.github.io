@@ -7,6 +7,13 @@
   url: https://www.youtube.com/@retroCombs
   channel_id: UCjdKGdIl5leQfhJZiHUYFbQ
   videos:
+    - id: 7aSffADPV4A
+      title: "🔴️ C64 Ultimate Firmware 1.2.1 Live Flash + News 🕹️"
+      url: https://www.youtube.com/watch?v=7aSffADPV4A
+      published: "2026-11-28"
+      thumbnail: https://i.ytimg.com/vi/7aSffADPV4A/maxresdefault.jpg
+      width: 1280
+      height: 720
     - id: 9ThGnhYXRjY
       title: "🔴️ The C128 Core on MEGA65 Is Better Than I Expected!"
       url: https://www.youtube.com/watch?v=9ThGnhYXRjY
@@ -26,13 +33,6 @@
       url: https://www.youtube.com/watch?v=ufjJJpuVegs
       published: "2026-10-18"
       thumbnail: https://i.ytimg.com/vi/ufjJJpuVegs/maxresdefault.jpg
-      width: 1280
-      height: 720
-    - id: 572EpWpkCBo
-      title: "🏖️️ I Tried To Stream From Hawaii... Here's What Happened"
-      url: https://www.youtube.com/watch?v=572EpWpkCBo
-      published: "2026-10-05"
-      thumbnail: https://i.ytimg.com/vi/572EpWpkCBo/maxresdefault.jpg
       width: 1280
       height: 720
 - name: "@retroCombs-tech"
