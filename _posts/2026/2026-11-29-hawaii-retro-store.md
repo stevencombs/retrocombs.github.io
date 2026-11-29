@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'I Didn't Expect To Find THIS in a Hawaiʻi Retro Store!'
+title: "I Didn't Expect To Find THIS in a Hawaiʻi Retro Store!"
 seo_title: 'Hawaiʻi Retro Store Hunt: Two Imagic Carts, Zero MSX'
 date: 2026-11-29 11:00:00 -0500
 author: 'Steven B. Combs, Ph.D.'
@@ -22,15 +22,15 @@ image:
   path: /images/posts/2026-11-29-hawaii-retro-store.jpg
   width: 1280
   height: 720
-  alt: 'Two 1982 Imagic Atari 2600 cartridges, Star Voyager and Demon Attack, in a Book Off bag on a wooden bench'
+  alt: 'Two 1982 Imagic Atari 2600 cartridges, Star Voyager and Demon Attack, in a BOOKOFF bag on a wooden bench'
 kind: editorial
 ---
 
-I came to Hawaiʻi looking for one very specific computer: a Japanese machine that barely ever made it onto American store shelves. I was hunting for an MSX, given the Japanese influence on Oʻahu. I didn't find one. I'm still a little surprised by that.
+I came to Hawaiʻi looking for one very specific computer: a Japanese machine that barely ever made it onto American store shelves. With so much Japanese influence on Oʻahu, I figured an MSX had to be hiding somewhere. I didn't find one. I'm still a little surprised by that.
 
 Somewhere between a swap meet, a Japanese bookstore, and a pineapple cannery, Oʻahu handed me something I didn't expect. This post is the text companion to that hunt. It follows the route stop by stop, adds a few facts I checked after I got home, and collects every link from the video in one place. Grab a seat. This is the story of the one that got away, and maybe two that didn't.
 
-![Two 1982 Imagic Atari 2600 cartridges, Star Voyager held in hand and Demon Attack on the bench, with a Book Off bag](/images/posts/2026-11-29-hawaii-retro-store.jpg)
+![Two 1982 Imagic Atari 2600 cartridges, Star Voyager held in hand and Demon Attack on the bench, with a BOOKOFF bag](/images/posts/2026-11-29-hawaii-retro-store.jpg)
 
 ## TABLE OF CONTENTS
 
@@ -43,7 +43,7 @@ Somewhere between a swap meet, a Japanese bookstore, and a pineapple cannery, O�
 - [THE ILIKAI AND MALIBU BARBIE](#the-ilikai-and-malibu-barbie)
 - [ALOHA STADIUM SWAP MEET](#aloha-stadium-swap-meet)
 - [RETROMAX](#retromax)
-- [BOOK-OFF: DEMON ATTACK AND STAR VOYAGER](#book-off-demon-attack-and-star-voyager)
+- [BOOKOFF: DEMON ATTACK AND STAR VOYAGER](#bookoff-demon-attack-and-star-voyager)
 - [CLOSED FOR FALL BREAK, AND WINDWARD COLLECTIBLES](#closed-for-fall-break-and-windward-collectibles)
 - [KUALOA RANCH](#kualoa-ranch)
 - [KOKUA GENERAL STORE](#kokua-general-store)
@@ -121,9 +121,9 @@ If you missed my previous video, my first stop on this trip was the Wiki Wiki On
 
 ## ALOHA STADIUM SWAP MEET
 
-I started the hunt at the Aloha Stadium Swap Meet, looking for the RetroMax stall at 12D. He says retro. Does he mean retro like I mean retro, or retro like gaming retro? I wanted to find out.
+I started the hunt at the Aloha Stadium Swap Meet, looking for the RetroMax stall at 12D. The listing says retro. Does that mean retro like I mean retro, or gaming retro? I wanted to find out.
 
-Parking and admission are the same ticket: $2, or $1 if you are military or local. Not a bad deal. The swap meet has been running since 1979 and bills itself as Hawaiʻi's largest open-air market, with more than 400 vendors. The stadium itself is being torn down for a brand new one, so the swap meet has moved over to a parking lot next door. I liked it.
+Parking and admission are the same ticket: $2, or $1 if you are military or local. Not a bad deal. The swap meet has been running since 1979 and bills itself as Hawaiʻi's largest open-air market, with more than 400 vendors. The stadium itself is being torn down for a brand-new one, so the swap meet has moved over to a parking lot next door. I liked it.
 
 ## RETROMAX
 
@@ -131,21 +131,21 @@ The RetroMax booth at the swap meet was so successful that they've opened a stor
 
 ![The RetroMax Hawaiʻi storefront on Dillingham Boulevard, with signs for video games and military apparel](/images/posts/2026-11-29-hawaii-retro-store/retromax.jpg)
 
-The address on the sign is **1414 Dillingham Blvd #1**, Honolulu. I'm really glad I went in. I had a chance to meet the owner. He has spent 20 years out at the stadium swap meet, three times a week, and decided it was time for a store. I don't blame him. He had only been open for **six days**.
+The address on the sign is **1414 Dillingham Blvd #1**, Honolulu. I'm really glad I went in. I had a chance to meet the owner. He has spent 20 years out at the stadium swap meet, three times a week, and decided it was time for a store. I don't blame him. The shop had been open for only **six days**.
 
-If you're in Hawaiʻi, stop by [RetroMax](https://www.instagram.com/retromax_hawaii/) and say hello. There was no retro computing. It is all gaming. The oldest thing I found was an NES, really high up on a shelf. Zero retro computers, but a brand new shop that's just getting started, full of carts and consoles. I'll definitely have to come back.
+If you're in Hawaiʻi, stop by [RetroMax](https://www.instagram.com/retromax_hawaii/) and say hello. There was no retro computing. It's all gaming. The oldest thing I found was an NES, really high up on a shelf. Zero retro computers, but a brand-new shop that's just getting started, full of carts and consoles. I'll definitely have to come back.
 
-## BOOK-OFF: DEMON ATTACK AND STAR VOYAGER
+## BOOKOFF: DEMON ATTACK AND STAR VOYAGER
 
-The next stop was Book Off. It looks more like used books and CDs, but I was told there might be video games and maybe some retro computing. I doubted it. I went anyway.
+The next stop was BOOKOFF. It looked more like a used book and CD store, but I was told there might be video games and maybe some retro computing. I doubted it. I went anyway.
 
-Book Off is a Japanese used media chain, and this location is inside Pearlridge Center. Books up front, a Japanese aisle full of figurines and model kits, and a whole pile of Super Famicom parts, *Final Fantasy 6* included, in Japanese.
+BOOKOFF is a Japanese used media chain, and this location is inside Pearlridge Center. Books up front, a Japanese aisle full of figurines and model kits, and a whole pile of Super Famicom parts, *Final Fantasy 6* included, in Japanese.
 
-![The BOOK-OFF storefront at Pearlridge Center](/images/posts/2026-11-29-hawaii-retro-store/book-off.jpg)
+![The BOOKOFF storefront at Pearlridge Center](/images/posts/2026-11-29-hawaii-retro-store/book-off.jpg)
 
 Then, over on the hangers, some Atari 2600 carts. There was also one Atari 2600 cartridge over in the Japanese area. I've always loved Imagic games and their cartridge design, and I walked out with two of them.
 
-![A 1982 Imagic Demon Attack cartridge for the Atari 2600, still in its Book Off bag](/images/posts/2026-11-29-hawaii-retro-store/demon-attack.jpg)
+![A 1982 Imagic Demon Attack cartridge for the Atari 2600, still in its BOOKOFF bag](/images/posts/2026-11-29-hawaii-retro-store/demon-attack.jpg)
 
 **Demon Attack** was $7. **Star Voyager** was $5. Twelve dollars total for two 1982 Imagic carts in really excellent condition, found in an aisle in the middle of the Pacific. No shipping, no auction sniping, no waiting by the mail. I'm calling that one a deal. They would easily sneak back home in my luggage.
 
@@ -153,9 +153,9 @@ Demon Attack was Imagic's big hit. Rob Fulop designed it. It was one of the thre
 
 Star Voyager was Bob Smith's first game for Imagic, a first-person space shooter where you fly through seven star portals to save the capital starport. Smith said *Star Raiders* inspired it, and he wanted to use the *Close Encounters* melody, but the Atari 2600 sound chip couldn't hit one of those notes. That's the 2600 for you. Always just a note short. The video game crash of 1983 hit Imagic hard, and by 1986 they were gone.
 
-I celebrated with a mango pastry from **Hokkaido BRUG**, a Japanese bakery in the mall, in business since 1979. Not retro, but it was going to add some calories, that is for sure. Still worth it.
+I celebrated with a mango pastry from **Hokkaido BRUG**, a Japanese bakery in the mall, in business since 1979. Not retro, and definitely not low-calorie. Still worth it.
 
-Quick tip: there are two Book Off stores, this one at Pearlridge and another in [Kakaʻako](https://www.bookoffusa.com/pages/store-location/bookoff-kakaako-store). Pardon my Midwestern dialect there. Used stores like this stock whatever people sell them, so the shelves can look completely different from one to the other. You want to hit both the next time you are on Oʻahu.
+Quick tip: there are two BOOKOFF stores, this one at Pearlridge and another in [Kakaʻako](https://www.bookoffusa.com/pages/store-location/bookoff-kakaako-store). Used stores like this stock whatever people sell them, so the shelves can look completely different from one to the other. You want to hit both the next time you are on Oʻahu.
 
 Two Imagic carts in the bag, and the MSX counter still said zero. The day wasn't over, and neither was the hunt.
 
@@ -165,7 +165,7 @@ Next I headed to the Navy-Marine Corps Relief Society thrift shop on Joint Base 
 
 Well, rats. They were closed for fall break. I'm on vacation; the thrift shop's on vacation. Honestly, I can't be disappointed. We're on the same schedule.
 
-The Navy Exchange still has a Toys "R" Us inside, Geoffrey and all. They've actually installed a Toys "R" Us in there. You don't see many of these anymore in the States, so I had a lot of fun checking it out. The GameStop, though, was just like the mainland. No retro there.
+The Navy Exchange still has a Toys "R" Us inside, Geoffrey and all. You don't see many of these anymore in the States, so I had a lot of fun checking it out. The GameStop, though, was just like the mainland. No retro there.
 
 Over on the windward side of the island, we made a quick stop at Windward Collectibles in Kāneʻohe. It was more collectible cards and figurines than electronics, so nothing for the MSX file. That's two more stops, zero MSX, if you're counting. I wasn't disappointed. The scenery between stops was gorgeous. I'm calling it a vacation victory.
 
@@ -189,11 +189,11 @@ Here's a real tip. AI is great for building a route, but it can't tell you wheth
 
 ## THE DOLE CANNERY AND ECO TOWN
 
-Next stop was the Dole Cannery in Iwilei. For decades this was pineapple central. The layoffs in December 1991 ended the pineapple packing, and the cannery itself shut in December 1992. Today the yellow buildings hold shops, offices, and a movie theater, with cannery memorabilia still on display. So it's retro, kind of in its own way. The whole place looks like it could start the canning process tomorrow.
+Next stop was the Dole Cannery in Iwilei. For decades this was pineapple central. The layoffs in December 1991 ended the pineapple packing, and the cannery itself shut in December 1992. Today the yellow buildings hold shops, offices, and a movie theater, with cannery memorabilia still on display. So it's retro in its own way. The whole place looks like it could start the canning process tomorrow.
 
 ![The Dole Cannery entrance in Iwilei, a yellow building with a pineapple over the door](/images/posts/2026-11-29-hawaii-retro-store/dole-cannery.jpg)
 
-And yes, that's an actual pay phone. A phone booth with an actual pay phone.
+And yes, that's a phone booth with an actual pay phone.
 
 ![A yellow Aloha-printed handset pulled from a pay phone inside the Dole Cannery](/images/posts/2026-11-29-hawaii-retro-store/payphone.jpg)
 
