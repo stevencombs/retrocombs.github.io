@@ -66,7 +66,7 @@ Here are the links from the video, plus a few I used to check my facts.
 - 🎬 Kualoa Ranch, Film & TV: <https://www.kualoa.com/film-and-tv>
 - 📝 I Spent $6 at a Honolulu Vintage Show: [blog post](/honolulu-vintage-show) · [YouTube](https://youtu.be/RkOF3pAsjNU)
 - 📺 My Computer Festival and Show Stories (playlist): <https://www.youtube.com/playlist?list=PLRVBh2hjFTonVDnSU4DqDl7pruBHnwEd9>
-- ✉️ If you know the Oʻahu retro scene: [retrocombs@icloud.com](mailto:retrocombs@icloud.com)
+- ✉️ If you know the Oʻahu retro scene: [steven@retrocombs.com](mailto:steven@retrocombs.com)
 
 ### Gear I Used to Film This Video
 
@@ -225,7 +225,7 @@ One more pop culture reference. In 1972, *The Brady Bunch* kicked off their four
 
 Just like that, we handed the keys back at the hotel, the same building where the hunt started. A swap meet, a pineapple cannery, a lot of Hawaiian scenery, and zero MSX computers found.
 
-But I came home with Demon Attack and Star Voyager, a new shop to root for in RetroMax, and a list of places I want to go back to. If you are from Honolulu, or you know the Oʻahu retro computer scene, would you reach out? That's [retrocombs@icloud.com](mailto:retrocombs@icloud.com). I'd love to hear from you. On a return visit, I want to know exactly where to go.
+But I came home with Demon Attack and Star Voyager, a new shop to root for in RetroMax, and a list of places I want to go back to. If you are from Honolulu, or you know the Oʻahu retro computer scene, would you reach out? That's [steven@retrocombs.com](mailto:steven@retrocombs.com). I'd love to hear from you. On a return visit, I want to know exactly where to go.
 
 And the AI travel agent? It's already planning my next trip back to Hawaiʻi. Who knows, maybe we'll do a couple more stops and look for that MSX computer again.
 
