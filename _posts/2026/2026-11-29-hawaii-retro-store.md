@@ -57,6 +57,8 @@ Somewhere between a swap meet, a Japanese bookstore, and a pineapple cannery, O�
 
 Here are the links from the video, plus a few I used to check my facts.
 
+### Video Mention Links
+
 - 🕹️ RetroMax (Instagram): <https://www.instagram.com/retromax_hawaii/>
 - 📚 BOOKOFF Pearlridge: <https://www.bookoffusa.com/pages/store-location/bookoff-pearlridge-store>
 - 📚 BOOKOFF Kakaʻako: <https://www.bookoffusa.com/pages/store-location/bookoff-kakaako-store>
@@ -65,6 +67,13 @@ Here are the links from the video, plus a few I used to check my facts.
 - 📝 I Spent $6 at a Honolulu Vintage Show: [blog post](/honolulu-vintage-show) · [YouTube](https://youtu.be/RkOF3pAsjNU)
 - 📺 My Computer Festival and Show Stories (playlist): <https://www.youtube.com/playlist?list=PLRVBh2hjFTonVDnSU4DqDl7pruBHnwEd9>
 - ✉️ If you know the Oʻahu retro scene: [retrocombs@icloud.com](mailto:retrocombs@icloud.com)
+
+### Gear I Used to Film This Video
+
+- 🎥 Xtra Edge Xtra Muse Vlogging Camera: <https://amzn.to/4y1qYua>
+- 🎙️ DJI Mic Mini: <https://amzn.to/4yPaV41>
+
+*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network. As an Amazon Associate I earn from qualifying purchases.*
 
 ## SUPPORT THE BLOG AND CHANNEL
 
@@ -85,7 +94,7 @@ This video is on my retro computing channel, [@retroCombs](https://www.youtube.c
 As of November 29, 2026:
 
 1. **Dole Cannery closing date.** In the video I said pineapple packing ended with the December 1991 layoffs, and that the cannery closed for good in 1982. The 1982 date is wrong. Packing at the Iwilei plant ended in December 1991; the cannery itself shut in December 1992.
-2. **McIntosh model.** I called the high-end audio piece a Macintosh MR77. The Eco Town tag on the unit I lingered on reads **McIntosh C2700** tube preamp, at $4,500.
+2. **McIntosh models.** I saw both a McIntosh MR77 tuner and a McIntosh C2700 tube preamp at Eco Town. When I talked about the MR77 on camera, I showed the wrong one. The unit I lingered on is tagged as a **McIntosh C2700** tube preamp, at $4,500.
 3. **Coleco Telstar Ranger price.** I called it about $45. The Eco Town tag reads **$40.00**, and notes that the price includes the light gun, power cord, and RF switch.
 
 ## WHAT'S AN MSX?
@@ -202,7 +211,7 @@ Next to it was another cool retro console: a Coleco Telstar Ranger from 1977. Th
 
 ![A Coleco Telstar Ranger at Eco Town, with a $40 tag that includes the light gun, power cord, and RF switch](/images/posts/2026-11-29-hawaii-retro-store/telstar-ranger.jpg)
 
-Then I hit the high-end audio aisle, and I really shouldn't have. I have always wanted a set of Bose 901s, and there was a McIntosh C2700 tube preamp tagged at $4,500. If I'd driven here, I'd be loading the car right now. But I flew, and you can't sneak a McIntosh home stereo in your luggage. Believe me, I did the math.
+Then I hit the high-end audio aisle, and I really shouldn't have. I have always wanted a set of Bose 901s. I saw a McIntosh MR77 tuner and a McIntosh C2700 tube preamp, and the C2700 was tagged at $4,500. If I'd driven here, I'd be loading the car right now. But I flew, and you can't sneak a McIntosh home stereo in your luggage. Believe me, I did the math.
 
 Here's a tip if you shop Japanese secondhand gear: Japan runs on 100-volt power, so read the label on anything that plugs in before you buy it, and definitely before you plug it in back home.
 
