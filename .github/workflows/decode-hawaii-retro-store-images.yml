@@ -23,7 +23,5 @@ jobs:
           git rm -r _b64tmp decode.sh
           git rm ".github/workflows/decode-hawaii-retro-store-images.yml"
           git status
-          git commit -m "Add Hawaiʻi retro store companion post images
-
-Decode staged stills, then remove the one-shot workflow and base64 staging files."
+          git commit -m "Add Hawaii retro store companion post images"
           git push
