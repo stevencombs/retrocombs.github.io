@@ -134,6 +134,7 @@
     slot.style.setProperty("padding", "0", "important");
     slot.style.setProperty("overflow", "hidden", "important");
     slot.style.setProperty("border", "0", "important");
+    slot.style.setProperty("background", "none", "important");
   }
 
   function reveal(ins) {
@@ -147,14 +148,7 @@
     slot.style.removeProperty("padding");
     slot.style.removeProperty("overflow");
     slot.style.removeProperty("border");
-    var box = slot.querySelector(".rc-ad__box");
-    if (!box) return;
-    box.style.setProperty("background", "none", "important");
-    box.style.setProperty("border", "0", "important");
-    box.style.setProperty("border-radius", "0", "important");
-    box.style.setProperty("min-height", "0", "important");
-    box.style.setProperty("height", "auto", "important");
-    box.style.setProperty("padding", "0", "important");
+    slot.style.removeProperty("background");
   }
 
   function settle(ins) {
