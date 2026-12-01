@@ -64,7 +64,11 @@ layout: default
     <p class="sub">Written companions, how-tos, and notes from the workbench. <a href="{{ "/feed.xml" | relative_url }}">Subscribe via RSS</a></p>
     <div class="posts" id="blog-row-1">
       <article class="post archive-tile" id="archive-tile" hidden data-src="{{ "/archive-posts.json" | relative_url }}">
-        <p class="archive-ribbon"><span>From the Archives</span></p>
+        <div class="window-titlebar">
+          <span class="window-close" aria-hidden="true"></span>
+          <span class="window-title">From the Archives</span>
+        </div>
+        <div class="window-body">
         <div class="archive-body">
         <div class="archive-mark">
           <svg class="archive-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
@@ -99,6 +103,7 @@ layout: default
               <path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
+        </div>
         </div>
         <p class="sr-only" data-archive-status aria-live="polite"></p>
       </article>

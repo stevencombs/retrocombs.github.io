@@ -604,9 +604,9 @@ li[aria-selected=true] .rcs-title{color:var(--rc-red)}
 .rc-ad:not(.rc-ad--sidebar) ins.adsbygoogle{display:block;width:100%;max-width:100%;min-width:min(250px,100%);box-sizing:border-box;overflow:hidden}
 .rc-ad--sidebar{width:300px;min-width:300px;max-width:300px}
 .rc-ad--sidebar .rc-ad__box{width:300px;min-width:300px;max-width:300px}
-/* Option B — Workbench window. Home-feed .post (not the archive tile) and
-   filled .rc-ad units. List-page .post-card is unchanged. */
-#from-blog .post:not(.archive-tile),
+/* Option B — Workbench window. Home-feed .post tiles (including the archive
+   tile) and filled .rc-ad units. List-page .post-card is unchanged. */
+#from-blog .post,
 .rc-ad--filled,
 .rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]),
 html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])){
@@ -641,6 +641,10 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
 html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .window-titlebar{
   background:var(--st-orange);
   color:var(--rc-ink);
+}
+#from-blog .post.archive-tile .window-titlebar{
+  background:var(--rc-red);
+  color:var(--rc-cream);
 }
 .window-close{
   flex:none;
@@ -688,6 +692,21 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
 html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .window-title{
   text-transform:uppercase;
 }
+#from-blog .post.archive-tile .window-title{
+  display:flex;
+  align-items:center;
+  height:32px;
+  margin:0;
+  padding:0;
+  line-height:1;
+  font-family:var(--font-retro);
+  font-size:22px;
+  font-weight:400;
+  letter-spacing:0.06em;
+  color:inherit;
+  text-transform:uppercase;
+  transform:translateY(-1px);
+}
 .prose .window-titlebar,
 .prose .window-title,
 .prose p.window-title{
@@ -708,7 +727,7 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
 html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .window-body{
   background:#FFF6E8;
 }
-#from-blog .post:not(.archive-tile):focus-within,
+#from-blog .post:focus-within,
 .rc-ad--filled:focus-within,
 .rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]):focus-within,
 html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])):focus-within{
@@ -1212,21 +1231,18 @@ header.site nav a,header.site .dd>button{white-space:nowrap}
   #from-blog .post:not(.archive-tile) h4 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:break-word}
 }
 
-/* From the Archives tile. Home-feed posts use the workbench window; this tile stays as it is. */
-.post.archive-tile{position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--rc-cream);border:5px solid var(--rc-red)}
-.post.archive-tile[hidden]{display:none}
-.archive-tile .archive-ribbon{position:absolute;z-index:1;top:0;right:0;width:12.8em;height:12.8em;margin:0;overflow:hidden;pointer-events:none;background:transparent;color:inherit;font-size:10px}
-/* The band is longer than the clip square and rotated about the same center as before.
-   Both ends cross the top and right edges; overflow on the ribbon and the tile
-   (including the rounded border) hides them so no square tip is left in view. */
-.archive-tile .archive-ribbon span{position:absolute;top:3.4em;right:-5em;display:block;width:20em;margin:0;padding:.5em 0;background:var(--rc-red);color:#fff;font-size:1em;font-weight:800;letter-spacing:.02em;line-height:1.2;text-align:center;text-transform:uppercase;white-space:nowrap;transform:rotate(45deg)}
+/* From the Archives tile. Same workbench chrome as home-feed posts, with a
+   brand-red title bar (cream VT323, 5.67:1 on --rc-red, WCAG AA). The old 5px
+   red border and corner ribbon are gone; they clashed with the ink frame. */
+.post.archive-tile{position:relative}
+#from-blog .post.archive-tile[hidden]{display:none}
 /* The body is a fixed height: year row, 88px photo frame (kept when there is
    no photo), one date line, three title lines, the excerpt, and one topic line.
    Excerpt is six lines on the desktop grid and four on one column, which is
    where a 160-character blurb wraps. Short titles and excerpts leave the spare
    room above the arrows, so the arrows and the tile stay put. */
 .archive-body{flex:none;overflow:hidden;height:calc(48px + 8px + 88px + 8px + (12.5px * 1.55) + 6px + (16px * 1.35 * 3) + 8px + (14px * 1.55 * 6) + 10px + (11.5px * 1.55 + 4px))}
-.archive-mark{display:flex;align-items:center;gap:10px;height:48px;margin:0 72px 8px 0;overflow:hidden}
+.archive-mark{display:flex;align-items:center;gap:10px;height:48px;margin:0 0 8px;overflow:hidden}
 .archive-icon{flex:none;width:46px;height:46px}
 .archive-frame{height:88px;margin:0 0 8px;overflow:hidden;border:2px solid var(--rc-beige);background:var(--rc-charcoal)}
 .archive-photo{display:block;width:100%;height:100%;margin:0;object-fit:cover;border:0;background:transparent}
@@ -1249,7 +1265,6 @@ header.site nav a,header.site .dd>button{white-space:nowrap}
 .archive-tile .archive-nav button:disabled{opacity:.38;cursor:default}
 @media (max-width:760px){
   .archive-year{font-size:42px}
-  .archive-tile .archive-ribbon{font-size:9px}
   .archive-body{height:calc(48px + 8px + 88px + 8px + (12.5px * 1.55) + 6px + (16px * 1.35 * 3) + 8px + (14px * 1.55 * 4) + 10px + (11.5px * 1.55 + 4px))}
   .archive-tile .archive-excerpt{max-height:calc(1.55em * 4);-webkit-line-clamp:4;line-clamp:4}
 }
