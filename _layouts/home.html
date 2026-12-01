@@ -39,10 +39,12 @@ layout: default
     <div class="cols">
       {% for channel in site.data.channels %}
       <div class="chan {{ channel.style }}">
-        <header>
-          <h3>{{ channel.name }}</h3>
-          <span class="tag">{{ channel.tag }}</span>
-        </header>
+        <div class="window-titlebar">
+          <span class="window-close" aria-hidden="true"></span>
+          <span class="window-title">{{ channel.name }}</span>
+        </div>
+        <div class="window-body">
+        <p class="tag">{{ channel.tag }}</p>
         <div class="vids">
           {% for video in channel.videos %}
           <a class="vid" href="{{ video.url }}">
@@ -52,6 +54,7 @@ layout: default
           {% endfor %}
         </div>
         <a class="more" href="{{ channel.url }}">Visit the channel →</a>
+        </div>
       </div>
       {% endfor %}
     </div>

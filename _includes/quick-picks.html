@@ -25,7 +25,11 @@
 {%- assign qp_items = include.items -%}
 {%- if qp_items and qp_items.size > 0 -%}
 <section class="quick-picks" aria-label="{{ include.title | default: 'Quick Picks' | escape }}">
-<h2 class="quick-picks__title">{{ include.title | default: "Quick Picks" }}</h2>
+<div class="window-titlebar">
+<span class="window-close" aria-hidden="true"></span>
+<h2 class="window-title quick-picks__title">{{ include.title | default: "Quick Picks" }}</h2>
+</div>
+<div class="window-body">
 {%- assign qp_has_links = false -%}
 {%- for qp in qp_items -%}{%- if qp.url -%}{%- assign qp_has_links = true -%}{%- endif -%}{%- endfor -%}
 {%- if qp_has_links -%}
@@ -43,6 +47,7 @@
 </p>
 </div>
 {%- endfor -%}
+</div>
 </div>
 </section>
 {%- endif -%}

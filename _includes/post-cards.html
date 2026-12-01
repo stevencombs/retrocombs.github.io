@@ -61,6 +61,11 @@
         {%- endif -%}
       {%- endif %}
       <a class="post-card" href="{{ post.url | relative_url }}"{% if hide %} hidden{% endif %}{% if include.with_meta %} data-kind="{{ post.kind | escape }}" data-channel="{{ post.channel | escape }}" data-rating="{% if post.rating %}{{ post.rating }}{% endif %}" data-band="{{ card_band }}" data-topics="{{ topic_slugs | strip | escape }}" data-date="{{ post.date | date: '%s' }}" data-title="{{ post.title | escape }}"{% endif %}>
+        <span class="window-titlebar">
+          <span class="window-close" aria-hidden="true"></span>
+          <time class="window-title post-card-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        </span>
+        <span class="window-body">
         <span class="post-card-media{% if thumb == "" %} post-card-fallback{% endif %}">
           {%- if thumb != "" -%}
             <img src="{{ thumb_url | escape }}" alt="" width="640" height="360" loading="lazy" onerror="cardThumbError(this)" onload="cardThumbLoad(this)">
@@ -74,7 +79,6 @@
           {%- endif -%}
         </span>
         <span class="post-card-body">
-          <time class="post-card-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
           {%- if include.with_meta and card_kind_label != "" -%}
             <span class="post-card-kind">{{ card_kind_label | escape }}</span>
           {%- endif -%}
@@ -82,6 +86,7 @@
           {%- if include.with_meta and card_band_name != "" -%}
             <span class="post-card-score">{{ post.rating }} / 5 · {{ card_band_name }}</span>
           {%- endif -%}
+        </span>
         </span>
       </a>
     {%- endfor -%}
