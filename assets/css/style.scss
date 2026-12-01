@@ -604,7 +604,9 @@ li[aria-selected=true] .rcs-title{color:var(--rc-red)}
 .rc-ad:not(.rc-ad--sidebar) ins.adsbygoogle{display:block;width:100%;max-width:100%;min-width:min(250px,100%);box-sizing:border-box;overflow:hidden}
 .rc-ad--sidebar{width:300px;min-width:300px;max-width:300px}
 .rc-ad--sidebar .rc-ad__box{width:300px;min-width:300px;max-width:300px}
-/* Filled (and local placeholder) units use the same card chrome as .post tiles. */
+/* Filled (and local placeholder) units keep the rounded post-tile card, but use
+   a unique orange accent (rainbow stripe --st-orange) so they read as ads, not posts.
+   Label #8A5200 is 5.96:1 on #FFF6E8 (WCAG AA for 10.5px text). */
 .rc-ad--filled,
 .rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]),
 html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])){
@@ -612,11 +614,16 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
   margin:44px 0;
   overflow:hidden;
   box-sizing:border-box;
-  background:#fff;
+  background:#FFF6E8;
   border-radius:12px;
-  border:1px solid #e3d9c3;
-  border-left:5px solid var(--st-blue);
+  border:1px solid #E8C48A;
+  border-left:5px solid var(--st-orange);
   padding:18px;
+}
+.rc-ad--filled .rc-ad__label,
+.rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) .rc-ad__label,
+html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .rc-ad__label{
+  color:#8A5200;
 }
 .rc-ad--feed.rc-ad--filled,
 .rc-ad--feed:has(ins.adsbygoogle[data-ad-status="filled"]),
