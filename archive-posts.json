@@ -2,13 +2,13 @@
 layout: null
 permalink: /archive-posts.json
 sitemap: false
-# Home "From the Archives" tile data. Omits higher-education posts.
+# Home "From the Archives" tile data. Omits higher-education and personal posts.
 ---
 [
 {%- assign social_fallback = "/images/brand/social-preview.png" -%}
 {%- assign archive_emitted = false -%}
 {%- for post in site.posts -%}
-  {%- unless post.categories contains "higher-education" -%}
+  {%- unless post.categories contains "higher-education" or post.categories contains "personal" -%}
   {%- assign image_path = "" -%}
   {%- assign image_alt = post.title -%}
   {%- if post.image.path and post.image.path != "" and post.image.path != social_fallback -%}
