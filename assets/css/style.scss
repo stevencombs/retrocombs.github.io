@@ -622,6 +622,8 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
 html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])){
   height:auto;
   margin:44px 0;
+  min-width:0;
+  max-width:100%;
 }
 .window-titlebar{
   display:flex;
@@ -769,6 +771,13 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
   background:#FFF6E8;
   padding:8px;
   overflow:visible;
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
 }
 #from-blog .post:focus-within,
 .rc-ad--filled:focus-within,
@@ -800,23 +809,48 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
   background:none;
   border:0;
   border-radius:0;
+  min-width:0;
   min-height:0;
   height:auto;
+  width:100%;
+  max-width:100%;
   padding:0;
   overflow:visible;
+  box-sizing:border-box;
+  margin:0 auto;
 }
+.rc-ad--sidebar.rc-ad--filled .rc-ad__box,
+.rc-ad--sidebar:has(ins.adsbygoogle[data-ad-status="filled"]) .rc-ad__box,
+html.rc-ads-dev .rc-ad--sidebar:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .rc-ad__box{
+  width:300px;
+  max-width:100%;
+  min-width:0;
+}
+/* AdSense wraps the iframe in #aswift_N_host with an inline viewport
+   width (and often a negative margin on the ins). Constrain that host
+   too, or max-width:100% on the iframe is 100% of 100vw and still spills. */
 .rc-ad--filled .rc-ad__box iframe,
 .rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) .rc-ad__box iframe,
-.rc-ad--filled ins.adsbygoogle,
-.rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) ins.adsbygoogle,
-html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) ins.adsbygoogle{
-  max-width:100%;
-  width:100%;
-  height:auto;
+html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .rc-ad__box iframe,
+.rc-ad--filled .rc-ad__box ins.adsbygoogle,
+.rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) .rc-ad__box ins.adsbygoogle,
+html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .rc-ad__box ins.adsbygoogle,
+.rc-ad--filled .rc-ad__box ins.adsbygoogle > div,
+.rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) .rc-ad__box ins.adsbygoogle > div,
+html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .rc-ad__box ins.adsbygoogle > div{
+  max-width:100% !important;
+  min-width:0 !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  display:block;
   border-radius:0;
   object-fit:contain;
   overflow:visible;
-  box-sizing:border-box;
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
 }
 .rc-ad--filled .rc-ad__box img,
 .rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) .rc-ad__box img,
@@ -837,11 +871,6 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
   .rc-ad--feed.rc-ad--filled,
   .rc-ad--feed:has(ins.adsbygoogle[data-ad-status="filled"]),
   html.rc-ads-dev .rc-ad--feed:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])){margin:28px 0}
-  .rc-ad--filled .window-body,
-  .rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) .window-body,
-  html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .window-body{
-    padding:0;
-  }
 }
 @media (min-width:1024px){.layout>aside.rail{position:static;align-self:stretch;align-content:start}}
 .posts + .rc-ad--feed + .posts{margin-top:20px}
