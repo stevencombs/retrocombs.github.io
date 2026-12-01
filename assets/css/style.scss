@@ -614,7 +614,7 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
   box-sizing:border-box;
   background:#fff;
   border-radius:12px;
-  border:0;
+  border:1px solid #e3d9c3;
   border-left:5px solid var(--st-blue);
   padding:18px;
 }
