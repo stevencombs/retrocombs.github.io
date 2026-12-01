@@ -629,6 +629,10 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
   gap:8px;
   height:32px;
   padding:0 8px;
+  width:100%;
+  box-sizing:border-box;
+  flex:none;
+  align-self:stretch;
   background:var(--rc-charcoal);
   color:var(--rc-cream);
 }
@@ -955,7 +959,7 @@ header.site nav .dd > button.on:focus-visible{border-bottom-color:var(--st-yello
 .prose .topic-group > h2::after{content:"";position:absolute;left:0;bottom:0;width:168px;height:4px;background:linear-gradient(90deg,#ED230D 0 20%,#FF9400 20% 40%,#F8E131 40% 60%,#60D838 60% 80%,#00A5FF 80%)}
 .topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .topic-card{min-width:0}
-.topic-card-lead{grid-column:1 / -1}
+.topic-card-lead{grid-column:1 / -1;align-items:stretch}
 .topic-card-lead .window-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 28px;align-items:center;padding:12px 14px 14px}
 .topic-card .window-body{padding:12px 14px 14px}
 .topic-card.has-banner .window-body{padding:0 0 14px}
