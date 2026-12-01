@@ -16,6 +16,11 @@ wide: true
     {% capture count %}{% include topic-count.html categories=topic.categories %}{% endcapture %}
     {% assign count = count | strip %}
     <article class="topic-card{% if forloop.parentloop.first and forloop.first %} topic-card-lead{% endif %}{% if topic.banner %} has-banner{% endif %}">
+      <div class="window-titlebar">
+        <span class="window-close" aria-hidden="true"></span>
+        <span class="window-title">{{ topic.name }} <b>{{ count }}</b></span>
+      </div>
+      <div class="window-body">
       {% if topic.banner %}
       {% assign banner_1x = "/images/banners/retroCombs_topic-banner_" | append: topic.banner | append: "_final_phone.png?v=" | append: site.github.build_revision %}
       {% assign banner_2x = "/images/banners/retroCombs_topic-banner_" | append: topic.banner | append: "_final_phone@2x.png?v=" | append: site.github.build_revision %}
@@ -25,7 +30,6 @@ wide: true
       {% endif %}
       <a class="topic-card-main" href="{{ topic.url | relative_url }}">
         {% if topic.icon %}<img src="{{ topic.icon | relative_url }}" alt="" width="48" height="48">{% endif %}
-        <span class="topic-card-name">{{ topic.name }} <b>{{ count }}</b></span>
         {% if topic.blurb %}<span class="topic-card-blurb">{{ topic.blurb }}</span>{% endif %}
       </a>
       <ul>
@@ -50,6 +54,7 @@ wide: true
           {%- endif -%}
         {%- endfor -%}
       </ul>
+      </div>
     </article>
     {% endfor %}
   </div>
