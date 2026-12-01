@@ -135,6 +135,7 @@
     slot.style.setProperty("overflow", "hidden", "important");
     slot.style.setProperty("border", "0", "important");
     slot.style.setProperty("background", "none", "important");
+    slot.style.setProperty("box-shadow", "none", "important");
   }
 
   function reveal(ins) {
@@ -149,6 +150,7 @@
     slot.style.removeProperty("overflow");
     slot.style.removeProperty("border");
     slot.style.removeProperty("background");
+    slot.style.removeProperty("box-shadow");
   }
 
   function settle(ins) {

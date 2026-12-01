@@ -6,7 +6,11 @@
 {%- if site.adsense.enabled and page.ads != false and slot_id.size > 0 -%}
   {%- capture rc_ad_unit -%}
 <aside class="rc-ad rc-ad--{{ include.slot }}" aria-label="Advertisements" aria-hidden="true">
-  <span class="rc-ad__label">Advertisements</span>
+  <div class="window-titlebar">
+    <span class="window-close" aria-hidden="true"></span>
+    <span class="window-title">Advertisements</span>
+  </div>
+  <div class="window-body">
   <div class="rc-ad__box">
   {%- if s.type == "in-article" -%}
     <ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid"
@@ -18,6 +22,7 @@
     <ins class="adsbygoogle" style="display:block" data-ad-format="rectangle,horizontal" data-full-width-responsive="true"
          data-ad-client="{{ site.adsense.client }}" data-ad-slot="{{ slot_id }}"></ins>
   {%- endif -%}
+  </div>
   </div>
 </aside>
   {%- endcapture -%}

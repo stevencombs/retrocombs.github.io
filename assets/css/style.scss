@@ -84,7 +84,7 @@ section.block{padding:40px 0 10px}
 .chan.retro .more{color:var(--rc-red)} .chan.tech .more{color:var(--st-orange)}
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .post{background:#fff;border-radius:12px;padding:18px;border-left:5px solid var(--st-blue)}
-.post time{font-size:12.5px;color:#777;font-family:"JetBrains Mono",monospace}
+.post time:not(.window-title){font-size:12.5px;color:#777;font-family:"JetBrains Mono",monospace}
 .post h4{margin:6px 0 8px;font-size:16px;line-height:1.35}
 .post p{margin:0;font-size:14px;color:#555}
 .pill{display:inline-block;font-size:11.5px;font-weight:700;background:var(--rc-beige);padding:2px 8px;border-radius:999px;margin-top:10px}
@@ -210,7 +210,7 @@ footer.site .legal a{color:#F5ECDD;font-weight:inherit;text-decoration:underline
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:#5b584f;align-items:center}
 .meta time{font-family:"JetBrains Mono",monospace;font-size:13.5px}
 .meta a{color:var(--rc-red);font-weight:600;text-decoration:none}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 341px;gap:36px;align-items:start;margin-top:22px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 349px;gap:36px;align-items:start;margin-top:22px}
 .layout.single{grid-template-columns:minmax(0,1fr)}
 article.card,.page-body{background:#fff;border-radius:14px;padding:38px 48px;box-shadow:0 1px 0 #e3d9c3}
 
@@ -604,26 +604,135 @@ li[aria-selected=true] .rcs-title{color:var(--rc-red)}
 .rc-ad:not(.rc-ad--sidebar) ins.adsbygoogle{display:block;width:100%;max-width:100%;min-width:min(250px,100%);box-sizing:border-box;overflow:hidden}
 .rc-ad--sidebar{width:300px;min-width:300px;max-width:300px}
 .rc-ad--sidebar .rc-ad__box{width:300px;min-width:300px;max-width:300px}
-/* Filled (and local placeholder) units keep the rounded post-tile card, but use
-   a unique orange accent (rainbow stripe --st-orange) so they read as ads, not posts.
-   Label #8A5200 is 5.96:1 on #FFF6E8 (WCAG AA for 10.5px text). */
+/* Option B — Workbench window. Home-feed .post tiles (including the archive
+   tile) and filled .rc-ad units. List-page .post-card is unchanged. */
+#from-blog .post,
+.rc-ad--filled,
+.rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]),
+html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])){
+  display:flex;
+  flex-direction:column;
+  background:var(--rc-beige);
+  border-radius:0;
+  border:2px solid var(--rc-ink);
+  border-left-width:2px;
+  box-shadow:3px 3px 0 var(--rc-charcoal);
+  padding:3px;
+  overflow:visible;
+  box-sizing:border-box;
+}
 .rc-ad--filled,
 .rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]),
 html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])){
   height:auto;
   margin:44px 0;
-  overflow:hidden;
-  box-sizing:border-box;
-  background:#FFF6E8;
-  border-radius:12px;
-  border:1px solid #E8C48A;
-  border-left:5px solid var(--st-orange);
-  padding:18px;
 }
-.rc-ad--filled .rc-ad__label,
-.rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) .rc-ad__label,
-html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .rc-ad__label{
-  color:#8A5200;
+.window-titlebar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  height:32px;
+  padding:0 8px;
+  background:var(--rc-charcoal);
+  color:var(--rc-cream);
+}
+.rc-ad--filled .window-titlebar,
+.rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) .window-titlebar,
+html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .window-titlebar{
+  background:var(--st-orange);
+  color:var(--rc-ink);
+}
+#from-blog .post.archive-tile .window-titlebar{
+  background:var(--rc-red);
+  color:var(--rc-cream);
+}
+.window-close{
+  flex:none;
+  width:12px;
+  height:12px;
+  box-sizing:border-box;
+  background:var(--rc-cream);
+  border:2px solid var(--rc-ink);
+}
+.window-title{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  height:32px;
+  margin:0;
+  font-family:var(--font-retro);
+  font-size:22px;
+  font-weight:400;
+  line-height:1;
+  letter-spacing:0.06em;
+  color:inherit;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  transform:translateY(-1px);
+}
+#from-blog .post:not(.archive-tile) .window-title,
+#from-blog .post:not(.archive-tile) time.window-title{
+  display:flex;
+  align-items:center;
+  height:32px;
+  margin:0;
+  padding:0;
+  line-height:1;
+  font-family:var(--font-retro);
+  font-size:22px;
+  font-weight:400;
+  letter-spacing:0.06em;
+  color:inherit;
+  transform:translateY(-1px);
+}
+.rc-ad--filled .window-title,
+.rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) .window-title,
+html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .window-title{
+  text-transform:uppercase;
+}
+#from-blog .post.archive-tile .window-title{
+  display:flex;
+  align-items:center;
+  height:32px;
+  margin:0;
+  padding:0;
+  line-height:1;
+  font-family:var(--font-retro);
+  font-size:22px;
+  font-weight:400;
+  letter-spacing:0.06em;
+  color:inherit;
+  text-transform:uppercase;
+  transform:translateY(-1px);
+}
+.prose .window-titlebar,
+.prose .window-title,
+.prose p.window-title{
+  margin:0;
+  line-height:1;
+  font-size:22px;
+  font-weight:400;
+}
+.window-body{
+  flex:1 1 auto;
+  min-height:0;
+  background:#fff;
+  padding:18px;
+  border-top:1px solid var(--rc-ink);
+}
+.rc-ad--filled .window-body,
+.rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) .window-body,
+html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .window-body{
+  background:#FFF6E8;
+}
+#from-blog .post:focus-within,
+.rc-ad--filled:focus-within,
+.rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]):focus-within,
+html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])):focus-within{
+  outline:3px solid var(--st-blue);
+  outline-offset:4px;
 }
 .rc-ad--feed.rc-ad--filled,
 .rc-ad--feed:has(ins.adsbygoogle[data-ad-status="filled"]),
@@ -634,13 +743,13 @@ html.rc-ads-dev .rc-ad--end:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-
 .rc-ad--sidebar.rc-ad--filled,
 .rc-ad--sidebar:has(ins.adsbygoogle[data-ad-status="filled"]),
 html.rc-ads-dev .rc-ad--sidebar:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])){
-  width:341px;
-  min-width:341px;
-  max-width:341px;
+  width:346px;
+  min-width:346px;
+  max-width:346px;
   position:sticky;
   top:24px;
   margin:40px 0 0;
-  overflow:hidden;
+  overflow:visible;
 }
 .rc-ad--filled .rc-ad__box,
 .rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) .rc-ad__box,
@@ -661,7 +770,7 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
   border-radius:8px;
 }
 .rc-ad--unfilled,
-.rc-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]){height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-left:0!important;background:none!important}
+.rc-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]){height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-left:0!important;background:none!important;box-shadow:none!important}
 @media (max-width:1023px){.rc-ad--sidebar{display:none}}
 @media (max-width:760px){
   .rc-ad--filled,
@@ -1103,29 +1212,37 @@ header.site nav a,header.site .dd>button{white-space:nowrap}
    the button and card radius. */
 #from-blog .post-photo{display:block;position:relative;height:88px;margin:0 0 8px;overflow:hidden;border:2px solid var(--rc-beige);border-radius:8px;background:var(--rc-charcoal);line-height:0;text-decoration:none}
 #from-blog .post-photo img{display:block;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;border:0;border-radius:0;background:transparent}
-/* Date is one line and the title reserves three, the same title budget as the
-   archive tile, so the 88px photo starts at the same place on every card. */
+/* The workbench title bar is a fixed 32px, and the title still reserves three
+   lines, so the 88px photo starts at the same place on every card. */
 @media (min-width:761px){
-  #from-blog .post:not(.archive-tile) time{display:block;height:calc(12.5px * 1.55);overflow:hidden;white-space:nowrap}
+  #from-blog .post:not(.archive-tile) time.window-title{
+    display:flex;
+    align-items:center;
+    height:32px;
+    margin:0;
+    padding:0;
+    line-height:1;
+    font-family:var(--font-retro);
+    font-size:22px;
+    color:inherit;
+    transform:translateY(-1px);
+  }
   #from-blog .post:not(.archive-tile) h4{height:calc(1.35em * 3);overflow:hidden}
   #from-blog .post:not(.archive-tile) h4 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:break-word}
 }
 
-/* From the Archives tile. Other .post cards keep the white face and left accent. */
-.post.archive-tile{position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--rc-cream);border:5px solid var(--rc-red)}
-.post.archive-tile[hidden]{display:none}
-.archive-tile .archive-ribbon{position:absolute;z-index:1;top:0;right:0;width:12.8em;height:12.8em;margin:0;overflow:hidden;pointer-events:none;background:transparent;color:inherit;font-size:10px}
-/* The band is longer than the clip square and rotated about the same center as before.
-   Both ends cross the top and right edges; overflow on the ribbon and the tile
-   (including the rounded border) hides them so no square tip is left in view. */
-.archive-tile .archive-ribbon span{position:absolute;top:3.4em;right:-5em;display:block;width:20em;margin:0;padding:.5em 0;background:var(--rc-red);color:#fff;font-size:1em;font-weight:800;letter-spacing:.02em;line-height:1.2;text-align:center;text-transform:uppercase;white-space:nowrap;transform:rotate(45deg)}
+/* From the Archives tile. Same workbench chrome as home-feed posts, with a
+   brand-red title bar (cream VT323, 5.67:1 on --rc-red, WCAG AA). The old 5px
+   red border and corner ribbon are gone; they clashed with the ink frame. */
+.post.archive-tile{position:relative}
+#from-blog .post.archive-tile[hidden]{display:none}
 /* The body is a fixed height: year row, 88px photo frame (kept when there is
    no photo), one date line, three title lines, the excerpt, and one topic line.
    Excerpt is six lines on the desktop grid and four on one column, which is
    where a 160-character blurb wraps. Short titles and excerpts leave the spare
    room above the arrows, so the arrows and the tile stay put. */
 .archive-body{flex:none;overflow:hidden;height:calc(48px + 8px + 88px + 8px + (12.5px * 1.55) + 6px + (16px * 1.35 * 3) + 8px + (14px * 1.55 * 6) + 10px + (11.5px * 1.55 + 4px))}
-.archive-mark{display:flex;align-items:center;gap:10px;height:48px;margin:0 72px 8px 0;overflow:hidden}
+.archive-mark{display:flex;align-items:center;gap:10px;height:48px;margin:0 0 8px;overflow:hidden}
 .archive-icon{flex:none;width:46px;height:46px}
 .archive-frame{height:88px;margin:0 0 8px;overflow:hidden;border:2px solid var(--rc-beige);background:var(--rc-charcoal)}
 .archive-photo{display:block;width:100%;height:100%;margin:0;object-fit:cover;border:0;background:transparent}
@@ -1148,7 +1265,6 @@ header.site nav a,header.site .dd>button{white-space:nowrap}
 .archive-tile .archive-nav button:disabled{opacity:.38;cursor:default}
 @media (max-width:760px){
   .archive-year{font-size:42px}
-  .archive-tile .archive-ribbon{font-size:9px}
   .archive-body{height:calc(48px + 8px + 88px + 8px + (12.5px * 1.55) + 6px + (16px * 1.35 * 3) + 8px + (14px * 1.55 * 4) + 10px + (11.5px * 1.55 + 4px))}
   .archive-tile .archive-excerpt{max-height:calc(1.55em * 4);-webkit-line-clamp:4;line-clamp:4}
 }
