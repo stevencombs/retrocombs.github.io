@@ -110,7 +110,11 @@ layout: default
     <div class="posts" id="blog-row-2">
       {% endif %}
       <div class="post">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <div class="window-titlebar">
+          <span class="window-close" aria-hidden="true"></span>
+          <time class="window-title" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        </div>
+        <div class="window-body">
         <h4><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
         {%- capture thumb_url -%}{%- include post-thumb.html post=post -%}{%- endcapture -%}
         {%- assign thumb_url = thumb_url | strip -%}
@@ -138,6 +142,7 @@ layout: default
           {% endfor %}
           <a class="pill" href="{{ pill_url | relative_url }}">{{ pill_name }}</a>
         {% endif %}
+        </div>
       </div>
       {% endfor %}
     </div>
