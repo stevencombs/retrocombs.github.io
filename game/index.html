@@ -1,0 +1,63 @@
+---
+layout: page
+title: "retroCombs Arcade (BETA)"
+description: "A playable beta of the retroCombs Arcade: Level 1, the Commodore level."
+permalink: /game/
+robots: "noindex, nofollow"
+sitemap: false
+search: false
+ads: false
+wide: true
+---
+<style>
+  .rc-arcade{max-width:none}
+  .rc-arcade .rc-beta-note{margin:0 0 14px;font-size:15px}
+  .rc-arcade .rc-beta-tag{display:inline-block;background:var(--rc-red);color:#fff;font:700 12px var(--font-mono, monospace);letter-spacing:1px;padding:2px 8px;margin-right:8px;vertical-align:1px}
+  #rc-game-wrap{background:#000;border:4px solid var(--rc-charcoal);padding:0;text-align:center;line-height:0;max-width:100%;box-sizing:border-box}
+  @media (max-width:760px){#rc-game-wrap{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);border-left:0;border-right:0}}
+  #rc-game-wrap:fullscreen{border:0;display:flex;align-items:center;justify-content:center;width:100vw;height:100vh}
+  #rc-game{display:block;margin:0 auto;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:-moz-crisp-edges;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none;background:#000}
+  #rc-game:focus-visible{outline:2px solid var(--st-yellow)}
+  .rc-arcade .rc-tools{margin:12px 0 0}
+  .rc-arcade .rc-tools button{font:700 14px var(--font-sans, sans-serif);background:var(--rc-charcoal);color:#fff;border:0;padding:8px 14px;cursor:pointer}
+  .rc-arcade .rc-tools .rc-btn{display:inline-block;font:700 14px var(--font-sans, sans-serif);background:var(--rc-charcoal);color:#fff;padding:8px 14px;text-decoration:none;margin-left:6px}
+  .rc-arcade .rc-tools .rc-btn:hover,.rc-arcade .rc-tools button:hover{background:var(--rc-red)}
+  .rc-arcade .rc-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;margin-top:6px}
+  .rc-arcade .rc-help h2{margin-top:1.2em}
+  .rc-arcade .rc-help ul{margin:0;padding-left:1.2em}
+  .rc-arcade .rc-help kbd{font:700 12.5px var(--font-mono, monospace);background:var(--rc-beige);padding:1px 6px}
+</style>
+<div class="rc-arcade">
+  <p class="rc-beta-note"><span class="rc-beta-tag">BETA</span>Level 1 of the retroCombs Arcade: the Commodore level. It is a rough draft, so tell me how it feels.</p>
+  <div id="rc-game-wrap"><canvas id="rc-game" width="320" height="240"></canvas></div>
+  <p class="rc-tools"><button type="button" id="rc-fs">Fullscreen</button> <a class="rc-btn" href="{{ '/game/play.html' | relative_url }}">Open full window</a></p>
+  <div class="rc-help">
+    <div>
+      <h2>Keyboard</h2>
+      <ul>
+        <li><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to move</li>
+        <li><kbd>Space</kbd> or <kbd>Z</kbd> to fire</li>
+        <li><kbd>Enter</kbd> to start</li>
+        <li><kbd>P</kbd> pause, <kbd>M</kbd> mute, <kbd>F</kbd> fullscreen</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Phone or tablet</h2>
+      <ul>
+        <li>Drag anywhere on the screen to move. Your ship fires on its own while your finger is down.</li>
+        <li>Tap the screen to start.</li>
+        <li>Tap Open full window and turn the phone sideways for a bigger picture.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>How it goes</h2>
+      <ul>
+        <li>Wave 1: the VIC-20 swarm.</li>
+        <li>Wave 2: the Commodore 64s, and they shoot back.</li>
+        <li>Boss: chip through the brick shield to hit the logo.</li>
+        <li>Something is hidden behind one brick.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script src="{{ '/game/game.js' | relative_url }}"></script>

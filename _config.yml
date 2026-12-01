@@ -52,6 +52,12 @@ defaults:
       path: "yolobox"
     values:
       sitemap: false
+  # The retroCombs Arcade beta is not linked from the site nav. It already
+  # sends noindex. Keep game/index.html and game/play.html out of sitemap.xml.
+  - scope:
+      path: "game"
+    values:
+      sitemap: false
   # /shop.html is a redirect to the Spreadshop store, not a page to index.
   - scope:
       path: "shop.html"
