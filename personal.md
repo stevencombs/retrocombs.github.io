@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Personal
+description: "Personal posts from retroCombs: Army years, podcasts, and trips with The Lovely Accountant."
 permalink: personal
 ads: light
 wide: true
