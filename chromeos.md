@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Chrome OS
+description: "Chrome OS posts from retroCombs: my experiences with Chrome OS devices, with tips and how-tos."
 permalink: chromeos
 redirect_from:
   - /chrome.html
