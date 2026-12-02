@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Entertainment
+description: "Books, movies, television and classic toys: posts about the entertainment I enjoy, often from the 1970s and 1980s."
 permalink: entertainment
 ads: light
 wide: true

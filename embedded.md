@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Embedded Systems and Physical Computing
+description: "Physical computing and embedded projects with Arduino, C.H.I.P. and Raspberry Pi: builds, tips and tutorials."
 permalink: embedded
 ads: light
 wide: true
