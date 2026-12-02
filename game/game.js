@@ -78,10 +78,13 @@
       hitPoints: 50,            // per hit on the exposed logo
       killPoints: 5000,
       brickPoints: 20,
-      brickCols: 16, brickRows: 7,
-      brickHP: [1, 1, 1, 1, 2, 1, 1],   // per row (rows 4-6 are the front wall)
-      logoCutCols: [6, 9], logoCutRows: [0, 3], // bricks skipped around the logo
-      eggRow: 5, eggCol: 12,    // hidden Disk Mag brick
+      brickCols: 16, brickRows: 6,
+      brickHP: [1, 1, 1, 2, 1, 1],  // per row, used by side bricks only
+      // A one-brick red ring fully encloses the logo (rows 0 and 5, cols 5 and 10).
+      // The logo sits in the hole (rows 1-4, cols 6-9). Side bricks are everything else.
+      holeRows: [1, 4], holeCols: [6, 9],
+      ringRowTop: 0, ringRowBot: 5, ringColLeft: 5, ringColRight: 10,
+      eggRow: 4, eggCol: 12,    // Disk Mag egg: a side brick, not on the ring
       eggPoints: 1000,
       buildTime: 2.2,           // sec for the shield to assemble
       // missile patterns
@@ -339,7 +342,8 @@
     window.__rc = { G: G, CONFIG: CONFIG, DEBUG: DEBUG, state: function () {
       return { mode: G.mode, stage: G.stageIdx, score: G.score, lives: G.lives, paused: G.paused,
                enemies: enemies.filter(function (e) { return e.hp > 0; }).length, bricks: bricksAlive(),
-               boss: boss ? { hp: boss.hp, phase: boss.phase, pattern: boss.pattern, state: boss.state, x: boss.x, y: boss.y } : null,
+               boss: boss ? { hp: boss.hp, phase: boss.phase, pattern: boss.pattern, state: boss.state, x: boss.x, y: boss.y, ringOpen: !!boss.ringOpen } : null,
+               sideBricks: sideBricksAlive(), ringBricks: ringBricksAlive(),
                ebullets: ebullets.length, bullets: bullets.length, px: player.x, egg: G.eggFound, pickups: pickups.map(function (p) { return { x: p.x, y: p.y }; }),
                enemyList: enemies.filter(function (e) { return e.hp > 0; }).map(function (e) { return { x: e.x, y: e.y, s: e.state, hp: e.hp }; }), banner: G.banner ? G.banner.text : null,
                bossFlash: boss ? boss.flash : 0, bossBullets: ebullets.filter(function (e) { return e.boss; }).length, debug: DEBUG.on };
@@ -490,6 +494,8 @@
     bigExplode: function () { noise(0.8, 1, 4000, 100); tone(220, 30, 0.7, 0.6); tone(110, 25, 0.8, 0.4, 0.1); },
     brick: function () { tone(520, 430, 0.04, 0.3); },
     brickBreak: function () { tone(700, 200, 0.09, 0.4); noise(0.07, 0.4, 5000, 900); },
+    clink: function () { tone(880, 660, 0.05, 0.35); },
+    shieldOpen: function () { [392, 523, 659, 784].forEach(function (f, i) { tone(f, f * 1.01, 0.12, 0.4, i * 0.08); }); },
     missile: function () { tone(240, 190, 0.05, 0.18); },
     bossWarn: function () { for (var i = 0; i < 4; i++) tone(90, 70, 0.12, 0.45, i * 0.2); },
     bossHit: function () { tone(150, 90, 0.08, 0.5); noise(0.06, 0.4, 2500, 500); },
@@ -745,28 +751,59 @@
   var BRICK_W = 18, BRICK_H = 8, BRICK_PX = 19, BRICK_PY = 9, WALL_X = 8, WALL_Y = 20;
   var ROW_COLORS = [C.PURPLE, C.BLUE, C.LBLUE, C.CYAN, C.GREEN, C.YELLOW, C.ORANGE];
 
+  function isLogoHole(r, c) {
+    var b = CONFIG.boss;
+    return r >= b.holeRows[0] && r <= b.holeRows[1] && c >= b.holeCols[0] && c <= b.holeCols[1];
+  }
+  function isRingBrick(r, c) {
+    var b = CONFIG.boss;
+    if (isLogoHole(r, c)) return false;
+    var inRingCols = c >= b.ringColLeft && c <= b.ringColRight;
+    var inRingRows = r >= b.ringRowTop && r <= b.ringRowBot;
+    if (r === b.ringRowTop && inRingCols) return true;
+    if (r === b.ringRowBot && inRingCols) return true;
+    if (c === b.ringColLeft && inRingRows) return true;
+    if (c === b.ringColRight && inRingRows) return true;
+    return false;
+  }
   function spawnBoss() {
     var b = CONFIG.boss;
     bricks = [];
     var idx = 0;
     for (var r = 0; r < b.brickRows; r++) {
       for (var c = 0; c < b.brickCols; c++) {
-        if (r >= b.logoCutRows[0] && r <= b.logoCutRows[1] && c >= b.logoCutCols[0] && c <= b.logoCutCols[1]) continue;
+        if (isLogoHole(r, c)) continue;
+        var ring = isRingBrick(r, c);
+        var hp = ring ? 1 : (b.brickHP[r] || 1);
         bricks.push({
           r: r, c: c, x: WALL_X + c * BRICK_PX, y: WALL_Y + r * BRICK_PY, w: BRICK_W, h: BRICK_H,
-          hp: b.brickHP[r], maxHp: b.brickHP[r], alive: true, flash: 0, idx: idx++,
-          egg: (r === b.eggRow && c === b.eggCol)
+          hp: hp, maxHp: hp, alive: true, flash: 0, idx: idx++,
+          ring: ring, egg: (!ring && r === b.eggRow && c === b.eggCol)
         });
       }
     }
     boss = {
-      x: 160 - 24, y: -40, ty: 22, w: 48, h: 32,
+      x: 160 - 24, y: -40, ty: 30, w: 48, h: 32,
       hp: b.logoHP, maxHp: b.logoHP, phase: 1, pattern: levelBossPhases()[0], state: 'build', t: 0, fireT: 1.2, spiral: 0, spreadT: 2,
-      flash: 0, buildN: 0, bob: 0, cascade: null, dieT: 0
+      flash: 0, buildN: 0, bob: 0, cascade: null, dieT: 0, ringOpen: false
     };
   }
-  function bossCenter() { return { x: boss.x + boss.w / 2, y: boss.y + boss.h / 2 }; }
+  function bossCenter() { return { x: boss.x + boss.w / 2, y: boss.y + boss.bob + boss.h / 2 }; }
   function bricksAlive() { var n = 0; for (var i = 0; i < bricks.length; i++) if (bricks[i].alive) n++; return n; }
+  function sideBricksAlive() { var n = 0; for (var i = 0; i < bricks.length; i++) if (bricks[i].alive && !bricks[i].ring) n++; return n; }
+  function ringBricksAlive() { var n = 0; for (var i = 0; i < bricks.length; i++) if (bricks[i].alive && bricks[i].ring) n++; return n; }
+  function brickColor(k) {
+    if (k.ring) return (boss && boss.ringOpen) ? C.GREEN : C.RED;
+    return ROW_COLORS[k.r] !== undefined ? ROW_COLORS[k.r] : C.LGREY;
+  }
+  function openShield() {
+    if (!boss || boss.ringOpen) return;
+    boss.ringOpen = true;
+    bricks.forEach(function (k) { if (k.ring && k.alive) k.flash = 0.4; });
+    sfx('shieldOpen');
+    G.banner = { t: 1.8, text: 'SHIELD OPEN!', sub: 'THE RING IS LIVE', c: C.LGREEN };
+    shake = 0.25;
+  }
 
   function bossFire(angle, speed, sprite) {
     var c = bossCenter();
@@ -849,8 +886,8 @@
           }
         }
       }
-      // shield fully chipped away: cascade bonus
-      if (!boss.shieldDown && bricksAlive() === 0) {
+      // Green ring fully cleared while the boss is still up: cascade bonus.
+      if (!boss.shieldDown && boss.ringOpen && ringBricksAlive() === 0) {
         boss.shieldDown = true;
         shieldDownCascade();
       }
@@ -884,7 +921,7 @@
           k2.alive = false;
           var pts = b.cascadePoints * cs.combo;
           addScore(pts);
-          popup(k2.x + 9, k2.y, '+' + pts, HI[ROW_COLORS[k2.r]] || ROW_COLORS[k2.r]);
+          popup(k2.x + 9, k2.y, '+' + pts, HI[brickColor(k2)] || brickColor(k2));
           spawnBrickParts(k2, 4);
           sfx('popup', Math.min(12, cs.i % 14));
           if (cs.i % b.cascadeComboEvery === 0) cs.combo = Math.min(b.cascadeComboMax, cs.combo + 1);
@@ -916,6 +953,7 @@
   }
 
   function destroyBrick(k) {
+    if (!k.alive) return;
     k.alive = false;
     addScore(CONFIG.boss.brickPoints);
     spawnBrickParts(k, CONFIG.particles.brick);
@@ -924,13 +962,21 @@
       pickups.push({ x: k.x + 5, y: k.y, vy: 38, t: 0, w: 8, h: 8, kind: 'disk' });
       popup(k.x + 9, k.y - 4, 'DISK!', C.CYAN);
     }
+    if (boss && !boss.ringOpen && sideBricksAlive() === 0) openShield();
   }
   function damageBrick(k) {
+    if (k.ring && !(boss && boss.ringOpen)) {
+      k.flash = 0.1;
+      sfx('clink');
+      return 'clink';
+    }
     k.hp--;
     if (k.hp <= 0) destroyBrick(k);
     else { k.flash = 0.08; sfx('brick'); addScore(5); }
+    return 'hit';
   }
   function damageBoss() {
+    if (!boss || !boss.ringOpen) return;
     boss.hp--;
     boss.flash = 0.05;
     addScore(CONFIG.boss.hitPoints);
@@ -954,7 +1000,7 @@
     }
   }
   function spawnBrickParts(k, n) {
-    var col = ROW_COLORS[k.r];
+    var col = brickColor(k);
     for (var i = 0; i < n; i++) {
       particles.push({ x: k.x + rnd(0, k.w), y: k.y + rnd(0, k.h), vx: rnd(-40, 40), vy: rnd(-30, 50), life: rnd(0.3, 0.7), age: 0, c: col, s: 2 });
     }
@@ -1102,14 +1148,19 @@
     audioInit();
     if (k === '1') { if (G.mode === 'title') startGame(); else jumpTo(0); }
     else if (k === '2') jumpTo(1);
-    else if (k === '3') jumpTo(2);
+    else if (k === '3' || k === 'b') jumpTo(2);  // B (and 3) jump straight to the boss
     else if (k === '4') { if (G.mode === 'title') startGame(); finishLevel(); }
     else if (k === 'g') { DEBUG.god = !DEBUG.god; }
     else if (k === 'k') {   // kill everything alive in this stage
       enemies.forEach(function (e) { if (e.hp > 0) { e.hp = 1; damageEnemy(e); } });
       if (boss && boss.state === 'fight') { boss.hp = Math.max(1, Math.min(boss.hp, 2)); }
     }
-    else if (k === 'b') { bricks.forEach(function (b2) { if (b2.alive) destroyBrick(b2); }); }
+    else if (k === 's') {   // clear side bricks so the ring turns green
+      if (boss) {
+        bricks.forEach(function (b2) { if (b2.alive && !b2.ring) destroyBrick(b2); });
+        openShield();
+      }
+    }
     else if (k === 'h' && boss && boss.state === 'fight') {   // step boss HP into the next phase (no-op on the last one)
       var cuts = levelBossPhaseAt(), f = boss.hp / boss.maxHp, next = null;
       for (var i = 0; i < cuts.length; i++) {
@@ -1154,7 +1205,7 @@
     player.fireT -= dt;
     var wantFire = keys[' '] || keys['z'] || touch.active;
     if (wantFire && player.fireT <= 0 && bullets.length < P.maxBullets && !(G.stage && G.stage.introT > 0.8 && G.stage.def.type === 'boss' && false)) {
-      bullets.push({ x: player.x - 1, y: player.y + 2, w: 2, h: 5 });
+      bullets.push({ x: player.x - 1, y: player.y + 2, w: 2, h: 5, dir: -1 });
       player.fireT = P.fireCooldown;
       sfx('shoot');
     }
@@ -1169,9 +1220,9 @@
     var P = CONFIG.player, st = G.stage;
     for (var i = bullets.length - 1; i >= 0; i--) {
       var b = bullets[i];
-      b.y -= P.bulletSpeed * dt;
+      b.y += (b.dir || -1) * P.bulletSpeed * dt;
       var consumed = false;
-      if (b.y < -6) { bullets.splice(i, 1); continue; }
+      if (b.y < -6 || b.y > H + 6) { bullets.splice(i, 1); continue; }
       if (st.def.type === 'swarm') {
         for (var j = 0; j < enemies.length && !consumed; j++) {
           var e = enemies[j];
@@ -1182,9 +1233,17 @@
         var by = b.y + 1;
         for (var k = 0; k < bricks.length && !consumed; k++) {
           var br = bricks[k];
-          if (br.alive && hit({ x: b.x, y: by, w: b.w, h: b.h }, br)) { damageBrick(br); consumed = true; }
+          if (br.alive && hit({ x: b.x, y: by, w: b.w, h: b.h }, br)) {
+            var res = damageBrick(br);
+            if (res === 'clink') {
+              b.dir = 1;
+              b.y = br.y + br.h + 1;
+            } else {
+              consumed = true;
+            }
+          }
         }
-        if (!consumed) {
+        if (!consumed && b.dir !== 1 && boss.ringOpen) {
           var lr = { x: boss.x + 2, y: boss.y + boss.bob + 2, w: boss.w - 4, h: boss.h - 4 };
           if (hit(b, lr)) { damageBoss(); consumed = true; }
         }
@@ -1274,7 +1333,7 @@
   /* Render                                                              */
   /* ------------------------------------------------------------------ */
   function drawBrick(k) {
-    var col = ROW_COLORS[k.r];
+    var col = brickColor(k);
     var f = k.flash > 0;
     rect(k.x, k.y, k.w, k.h, f ? C.WHITE : col);
     if (!f) {
@@ -1389,7 +1448,7 @@
     if (G.mode === 'title') {
       if (DEBUG.on) {
         text('DEBUG', 4, 3, C.LRED, 1);
-        text('1-4 WAVES  G GOD  H PHASE  K KILL  B SHIELD', W / 2, 216, C.LRED, 1, 'center');
+        text('1-4 WAVES  B BOSS  S OPEN  G GOD  H PHASE  K KILL', W / 2, 216, C.LRED, 1, 'center');
       }
       return;
     }
