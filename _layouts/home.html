@@ -66,7 +66,7 @@ layout: default
     <h2>From the blog</h2>
     <p class="sub">Written companions, how-tos, and notes from the workbench. <a href="{{ "/feed.xml" | relative_url }}">Subscribe via RSS</a></p>
     <div class="posts" id="blog-row-1">
-      <article class="post archive-tile" id="archive-tile" hidden data-src="{{ "/archive-posts.json" | relative_url }}">
+      <article class="post archive-tile" id="archive-tile" data-src="{{ "/archive-posts.json" | relative_url }}">
         <div class="window-titlebar">
           <span class="window-close" aria-hidden="true"></span>
           <span class="window-title">From the Archives</span>
@@ -90,7 +90,7 @@ layout: default
         </div>
         <time datetime=""></time>
         <h4><a href=""></a></h4>
-        <p class="archive-excerpt"></p>
+        <p class="archive-excerpt">Looking through the archives…</p>
         <div class="archive-topic">
           <a class="pill" href="" hidden></a>
         </div>
@@ -111,8 +111,8 @@ layout: default
         <p class="sr-only" data-archive-status aria-live="polite"></p>
       </article>
       {%- assign static_index = site.static_files | map: "path" | join: "||" | prepend: "||" | append: "||" -%}
-      {% for post in site.posts limit:8 %}
-      {% if forloop.index == 5 %}
+      {% for post in site.posts limit:11 %}
+      {% if forloop.index == 4 %}
     </div>
     {% include ad.html slot="feed" %}
     <div class="posts" id="blog-row-2">
