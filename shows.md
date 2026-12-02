@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Shows
+description: "Notes from vintage computer shows and events, from retroCombs."
 permalink: shows
 ads: light
 wide: true
