@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Art and Supplies
+description: "Sketchnotes, doodles and art supplies: how I turn meetings and ideas into sketches, and the tools I use."
 permalink: art
 ads: light
 wide: true
