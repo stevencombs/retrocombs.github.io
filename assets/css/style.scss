@@ -224,6 +224,7 @@ article.card .rc-review{max-width:none}
 .prose li>ul,.prose li>ol{margin:.3em 0 .3em}
 .prose ol li::marker{font-family:"JetBrains Mono",monospace;font-weight:600;color:#7a7465}
 .prose img{max-width:100%;height:auto;border-radius:0;display:block}
+.prose picture{display:block;max-width:100%}
 .prose figure.hw-machine{margin:0 0 1.1em}
 .prose figure.hw-machine figcaption{margin-top:6px;font-size:13px;line-height:1.4;color:var(--rc-slate)}
 /* Hello World sort. Alphabetical is the page order. By year reorders in hello-world.js. */
