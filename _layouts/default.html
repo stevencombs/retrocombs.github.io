@@ -66,9 +66,11 @@
       {{ content }}
     </main>
     {% include footer.html %}
+    {% include adblock-notice.html %}
     <script src="{{ "/assets/js/theme.js" | relative_url }}"></script>
     <script src="{{ "/assets/js/post-cards.js" | relative_url }}"></script>
     <script src="{{ "/assets/js/yt-lite.js" | relative_url }}" defer></script>
     {% include search-scripts.html %}
+    <script src="{{ "/assets/js/adblock-notice.js" | relative_url }}"></script>
   </body>
 </html>

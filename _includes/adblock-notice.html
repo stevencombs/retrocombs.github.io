@@ -1,0 +1,25 @@
+{%- assign rc_paypal = nil -%}
+{%- for item in site.data.social -%}
+  {%- if item.icon == "paypal" -%}
+    {%- assign rc_paypal = item.url -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if rc_paypal == nil -%}
+  {%- assign rc_paypal = "https://paypal.me/stevencombs" -%}
+{%- endif -%}
+<div id="rc-adblock-bait" class="adsbox ad-banner" aria-hidden="true"></div>
+<aside id="rc-adblock-notice" class="adblock-notice" hidden role="dialog" aria-label="A quick ask" aria-labelledby="rc-adblock-title" aria-describedby="rc-adblock-copy">
+  <div class="window-titlebar">
+    <button class="window-close" type="button" aria-label="Close"></button>
+    <h2 class="window-title" id="rc-adblock-title">A Quick Ask</h2>
+  </div>
+  <div class="window-body">
+    <p class="copy-desktop" id="rc-adblock-copy">Looks like you're using an ad blocker. I keep the ads here few and out of the way. Please consider allowing them on retrocombs.com; it helps support the channel.</p>
+    <p class="copy-phone">Looks like you're using an ad blocker. Please consider allowing them; it helps support the channel.</p>
+    <div class="actions">
+      <button class="btn btn-primary" type="button" data-rc-adblock-dismiss="allow">OK, I'll allow ads</button>
+      <button class="btn btn-secondary" type="button" data-rc-adblock-dismiss="later">Maybe later</button>
+    </div>
+    <p class="tip-line"><a href="{{ rc_paypal }}">Or tip via PayPal</a></p>
+  </div>
+</aside>
