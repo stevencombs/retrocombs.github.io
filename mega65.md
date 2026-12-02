@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: 'MEGA65 Resource Page (v3.0)'
+description: "My MEGA65 start page: the User's Guide series, the downloads I use, and community links, all in one place."
 permalink: /mega65
 ads: light
 wide: true
@@ -174,7 +175,7 @@ The [MEGA≡65 File Host](https://files.mega65.org/) is where the current files 
 <article class="topic-card" id="commodore-cores">
 <span class="topic-card-name">Commodore computer cores</span>
 <span class="topic-card-blurb">Community Commodore cores for the MEGA65. The shared list is at <a href="https://cores.mega65.org">cores.mega65.org</a>.</span>
-<h4>8-Bit Computers</h4>
+<h3 class="sub-h">8-Bit Computers</h3>
 <ul>
 <li><a href="https://github.com/MJoergen/C64MEGA65">Commodore 64</a></li>
 <li><a href="https://files.mega65.org?id=192560f2-60f6-4b51-be37-aabb8e896151">Commodore 128</a></li>
@@ -183,7 +184,7 @@ The [MEGA≡65 File Host](https://files.mega65.org/) is where the current files 
 <li><a href="https://github.com/piso77/C16-MEGA65">Commodore 16 and Plus/4</a></li>
 <li><a href="https://files.mega65.org?id=04585f68-14c0-43ae-8dd5-6448445ac926">Commodore 16 and Plus/4 (extended)</a></li>
 </ul>
-<h4>16/32-Bit Computers</h4>
+<h3 class="sub-h">16/32-Bit Computers</h3>
 <ul>
 <li><a href="https://github.com/sy2002/AExp">Commodore Amiga 500</a></li>
 <li><a href="https://github.com/johansmolinski/Megamiga">Commodore Amiga 600/1200 (MegAmiga)</a></li>
