@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Productivity
+description: "Productivity and organization posts, inspired by Getting Things Done: the systems, tools and habits I use."
 permalink: productivity
 ads: light
 wide: true
