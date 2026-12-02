@@ -7,6 +7,13 @@
   url: https://www.youtube.com/@retroCombs
   channel_id: UCjdKGdIl5leQfhJZiHUYFbQ
   videos:
+    - id: 7aSffADPV4A
+      title: "🔴️ Is the C64 Ultimate 1.2.1 update worth it? Live Test + News 🕹️"
+      url: https://www.youtube.com/watch?v=7aSffADPV4A
+      published: "2026-12-01"
+      thumbnail: https://i.ytimg.com/vi/7aSffADPV4A/maxresdefault.jpg
+      width: 1280
+      height: 720
     - id: hUIA8Qu-788
       title: "⁉️️ I Didn't Expect To Find THIS in a Hawaiʻi Retro Store!"
       url: https://www.youtube.com/watch?v=hUIA8Qu-788
@@ -26,13 +33,6 @@
       url: https://www.youtube.com/watch?v=RkOF3pAsjNU
       published: "2026-10-19"
       thumbnail: https://i.ytimg.com/vi/RkOF3pAsjNU/maxresdefault.jpg
-      width: 1280
-      height: 720
-    - id: ufjJJpuVegs
-      title: "🔴️ Are these the best new MEGA65 games/apps? Let's test them!"
-      url: https://www.youtube.com/watch?v=ufjJJpuVegs
-      published: "2026-10-18"
-      thumbnail: https://i.ytimg.com/vi/ufjJJpuVegs/maxresdefault.jpg
       width: 1280
       height: 720
 - name: "@retroCombs-tech"
