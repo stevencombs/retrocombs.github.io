@@ -71,7 +71,7 @@ This post puts all 11 in one place: what each box says on the packaging, what I 
 - 🕹️ Colabox Colastick V1: <https://colaboxtech.com/products/colastick-v1-plus?sca_ref=11724747.nhAgh62WOx7v> (code STEVEN for 18% off)
 - 📺 Digibox D6 Max: <https://tidd.ly/4vU8SKt> (code retroCombs for 5% off, plus 2 free gifts)
 - 📺 EVPad 11P (EVPad Pro store): <https://www.evpadpro.com/?DIST=T09OGg%3D%3D>
-- ✨ SuperBOX S7 Pro: <https://mysuperbox.shop/> (code retrocombs saves $50)
+- ✨ SuperBOX S7 Pro: <https://mysuperbox.shop/> (code retrocombs for 10% off)
 - 📺 SeekBox S3 Pro: <https://seekboxstore.com/?ref=RETROCOMBS> (code retroCombs saves $50)
 
 Check each discount at checkout before you pay.
