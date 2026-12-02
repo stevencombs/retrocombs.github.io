@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: LEGO Rotating iPhone Dock and Instructions
+description: "LEGO rotating iPhone dock with building instructions, as featured on Make:, Engadget and Hackaday."
 permalink: get-the-dock
 category: lego
 comments: true

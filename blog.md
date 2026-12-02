@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Blog Posts
+description: "Every retroCombs post in one list: retro computing, MEGA65, gadgets and more. Skim the latest or scan the full archive."
 permalink: blog
 wide: true
 ---

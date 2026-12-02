@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Handhelds
+description: "Handheld posts from retroCombs: Clockwork uConsole and PicoCalc, gaming handhelds, and pocket computers."
 permalink: handhelds
 ads: light
 wide: true

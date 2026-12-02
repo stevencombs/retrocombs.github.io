@@ -22,6 +22,7 @@
   --rc-beige:#D9CDAD;      /* joystick body */
   --rc-cream:#F5ECDD;      /* joystick highlight */
   --rc-red:#B51E18;        /* fire button */
+  --rc-ad-fill:#FFF6E8;    /* filled ad window body */
   --st-red:#ED230D; --st-orange:#FF9400; --st-yellow:#F8E131; --st-green:#60D838; --st-blue:#00A5FF; /* lower-third stripes (sampled) */
   --font-sans:"Inter",system-ui,"Helvetica Neue",sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,monospace;
@@ -74,14 +75,13 @@ section.block{padding:40px 0 10px}
 .vid img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0;display:block}
 .vid p{margin:6px 0 0;font-size:13.5px;font-weight:600;line-height:1.3}
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.post{background:#fff;border-radius:12px;padding:18px;border-left:5px solid var(--st-blue)}
-.post time:not(.window-title){font-size:12.5px;color:#777;font-family:"JetBrains Mono",monospace}
-.post h4{margin:6px 0 8px;font-size:16px;line-height:1.35}
+.post time:not(.window-title){font-size:12.5px;color:#6b675c;font-family:"JetBrains Mono",monospace}
+.post h3{margin:6px 0 8px;font-size:16px;line-height:1.35}
 .post p{margin:0;font-size:14px;color:#555}
 .pill{display:inline-block;font-size:11.5px;font-weight:700;background:var(--rc-beige);padding:2px 8px;border-radius:999px;margin-top:10px}
 footer.site{margin-top:50px;background:var(--rc-charcoal);color:#e6e6e6}
 footer.site .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;padding:34px 28px}
-footer.site h5{margin:0 0 10px;color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:1px}
+footer.site .foot-h{margin:0 0 10px;color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:1px}
 footer.site ul{list-style:none;margin:0;padding:0;font-size:14.5px}
 footer.site li{margin:5px 0}
 footer.site a{text-decoration:none}
@@ -97,7 +97,7 @@ nav{align-items:center}
 .dd.open .menu{display:block}
 .menu .stripes{grid-template-rows:repeat(5,3px)}
 .menu .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 22px;padding:18px 22px 8px}
-.menu h6{margin:0 0 6px;font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8a8577}
+.menu .menu-h{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#6b675c}
 .menu ul{list-style:none;margin:0 0 10px;padding:0}
 .menu li a{display:flex;justify-content:space-between;text-decoration:none;font-size:14.5px;font-weight:500;padding:4px 0;color:var(--rc-ink)}
 .menu li a:hover{color:var(--rc-red)}
@@ -109,7 +109,7 @@ nav{align-items:center}
 .topics .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .topics h2{font-size:14px;text-transform:uppercase;letter-spacing:1.2px;margin:0 8px 0 0;color:#5b584f}
 .chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e0d6bf;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;text-decoration:none;color:var(--rc-ink)}
-.chip b{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:#8a8577}
+.chip b{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:#6b675c}
 .chip.hot{background:var(--rc-charcoal);color:#fff;border-color:var(--rc-charcoal)}
 .chip.hot b{color:var(--st-yellow)}
 .chip.all{background:none;border:2px solid var(--rc-red);color:var(--rc-red)}
@@ -414,12 +414,12 @@ img.category{width:20%;min-width:110px;border-radius:0}
 .rc-note{color:#5b584f;font-size:15px}
 .prose ul.rc-perks{list-style:none;margin:0 0 1.4em;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .rc-perks>li{margin:0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid #e3d9c3;border-top:6px solid var(--tier,#999);font-size:16px}
-.rc-perks>li:nth-child(1){--tier:#8a8577}
+.rc-perks>li:nth-child(1){--tier:#6f6b5f}
 .rc-perks>li:nth-child(2){--tier:var(--st-orange)}
 .rc-perks>li:nth-child(3){--tier:var(--st-blue)}
 .rc-perks>li:nth-child(4){--tier:var(--rc-slate)}
 .rc-perks>li:nth-child(5){--tier:var(--st-green)}
-.rc-perks>li:nth-child(6){--tier:var(--st-red);background:#2f2f2f;color:#fff;border-color:#2f2f2f}
+.rc-perks>li:nth-child(6){--tier:var(--rc-red);background:#2f2f2f;color:#fff;border-color:#2f2f2f}
 .rc-perks>li:nth-child(6) .rc-price{color:var(--st-yellow)}
 .rc-perks>li>strong{display:block;font-size:16.5px;line-height:1.3}
 .rc-perks ul{margin:.5em 0 0 1.1em;padding:0;font-size:15px}
@@ -461,7 +461,7 @@ img.category{width:20%;min-width:110px;border-radius:0}
 .mock{position:static;display:block;text-align:center;border-radius:0}
 @media (max-width:760px){footer.site .wrap{grid-template-columns:1fr;gap:22px}}
 .prevnext{align-items:stretch}
-footer.site h5{text-transform:none;letter-spacing:0;font-size:15.5px}
+footer.site .foot-h{text-transform:none;letter-spacing:0;font-size:15.5px}
 .page-main .layout{margin-top:0}
 .page-body{padding:34px 40px}
 @media (min-width:1101px){.rc-levels{grid-template-columns:repeat(6,1fr);gap:10px}.rc-level{font-size:12.5px;padding:10px 6px}}
@@ -648,14 +648,6 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
   background:var(--rc-red);
   color:var(--rc-cream);
 }
-.chan.retro .window-titlebar{
-  background:var(--st-orange);
-  color:var(--rc-ink);
-}
-.chan.tech .window-titlebar{
-  background:var(--st-blue);
-  color:var(--rc-ink);
-}
 .topic-card-lead .window-titlebar{
   background:var(--rc-red);
   color:var(--rc-cream);
@@ -768,7 +760,7 @@ html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-st
 .rc-ad--filled .window-body,
 .rc-ad:has(ins.adsbygoogle[data-ad-status="filled"]) .window-body,
 html.rc-ads-dev .rc-ad:not(.rc-ad--unfilled):not(:has(ins.adsbygoogle[data-ad-status="unfilled"])) .window-body{
-  background:#FFF6E8;
+  background:var(--rc-ad-fill);
   padding:8px;
   overflow:visible;
   min-width:0;
@@ -1017,7 +1009,7 @@ header.site nav .dd > button.on:focus-visible{border-bottom-color:var(--st-yello
 .page-body:has(> .topic-page-banner) .prose > p:has(> img.category:only-child){display:none}
 .topic-card-name{font-weight:800;font-size:17px;line-height:1.25;color:var(--rc-ink)}
 .topic-card-name b{font-family:var(--font-retro);font-weight:400;font-size:26px;color:var(--rc-red);margin-left:6px;letter-spacing:0}
-.topic-card-blurb{display:block;font-size:13.5px;line-height:1.4;color:var(--rc-slate)}
+.topic-card-blurb{display:block;font-size:13.5px;line-height:1.4;color:#4f4c42}
 .topic-card-main:hover .topic-card-name,.topic-card-main:focus-visible .topic-card-name{color:var(--rc-red)}
 .topic-card ul{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--rc-beige)}
 .topic-card ul:empty{display:none}
@@ -1072,7 +1064,7 @@ header.site nav .dd > button.on:focus-visible{border-bottom-color:var(--st-yello
 .post-cards--projects{grid-template-columns:repeat(3,minmax(0,1fr))}
 .post-card-link{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;color:inherit;text-decoration:none}
 .prose a.post-card-link,.prose a.post-card-link:hover{color:inherit;text-decoration:none;overflow-wrap:normal}
-.post-card-dek{display:block;margin-top:6px;font-family:var(--font-sans);font-size:14px;font-weight:400;line-height:1.45;color:var(--rc-slate)}
+.post-card-dek{display:block;margin-top:6px;font-family:var(--font-sans);font-size:14px;font-weight:400;line-height:1.45;color:#4f4c42}
 article.post-card .post-card-body{padding-bottom:8px}
 .post-card-source{margin:auto 0 0;padding:0 12px 14px;font-size:13px;line-height:1.3}
 .prose .post-card-source a{font-size:13px;font-weight:600;overflow-wrap:normal}
@@ -1081,7 +1073,7 @@ article.post-card .post-card-body{padding-bottom:8px}
 .post-card:focus-visible{outline:3px solid var(--st-blue);outline-offset:4px}
 .post-cards-more{display:inline-flex;align-items:baseline;gap:8px;margin:16px 0 0;padding:10px 16px;background:var(--rc-charcoal);color:var(--rc-cream);border:2px solid var(--rc-charcoal);border-radius:0;font-family:var(--font-sans);font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
 .post-cards-more:hover,.post-cards-more:focus-visible{background:var(--st-orange);border-color:var(--st-orange);color:var(--rc-ink)}
-.post-cards-left{font-family:var(--font-retro);font-size:20px;font-weight:400;color:var(--st-orange)}
+.post-cards-left{font-family:var(--font-retro);font-size:20px;font-weight:400;color:#ffa733}
 .post-cards-more:hover .post-cards-left,.post-cards-more:focus-visible .post-cards-left{color:var(--rc-ink)}
 .post-cards-note,.post-cards-empty{margin:0 0 1.2em;color:var(--rc-slate);font-size:16px}
 .project-support{margin:28px 0 0;padding:20px 22px;background:var(--rc-cream);border-top:5px solid var(--st-orange);border-radius:0}
@@ -1141,7 +1133,7 @@ article.post-card .post-card-body{padding-bottom:8px}
 .rc-review .rc-ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:row-reverse;justify-content:flex-end;
   flex-wrap:wrap-reverse;align-items:center;gap:4px 6px}
 .rc-review .rc-ladder li{margin:0;display:flex;align-items:center;gap:10px;padding:4px 6px;
-  font-family:var(--font-accent,"Press Start 2P",monospace);font-size:9px;line-height:1.6;color:var(--rv-slate);opacity:.8}
+  font-family:var(--font-accent,"Press Start 2P",monospace);font-size:9px;line-height:1.6;color:#5a564b}
 .rc-review .rc-ladder li::marker{content:none}
 .rc-ladder .lv{display:none;font-family:var(--font-retro,"VT323",monospace);line-height:1;min-width:1ch}
 .rc-ladder .ptr{display:none}
@@ -1262,7 +1254,7 @@ header.site nav a,header.site .dd>button{white-space:nowrap}
 .explore-group legend{padding:0;margin:0 0 8px;font-family:var(--font-accent);font-size:10px;font-weight:400;letter-spacing:.05em;line-height:1.6;color:var(--rc-ink)}
 .explore-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .explore-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;background:#fff;border:1px solid #e0d6bf;border-radius:999px;font-family:var(--font-sans);font-size:14px;font-weight:600;line-height:1.2;color:var(--rc-ink);cursor:pointer}
-.explore-chip b{font-family:var(--font-mono);font-weight:400;font-size:12px;color:#8a8577}
+.explore-chip b{font-family:var(--font-mono);font-weight:400;font-size:12px;color:#6b675c}
 .explore-chip[aria-pressed="true"]{background:var(--rc-red);border-color:var(--rc-red);color:#fff}
 .explore-chip[aria-pressed="true"] b{color:#fff}
 .explore-chip.is-all[aria-pressed="true"]{background:none;border:2px solid var(--rc-red);color:var(--rc-red)}
@@ -1308,7 +1300,7 @@ header.site nav a,header.site .dd>button{white-space:nowrap}
 /* Homepage blog previews. Same 88px cover slot as the archive photo, under the
    date and title, so a row stays even when the picture loads. 8px corners match
    the button and card radius. */
-#from-blog .post-photo{display:block;position:relative;height:88px;margin:0 0 8px;overflow:hidden;border:2px solid var(--rc-beige);border-radius:8px;background:var(--rc-charcoal);line-height:0;text-decoration:none}
+#from-blog .post-photo{display:block;position:relative;height:88px;margin:0 0 8px;overflow:hidden;border:2px solid var(--rc-beige);border-radius:0;background:var(--rc-charcoal);line-height:0;text-decoration:none}
 #from-blog .post-photo img{display:block;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;border:0;border-radius:0;background:transparent}
 /* The workbench title bar is a fixed 32px, and the title still reserves three
    lines, so the 88px photo starts at the same place on every card. */
@@ -1325,8 +1317,8 @@ header.site nav a,header.site .dd>button{white-space:nowrap}
     color:inherit;
     transform:translateY(-1px);
   }
-  #from-blog .post:not(.archive-tile) h4{height:calc(1.35em * 3);overflow:hidden}
-  #from-blog .post:not(.archive-tile) h4 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:break-word}
+  #from-blog .post:not(.archive-tile) h3{height:calc(1.35em * 3);overflow:hidden}
+  #from-blog .post:not(.archive-tile) h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:break-word}
 }
 
 /* From the Archives tile. Same workbench chrome as home-feed posts, with a
@@ -1348,8 +1340,8 @@ header.site nav a,header.site .dd>button{white-space:nowrap}
 .archive-photo[hidden]{display:none}
 .archive-year{font-family:var(--font-retro);font-size:48px;font-weight:400;line-height:.85;color:var(--rc-charcoal);letter-spacing:0;white-space:nowrap}
 .archive-tile time{display:block;height:calc(12.5px * 1.55);overflow:hidden;color:var(--rc-charcoal);white-space:nowrap}
-.archive-tile h4{max-height:calc(1.35em * 3);margin:6px 0 8px;padding-right:8px;overflow:hidden}
-.archive-tile h4 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:break-word;color:var(--rc-ink)}
+.archive-tile h3{max-height:calc(1.35em * 3);margin:6px 0 8px;padding-right:8px;overflow:hidden}
+.archive-tile h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:break-word;color:var(--rc-ink)}
 .archive-tile .archive-excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;max-height:calc(1.55em * 6);overflow:hidden;overflow-wrap:break-word;line-height:1.55;color:var(--rc-slate)}
 .archive-tile .archive-topic{height:calc(11.5px * 1.55 + 4px);margin:10px 0 0;overflow:hidden}
 .archive-tile .pill{display:inline-block;max-width:100%;margin-top:0;overflow:hidden;color:var(--rc-ink);text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
@@ -1705,8 +1697,8 @@ article.card .window-body{padding:38px 48px}
 .project-support{--wb-pt:20px;--wb-px:22px;--wb-pb:20px;--wb-bg:var(--rc-cream);--wb-bar:var(--st-orange);--wb-bar-fg:var(--rc-ink);--wb-title:"Support the projects"}
 .member-cta:not(.member-cta--strip){--wb-pt:14px;--wb-px:18px;--wb-pb:16px;--wb-bg:var(--rc-charcoal);--wb-bar:var(--st-orange);--wb-bar-fg:var(--rc-ink);--wb-title:"Memberships";--wb-gap:0;color:#fff}
 .member-cta:not(.member-cta--strip) .member-btn{border-radius:0}
-.rc-perks>li{--wb-pt:14px;--wb-px:16px;--wb-pb:16px;--wb-gap:12px;--wb-bar:var(--tier,#8a8577);--wb-bar-fg:var(--rc-ink)}
-.rc-perks>li:nth-child(1){--wb-title:"Commodore PET"}
+.rc-perks>li{--wb-pt:14px;--wb-px:16px;--wb-pb:16px;--wb-gap:12px;--wb-bar:var(--tier,#6f6b5f);--wb-bar-fg:var(--rc-ink)}
+.rc-perks>li:nth-child(1){--wb-title:"Commodore PET";--wb-bar-fg:var(--rc-cream)}
 .rc-perks>li:nth-child(2){--wb-title:"VIC-20"}
 .rc-perks>li:nth-child(3){--wb-title:"Commodore 64"}
 .rc-perks>li:nth-child(4){--wb-title:"Plus/4";--wb-bar-fg:var(--rc-cream)}
@@ -1718,7 +1710,7 @@ article.card .window-body{padding:38px 48px}
 .prose .diskmag-tier>img{flex:0 0 72px}
 .prose .diskmag-tier>div{flex:1 1 0;min-width:0}
 .prose .diskmag-tier::before{margin-bottom:0}
-.prose .diskmag-tier--mega65{--wb-bg:var(--rc-ink);--wb-bar:var(--st-red);--wb-bar-fg:#fff;--wb-title:"MEGA65 tier";color:var(--rc-cream)}
+.prose .diskmag-tier--mega65{--wb-bg:var(--rc-ink);--wb-bar:var(--rc-red);--wb-bar-fg:#fff;--wb-title:"MEGA65 tier";color:var(--rc-cream)}
 .prose .diskmag-note{--wb-pt:14px;--wb-px:18px;--wb-pb:14px;--wb-bg:var(--rc-cream);--wb-bar:var(--st-orange);--wb-bar-fg:var(--rc-ink);--wb-title:"Also included"}
 .prose .diskmag-callout{--wb-pt:16px;--wb-px:18px;--wb-pb:16px;--wb-bg:var(--rc-cream);--wb-bar:var(--st-blue);--wb-bar-fg:var(--rc-ink);--wb-title:"News-links file";--wb-gap:0}
 .chlist{--wb-pt:18px;--wb-px:20px;--wb-pb:18px;--wb-bg:#3a3933;--wb-bar:var(--rc-slate);--wb-title:"Chapters";color:#fff}
@@ -1786,3 +1778,80 @@ article.card .window-body{padding:38px 48px}
 .prose .ug-banner img,
 .prose .m65-banner img,
 .prose .plus4-banner img{border-radius:0}
+
+/* ==========================================================================
+   Site review fixes (2026-12). Kept at the end so it wins the cascade.
+   ========================================================================== */
+
+/* Contrast: nav a{opacity:.9} also dimmed the breadcrumb links (nav.crumbs) in the page hero. */
+nav.crumbs a,.page-hero a{opacity:1}
+.rc-reviews__sort,.rc-reviews__sort span{opacity:1}
+/* Red links on beige windows (4.20:1) get a darker red that passes 4.5:1 */
+.topic-card-blurb a,.post-card-source a{color:#a01a14}
+/* Legacy <font color=red> in old posts (4.00:1 on white) */
+.prose font[color="red"]{color:#b51e18}
+
+/* Footer and menu group labels are paragraphs now, styled like the old h5/h6 */
+footer.site .foot-h{font-weight:700}
+.prose .sub-h{font-size:16px;line-height:1.35;font-weight:700;margin:1.4em 0 .4em}
+
+/* Square everything (Steven, 2026-12-01): no rounded corners on the Workbench look.
+   Buttons, chips, pills, code, pre, kbd, quotes, TOC, 404 art, inputs, badges,
+   review-box items, post photos and the membership button are all radius 0. */
+.btn,.btn.ghost,.btn.primary,.btn.red,.btn.green,
+.menu-btn,.rss-btn,.rcs-btn,.rcs-btn kbd,.rc-join,
+.chip,.chip.hot,.chip.all,.pill,.explore-chip,.st,.st.page,.st.soon,
+.prose code,.prose pre,.prose pre.highlight,.prose kbd,kbd,code,pre,
+.prose blockquote,.prose blockquote.tip,.prose blockquote.warn,.prose blockquote.warning,
+.toc-box,.toc-jump,.rc-404-basic,
+input,select,button,textarea,.rcs-page input,.rcs-bar,
+.archive-prev,.archive-next,.rc-review .rc-ladder li,.rc-review .rc-ladder li.is-current,
+.rc-badge,.rc-badge-sm,#from-blog .post-photo,#from-blog .post-photo img,
+.member-cta,.member-cta--strip,.member-cta .member-btn,.member-cta--strip .member-btn,
+.yt .play span,.prose .post-photo,.prose img,.rc-channel:focus-visible,
+.rc-reviews__sort:focus-visible,
+.rc-404-basic,.rc-404 img,.rc-404-art,.rc-404-art img,.rc-404-basic img,.toc-box.toc-jump,.rc-join,.rss-btn,.rcs-btn,.menu-btn,
+.menu,.ad-slot,.mock,.chlist,.chlist .st,.support-strip,.prevnext a,.prevnext div,.rail .box,.preview,
+.rc-perks>li,.yt .frame,.prose .hw-sort-options,.prose .ca-banner img,article.card,.page-body,
+.rc-reviews__thumb,.rc-level,.prose .diskmag-tier,.rc-reviews__table thead th,.rc-reviews__table tbody tr,
+.quick-picks__label,.rc-review,.rc-review .rc-review__chip,.rc-review .rc-review__rater-chip,.rc-review .rc-review__pick,.rc-review .rc-review__badge,.rc-reviews__scroll{border-radius:0 !important}
+
+/* ---- Phone tap targets: 44px minimum (Steven, 2026-12-01) ----
+   Real box sizes, not just padding tricks, so audits that measure the element pass.
+   Small labels (pills, post-kind, chapter chips) keep their look: a transparent
+   border adds the hit area and negative margin keeps the layout where it was. */
+@media (max-width:760px){
+  header.site a.logo{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+  header.site .wrap{gap:8px}
+  .rss-btn,.rcs-btn,.menu-btn{flex:none;min-width:44px;min-height:44px;box-sizing:border-box}
+  .rss-btn,.rcs-btn{justify-content:center}
+  .menu-btn{padding:0 12px;line-height:1}
+  .mobile-nav>ul>li{padding:0}
+  .mobile-nav>ul>li>a,.mobile-nav details summary{display:flex;align-items:center;min-height:44px}
+  .mobile-nav .tl{gap:0 14px}
+  .mobile-nav .tl a{align-items:center;min-height:44px}
+  footer.site li{margin:0}
+  footer.site li a,footer.site .rc-follow a{display:flex;align-items:center;min-height:44px}
+  .chip,.rail .chip,.explore-chip{min-height:44px}
+  .pill,.post-kind,a.st{border-block:11px solid transparent;background-clip:padding-box;margin-block:-11px}
+  .pill{line-height:18px}
+  .post-head .post-kind{border-block:0;margin-block:0;min-height:44px}
+  a.st{border-block-width:10px;margin-block:-10px;line-height:20px}
+  .topic-card-main{min-height:44px}
+  #from-blog .post h3 a{display:block;min-height:44px}
+  .prose a.rss-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;vertical-align:middle}
+  .diskmag-back,.rc-diskmag-link{display:inline-flex;align-items:center;min-height:44px}
+  .post-head a:not(.pill):not(.post-kind){padding-block:14px}
+  .topic-card ul li a{display:flex;align-items:center;min-height:44px}
+  .crumbs a{padding-inline:8px;margin-inline:-8px}
+  .chan .more{display:inline-flex;align-items:center;min-height:44px;margin-top:4px}
+  .crumbs a{padding-block:14px}
+  .rc-reviews__sort{min-height:44px}
+  .rc-reviews__table td a{display:inline-flex;align-items:center;min-height:44px}
+  .rcs-page button,.rcs-page input{min-height:44px;box-sizing:border-box}
+}
+@media (max-width:400px){
+  /* Header row at 360px: logo, name, RSS, search and Menu all at 44px without a sideways scroll */
+  .brand{font-size:18px;white-space:nowrap}
+  .menu-btn{padding:0 8px}
+}

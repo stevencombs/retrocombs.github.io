@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: NABU
+description: "Posts and notes on the NABU Personal Computer from retroCombs."
 permalink: nabu
 ads: light
 wide: true

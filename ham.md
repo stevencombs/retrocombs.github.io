@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Amateur Radio (Ham)
+description: "My amateur radio journey: earning my license, plus the posts and notes along the way."
 permalink: ham
 ads: light
 wide: true

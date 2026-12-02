@@ -86,7 +86,10 @@ def parse_channels(text):
 
 
 def thumbnail(video_id):
-    for name, width, height in (("maxresdefault", 1280, 720), ("hqdefault", 480, 360)):
+    # hqdefault is 480x360 with the 16:9 picture centred between black bars. The
+    # home tiles are 16:9 with object-fit:cover, which crops the bars, and the
+    # file is about a tenth the size of maxresdefault.
+    for name, width, height in (("hqdefault", 480, 360),):
         url = "https://i.ytimg.com/vi/{0}/{1}.jpg".format(video_id, name)
         try:
             status, data = fetch(url)

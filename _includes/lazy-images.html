@@ -1,0 +1,15 @@
+{%- comment -%}
+  Post and page body images: the first image loads eagerly (it is the likely
+  LCP), every later one gets loading="lazy" and decoding="async". Images that
+  already set loading or fetchpriority, and the YouTube facade (youtube.html
+  handles its own loading), are left alone. The decorative floppy-disk icon
+  in the Plus/4 chapters gets alt="" and its size. Output is the input with
+  attributes added, nothing else changes.
+{%- endcomment -%}
+{%- assign li_html = include.html | replace: '<img src="/images/design/floppy-disk-small.png" align="right"', '<img src="/images/design/floppy-disk-small.png" alt="" width="130" height="134" align="right"' -%}
+{%- assign li_parts = li_html | split: "<img " -%}
+{{- li_parts[0] -}}
+{%- for li_part in li_parts offset: 1 -%}
+  {%- assign li_tag = li_part | split: ">" | first -%}
+  <img {% unless forloop.first or li_tag contains "loading=" or li_tag contains "fetchpriority" or li_tag contains "ytimg.com" %}loading="lazy" decoding="async" {% endunless %}{{ li_part }}
+{%- endfor -%}

@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Projects
+description: "Free, open-source Mac apps and tools by Steven Combs, each with its own page for downloads and setup."
 permalink: /projects
 ads: false
 wide: true

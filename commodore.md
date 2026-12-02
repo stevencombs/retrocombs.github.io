@@ -8,7 +8,7 @@ ads: light
 wide: true
 ---
 
-<img class="category" src="/images/design/commodore.svg" width="20%" />
+<img class="category" src="/images/design/commodore.svg" alt="" width="20%" />
 
 The Commodore VIC 20 was my first computer. I've always had a special place in my heart for this machine and upgraded across the Commodore line as the 80s and 90s progressed. Commodore computers are popular in the 21st century thanks to the retro computing community and this page collects my Commodore computer related posts.
 

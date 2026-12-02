@@ -129,6 +129,7 @@
     slot.classList.remove("rc-ad--filled");
     slot.classList.add("rc-ad--unfilled");
     slot.setAttribute("aria-hidden", "true");
+    slot.setAttribute("inert", "");
     slot.style.setProperty("height", "0", "important");
     slot.style.setProperty("margin", "0", "important");
     slot.style.setProperty("padding", "0", "important");
@@ -144,6 +145,7 @@
     slot.classList.remove("rc-ad--unfilled");
     slot.classList.add("rc-ad--filled");
     slot.removeAttribute("aria-hidden");
+    slot.removeAttribute("inert");
     slot.style.removeProperty("height");
     slot.style.removeProperty("margin");
     slot.style.removeProperty("padding");

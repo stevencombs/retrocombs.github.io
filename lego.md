@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: LEGO
+description: "LEGO MOCs and reviews of building-brick products, plus free instructions, from a self-professed AFOL."
 permalink: lego
 ads: light
 wide: true

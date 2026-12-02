@@ -27,6 +27,7 @@ layout: default
     {% include topic-page-banner.html banner=page.banner alt=page.banner_alt %}
     <div class="prose{% if page.wide %} prose-wide{% endif %}">
       {% capture body %}{% include affiliate-links.html html=content %}{% endcapture %}
+      {% capture body %}{% include lazy-images.html html=body %}{% endcapture %}
       {% include affiliate-note.html %}
       {% if page.ads == false %}
       {{ body }}

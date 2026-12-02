@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Presentations
+description: "Presentation materials I have given over the years, put online so you can review them after the talk."
 permalink: presentations
 ads: light
 wide: true

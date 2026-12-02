@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Commodore Plus/4 Resource Page
+description: "My Commodore Plus/4 start page: the User's Guide series, the disk image, manual scans, and the links I actually use."
 permalink: plus4
 category: retro
 comments: false
