@@ -143,7 +143,7 @@
       time.setAttribute("datetime", day);
       time.textContent = day;
     }
-    var link = node.querySelector("h4 a");
+    var link = node.querySelector("h3 a");
     if (link) {
       link.href = post.url;
       link.textContent = post.title;

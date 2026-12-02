@@ -238,7 +238,8 @@
       var q = box.value.trim();
       var url = location.pathname + (q ? '?q=' + encodeURIComponent(q) : '');
       history.replaceState(null, '', url);
-      document.title = (q ? q + ' \u00b7 ' : '') + 'Search \u00b7 retroCombs';
+      /* The 404 page embeds this search box. Keep its own title there. */
+      if (!document.querySelector('.rc-404')) document.title = (q ? q + ' \u00b7 ' : '') + 'Search \u00b7 retroCombs';
       if (!q) { info.textContent = docs ? 'Search ' + docs.length + ' posts and pages.' : ''; out.innerHTML = ''; return; }
       var r = search(q, CFG.pageLimit);
       info.textContent = r.hits.length ? (r.partial ? 'No exact match. Close matches for \u201c' + q + '\u201d: ' : '') + r.total + ' result' + (r.total === 1 ? '' : 's') + (r.partial ? '' : ' for \u201c' + q + '\u201d') + (r.fix ? ' (including \u201c' + r.fix + '\u201d)' : '') : 'No results for \u201c' + q + '\u201d.';
