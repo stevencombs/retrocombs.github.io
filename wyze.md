@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Wyze Products
+description: "Posts about Wyze cameras and other Wyze products from retroCombs."
 permalink: wyze
 ads: light
 wide: true

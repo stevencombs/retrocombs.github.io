@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: ZX Spectrum
+description: "Posts and notes on the classic ZX Spectrum and the ZX Spectrum Next, with a link to the Next hub."
 permalink: zxspectrum
 ads: light
 wide: true
