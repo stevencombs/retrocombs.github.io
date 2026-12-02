@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Linux
+description: "Linux posts: tips and notes from trying different distributions on new and old computers and on physical computing projects."
 permalink: linux
 ads: light
 wide: true
