@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: 'LEGO ATEM Mini Stand PDF Instructions'
+description: "Free LEGO ATEM Mini stand PDF instructions: build a stand for an ATEM Mini, Pro or ISO from LEGO elements."
 permalink: lego-atem-mini-stand
 category: lego
 comments: false
