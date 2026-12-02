@@ -1333,7 +1333,8 @@ header.site nav a,header.site .dd>button{white-space:nowrap}
    brand-red title bar (cream VT323, 5.67:1 on --rc-red, WCAG AA). The old 5px
    red border and corner ribbon are gone; they clashed with the ink frame. */
 .post.archive-tile{position:relative}
-#from-blog .post.archive-tile[hidden]{display:none}
+/* Workbench #from-blog .post { display:flex } beats the UA [hidden] rule, so spell it out. */
+#from-blog .post[hidden]{display:none !important}
 /* The body is a fixed height: year row, 88px photo frame (kept when there is
    no photo), one date line, three title lines, the excerpt, and one topic line.
    Excerpt is six lines on the desktop grid and four on one column, which is

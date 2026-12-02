@@ -57,7 +57,6 @@
       fill(tile, session[index]);
       syncButtons();
       preloadAround();
-      balanceRows(row1, row2);
       tile.hidden = false;
     })
     .catch(function () {});
@@ -180,23 +179,4 @@
     }
   }
 
-  function balanceRows(firstRow, secondRow) {
-    var first = rowPosts(firstRow);
-    var second = rowPosts(secondRow);
-    if (first.length === 4 && second.length === 4) {
-      secondRow.insertBefore(first[3], second[0]);
-      second[3].hidden = true;
-    }
-  }
-
-  function rowPosts(row) {
-    var found = [];
-    for (var i = 0; i < row.children.length; i++) {
-      var child = row.children[i];
-      if (!child.classList) continue;
-      if (!child.classList.contains("post") || child.classList.contains("archive-tile")) continue;
-      found.push(child);
-    }
-    return found;
-  }
 })();
