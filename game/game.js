@@ -1,5 +1,5 @@
 /*
- * retroCombs Arcade - BETA (Level 1 Commodore, Level 2 Atari, Level 3 Apple)
+ * retroCombs Arcade - BETA (5 levels: IBM PC, Apple, ZX Spectrum, Atari, Commodore)
  * Plain canvas, no build step, no CDN. Internal resolution 320x240.
  * All art is drawn in code from sprite arrays. Sound is synthesized with Web Audio.
  *
@@ -11,6 +11,52 @@
   /* ------------------------------------------------------------------ */
   /* CONFIG: every tunable knob lives here                               */
   /* ------------------------------------------------------------------ */
+  //                  tier:   0 (L1)        1 (L2)        2 (L3)        3 (L4)        4 (L5 final)
+  var SWARM_TIERS = {
+    hp:          [[1, 1, 1],   [1, 1, 1],    [2, 1, 1],    [2, 1, 1],    [2, 2, 1]],
+    diveSpeed:   [110,         118,          126,          134,          142],
+    diveEvery:   [[1.15, 2.2], [1.05, 2.0],  [0.95, 1.85], [0.9, 1.75],  [0.82, 1.6]],
+    maxDivers:   [2,           2,            2,            2,            3],
+    enterDur:    [1.4,         1.35,         1.3,          1.25,         1.2],
+    swayAmp:     [20,          22,           24,           26,           28],
+    swayFreq:    [1.4,         1.5,          1.6,          1.7,          1.8]
+  };
+  var SHOOTER_TIERS = {
+    hp:          [[2, 2, 2],   [3, 2, 2],    [3, 3, 2],    [3, 3, 3],    [4, 3, 3]],
+    shootEvery:  [[1.0, 1.9],  [0.95, 1.75], [0.88, 1.65], [0.82, 1.55], [0.75, 1.4]],
+    bulletSpeed: [76,          80,           84,           88,           92],
+    maxBullets:  [5,           6,            6,            7,            8],
+    aimChance:   [0.55,        0.6,          0.62,         0.65,         0.7],
+    diveSpeed:   [80,          85,           90,           95,           100],
+    diveEvery:   [[2.4, 3.8],  [2.2, 3.6],   [2.0, 3.3],   [1.9, 3.1],   [1.7, 2.9]],
+    maxDivers:   [1,           1,            1,            1,            2],
+    swayAmp:     [24,          26,           28,           30,           32]
+  };
+  function mergeInto(o, extra) { for (var k in extra) o[k] = extra[k]; return o; }
+  function swarmWave(tier, extra) {
+    var T = SWARM_TIERS;
+    return mergeInto({
+      title: 'WAVE 1', rows: 3, cols: 8, hp: T.hp[tier],
+      spacingX: 24, spacingY: 16, topY: 40,
+      groupSize: 4, groupGap: 0.85 - tier * 0.02, stagger: 0.11,
+      enterDur: T.enterDur[tier], swayAmp: T.swayAmp[tier], swayFreq: T.swayFreq[tier],
+      diveEvery: T.diveEvery[tier], maxDivers: T.maxDivers[tier], diveSpeed: T.diveSpeed[tier],
+      diveWobble: 20 + tier * 2, shootEvery: null, bulletSpeed: 0
+    }, extra);
+  }
+  function shooterWave(tier, extra) {
+    var T = SHOOTER_TIERS;
+    return mergeInto({
+      title: 'WAVE 2', rows: 3, cols: 6, hp: T.hp[tier],
+      spacingX: 32, spacingY: 18, topY: 40,
+      groupSize: 3, groupGap: 1.0 - tier * 0.03, stagger: 0.16,
+      enterDur: 1.8 - tier * 0.04, swayAmp: T.swayAmp[tier], swayFreq: 0.95 + tier * 0.03,
+      diveEvery: T.diveEvery[tier], maxDivers: T.maxDivers[tier], diveSpeed: T.diveSpeed[tier],
+      diveWobble: 14 + tier, shootEvery: T.shootEvery[tier], aimChance: T.aimChance[tier],
+      bulletSpeed: T.bulletSpeed[tier], maxEnemyBullets: T.maxBullets[tier]
+    }, extra);
+  }
+
   var CONFIG = {
     // player ship
     player: {
@@ -28,113 +74,20 @@
     waveClearDelay: 1.4,   // sec pause after a wave is cleared
     waveClearBonus: 500,   // points for clearing a wave
 
+    // Every level has two waves: a diving swarm (wave 1) and a formation that shoots back (wave 2).
+    // The numbers come from one difficulty tier per level, 0 (Level 1) to 4 (the final battle),
+    // so the ramp is the same shape everywhere. See SWARM_TIERS / SHOOTER_TIERS below.
     waves: {
-      // Wave 1: VIC-20 swarm. Fast, low value, 1 HP.
-      vic20: {
-        title: 'WAVE 1', sub: 'VIC-20 SWARM',
-        sprite: 'vic20', rows: 3, cols: 8,
-        hp: [1, 1, 1],          // HP per row
-        points: 50,             // per kill (x2 if killed mid-dive)
-        spacingX: 24, spacingY: 16, topY: 40,
-        groupSize: 4, groupGap: 0.85, stagger: 0.11,  // fly-in timing
-        enterDur: 1.35,         // sec for one enemy to fly into its slot
-        swayAmp: 22, swayFreq: 1.5,   // formation sway
-        diveEvery: [1.0, 2.0],  // sec between dive bombs
-        maxDivers: 2,
-        diveSpeed: 120,         // px/sec downward
-        diveWobble: 22,
-        shootEvery: null,       // VIC-20s only dive, they never shoot
-        bulletSpeed: 0
-      },
-      // Wave 2: C64 breadbins. Tougher, mid value, shoot back.
-      c64: {
-        title: 'WAVE 2', sub: 'COMMODORE 64',
-        sprite: 'c64', rows: 3, cols: 6,
-        hp: [3, 2, 2],
-        points: 150,
-        spacingX: 32, spacingY: 18, topY: 40,
-        groupSize: 3, groupGap: 1.0, stagger: 0.16,
-        enterDur: 1.8,
-        swayAmp: 26, swayFreq: 0.95,
-        diveEvery: [2.2, 3.6],
-        maxDivers: 1,
-        diveSpeed: 85,
-        diveWobble: 14,
-        shootEvery: [0.9, 1.7], // sec between shots from the formation
-        aimChance: 0.6,
-        bulletSpeed: 80,
-        maxEnemyBullets: 6
-      },
-      // Level 2 (Atari): a little quicker and a little tougher than Level 1.
-      cart: {
-        title: 'WAVE 1', sub: 'CARTRIDGE SWARM',
-        sprite: 'cart', rows: 3, cols: 8,
-        hp: [1, 1, 1],
-        points: 60,
-        spacingX: 24, spacingY: 16, topY: 40,
-        groupSize: 4, groupGap: 0.8, stagger: 0.1,
-        enterDur: 1.3,
-        swayAmp: 24, swayFreq: 1.6,
-        diveEvery: [0.9, 1.8],
-        maxDivers: 2,
-        diveSpeed: 128,
-        diveWobble: 24,
-        shootEvery: null,
-        bulletSpeed: 0
-      },
-      vcs: {
-        title: 'WAVE 2', sub: 'WOODGRAIN CONSOLES',
-        sprite: 'vcs', rows: 3, cols: 6,
-        hp: [3, 3, 2],
-        points: 175,
-        spacingX: 32, spacingY: 18, topY: 40,
-        groupSize: 3, groupGap: 0.95, stagger: 0.15,
-        enterDur: 1.7,
-        swayAmp: 28, swayFreq: 1.0,
-        diveEvery: [2.0, 3.3],
-        maxDivers: 1,
-        diveSpeed: 90,
-        diveWobble: 15,
-        shootEvery: [0.85, 1.6],
-        aimChance: 0.62,
-        bulletSpeed: 84,
-        maxEnemyBullets: 7
-      },
-      // Level 3 (Apple): one more small step up.
-      disk2: {
-        title: 'WAVE 1', sub: 'DISK DRIVE SWARM',
-        sprite: 'disk2', rows: 3, cols: 8,
-        hp: [2, 1, 1],
-        points: 70,
-        spacingX: 24, spacingY: 16, topY: 40,
-        groupSize: 4, groupGap: 0.78, stagger: 0.1,
-        enterDur: 1.25,
-        swayAmp: 26, swayFreq: 1.7,
-        diveEvery: [0.85, 1.7],
-        maxDivers: 2,
-        diveSpeed: 135,
-        diveWobble: 26,
-        shootEvery: null,
-        bulletSpeed: 0
-      },
-      apple2: {
-        title: 'WAVE 2', sub: 'GREEN SCREENS',
-        sprite: 'apple2', rows: 3, cols: 6,
-        hp: [3, 3, 3],
-        points: 200,
-        spacingX: 32, spacingY: 19, topY: 40,
-        groupSize: 3, groupGap: 0.9, stagger: 0.15,
-        enterDur: 1.65,
-        swayAmp: 30, swayFreq: 1.05,
-        diveEvery: [1.9, 3.1],
-        maxDivers: 1,
-        diveSpeed: 95,
-        diveWobble: 16,
-        shootEvery: [0.8, 1.5],
-        aimChance: 0.64,
-        bulletSpeed: 88,
-        maxEnemyBullets: 7
-      }
+      pckey:  swarmWave(0,   { sprite: 'pckey',  sub: 'KEYBOARD KEYS',     points: 50 }),
+      pcmon:  shooterWave(0, { sprite: 'pcmon',  sub: 'CGA MONITORS',      points: 150 }),
+      disk2:  swarmWave(1,   { sprite: 'disk2',  sub: 'DISK DRIVE SWARM',  points: 60 }),
+      apple2: shooterWave(1, { sprite: 'apple2', sub: 'GREEN SCREENS',     points: 175, spacingY: 19 }),
+      zxtape: swarmWave(2,   { sprite: 'zxtape', sub: 'TAPE SWARM',        points: 70 }),
+      zx48:   shooterWave(2, { sprite: 'zx48',   sub: 'RUBBER KEYS',       points: 200 }),
+      cart:   swarmWave(3,   { sprite: 'cart',   sub: 'CARTRIDGE SWARM',   points: 80 }),
+      vcs:    shooterWave(3, { sprite: 'vcs',    sub: 'WOODGRAIN CONSOLES', points: 225 }),
+      vic20:  swarmWave(4,   { sprite: 'vic20',  sub: 'VIC-20 SWARM',      points: 90 }),
+      c64:    shooterWave(4, { sprite: 'c64',    sub: 'COMMODORE 64',      points: 250 })
     },
 
     boss: {
@@ -455,6 +408,126 @@
       'c1ffffeeeeeeeeeeffffffffffffffffffffffffffffffcc',
       'c1cccccccccccccccccccccccccccccccccccccccccccccc',
       '.cccccccccccccccccccccccccccccccccccccccccccccc.'
+    ],
+    pckey: [
+      '.cccccccccc.',
+      'cf11111111fc',
+      'cf11161111fc',
+      'cf11616111fc',
+      'cf11666111fc',
+      'cf11616111fc',
+      'cf11616111fc',
+      'cffffffffffc',
+      'cccccccccccc',
+      'cccccccccccc',
+      '.cccccccccc.'
+    ],
+    pcmon: [
+      '.cccccccccccccccc.',
+      'c1111111111111111c',
+      'cf00000000000000fc',
+      'cf03333333000000fc',
+      'cf00000000000000fc',
+      'cf04444444444000fc',
+      'cf00000000000000fc',
+      'cf03333301100000fc',
+      'cf00000000000000fc',
+      'cffffffffffffffffc',
+      '.cccccccccccccccc.',
+      '......cccccc......',
+      '....cccccccccc....'
+    ],
+    zxtape: [
+      '.cccccccccccccc.',
+      'c01111111127530c',
+      'c01111111275310c',
+      'c01111112753110c',
+      'c01111127531110c',
+      'c00000000000000c',
+      'c00c0c9999c0c00c',
+      'c00ccc0000ccc00c',
+      'c00000000000000c',
+      '.cccccccccccccc.'
+    ],
+    zx48: [
+      '.cccccccccccccccc.',
+      'cbbbbbbbbbbbbbbbbc',
+      'c00c0c0c0c0c0c000c',
+      'c0000000000000000c',
+      'c0c0c0c0c0c0c0000c',
+      'c00000000000000275',
+      'c00c0c0c0c0c0c2753',
+      'c0000000000002753c',
+      'c0000000000027530c',
+      '.cccccccccccccccc.'
+    ],
+    bossibm: [
+      '.......cccccccccccccccccccccccccccccccccc.......',
+      '......c1111111111111111111111111111111111c......',
+      '......cffffffffffffffffffffffffffffffffffc......',
+      '......cffbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbffc......',
+      '......cffb0000000000000000000000000000bffc......',
+      '......cffb0000000000000000000000000000bffc......',
+      '......cffb0003303000000000000000000000bffc......',
+      '......cffb0030000300000000000000000000bffc......',
+      '......cffb0030000030000000000000000000bffc......',
+      '......cffb0030000300000000000000000000bffc......',
+      '......cffb0003303000000000000000000000bffc......',
+      '......cffb0000000000000000000000000000bffc......',
+      '......cffb0044004440440000000000000000bffc......',
+      '......cffb0040400400404000000000000000bffc......',
+      '......cffb0040400400440000000000000000bffc......',
+      '......cffb0040400400404000000000000000bffc......',
+      '......cffb0044004440404000000000000000bffc......',
+      '......cffbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbffc......',
+      '......cfffffffffffffffffffffffffff33f44ffc......',
+      '......cffffffffffffffffffffffffffffffffffc......',
+      '.......cccccccccccccccccccccccccccccccccc.......',
+      '..................cccccccccccc..................',
+      '.cccccccccccccccccccccccccccccccccccccccccccccc.',
+      'c1111111111111111111111111111111111111111111111c',
+      'cffffffffffffffffffffffffffffffffffffffffffffffc',
+      'cfffccccccccccccccccccffffccccccccccccccccccfffc',
+      'cfffc0000000000000000cffffc0000000000000000cfffc',
+      'cfffcbbbbbbfffbbbbbbbcffffcbbbbbbfffbbbbbbbcfffc',
+      'cfffccccccccccccccccccffffccccccccccccccccccfffc',
+      'cffffffffffffffffffffffffffffffffffffffffffffffc',
+      'cfffffffffffffffffffffffffffffffffffffffffffa2fc',
+      '.cccccccccccccccccccccccccccccccccccccccccccccc.'
+    ],
+    bosszx: [
+      '.cccccccccccccccccccccccccccccccccccccccccccccc.',
+      'cccccccccccccccccccccccccccccccccccccccccccccccc',
+      'cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc',
+      'cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc',
+      'c0000000000000000000000000000000000000000000000c',
+      'c0000000000000000000000000000000000000000000000c',
+      'c0000000000000000000000000000000000000000000000c',
+      'c00fff0fff0fff0fff0fff0fff0fff0fff0fff0fff00000c',
+      'c00ccc0ccc0ccc0ccc0ccc0ccc0ccc0ccc0ccc0ccc00000c',
+      'c00cbc0cbc0cbc0cbc0cbc0cbc0cbc0cbc0cbc0cbc00000c',
+      'c0000000000000000000000000000000000000000000000c',
+      'c0000000000000000000000000000000000000000000000c',
+      'c0000fff0fff0fff0fff0fff0fff0fff0fff0fff0fff000c',
+      'c0000ccc0ccc0ccc0ccc0ccc0ccc0ccc0ccc0ccc0ccc000c',
+      'c0000cbc0cbc0cbc0cbc0cbc0cbc0cbc0cbc0cbc0cbc000c',
+      'c0000000000000000000000000000000000000000000000c',
+      'c0000000000000000000000000000000000000000000000c',
+      'c00000fff0fff0fff0fff0fff0fff0fff0fff0fff000000c',
+      'c00000ccc0ccc0ccc0ccc0ccc0ccc0ccc0ccc0ccc000000c',
+      'c00000cbc0cbc0cbc0cbc0cbc0cbc0cbc0cbc0cbc220770c',
+      'c0000000000000000000000000000000000000002207705c',
+      'c0000000000000000000000000000000000000022077055c',
+      'c000fff0fff0fff0fff0fff0fff0fff0fff0ff220770550c',
+      'c000ccc0ccc0ccc0ccc0ccc0ccc0ccc0ccc0c2207705503c',
+      'c000cbc0cbc0cbc0cbc0cbc0cbc0cbc0cbc022c77055033c',
+      'c0000000000000000000000000000000000220770550330c',
+      'c0000000000000000000000000000000002207705503300c',
+      'c0000000000000000000000000000000022077055033000c',
+      'c0000000000000000000000000000000220770550330000c',
+      'c0000000000000000000000000000002207705503300000c',
+      'c0000000000000000000000000000022077055033000000c',
+      '.cccccccccccccccccccccccccccccccccccccccccccccc.'
     ]
   };
 
@@ -541,7 +614,7 @@
                ebullets: ebullets.length, bullets: bullets.length, px: player.x, egg: G.eggFound, pickups: pickups.map(function (p) { return { x: p.x, y: p.y }; }),
                enemyList: enemies.filter(function (e) { return e.hp > 0; }).map(function (e) { return { x: e.x, y: e.y, s: e.state, hp: e.hp }; }), banner: G.banner ? G.banner.text : null,
                bossFlash: boss ? boss.flash : 0, ringColor: (boss && bricks.length) ? (boss.ringOpen ? 'green' : 'red') : null, bossBullets: ebullets.filter(function (e) { return e.boss; }).length, debug: DEBUG.on };
-    } };
+    }, clashOn: function () { return !!(boss && boss.clash); } };
   }
   function setDebug(on) {
     DEBUG.on = !!on;
@@ -702,92 +775,145 @@
     win: function () { [523, 659, 784, 1047, 784, 1047, 1319].forEach(function (f, i) { tone(f, f, 0.14, 0.4, i * 0.12); }); },
     gameover: function () { [392, 330, 262, 196].forEach(function (f, i) { tone(f, f * 0.95, 0.25, 0.4, i * 0.22); }); }
   };
-  function sfx(name, a) { if (SFX[name]) SFX[name](a); }
+  SFX.clashWarn = function () { for (var i = 0; i < 8; i++) tone(i % 2 ? 1250 : 620, i % 2 ? 1250 : 620, 0.035, 0.22, i * 0.05); };
+  // Level 1 (IBM PC): everything is a plain square-wave beep, like a PC speaker. No noise channel.
+  function beep(f, d, v, delay) { tone(f, f, d, v, delay, 'square'); }
+  var BEEP = {
+    shoot: function () { beep(1400, 0.03, 0.22); },
+    hit: function () { beep(620, 0.03, 0.28); },
+    explode: function () { [880, 660, 440, 220].forEach(function (f, i) { beep(f, 0.035, 0.3, i * 0.04); }); },
+    bigExplode: function () { for (var i = 0; i < 10; i++) beep(1000 - i * 90, 0.04, 0.32, i * 0.045); },
+    brick: function () { beep(990, 0.025, 0.22); },
+    brickBreak: function () { beep(1320, 0.03, 0.3); beep(660, 0.03, 0.3, 0.035); },
+    clink: function () { beep(2000, 0.02, 0.2); },
+    missile: function () { beep(300, 0.03, 0.14); },
+    bossWarn: function () { for (var i = 0; i < 4; i++) beep(440, 0.12, 0.35, i * 0.25); },
+    bossHit: function () { beep(220, 0.04, 0.4); },
+    lose: function () { [660, 440, 330, 220, 110].forEach(function (f, i) { beep(f, 0.08, 0.4, i * 0.09); }); }
+  };
+  function sfx(name, a) {
+    var lv = (typeof LEVELS !== 'undefined' && G) ? LEVELS[G.levelIdx] : null;
+    if (lv && lv.beeper && G.mode === 'play' && BEEP[name]) { BEEP[name](a); return; }
+    if (SFX[name]) SFX[name](a);
+  }
 
   /* ------------------------------------------------------------------ */
   /* Levels (only Level 1 has content; later levels slot in here)        */
   /* ------------------------------------------------------------------ */
+  // Five levels, gentle to hardest. Boss HP: 34, 40, 46, 52, then 64 for the final battle.
+  // Phases: 2, 3, 3, 4, 5. The spiral is only used in the final battle.
   var LEVELS = [
     {
-      id: 1, name: 'PET', brand: 'COMMODORE', title: 'COMMODORE',
-      // Spiral missiles stay in the game (pattern "spiral" / CONFIG.boss.p3) but are
-      // not used on Level 1.
-      bossPhases: ['single', 'spread'],
-      bossPhaseAt: [0.5],
-      bossSprite: 'logo',
-      rowColors: [C.PURPLE, C.BLUE, C.LBLUE, C.CYAN, C.GREEN, C.YELLOW, C.ORANGE],
-      stars: [C.DGREY, C.GREY, C.BLUE, C.DGREY],
-      accent: C.LBLUE,
-      doneText: 'PET COMPLETE - COMMODORE DEFEATED',
-      boss: {},
-      stages: [
-        { type: 'swarm', cfg: 'vic20' },
-        { type: 'swarm', cfg: 'c64' },
-        { type: 'boss' }
-      ]
-    },
-    {
-      // Atari-inspired: woodgrain, black ribs, warm oranges. Generic shapes, no real logos.
-      id: 2, name: 'ATARI', brand: 'ATARI', title: 'ATARI',
-      tagline: 'WOODGRAIN AND JOYSTICKS',
-      bossPhases: ['single', 'spread', 'mix'],
-      bossPhaseAt: [0.66, 0.33],
-      bossSprite: 'boss2',
-      rowColors: [C.BROWN, C.ORANGE, C.YELLOW, C.LGREY, C.ORANGE, C.BROWN, C.YELLOW],
-      woodRows: true,
-      stars: [C.DGREY, C.BROWN, C.ORANGE, C.DGREY],
-      accent: C.ORANGE,
-      doneText: 'ATARI COMPLETE - WOODGRAIN WARLORD DOWN',
+      // IBM PC-inspired: CGA cyan / magenta / white, PC speaker beeps. Generic shapes, no logos.
+      id: 1, name: 'IBM', title: 'IBM PC', tier: 0,
+      tagline: 'CGA COLORS AND SPEAKER BEEPS',
+      bossPhases: ['single', 'spread'], bossPhaseAt: [0.5],
+      bossSprite: 'bossibm', bossCursor: { x: 21, y: 6, w: 3, h: 1, yo: 4, c: C.CYAN },
+      rowColors: [C.CYAN, C.PURPLE, C.LGREY, C.CYAN, C.PURPLE, C.LGREY, C.CYAN],
+      stars: [C.DGREY, C.CYAN, C.DGREY, C.PURPLE],
+      beeper: true, accent: C.CYAN, bandColor: C.BLUE,
+      doneText: 'IBM PC COMPLETE - BEEP BOX POWERED DOWN',
       boss: {
-        title: 'BOSS', sub: 'WOODGRAIN WARLORD',
-        logoHP: 46,
-        brickRows: 7,
-        brickHP: [1, 1, 1, 2, 1, 1, 1],
-        extraRowCols: [[0, 4], [11, 15]],   // row 6 adds bricks left and right only
-        eggRow: -1, eggCol: -1,
-        p1: { every: 1.4, speed: 74 },
-        p2: { every: 1.3, speed: 82, count: 3, spread: 0.3 },
-        p4: { every: 1.25, speed: 82, count: 3, spread: 0.3, aimedSpeed: 86, aimedGap: 0.22 }
+        title: 'BOSS', sub: 'THE BEEP BOX',
+        logoHP: 34, brickRows: 6, brickHP: [1, 1, 1, 1, 1, 1],
+        eggRow: 4, eggCol: 12,            // the Disk Mag egg lives on Level 1
+        p1: { every: 1.6, speed: 66 },
+        p2: { every: 1.5, speed: 74, count: 3, spread: 0.32 }
       },
-      stages: [
-        { type: 'swarm', cfg: 'cart' },
-        { type: 'swarm', cfg: 'vcs' },
-        { type: 'boss' }
-      ]
+      stages: [ { type: 'swarm', cfg: 'pckey' }, { type: 'swarm', cfg: 'pcmon' }, { type: 'boss' } ]
     },
     {
-      // Apple II-inspired: green phosphor screen and six rainbow stripes. No apple shape.
-      id: 3, name: 'APPLE', brand: 'APPLE', title: 'APPLE',
+      // Apple II-inspired: green phosphor and six rainbow stripes. No apple shape.
+      id: 2, name: 'APPLE', title: 'APPLE', tier: 1,
       tagline: 'GREEN SCREENS AND RAINBOW STRIPES',
-      bossPhases: ['single', 'spread', 'mix', 'spiral'],
-      bossPhaseAt: [0.72, 0.45, 0.2],
-      phaseSub: { spiral: 'SLOW SPIRAL' },
-      bossSprite: 'boss3',
-      // Six-stripe rainbow order, using light red so side bricks never look like the red ring
+      bossPhases: ['single', 'spread', 'mix'], bossPhaseAt: [0.66, 0.33],
+      bossSprite: 'boss3', bossCursor: { x: 11, y: 18, w: 3, h: 5, yo: 0, c: C.LGREEN },
       rowColors: [C.LGREEN, C.YELLOW, C.ORANGE, C.LRED, C.PURPLE, C.LBLUE, C.LGREEN],
       stars: [C.DGREY, C.GREEN, C.DGREY, C.LGREEN],
-      phosphor: true,
-      accent: C.LGREEN,
+      phosphor: true, accent: C.LGREEN, bandColor: C.GREEN,
       doneText: 'APPLE COMPLETE - GREEN SCREEN SHUT DOWN',
       boss: {
         title: 'BOSS', sub: 'THE GREEN SCREEN',
-        logoHP: 52,
-        brickRows: 7,
-        brickHP: [1, 1, 2, 2, 1, 1, 1],
-        extraRowCols: [[0, 4], [11, 15]],
-        eggRow: -1, eggCol: -1,
+        logoHP: 40, brickRows: 6, brickHP: [1, 1, 1, 2, 1, 1], eggRow: -1, eggCol: -1,
+        p1: { every: 1.5, speed: 70 },
+        p2: { every: 1.4, speed: 78, count: 3, spread: 0.32 },
+        p4: { every: 1.35, speed: 78, count: 3, spread: 0.3, aimedSpeed: 80, aimedGap: 0.24 }
+      },
+      stages: [ { type: 'swarm', cfg: 'disk2' }, { type: 'swarm', cfg: 'apple2' }, { type: 'boss' } ]
+    },
+    {
+      // ZX Spectrum-inspired: black rubber keys, four rainbow corner stripes, color clash.
+      id: 3, name: 'ZX', title: 'ZX SPECTRUM', tier: 2,
+      tagline: 'RUBBER KEYS AND COLOR CLASH',
+      bossPhases: ['single', 'spread', 'clash'], bossPhaseAt: [0.66, 0.33],
+      phaseSub: { clash: 'COLOR CLASH' },
+      bossSprite: 'bosszx',
+      rowColors: [C.LRED, C.YELLOW, C.LGREEN, C.CYAN, C.LBLUE, C.PURPLE, C.YELLOW],
+      clashColors: [C.BLUE, C.RED, C.PURPLE, C.GREEN, C.CYAN, C.YELLOW, C.WHITE],
+      stars: [C.DGREY, C.BLUE, C.PURPLE, C.DGREY],
+      accent: C.YELLOW, bandColor: C.BLUE, stripes: [C.RED, C.YELLOW, C.GREEN, C.CYAN],
+      doneText: 'ZX SPECTRUM COMPLETE - COLOR CLASH CLEARED',
+      boss: {
+        title: 'BOSS', sub: 'THE COLOR CLASH',
+        logoHP: 46, brickRows: 7, brickHP: [1, 1, 1, 2, 1, 1, 1],
+        extraRowCols: [[0, 4], [11, 15]], eggRow: -1, eggCol: -1,
+        p1: { every: 1.42, speed: 74 },
+        p2: { every: 1.32, speed: 82, count: 3, spread: 0.3 },
+        // Color clash: the screen glitches in 16px columns for a moment (the warning),
+        // then a short missile strip drops in each flagged column. One column is yours.
+        p5: { every: 2.0, warn: 0.8, cols: 4, speed: 78, single: 2.2 }
+      },
+      stages: [ { type: 'swarm', cfg: 'zxtape' }, { type: 'swarm', cfg: 'zx48' }, { type: 'boss' } ]
+    },
+    {
+      // Atari-inspired: woodgrain, black ribs, warm oranges. Generic shapes, no real logos.
+      id: 4, name: 'ATARI', title: 'ATARI', tier: 3,
+      tagline: 'WOODGRAIN AND JOYSTICKS',
+      bossPhases: ['single', 'spread', 'mix', 'clash'], bossPhaseAt: [0.72, 0.48, 0.24],
+      phaseSub: { clash: 'TV STATIC' },
+      bossSprite: 'boss2',
+      rowColors: [C.BROWN, C.ORANGE, C.YELLOW, C.LGREY, C.ORANGE, C.BROWN, C.YELLOW],
+      clashColors: [C.WHITE, C.LGREY, C.GREY, C.DGREY, C.ORANGE],
+      woodRows: true,
+      stars: [C.DGREY, C.BROWN, C.ORANGE, C.DGREY],
+      accent: C.ORANGE, bandColor: C.BROWN,
+      doneText: 'ATARI COMPLETE - WOODGRAIN WARLORD DOWN',
+      boss: {
+        title: 'BOSS', sub: 'WOODGRAIN WARLORD',
+        logoHP: 52, brickRows: 7, brickHP: [1, 1, 2, 2, 1, 1, 1],
+        extraRowCols: [[0, 4], [11, 15]], eggRow: -1, eggCol: -1,
         p1: { every: 1.32, speed: 78 },
         p2: { every: 1.25, speed: 85, count: 3, spread: 0.29 },
-        p4: { every: 1.2, speed: 85, count: 3, spread: 0.29, aimedSpeed: 90, aimedGap: 0.2 },
-        // Toned-down spiral, only in the last 20% of boss HP: about 40% of the original rate,
-        // slower missiles, no extra spread volleys.
-        p3: { every: 0.32, speed: 50, arms: 2, step: 0.5, spreadEvery: 0 }
+        p4: { every: 1.22, speed: 85, count: 3, spread: 0.29, aimedSpeed: 88, aimedGap: 0.22 },
+        p5: { every: 1.85, warn: 0.75, cols: 5, speed: 82, single: 2.0 }
       },
-      stages: [
-        { type: 'swarm', cfg: 'disk2' },
-        { type: 'swarm', cfg: 'apple2' },
-        { type: 'boss' }
-      ]
+      stages: [ { type: 'swarm', cfg: 'cart' }, { type: 'swarm', cfg: 'vcs' }, { type: 'boss' } ]
+    },
+    {
+      // The final battle: Commodore, the home team. Longest boss, most phases, the spiral.
+      id: 5, name: 'COMMODORE', title: 'COMMODORE', tier: 4, final: true,
+      tagline: 'THE FINAL BATTLE',
+      bossPhases: ['single', 'spread', 'mix', 'spiral', 'fury'], bossPhaseAt: [0.8, 0.6, 0.4, 0.2],
+      phaseSub: { spiral: 'SLOW SPIRAL', fury: 'SPIRAL + SPREAD' },
+      bossSprite: 'logo',
+      rowColors: [C.PURPLE, C.BLUE, C.LBLUE, C.CYAN, C.LGREEN, C.YELLOW, C.ORANGE],
+      stars: [C.DGREY, C.GREY, C.BLUE, C.DGREY],
+      accent: C.LBLUE, bandColor: C.RED,
+      doneText: 'COMMODORE COMPLETE - CHICKEN LIPS DEFEATED',
+      boss: {
+        title: 'FINAL BOSS', sub: 'CHICKEN LIPS',
+        logoHP: 64, brickRows: 7, brickHP: [1, 2, 2, 2, 1, 1, 1],
+        extraRowCols: [[0, 4], [11, 15]], eggRow: -1, eggCol: -1,
+        p1: { every: 1.22, speed: 82 },
+        p2: { every: 1.15, speed: 88, count: 4, spread: 0.26 },
+        p4: { every: 1.12, speed: 88, count: 4, spread: 0.26, aimedSpeed: 92, aimedGap: 0.2 },
+        // Phase 4: slow spiral only (about 6 missiles a second).
+        p3: { every: 0.32, speed: 50, arms: 2, step: 0.5, spreadEvery: 0 },
+        // Phase 5 (last 20% of HP): a faster spiral plus a spread every 3.6s. About 60% of the
+        // original Level 1 spiral that was too hard, so it is the hardest fight but still fair.
+        p6: { every: 0.22, speed: 56, arms: 2, step: 0.45, spreadEvery: 3.6 }
+      },
+      stages: [ { type: 'swarm', cfg: 'vic20' }, { type: 'swarm', cfg: 'c64' }, { type: 'boss' } ]
     }
   ];
   // Boss settings for the current level: CONFIG.boss with the level's overrides on top.
@@ -797,6 +923,8 @@
     for (k in CONFIG.boss) out[k] = CONFIG.boss[k];
     var o = (lvl && lvl.boss) || {};
     for (k in o) out[k] = o[k];
+    if (!out.p5) out.p5 = { every: 2.0, warn: 0.8, cols: 4, speed: 78, single: 2.2 };
+    if (!out.p6) out.p6 = out.p3;
     if (!out.p4) out.p4 = { every: out.p2.every, speed: out.p2.speed, count: out.p2.count, spread: out.p2.spread, aimedSpeed: out.p1.speed, aimedGap: 0.22 };
     return out;
   }
@@ -882,7 +1010,7 @@
     if (def.type === 'swarm') {
       var c = CONFIG.waves[def.cfg];
       G.banner = { t: 2.2, text: c.title, sub: c.sub, c: C.YELLOW };
-      if (i === 0 && lvl.id > 1) G.banner = { t: 2.6, text: 'LEVEL ' + lvl.id + ' ' + lvl.title, sub: c.title + ' - ' + c.sub, c: HI[lvl.accent] !== undefined ? lvl.accent : C.YELLOW };
+      if (i === 0) G.banner = { t: 2.6, text: 'LEVEL ' + lvl.id + ' ' + lvl.title, sub: c.title + ' - ' + c.sub, c: HI[lvl.accent] !== undefined ? lvl.accent : C.YELLOW };
       spawnSwarm(c);
     } else {
       G.banner = { t: 2.6, text: CB.title, sub: CB.sub, c: C.LRED };
@@ -1024,7 +1152,9 @@
     var pts = c.points * (e.state === 'dive' ? 2 : 1);
     addScore(pts);
     var KC = { vic20: [C.LGREY, C.BROWN, C.ORANGE, C.WHITE], cart: [C.DGREY, C.ORANGE, C.YELLOW, C.WHITE], vcs: [C.BROWN, C.ORANGE, C.DGREY, C.YELLOW],
-               disk2: [C.LGREY, C.WHITE, C.LRED, C.GREY], apple2: [C.LGREEN, C.GREEN, C.LGREY, C.WHITE] };
+               disk2: [C.LGREY, C.WHITE, C.LRED, C.GREY], apple2: [C.LGREEN, C.GREEN, C.LGREY, C.WHITE],
+               pckey: [C.LGREY, C.WHITE, C.CYAN], pcmon: [C.CYAN, C.PURPLE, C.LGREY, C.WHITE],
+               zxtape: [C.RED, C.YELLOW, C.GREEN, C.CYAN, C.WHITE], zx48: [C.DGREY, C.RED, C.YELLOW, C.GREEN, C.CYAN] };
     explode(e.x, e.y, KC[e.kind] || [C.LGREY, C.BROWN, C.ORANGE, C.YELLOW, C.WHITE], CONFIG.particles.explosion);
     if (e.state === 'dive') popup(e.x, e.y - 6, '+' + pts, C.YELLOW);
     sfx('explode');
@@ -1112,7 +1242,7 @@
     return Math.atan2(player.x - c.x, (player.y + 14) - c.y);
   }
 
-  var PHASE_SUB = { single: 'SINGLE SHOTS', spread: 'SPREAD SHOTS', mix: 'SPREAD + AIMED', spiral: 'SPIRAL MISSILES' };
+  var PHASE_SUB = { single: 'SINGLE SHOTS', spread: 'SPREAD SHOTS', mix: 'SPREAD + AIMED', spiral: 'SPIRAL MISSILES', clash: 'COLOR CLASH', fury: 'SPIRAL + SPREAD' };
   function phaseSub(kind) {
     var lvl = LEVELS[G.levelIdx];
     if (lvl && lvl.phaseSub && lvl.phaseSub[kind]) return lvl.phaseSub[kind];
@@ -1160,7 +1290,7 @@
         boss.phase = newPhase; boss.pattern = newKind; sfx('phase');
         G.banner = { t: 1.4, text: 'PHASE ' + newPhase, sub: phaseSub(newKind), c: C.LRED };
         ebullets = ebullets.filter(function (e) { return !e.boss; });
-        boss.fireT = 1.0; shake = 0.3;
+        boss.fireT = 1.0; shake = 0.3; boss.clash = null; boss.burst = 0; boss.singleT = 1.2;
       }
       if (player.alive) {
         boss.fireT -= dt;
@@ -1192,19 +1322,47 @@
             boss.burst -= dt;
             if (boss.burst <= 0) { boss.burst = 0; bossFire(aimAngle(), b.p4.aimedSpeed); sfx('missile'); }
           }
-        } else if (kind === 'spiral') {
-          // Level 1 and 2 never select this pattern. Level 3 uses a slowed-down version.
+        } else if (kind === 'clash') {
+          // Color clash: flag a few 16px columns (one is under the player), glitch them,
+          // then drop a short missile strip in each. Telegraphed, so it can always be dodged.
+          var cl = b.p5;
+          if (!boss.clash && boss.fireT <= 0) {
+            var pc = clamp(Math.floor(player.x / 16), 0, 19), cols = [pc], guard = 0;
+            while (cols.length < cl.cols && guard++ < 60) {
+              var cc2 = (Math.random() * 20) | 0, ok = true;
+              cols.forEach(function (q) { if (Math.abs(q - cc2) < 2) ok = false; });
+              if (ok) cols.push(cc2);
+            }
+            boss.clash = { t: cl.warn, max: cl.warn, cols: cols };
+            sfx('clashWarn');
+          }
+          if (boss.clash) {
+            boss.clash.t -= dt;
+            if (boss.clash.t <= 0) {
+              var cy0 = WALL_Y + CB.brickRows * BRICK_PY + 2;
+              boss.clash.cols.forEach(function (q) {
+                for (var s2 = 0; s2 < 2; s2++) ebullets.push({ x: q * 16 + 8, y: cy0 - s2 * 11, vx: 0, vy: cl.speed, sprite: 'missile', w: 5, h: 5, boss: true });
+              });
+              sfx('missile'); shake = 0.12;
+              boss.clash = null; boss.fireT = cl.every;
+            }
+          }
+          boss.singleT = (boss.singleT === undefined ? 1.2 : boss.singleT) - dt;
+          if (boss.singleT <= 0) { bossFire(aimAngle(), b.p1.speed); boss.singleT = cl.single; }
+        } else if (kind === 'spiral' || kind === 'fury') {
+          // Only the final battle uses spirals: 'spiral' is the slow one, 'fury' the faster one.
+          var sp = kind === 'fury' ? b.p6 : b.p3;
           if (boss.fireT <= 0) {
-            for (var k = 0; k < b.p3.arms; k++) bossFire(boss.spiral + k * Math.PI * 2 / b.p3.arms, b.p3.speed);
-            boss.spiral += b.p3.step;
-            boss.fireT = b.p3.every;
-            if (((boss.spiral / b.p3.step) | 0) % 6 === 0) sfx('missile');
+            for (var k = 0; k < sp.arms; k++) bossFire(boss.spiral + k * Math.PI * 2 / sp.arms, sp.speed);
+            boss.spiral += sp.step;
+            boss.fireT = sp.every;
+            if (((boss.spiral / sp.step) | 0) % 6 === 0) sfx('missile');
           }
           boss.spreadT -= dt;
-          if (b.p3.spreadEvery > 0 && boss.spreadT <= 0) {
+          if (sp.spreadEvery > 0 && boss.spreadT <= 0) {
             var a3 = aimAngle();
             for (var j = -1; j <= 1; j++) bossFire(a3 + j * 0.3, b.p2.speed);
-            boss.spreadT = b.p3.spreadEvery;
+            boss.spreadT = sp.spreadEvery;
           }
         }
       }
@@ -1417,7 +1575,7 @@
     else if (G.mode === 'title' && (k === ' ' || lower === 'z')) pressStart();
     else if ((G.mode === 'gameover' || G.mode === 'transition' || G.mode === 'win') && (k === ' ' || lower === 'z')) pressStart();
     if (DEBUG.on && e.shiftKey && /^Digit[1-9]$/.test(e.code || '')) {
-      // Shift+1 / Shift+2 / Shift+3 jump to the start of that level
+      // Shift+1 ... Shift+5 jump to the start of that level
       var ln = parseInt(e.code.slice(5), 10) - 1;
       if (LEVELS[ln]) { if (G.mode === 'title') { G.score = 0; G.lives = CONFIG.player.lives; G.eggFound = false; } G.lives = Math.max(G.lives, 1); startLevel(ln); }
       e.preventDefault();
@@ -1705,6 +1863,25 @@
     renderHud();
   }
 
+  // Color clash warning: flagged 16px columns flicker in 8x8 attribute blocks, and the boss glitches.
+  function renderClash(lv) {
+    var cols = lv.clashColors || [C.BLUE, C.RED, C.PURPLE, C.GREEN, C.CYAN, C.YELLOW, C.WHITE];
+    var y0 = WALL_Y + CB.brickRows * BRICK_PY + 2, tick = (G.t * 14) | 0;
+    boss.clash.cols.forEach(function (q, n) {
+      for (var y = y0; y < H; y += 8) {
+        ctx.globalAlpha = 0.22 + 0.12 * ((tick + n + (y >> 3)) % 2);
+        rect(q * 16, y, 16, 8, cols[(tick + n * 3 + (y >> 3)) % cols.length]);
+      }
+      ctx.globalAlpha = 0.9;
+      rect(q * 16 + 7, y0, 2, 4, cols[(tick + n) % cols.length]);
+    });
+    ctx.globalAlpha = 0.45;
+    for (var i = 0; i < 6; i++) {
+      var bx = boss.x + ((tick * 7 + i * 13) % 6) * 8, by = boss.y + boss.bob + ((tick * 3 + i * 5) % 4) * 8;
+      rect(bx, by, 8, 8, cols[(tick + i) % cols.length]);
+    }
+    ctx.globalAlpha = 1;
+  }
   function renderPhosphor() {
     // Level 3: faint green tint and scanlines for a green-phosphor monitor feel
     ctx.globalAlpha = 0.05; rect(0, 0, W, H, C.GREEN);
@@ -1723,9 +1900,11 @@
       if (boss.visible !== false) {
         var lvB = LEVELS[G.levelIdx];
         drawSprite(lvB.bossSprite || 'logo', boss.x, boss.y + boss.bob, boss.flash > 0);
-        if (lvB.bossSprite === 'boss3' && boss.flash <= 0 && ((G.t * 2.5) | 0) % 2 === 0) {
-          rect(boss.x + 11, boss.y + boss.bob + 18, 3, 5, C.LGREEN);   // blinking cursor
+        var bc = lvB.bossCursor;
+        if (bc && boss.flash <= 0 && ((G.t * 2.5) | 0) % 2 === 0) {
+          rect(boss.x + bc.x, boss.y + boss.bob + bc.y + bc.yo, bc.w, bc.h, bc.c);   // blinking cursor
         }
+        if (boss.clash) renderClash(lvB);
       }
       for (var i = 0; i < bricks.length; i++) {
         var k = bricks[i];
@@ -1804,7 +1983,7 @@
       if (DEBUG.on) {
         text('DEBUG', 4, 3, C.LRED, 1);
         text('1 2 WAVES  3/B BOSS  4 END LEVEL  L NEXT LEVEL', W / 2, 216, C.LRED, 1, 'center');
-        text('SHIFT+1/2/3 LEVEL  S OPEN  G GOD  H PHASE  K KILL', W / 2, 232, C.LRED, 1, 'center');
+        text('SHIFT+1-5 LEVEL  S OPEN  G GOD  H PHASE  K KILL', W / 2, 232, C.LRED, 1, 'center');
       }
       return;
     }
@@ -1812,7 +1991,7 @@
     text('SCORE ' + pad(G.score, 6), 4, 3, C.WHITE, 1);
     text('HI ' + pad(G.hi, 6), W / 2 - 60 + 24, 3, C.YELLOW, 1);
     var lvl = LEVELS[G.levelIdx];
-    text('LV' + lvl.id + ' ' + lvl.name, 278, 3, lvl.id === 1 ? C.CYAN : lvl.accent, 1, 'right');
+    text('LV' + lvl.id + ' ' + lvl.name, 278, 3, lvl.accent, 1, 'right');
     // tiny buttons
     text(muted ? 'MUTE' : 'SND', 300, 3, muted ? C.RED : C.LGREEN, 1, 'right');
     text('II', 306, 3, C.LGREY, 1);
@@ -1840,9 +2019,9 @@
     ctx.globalAlpha = 0.22; rect(W / 2 - 9, py + 31, 18, 4 + fl, C.ORANGE); ctx.globalAlpha = 1;
     rect(W / 2 - 4, py + 33, 8, 1 + (fl > 0 ? 1 : 0), C.YELLOW);
     drawSprite('player', W / 2 - 16, py);
-    drawSprite('vic20', 52, 114 + Math.round(Math.sin(t * 3) * 4));
+    drawSprite('pcmon', 50, 113 + Math.round(Math.sin(t * 3) * 4));
     drawSprite('c64', 250, 112 + Math.round(Math.cos(t * 3) * 4));
-    text('3 LEVELS: COMMODORE - ATARI - APPLE', W / 2, 146, C.CYAN, 1, 'center');
+    text('5 LEVELS: IBM - APPLE - ZX - ATARI - COMMODORE', W / 2, 146, C.CYAN, 1, 'center');
     if (((t * 2) | 0) % 2 === 0) text(usedTouch ? 'TAP TO START' : 'PRESS ENTER TO START', W / 2, 162, C.WHITE, 1, 'center');
     text('ARROWS/A-D MOVE  SPACE/Z FIRE', W / 2, 178, C.LGREY, 1, 'center');
     text('P PAUSE  M MUTE  F FULLSCREEN', W / 2, 186, C.LGREY, 1, 'center');
@@ -1869,16 +2048,19 @@
     text('SCORE ' + pad(G.score, 6), W / 2, 84, C.WHITE, 2, 'center', true);
     text('HI ' + pad(G.hi, 6), W / 2, 102, C.YELLOW, 1, 'center');
     if (nxt) {
-      var bc = nxt.id === 2 ? C.BROWN : (nxt.id === 3 ? C.GREEN : C.BLUE);
+      var bc = nxt.bandColor !== undefined ? nxt.bandColor : C.BLUE;
       var flash = ((t * 4) | 0) % 2 ? C.WHITE : C.YELLOW;
       band(118, 27, bc, 'LEVEL ' + nxt.id + ' ' + nxt.title, flash, 3, true);
-      if (nxt.id === 2) { for (var w = 0; w < W; w += 16) { rect(w + ((w / 16) % 2) * 5, 121, 7, 1, C.ORANGE); rect(w + 8 - ((w / 16) % 2) * 5, 141, 6, 1, C.ORANGE); } }
-      if (nxt.id === 3) {
+      if (nxt.woodRows) { for (var w = 0; w < W; w += 16) { rect(w + ((w / 16) % 2) * 5, 121, 7, 1, C.ORANGE); rect(w + 8 - ((w / 16) % 2) * 5, 141, 6, 1, C.ORANGE); } }
+      if (nxt.phosphor) {
         var rb = [C.LGREEN, C.YELLOW, C.ORANGE, C.LRED, C.PURPLE, C.LBLUE];
         for (var r = 0; r < 6; r++) rect(W / 2 - 60 + r * 20, 146, 20, 2, rb[r]);
       }
+      if (nxt.stripes) {   // four diagonal stripes in the band's right corner
+        for (var si = 0; si < 4; si++) for (var sk = 0; sk < 25; sk++) rect(270 + si * 6 + sk, 143 - sk, 4, 1, nxt.stripes[si]);
+      }
       band(150, 13, C.DGREY, nxt.tagline || '', C.LGREY, 1, false);
-      text('A LITTLE FASTER, A LITTLE TOUGHER', W / 2, 168, C.ORANGE, 1, 'center');
+      text(nxt.final ? 'THE LONGEST FIGHT - FIVE BOSS PHASES' : 'A LITTLE FASTER, A LITTLE TOUGHER', W / 2, 168, nxt.final ? C.LRED : C.ORANGE, 1, 'center');
     }
     if (G.eggFound) text('DISK MAG BONUS FOUND! RETROCOMBS DISK MAG', W / 2, 184, C.LGREEN, 1, 'center');
     if (t > 1.0 && ((t * 2) | 0) % 2 === 0) text(usedTouch ? 'TAP TO CONTINUE' : 'PRESS ENTER TO CONTINUE', W / 2, 202, C.WHITE, 1, 'center');
@@ -1892,14 +2074,14 @@
     band(18, 31, C.BLUE, 'YOU WIN!', ((t * 4) | 0) % 2 ? C.WHITE : C.YELLOW, 4, true);
     var sc = [C.LGREEN, C.YELLOW, C.ORANGE, C.LRED, C.PURPLE, C.LBLUE];
     for (var i = 0; i < 6; i++) rect(W / 2 - 90, 54 + i * 2, 180, 2, sc[i]);
-    text('ALL THREE LEVELS CLEARED', W / 2, 72, C.CYAN, 1, 'center');
+    text('ALL FIVE LEVELS CLEARED', W / 2, 72, C.CYAN, 1, 'center');
     var bob = Math.round(Math.sin(t * 2) * 2);
-    drawSprite('logo', 34, 88 + bob);
-    drawSprite('boss2', 136, 88 - bob);
-    drawSprite('boss3', 238, 88 + bob);
-    text('COMMODORE', 58, 124, C.LBLUE, 1, 'center');
-    text('ATARI', 160, 124, C.ORANGE, 1, 'center');
-    text('APPLE', 262, 124, C.LGREEN, 1, 'center');
+    var WB = [['bossibm', 'IBM', C.CYAN], ['boss3', 'APPLE', C.LGREEN], ['bosszx', 'ZX', C.YELLOW], ['boss2', 'ATARI', C.ORANGE], ['logo', 'COMMODORE', C.LBLUE]];
+    WB.forEach(function (w, i) {
+      var cx = 32 + i * 64;
+      drawSprite(w[0], cx - 24, 88 + (i % 2 ? -bob : bob));
+      text(w[1], cx, 124, w[2], 1, 'center');
+    });
     text('FINAL SCORE ' + pad(G.score, 6), W / 2, 142, C.WHITE, 2, 'center', true);
     text('HI ' + pad(G.hi, 6), W / 2, 160, C.YELLOW, 1, 'center');
     if (G.score >= G.hi && G.score > 0) text('NEW HI-SCORE!', W / 2, 170, C.LGREEN, 1, 'center');
