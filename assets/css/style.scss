@@ -364,11 +364,8 @@ article.card .rc-review{max-width:none}
 .prevnext b{font-size:15.5px;line-height:1.35}
 .prevnext .next{text-align:right}
 .prevnext .none{color:#6b675c;background:transparent;border-style:dashed}
-.post-comments{margin:28px 0 0}
-.post-comments h2{margin:0 0 6px;font-size:20px;font-weight:800}
-.post-comments-note{margin:0 0 14px;color:var(--rc-slate);font-size:14.5px}
 .giscus-wrap{min-height:240px}
-.giscus-wrap .giscus,.giscus-wrap iframe{width:100%;max-width:100%}
+.giscus-wrap .giscus,.giscus-wrap iframe{width:100%;max-width:100%;border:0;border-radius:0}
 
 /* Right rail */
 aside.rail{position:sticky;top:16px;display:grid;gap:18px}
@@ -1324,16 +1321,27 @@ header.site nav a,header.site .dd>button{white-space:nowrap}
 
 /* From the Archives tile. Same workbench chrome as home-feed posts, with a
    brand-red title bar (cream VT323, 5.67:1 on --rc-red, WCAG AA). The old 5px
-   red border and corner ribbon are gone; they clashed with the ink frame. */
+   red border and corner ribbon are gone; they clashed with the ink frame.
+   The topic chip is a sibling of the fixed body, above the arrows. A phone
+   pill is a 44px hit target, and the old 22px overflow box was clipping it
+   to a sliver. */
 .post.archive-tile{position:relative}
 /* Workbench #from-blog .post { display:flex } beats the UA [hidden] rule, so spell it out. */
 #from-blog .post[hidden]{display:none !important}
-/* The body is a fixed height: year row, 88px photo frame (kept when there is
-   no photo), one date line, three title lines, the excerpt, and one topic line.
-   Excerpt is six lines on the desktop grid and four on one column, which is
-   where a 160-character blurb wraps. Short titles and excerpts leave the spare
-   room above the arrows, so the arrows and the tile stay put. */
-.archive-body{flex:none;overflow:hidden;height:calc(48px + 8px + 88px + 8px + (12.5px * 1.55) + 6px + (16px * 1.35 * 3) + 8px + (14px * 1.55 * 6) + 10px + (11.5px * 1.55 + 4px))}
+#from-blog .post.archive-tile .window-body{
+  display:flex;
+  flex-direction:column;
+  flex:none;
+  min-height:auto;
+  overflow:visible;
+}
+/* Fixed from the first paint: year row, 88px photo frame (kept when there is
+   no photo), one date line, three title lines, and the excerpt. Excerpt is
+   six lines on the desktop grid and four on one column, which is where a
+   160-character blurb wraps. Short titles and excerpts leave the spare room
+   at the bottom of this box. The chip and the arrows sit below it, so a long
+   excerpt cannot cover them, and the tile does not grow when the post loads. */
+.archive-body{flex:none;overflow:hidden;height:calc(48px + 8px + 88px + 8px + (12.5px * 1.55) + 6px + (16px * 1.35 * 3) + 8px + (14px * 1.55 * 6))}
 .archive-mark{display:flex;align-items:center;gap:10px;height:48px;margin:0 0 8px;overflow:hidden}
 .archive-icon{flex:none;width:46px;height:46px}
 .archive-frame{height:88px;margin:0 0 8px;overflow:hidden;border:2px solid var(--rc-beige);background:var(--rc-charcoal)}
@@ -1342,13 +1350,17 @@ header.site nav a,header.site .dd>button{white-space:nowrap}
 .archive-year{font-family:var(--font-retro);font-size:48px;font-weight:400;line-height:.85;color:var(--rc-charcoal);letter-spacing:0;white-space:nowrap}
 .archive-tile time{display:block;height:calc(12.5px * 1.55);overflow:hidden;color:var(--rc-charcoal);white-space:nowrap}
 .archive-tile h3{max-height:calc(1.35em * 3);margin:6px 0 8px;padding-right:8px;overflow:hidden}
-.archive-tile h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:break-word;color:var(--rc-ink)}
+/* Beats the phone rule #from-blog .post h3 a { display:block; min-height:44px },
+   which would drop the clamp and let a long title change the row. */
+#from-blog .post.archive-tile h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;min-height:0;overflow:hidden;overflow-wrap:break-word;color:var(--rc-ink)}
 .archive-tile .archive-excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;max-height:calc(1.55em * 6);overflow:hidden;overflow-wrap:break-word;line-height:1.55;color:var(--rc-slate)}
-.archive-tile .archive-topic{height:calc(11.5px * 1.55 + 4px);margin:10px 0 0;overflow:hidden}
-.archive-tile .pill{display:inline-block;max-width:100%;margin-top:0;overflow:hidden;color:var(--rc-ink);text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+/* One reserved chip row, even while the link is hidden, so showing the topic
+   does not move the arrows. 28px fits the desktop pill. Phones use 44px. */
+.archive-tile .archive-topic{display:flex;align-items:center;flex:none;box-sizing:border-box;height:28px;margin:10px 0 0;overflow:visible}
+.archive-tile .pill{display:inline-block;max-width:100%;margin:0;overflow:hidden;color:var(--rc-ink);text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
 .archive-tile .pill[hidden]{display:none}
 .archive-tile .archive-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none;height:calc(12px + 44px);margin-top:0;padding-top:12px}
-.archive-tile .archive-nav button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:2px solid var(--rc-charcoal);border-radius:8px;background:var(--rc-beige);color:var(--rc-ink);font-family:var(--font-sans);line-height:0;cursor:pointer;touch-action:manipulation}
+.archive-tile .archive-nav button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:2px solid var(--rc-charcoal);border-radius:0;background:var(--rc-beige);color:var(--rc-ink);font-family:var(--font-sans);line-height:0;cursor:pointer;touch-action:manipulation}
 .archive-tile .archive-nav button svg{display:block;width:22px;height:22px}
 .archive-tile .archive-nav button:focus-visible{outline:3px solid var(--st-blue);outline-offset:2px}
 @media (hover:hover){
@@ -1357,8 +1369,9 @@ header.site nav a,header.site .dd>button{white-space:nowrap}
 .archive-tile .archive-nav button:disabled{opacity:.38;cursor:default}
 @media (max-width:760px){
   .archive-year{font-size:42px}
-  .archive-body{height:calc(48px + 8px + 88px + 8px + (12.5px * 1.55) + 6px + (16px * 1.35 * 3) + 8px + (14px * 1.55 * 4) + 10px + (11.5px * 1.55 + 4px))}
+  .archive-body{height:calc(48px + 8px + 88px + 8px + (12.5px * 1.55) + 6px + (16px * 1.35 * 3) + 8px + (14px * 1.55 * 4))}
   .archive-tile .archive-excerpt{max-height:calc(1.55em * 4);-webkit-line-clamp:4;line-clamp:4}
+  .archive-tile .archive-topic{height:44px}
 }
 
 /* MEGA65 resource page, User's Guide series, and Plus/4 resource page.
@@ -1590,7 +1603,8 @@ th[aria-sort="descending"] .rc-reviews__arrow::before{content:"▼";opacity:1;co
 article.card,
 .page-body.page-window,
 .rail .box,
-.support-strip{
+.support-strip,
+.post-comments{
   display:flex;
   flex-direction:column;
   box-sizing:border-box;
@@ -1608,7 +1622,8 @@ article.card .window-body{padding:38px 48px}
 .rail .box .window-body{padding:16px 18px}
 .rail .window-title,
 .support-strip .window-title,
-.page-window .window-title{
+.page-window .window-title,
+.post-comments .window-title{
   display:flex;
   align-items:center;
   height:32px;
@@ -1623,6 +1638,14 @@ article.card .window-body{padding:38px 48px}
   text-transform:uppercase;
 }
 .support-strip .window-titlebar{background:var(--st-orange);color:var(--rc-ink)}
+.post-comments{margin:28px 0 0}
+.post-comments .window-body{padding:16px 18px 18px;background:var(--rc-cream);border-radius:0}
+.post-comments .window-titlebar,
+.post-comments .window-close,
+.post-comments .window-body,
+.post-comments .giscus-wrap,
+.post-comments iframe{border-radius:0}
+.post-comments-note{margin:0 0 14px;color:var(--rc-slate);font-size:14.5px;line-height:1.5}
 .support-strip .window-body{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;padding:20px 22px;background:var(--rc-cream)}
 .support-strip{margin:34px 0 0}
 
