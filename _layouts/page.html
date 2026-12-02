@@ -12,7 +12,18 @@ layout: default
   </div>
 </section>
 <div class="wrap page-main">
-  <div class="page-body">
+  {% comment %}
+    List and topic pages sit on the cream page, no card. Text-heavy pages set
+    window: true in front matter and get one Workbench window for the body.
+  {% endcomment %}
+  <div class="page-body{% if page.window %} page-window{% endif %}">
+    {% if page.window %}
+    <div class="window-titlebar">
+      <span class="window-close" aria-hidden="true"></span>
+      <span class="window-title">{{ page.window_title | default: page.title | strip_html | escape }}</span>
+    </div>
+    <div class="window-body">
+    {% endif %}
     {% include topic-page-banner.html banner=page.banner alt=page.banner_alt %}
     <div class="prose{% if page.wide %} prose-wide{% endif %}">
       {% capture body %}{% include affiliate-links.html html=content %}{% endcapture %}
@@ -27,6 +38,9 @@ layout: default
       {% include content-with-ads.html html=body mode="full" %}
       {% endif %}
     </div>
+    {% if page.window %}
+    </div>
+    {% endif %}
   </div>
   {% unless page.ads == false %}
   {% include ad.html slot="end" %}

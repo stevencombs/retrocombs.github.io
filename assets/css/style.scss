@@ -223,7 +223,7 @@ article.card .rc-review{max-width:none}
 .prose li{margin:.3em 0}
 .prose li>ul,.prose li>ol{margin:.3em 0 .3em}
 .prose ol li::marker{font-family:"JetBrains Mono",monospace;font-weight:600;color:#7a7465}
-.prose img{max-width:100%;height:auto;border-radius:10px;display:block}
+.prose img{max-width:100%;height:auto;border-radius:0;display:block}
 .prose figure.hw-machine{margin:0 0 1.1em}
 .prose figure.hw-machine figcaption{margin-top:6px;font-size:13px;line-height:1.4;color:var(--rc-slate)}
 /* Hello World sort. Alphabetical is the page order. By year reorders in hello-world.js. */
@@ -1566,3 +1566,223 @@ th[aria-sort="descending"] .rc-reviews__arrow::before{content:"▼";opacity:1;co
 .quick-picks__review{font-size:15px}
 .quick-picks .btn{text-decoration:none}
 .quick-picks .quick-picks__disclosure{margin:-4px 0 12px;font-size:13px;color:#555}
+
+/* ==========================================================================
+   Workbench pass 2: posts and static pages match the home page.
+   - Post title sits in the slate .page-hero band like the static pages.
+   - The post body, rail boxes, support strip and text-heavy static pages are
+     real Workbench windows (.window-titlebar + .window-body markup).
+   - Boxes authored in Markdown or includes get a CSS-only Workbench window:
+     2px ink frame, 3px charcoal offset shadow, 32px title bar with the cream
+     close box and VT323 text (vertically centered), square corners.
+   Ad rules are untouched: data-full-width-responsive="false", min-width:0,
+   max-width:100%, overflow:visible, and collapse when unfilled.
+   ========================================================================== */
+
+/* ---- Post title band (reuses .page-hero) ---- */
+.page-hero .post-head{max-width:none;padding:0}
+.page-hero .post-head-tags{margin:14px 0 0}
+.page-hero .post-head h1{font-size:36px;line-height:1.2;letter-spacing:-1px;font-weight:800;color:#fff;margin:14px 0 12px}
+.page-hero .post-head .post-kind{color:var(--st-yellow)}
+.page-hero .post-head .post-kind:focus-visible,
+.page-hero .crumbs a:focus-visible,
+.page-hero .meta a:focus-visible,
+.page-hero .pill:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.page-hero .meta{color:#e6e0d1}
+.page-hero .meta time{color:#e6e0d1}
+.page-hero .meta a{color:var(--st-yellow)}
+.post-main .layout{margin-top:0}
+
+/* ---- Window frame for markup-owned windows ---- */
+article.card,
+.page-body.page-window,
+.rail .box,
+.support-strip{
+  display:flex;
+  flex-direction:column;
+  box-sizing:border-box;
+  margin:0;
+  padding:3px;
+  background:var(--rc-beige);
+  border:2px solid var(--rc-ink);
+  border-radius:0;
+  box-shadow:3px 3px 0 var(--rc-charcoal);
+  overflow:visible;
+}
+article.card .window-body{padding:38px 48px}
+.page-body.page-window{container-type:normal}
+.page-window .window-body{padding:34px 40px;container-type:inline-size}
+.rail .box .window-body{padding:16px 18px}
+.rail .window-title,
+.support-strip .window-title,
+.page-window .window-title{
+  display:flex;
+  align-items:center;
+  height:32px;
+  margin:0;
+  padding:0;
+  font-family:var(--font-retro);
+  font-size:22px;
+  font-weight:400;
+  line-height:1;
+  letter-spacing:.06em;
+  color:inherit;
+  text-transform:uppercase;
+}
+.support-strip .window-titlebar{background:var(--st-orange);color:var(--rc-ink)}
+.support-strip .window-body{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;padding:20px 22px;background:var(--rc-cream)}
+.support-strip{margin:34px 0 0}
+
+/* Static pages: list and topic pages sit on the cream page, no card. */
+.page-body{background:none;border-radius:0;box-shadow:none;padding:0;margin:0}
+
+/* ---- CSS-only Workbench window for boxes authored in Markdown/includes ---- */
+.rc-review,
+.project-support,
+.member-cta:not(.member-cta--strip),
+.rc-perks>li,
+.prose .diskmag-tier,
+.prose .diskmag-note,
+.prose .diskmag-callout,
+.chlist,
+.prevnext a,
+.prevnext div{
+  position:relative;
+  box-sizing:border-box;
+  padding:var(--wb-pt,16px) var(--wb-px,16px) var(--wb-pb,16px);
+  background:var(--wb-bg,#fff);
+  color:var(--rc-ink);
+  border:2px solid var(--rc-ink);
+  border-radius:0;
+  box-shadow:inset 0 0 0 3px var(--rc-beige),3px 3px 0 var(--rc-charcoal);
+}
+.rc-review::before,
+.project-support::before,
+.member-cta:not(.member-cta--strip)::before,
+.rc-perks>li::before,
+.prose .diskmag-tier::before,
+.prose .diskmag-note::before,
+.prose .diskmag-callout::before,
+.chlist::before,
+.prevnext a::before,
+.prevnext div::before{
+  content:var(--wb-title,"");
+  position:static;
+  display:block;
+  box-sizing:border-box;
+  grid-column:1 / -1;
+  flex:0 0 calc(100% + 2 * (var(--wb-px,16px) - 3px));
+  width:auto;
+  height:32px;
+  margin:calc(3px - var(--wb-pt,16px)) calc(3px - var(--wb-px,16px)) var(--wb-gap,14px);
+  padding:0 12px 2px 32px;
+  background-color:var(--wb-bar,var(--rc-charcoal));
+  background-image:linear-gradient(var(--rc-cream),var(--rc-cream)),linear-gradient(var(--rc-ink),var(--rc-ink));
+  background-size:8px 8px,12px 12px;
+  background-position:10px 50%,8px 50%;
+  background-repeat:no-repeat;
+  box-shadow:0 1px 0 var(--rc-ink);
+  color:var(--wb-bar-fg,var(--rc-cream));
+  font-family:var(--font-retro);
+  font-size:22px;
+  font-weight:400;
+  line-height:30px;
+  letter-spacing:.06em;
+  text-align:left;
+  text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  right:auto;left:auto;top:auto;
+}
+.rc-review{--wb-pt:22px;--wb-px:24px;--wb-pb:20px;--wb-bg:var(--rc-cream);--wb-title:"Joystick rating";--wb-gap:18px;overflow:hidden}
+.rc-review--unscored{--wb-title:"Review box"}
+.rc-review--first-look{--wb-title:"First look"}
+.rc-review--bench{--wb-title:"Bench"}
+.rc-review--compared{--wb-title:"Compared"}
+.rc-review--take{--wb-title:"Take"}
+.rc-review--ch-corner .rc-channel--corner{top:58px}
+.project-support{--wb-pt:20px;--wb-px:22px;--wb-pb:20px;--wb-bg:var(--rc-cream);--wb-bar:var(--st-orange);--wb-bar-fg:var(--rc-ink);--wb-title:"Support the projects"}
+.member-cta:not(.member-cta--strip){--wb-pt:14px;--wb-px:18px;--wb-pb:16px;--wb-bg:var(--rc-charcoal);--wb-bar:var(--st-orange);--wb-bar-fg:var(--rc-ink);--wb-title:"Memberships";--wb-gap:0;color:#fff}
+.member-cta:not(.member-cta--strip) .member-btn{border-radius:0}
+.rc-perks>li{--wb-pt:14px;--wb-px:16px;--wb-pb:16px;--wb-gap:12px;--wb-bar:var(--tier,#8a8577);--wb-bar-fg:var(--rc-ink)}
+.rc-perks>li:nth-child(1){--wb-title:"Commodore PET"}
+.rc-perks>li:nth-child(2){--wb-title:"VIC-20"}
+.rc-perks>li:nth-child(3){--wb-title:"Commodore 64"}
+.rc-perks>li:nth-child(4){--wb-title:"Plus/4";--wb-bar-fg:var(--rc-cream)}
+.rc-perks>li:nth-child(5){--wb-title:"C128"}
+.rc-perks>li:nth-child(6){--wb-title:"MEGA65";--wb-bg:#2f2f2f;--wb-bar-fg:#fff}
+.rc-perks>li:nth-child(6){color:#fff}
+.prose .diskmag-tier{--wb-pt:14px;--wb-px:16px;--wb-pb:16px;--wb-bg:var(--rc-cream);--wb-bar:var(--st-green);--wb-bar-fg:var(--rc-ink);--wb-gap:0;--wb-title:"C128 tier";gap:14px;align-items:flex-start}
+.prose .diskmag-tier{flex-wrap:wrap}
+.prose .diskmag-tier>img{flex:0 0 72px}
+.prose .diskmag-tier>div{flex:1 1 0;min-width:0}
+.prose .diskmag-tier::before{margin-bottom:0}
+.prose .diskmag-tier--mega65{--wb-bg:var(--rc-ink);--wb-bar:var(--st-red);--wb-bar-fg:#fff;--wb-title:"MEGA65 tier";color:var(--rc-cream)}
+.prose .diskmag-note{--wb-pt:14px;--wb-px:18px;--wb-pb:14px;--wb-bg:var(--rc-cream);--wb-bar:var(--st-orange);--wb-bar-fg:var(--rc-ink);--wb-title:"Also included"}
+.prose .diskmag-callout{--wb-pt:16px;--wb-px:18px;--wb-pb:16px;--wb-bg:var(--rc-cream);--wb-bar:var(--st-blue);--wb-bar-fg:var(--rc-ink);--wb-title:"News-links file";--wb-gap:0}
+.chlist{--wb-pt:18px;--wb-px:20px;--wb-pb:18px;--wb-bg:#3a3933;--wb-bar:var(--rc-slate);--wb-title:"Chapters";color:#fff}
+.prevnext a,.prevnext div{--wb-pt:14px;--wb-px:16px;--wb-pb:14px;--wb-gap:12px;text-align:left}
+.prevnext .prev{--wb-title:"Previous post"}
+.prevnext .next{--wb-title:"Next post";text-align:right}
+.prevnext .none{--wb-bg:var(--rc-cream);border-style:solid;color:#6b675c}
+.prevnext small{display:none}
+.prevnext a:hover::before,.prevnext a:focus-visible::before{background-color:var(--st-orange);color:var(--rc-ink)}
+.prevnext a:hover{border-color:var(--rc-ink)}
+.rc-perks,.prose .diskmag-tiers{gap:18px}
+.prevnext{gap:18px}
+/* Membership badge cards on /supporters: square, ink frame, no bar */
+.rc-level{border-radius:0;background:var(--rc-cream);border:2px solid var(--rc-ink)}
+
+/* ---- /reviews table as one window; phone rows as small windows ---- */
+.rc-reviews{display:flex;flex-direction:column;margin:8px 0 26px;padding:3px;background:var(--rc-beige);border:2px solid var(--rc-ink);border-radius:0;box-shadow:3px 3px 0 var(--rc-charcoal)}
+.rc-reviews .rc-reviews__count{
+  display:flex;align-items:center;height:32px;box-sizing:border-box;margin:0;padding:0 12px 2px 32px;
+  background-color:var(--rc-charcoal);
+  background-image:linear-gradient(var(--rc-cream),var(--rc-cream)),linear-gradient(var(--rc-ink),var(--rc-ink));
+  background-size:8px 8px,12px 12px;background-position:10px 50%,8px 50%;background-repeat:no-repeat;
+  color:var(--rc-cream);font-family:var(--font-retro);font-size:22px;font-weight:400;line-height:1;letter-spacing:.06em;text-transform:uppercase
+}
+.rc-reviews__scroll{border:0;border-top:1px solid var(--rc-ink);border-radius:0}
+.rc-reviews__thumb{border-radius:0}
+
+/* ---- Phones ---- */
+@media (max-width:760px){
+  .page-hero .post-head h1{font-size:25px;letter-spacing:-.5px;margin:12px 0 10px}
+  article.card,.page-body.page-window{margin:0}
+  article.card .window-body,.page-window .window-body{padding:22px 16px}
+  .page-body{padding:0;margin:0}
+  .support-strip .window-body{padding:18px}
+  .rc-review{--wb-pt:20px;--wb-px:14px;--wb-pb:16px;--wb-gap:16px}
+  /* The window frame is a few px narrower than the old card, so let the score drop under the joysticks instead of clipping. */
+  .rc-review__scoreblock{flex-wrap:wrap;gap:4px 14px}
+  .rc-review--ch-corner .rc-channel--corner{top:54px;right:16px}
+  .rc-perks,.prose .diskmag-tiers{gap:18px}
+}
+@media (max-width:640px){
+  .rc-reviews{display:block;margin:8px 0 24px;padding:0;background:none;border:0;box-shadow:none}
+  .rc-reviews .rc-reviews__count{display:block;height:auto;margin:0 0 10px;padding:0;background:none;color:var(--rc-slate);font-family:var(--font-sans);font-size:14px;font-weight:400;letter-spacing:0;line-height:1.4;text-transform:none}
+  .rc-reviews__scroll{border-top:0}
+  .rc-reviews__table tbody tr,.rc-reviews__table tbody tr:nth-child(even){display:flex;flex-direction:column;padding:3px;margin:0 0 18px;background:var(--rc-beige);border:2px solid var(--rc-ink);border-radius:0;box-shadow:3px 3px 0 var(--rc-charcoal)}
+  .rc-reviews__table td{background:#fff;padding:3px 14px;align-items:center}
+  .rc-reviews__table td:first-child{padding:12px 14px 8px}
+  .rc-reviews__table td:nth-child(6){padding-bottom:12px}
+  .rc-reviews__table td:nth-child(7){
+    order:-1;height:32px;box-sizing:border-box;padding:0 12px 2px 32px;
+    background-color:var(--rc-charcoal);
+    background-image:linear-gradient(var(--rc-cream),var(--rc-cream)),linear-gradient(var(--rc-ink),var(--rc-ink));
+    background-size:8px 8px,12px 12px;background-position:10px 50%,8px 50%;background-repeat:no-repeat;
+    color:var(--rc-cream);font-family:var(--font-retro);font-size:22px;font-weight:400;line-height:1;letter-spacing:.06em;
+    box-shadow:0 1px 0 var(--rc-ink)
+  }
+  .rc-reviews__table td:nth-child(7)::before{display:none}
+  .rc-reviews__table thead th{border-radius:0}
+}
+
+/* Prose images and topic banners: square corners like the rest of the Workbench look */
+.topic-page-banner,
+.prose .topic-page-banner,
+.prose .ca-banner img,
+.prose .ug-banner img,
+.prose .m65-banner img,
+.prose .plus4-banner img{border-radius:0}
