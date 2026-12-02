@@ -3,7 +3,7 @@
  * Plain canvas, no build step, no CDN. Internal resolution 320x240.
  * All art is drawn in code from sprite arrays. Sound is synthesized with Web Audio.
  *
- * Tweak the feel in CONFIG below. Add ?debug=1 to the URL for debug keys.
+ * Tweak the feel in CONFIG below. Debug: ?debug=1, #debug, or Shift+D three times on the title screen.
  */
 (function () {
   'use strict';
@@ -70,7 +70,11 @@
     boss: {
       title: 'BOSS', sub: 'CHICKEN LIPS',
       logoHP: 40,
-      phaseAt: [0.6, 0.3],      // HP fraction where missiles go spread, then spiral
+      // Default phase catalog and HP cuts, used when a level does not set its own.
+      // A level may set bossPhases (e.g. ['single','spread'] or, later, include 'spiral')
+      // and bossPhaseAt (HP fractions at which the next phase starts).
+      phases: ['single', 'spread', 'spiral'],
+      phaseAt: [0.6, 0.3],
       hitPoints: 50,            // per hit on the exposed logo
       killPoints: 5000,
       brickPoints: 20,
@@ -83,7 +87,7 @@
       // missile patterns
       p1: { every: 1.5, speed: 70 },                       // single aimed shots
       p2: { every: 1.4, speed: 78, count: 3, spread: 0.32 },// spread
-      p3: { every: 0.13, speed: 62, arms: 2, step: 0.42, spreadEvery: 3.2 }, // spiral
+      p3: { every: 0.13, speed: 62, arms: 2, step: 0.42, spreadEvery: 3.2 }, // spiral (kept for later levels)
       // shield break cascade
       cascadePoints: 25,        // per leftover brick, times a growing combo
       cascadeEvery: 0.05,       // sec between pops
@@ -115,37 +119,37 @@
   /* ------------------------------------------------------------------ */
   var SPRITE_DATA = {
     player: [
-      '................................',
-      '.............000000.............',
-      '............02aa2220............',
-      '...........0211aa2220...........',
-      '..........02a11aaa2220..........',
-      '..........021aaaaa2220..........',
-      '..........02aaaaaa2220..........',
-      '..........022aaaa22220..........',
-      '..........0222aa222220..........',
-      '...........0222222220...........',
-      '............02222220............',
-      '.............000000.............',
-      '..............ccbb0.............',
-      '..............ccbb0.............',
-      '..............ccbb0.............',
-      '..............ccbb0.............',
-      '..............ccbb0.............',
-      '..............ccbb0.............',
-      '..............ccbb0.............',
-      '.......cccccccccbb0cccccc.......',
-      '......cff11bbbccbb0bb111fc......',
-      '.....cffffbbbbccbb0bbbffffc.....',
-      '....cfffffbbbbccbb0bbbfffffc....',
-      '...faaaaaafbbbbbbbbbbffffffcf...',
-      '..f2222222ffffbbbbffffffffffcf..',
-      '.fcffffffffffffffffffffffffffcf.',
-      '.ccccccccccccccccccccccccccccccc',
-      '.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.',
-      '.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.',
-      '.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.',
-      '.bcbcbcbcbcbcbcbcbcbcbcbcbcbcbc.',
+      '................1...............',
+      '...............f1b..............',
+      '..............ff1b0.............',
+      '.............cffcb00............',
+      '.............cffcb00............',
+      '.............cccbb00............',
+      '..............fcbb0.............',
+      '..............fcbb0.............',
+      '..............fcbb0.............',
+      '..............fcbb0.............',
+      '..............fcbb0.............',
+      '..............fcbb0.............',
+      '..............fcbb0.............',
+      '..............fcbb0.............',
+      '..............fcbb0.............',
+      '..............fcbb0.............',
+      '..............fcbb0.............',
+      '..............fcbb0.............',
+      '.......cccccccfcbb0cccccc.......',
+      '....2aaaa2f1bbfcbb0bb11fcb......',
+      '...2a1aaaa2bfcfcbb0cfbffcbf.....',
+      '....222222ffc0fcbb00cfbffcbf....',
+      '....cfffffb1c0fcbb00cfbfffcb....',
+      '...cffffffbfcc00b00ccfbffffcb...',
+      '..cfffffffffbfffffffbfffffffcb..',
+      '.fcffffffffff1fbbbff1fffffffcbf.',
+      '..bbbbbbbbbbbbbbbbbbbbbbbbbbbb..',
+      '.cccccccccccccccccbbbbbbbbbbbbb.',
+      '.cccccccccccccccccbbbbbbbbbbbbb.',
+      '.cccccccccccccccccbbbbbbbbbbbbb.',
+      '.00000000000000000000000000000..',
       '................................'
     ],
     logo: [
@@ -219,14 +223,14 @@
       '00000000'
     ],
     mini: [
-      '...2a2...',
-      '..2aaa2..',
-      '...222...',
-      '....b....',
-      '....b....',
-      '..fffff..',
-      '.fffffff.',
-      'ccccccccc',
+      '...1f....',
+      '..f1b0...',
+      '...cb0...',
+      '...cb0...',
+      '..c000c..',
+      'faaffff..',
+      'ffffffffc',
+      'cccbbbbb0',
       '.0000000.'
     ],
     bullet: [
@@ -305,8 +309,46 @@
   /* Setup                                                               */
   /* ------------------------------------------------------------------ */
   var params = new URLSearchParams(window.location.search);
-  var DEBUG = { on: params.get('debug') === '1', speed: 1, god: false };
-  if (DEBUG.on && parseFloat(params.get('speed')) > 0) DEBUG.speed = Math.min(8, parseFloat(params.get('speed')));
+  function readDebugFromLocation() {
+    var href = window.location.href || '';
+    var hash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+    var search = window.location.search || '';
+    var on = false, speed = '';
+    try {
+      var q = new URLSearchParams(search);
+      if (q.get('debug') === '1' || q.get('debug') === 'true') on = true;
+      if (q.get('speed')) speed = q.get('speed');
+    } catch (e) {}
+    // htmlpreview puts the GitHub URL in the query, so also scan the whole href
+    if (/[?&#]debug=(1|true)\b/i.test(href) || /[?&#]debug(?=&|#|,|$)/i.test(href)) on = true;
+    hash.split(/[&,]/).forEach(function (p) {
+      p = p.trim();
+      if (p === 'debug' || p === 'debug=1' || p === 'debug=true') on = true;
+      var sm = /^speed=([0-9.]+)$/.exec(p);
+      if (sm) speed = sm[1];
+    });
+    var spm = /(?:[?&#,]|\b)speed=([0-9.]+)/i.exec(href);
+    if (spm) speed = spm[1];
+    return { on: on, speed: speed };
+  }
+  var _dbg = readDebugFromLocation();
+  var DEBUG = { on: _dbg.on, speed: 1, god: false };
+  if (DEBUG.on && parseFloat(_dbg.speed) > 0) DEBUG.speed = Math.min(8, parseFloat(_dbg.speed));
+  var debugChord = { n: 0, t: 0 };
+  function attachDebugApi() {
+    window.__rc = { G: G, CONFIG: CONFIG, DEBUG: DEBUG, state: function () {
+      return { mode: G.mode, stage: G.stageIdx, score: G.score, lives: G.lives, paused: G.paused,
+               enemies: enemies.filter(function (e) { return e.hp > 0; }).length, bricks: bricksAlive(),
+               boss: boss ? { hp: boss.hp, phase: boss.phase, pattern: boss.pattern, state: boss.state, x: boss.x, y: boss.y } : null,
+               ebullets: ebullets.length, bullets: bullets.length, px: player.x, egg: G.eggFound, pickups: pickups.map(function (p) { return { x: p.x, y: p.y }; }),
+               enemyList: enemies.filter(function (e) { return e.hp > 0; }).map(function (e) { return { x: e.x, y: e.y, s: e.state, hp: e.hp }; }), banner: G.banner ? G.banner.text : null,
+               bossFlash: boss ? boss.flash : 0, bossBullets: ebullets.filter(function (e) { return e.boss; }).length, debug: DEBUG.on };
+    } };
+  }
+  function setDebug(on) {
+    DEBUG.on = !!on;
+    if (DEBUG.on) attachDebugApi();
+  }
 
   var canvas = document.getElementById('rc-game');
   if (!canvas) return;
@@ -468,6 +510,10 @@
   var LEVELS = [
     {
       id: 1, name: 'PET', brand: 'COMMODORE',
+      // Spiral missiles stay in the game (pattern "spiral" / CONFIG.boss.p3) but are
+      // not used on Level 1 — saved for a much later level.
+      bossPhases: ['single', 'spread'],
+      bossPhaseAt: [0.5],
       stages: [
         { type: 'swarm', cfg: 'vic20' },
         { type: 'swarm', cfg: 'c64' },
@@ -715,7 +761,7 @@
     }
     boss = {
       x: 160 - 24, y: -40, ty: 22, w: 48, h: 32,
-      hp: b.logoHP, maxHp: b.logoHP, phase: 1, state: 'build', t: 0, fireT: 1.2, spiral: 0, spreadT: 2,
+      hp: b.logoHP, maxHp: b.logoHP, phase: 1, pattern: levelBossPhases()[0], state: 'build', t: 0, fireT: 1.2, spiral: 0, spreadT: 2,
       flash: 0, buildN: 0, bob: 0, cascade: null, dieT: 0
     };
   }
@@ -729,6 +775,26 @@
   function aimAngle() {
     var c = bossCenter();
     return Math.atan2(player.x - c.x, (player.y + 14) - c.y);
+  }
+
+  var PHASE_SUB = { single: 'SINGLE SHOTS', spread: 'SPREAD SHOTS', spiral: 'SPIRAL MISSILES' };
+  function levelBossPhases() {
+    var lvl = LEVELS[G.levelIdx], fallback = CONFIG.boss.phases || ['single', 'spread', 'spiral'];
+    return (lvl && lvl.bossPhases && lvl.bossPhases.length) ? lvl.bossPhases : fallback;
+  }
+  function levelBossPhaseAt() {
+    var lvl = LEVELS[G.levelIdx];
+    if (lvl && lvl.bossPhaseAt && lvl.bossPhaseAt.length) return lvl.bossPhaseAt;
+    var cuts = CONFIG.boss.phaseAt, n = levelBossPhases().length;
+    if (cuts && cuts.length >= n - 1) return cuts.slice(0, n - 1);
+    var even = [];
+    for (var i = 1; i < n; i++) even.push(1 - i / n);
+    return even;
+  }
+  function bossPhaseIndex(frac) {
+    var cuts = levelBossPhaseAt(), idx = 0;
+    for (var i = 0; i < cuts.length; i++) if (frac <= cuts[i]) idx = i + 1;
+    return idx;
   }
   function updateBoss(dt) {
     var b = CONFIG.boss, st = G.stage;
@@ -746,24 +812,29 @@
     if (boss.state === 'fight') {
       boss.bob = Math.sin(boss.t * 2.2) * 1.5;
       var frac = boss.hp / boss.maxHp;
-      var newPhase = frac <= b.phaseAt[1] ? 3 : (frac <= b.phaseAt[0] ? 2 : 1);
+      var phases = levelBossPhases();
+      var newIdx = bossPhaseIndex(frac);
+      var newPhase = newIdx + 1;
+      var newKind = phases[Math.min(newIdx, phases.length - 1)];
       if (newPhase !== boss.phase) {
-        boss.phase = newPhase; sfx('phase');
-        G.banner = { t: 1.4, text: 'PHASE ' + newPhase, sub: newPhase === 2 ? 'SPREAD SHOTS' : 'SPIRAL MISSILES', c: C.LRED };
+        boss.phase = newPhase; boss.pattern = newKind; sfx('phase');
+        G.banner = { t: 1.4, text: 'PHASE ' + newPhase, sub: PHASE_SUB[newKind] || newKind.toUpperCase(), c: C.LRED };
         ebullets = ebullets.filter(function (e) { return !e.boss; });
         boss.fireT = 1.0; shake = 0.3;
       }
       if (player.alive) {
         boss.fireT -= dt;
-        if (boss.phase === 1) {
+        var kind = boss.pattern || newKind;
+        if (kind === 'single') {
           if (boss.fireT <= 0) { bossFire(aimAngle(), b.p1.speed); sfx('missile'); boss.fireT = b.p1.every; }
-        } else if (boss.phase === 2) {
+        } else if (kind === 'spread') {
           if (boss.fireT <= 0) {
             var a = aimAngle();
             for (var i = 0; i < b.p2.count; i++) bossFire(a + (i - (b.p2.count - 1) / 2) * b.p2.spread, b.p2.speed);
             sfx('missile'); boss.fireT = b.p2.every;
           }
-        } else {
+        } else if (kind === 'spiral') {
+          // Kept for later levels. Level 1 never selects this pattern.
           if (boss.fireT <= 0) {
             for (var k = 0; k < b.p3.arms; k++) bossFire(boss.spiral + k * Math.PI * 2 / b.p3.arms, b.p3.speed);
             boss.spiral += b.p3.step;
@@ -954,6 +1025,20 @@
     var lower = k.length === 1 ? k.toLowerCase() : k;
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].indexOf(k) !== -1 &&
         (G.mode === 'play' || document.activeElement === canvas)) e.preventDefault();
+    if (e.shiftKey && (k === 'D' || k === 'd')) {
+      e.preventDefault();
+      if (!e.repeat) {
+        var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+        if (now - debugChord.t > 2500) debugChord.n = 0;
+        debugChord.t = now;
+        debugChord.n += 1;
+        if (debugChord.n >= 3) {
+          debugChord.n = 0;
+          setDebug(!DEBUG.on);
+        }
+      }
+      return;
+    }
     if (e.repeat) { keys[lower] = true; return; }
     keys[lower] = true;
     audioInit();
@@ -1002,7 +1087,7 @@
   canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   /* ------------------------------------------------------------------ */
-  /* Debug (?debug=1)                                                    */
+  /* Debug (?debug=1, #debug, or Shift+D three times)                    */
   /* ------------------------------------------------------------------ */
   function jumpTo(i) {
     if (G.mode !== 'play') {
@@ -1025,19 +1110,22 @@
       if (boss && boss.state === 'fight') { boss.hp = Math.max(1, Math.min(boss.hp, 2)); }
     }
     else if (k === 'b') { bricks.forEach(function (b2) { if (b2.alive) destroyBrick(b2); }); }
-    else if (k === 'h' && boss && boss.state === 'fight') {   // step boss HP into the next phase
-      var b = CONFIG.boss, f = boss.hp / boss.maxHp;
-      boss.hp = Math.max(1, Math.floor(boss.maxHp * (f > b.phaseAt[0] ? b.phaseAt[0] : b.phaseAt[1])) );
+    else if (k === 'h' && boss && boss.state === 'fight') {   // step boss HP into the next phase (no-op on the last one)
+      var cuts = levelBossPhaseAt(), f = boss.hp / boss.maxHp, next = null;
+      for (var i = 0; i < cuts.length; i++) {
+        if (f > cuts[i]) { next = cuts[i]; break; }
+      }
+      if (next !== null) boss.hp = Math.max(1, Math.floor(boss.maxHp * next));
     }
   }
-  if (DEBUG.on) window.__rc = { G: G, CONFIG: CONFIG, DEBUG: DEBUG, state: function () {
-    return { mode: G.mode, stage: G.stageIdx, score: G.score, lives: G.lives, paused: G.paused,
-             enemies: enemies.filter(function (e) { return e.hp > 0; }).length, bricks: bricksAlive(),
-             boss: boss ? { hp: boss.hp, phase: boss.phase, state: boss.state, x: boss.x, y: boss.y } : null,
-             ebullets: ebullets.length, bullets: bullets.length, px: player.x, egg: G.eggFound, pickups: pickups.map(function (p) { return { x: p.x, y: p.y }; }),
-             enemyList: enemies.filter(function (e) { return e.hp > 0; }).map(function (e) { return { x: e.x, y: e.y, s: e.state, hp: e.hp }; }), banner: G.banner ? G.banner.text : null,
-             bossFlash: boss ? boss.flash : 0, bossBullets: ebullets.filter(function (e) { return e.boss; }).length };
-  } };
+  if (DEBUG.on) attachDebugApi();
+  window.addEventListener('hashchange', function () {
+    var d = readDebugFromLocation();
+    if (d.on) {
+      setDebug(true);
+      if (parseFloat(d.speed) > 0) DEBUG.speed = Math.min(8, parseFloat(d.speed));
+    }
+  });
 
   /* ------------------------------------------------------------------ */
   /* Update                                                              */
@@ -1291,12 +1379,20 @@
       var frac = boss.hp / boss.maxHp, bw = 120;
       rect(W / 2 - bw / 2 - 1, 11, bw + 2, 5, C.DGREY);
       rect(W / 2 - bw / 2, 12, bw, 3, C.BLACK);
-      rect(W / 2 - bw / 2, 12, Math.round(bw * frac), 3, boss.phase === 1 ? C.GREEN : (boss.phase === 2 ? C.YELLOW : C.RED));
+      var nPh = levelBossPhases().length;
+      var barC = boss.phase === 1 ? C.GREEN : ((boss.phase >= nPh && nPh > 2) ? C.RED : C.YELLOW);
+      rect(W / 2 - bw / 2, 12, Math.round(bw * frac), 3, barC);
     }
   }
 
   function renderHud() {
-    if (G.mode === 'title') return;
+    if (G.mode === 'title') {
+      if (DEBUG.on) {
+        text('DEBUG', 4, 3, C.LRED, 1);
+        text('1-4 WAVES  G GOD  H PHASE  K KILL  B SHIELD', W / 2, 216, C.LRED, 1, 'center');
+      }
+      return;
+    }
     var inPlay = G.mode === 'play';
     text('SCORE ' + pad(G.score, 6), 4, 3, C.WHITE, 1);
     text('HI ' + pad(G.hi, 6), W / 2 - 60 + 24, 3, C.YELLOW, 1);
@@ -1310,8 +1406,9 @@
       text('BETA', W - 4, 233, C.ORANGE, 1, 'right');
     }
     if (DEBUG.on) {
-      var s = '', c = 0;
-      if (G.stage) s = 'ST' + G.stageIdx + ' E' + enemies.filter(function (e) { return e.hp > 0; }).length + (boss ? ' B' + bricksAlive() + ' HP' + boss.hp + ' P' + boss.phase : '') + (DEBUG.god ? ' GOD' : '');
+      var s = '';
+      if (G.stage) s = 'ST' + G.stageIdx + ' E' + enemies.filter(function (e) { return e.hp > 0; }).length + (boss ? ' B' + bricksAlive() + ' HP' + boss.hp + ' P' + boss.phase + ' ' + (boss.pattern || '') : '') + (DEBUG.god ? ' GOD' : '');
+      text('DEBUG', 4, 12, C.LRED, 1);
       text('DEBUG ' + s, W - 4, 224, C.LRED, 1, 'right');
     }
   }
