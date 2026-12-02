@@ -4,6 +4,7 @@ title: Privacy Policy
 permalink: /privacy
 ads: false
 comments: false
+window: true
 ---
 
 Last updated: November 10, 2026

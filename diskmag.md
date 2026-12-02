@@ -8,6 +8,8 @@ banner: diskmag
 banner_alt: "Disk Mag banner with the SUPPORTERS tag, the words DISK MAG and a 3.5-inch floppy disk"
 ads: false
 wide: true
+window: true
+window_title: The Disk Mag
 ---
 
 The **retroCombs Disk Mag** is a digital magazine I put out after each [@retroCombs](https://www.youtube.com/@retroCombs) livestream. It's the "take the stream home with you" package: the news, the demos, the files and a few extras, all in one download.

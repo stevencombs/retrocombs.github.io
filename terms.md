@@ -4,6 +4,7 @@ title: Terms of Service
 permalink: /terms
 ads: false
 comments: false
+window: true
 ---
 
 Last updated: October 21, 2026
