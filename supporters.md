@@ -2,6 +2,8 @@
 layout: pages
 title: retroCombs Supporters (THE BEST IN THE WORLD!)
 permalink: supporters
+window: true
+window_title: Supporters
 ads: false
 redirect_from:
   - /membership

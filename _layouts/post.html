@@ -26,7 +26,8 @@ layout: default
     {% assign in_series = true %}
   {% endif %}
 {% endif %}
-<div class="wrap">
+<section class="page-hero post-hero">
+  <div class="wrap">
   {% include breadcrumb-jsonld.html kind="post" topic_name=pill_name topic_url=pill_url %}
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="{{ "/" | relative_url }}">Home</a>
@@ -53,13 +54,23 @@ layout: default
       <span><a href="{{ "/feed.xml" | relative_url }}">Subscribe via RSS</a></span>
     </div>
   </header>
+  </div>
+</section>
+<div class="wrap page-main post-main">
   <div class="layout">
     <div>
-      <article class="card">
-        <div class="prose">
-          {% capture body %}{% include affiliate-links.html html=content %}{% endcapture %}
-          {% include affiliate-note.html %}
-          {% include content-with-ads.html html=body %}
+      {% comment %} One Workbench window for the post body. The bar shows the post date, like the home tiles. {% endcomment %}
+      <article class="card post-window">
+        <div class="window-titlebar">
+          <span class="window-close" aria-hidden="true"></span>
+          <time class="window-title" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+        </div>
+        <div class="window-body">
+          <div class="prose">
+            {% capture body %}{% include affiliate-links.html html=content %}{% endcapture %}
+            {% include affiliate-note.html %}
+            {% include content-with-ads.html html=body %}
+          </div>
         </div>
       </article>
       {% include ad.html slot="end" %}
@@ -74,6 +85,11 @@ layout: default
         {% endunless %}
       {% endif %}
       <section class="support-strip" aria-label="Support retroCombs">
+        <div class="window-titlebar">
+          <span class="window-close" aria-hidden="true"></span>
+          <span class="window-title">Support retroCombs</span>
+        </div>
+        <div class="window-body support-body">
         {% if show_member_strip %}
           {% if page.channel == "tech" %}
             {% include member-cta.html channel="tech" variant="strip" %}
@@ -85,6 +101,7 @@ layout: default
         {% endif %}
         <div class="btns">
           <a class="btn red" href="https://paypal.me/stevencombs"><span class="rc-follow-icon" style="--rc-icon: url('{{ "/images/icons/paypal.svg" | relative_url }}')" aria-hidden="true"></span>Tip on PayPal</a>
+        </div>
         </div>
       </section>
       {% comment %}
@@ -109,7 +126,8 @@ layout: default
     <aside class="rail" aria-label="Sidebar">
       {% if in_series %}
       <div class="box series">
-        <h2>MEGA65 User's Guide series</h2>
+        <div class="window-titlebar"><span class="window-close" aria-hidden="true"></span><h2 class="window-title" title="MEGA65 User's Guide series">MEGA65 Guide series</h2></div>
+        <div class="window-body">
         <ol>
           {% for item in series %}
           {% if item.url contains "mega65-ug" or item.title contains "Guide" %}
@@ -123,10 +141,12 @@ layout: default
           {% endif %}
           {% endfor %}
         </ol>
+        </div>
       </div>
       {% endif %}
       <div class="box">
-        <h2>Topics</h2>
+        <div class="window-titlebar"><span class="window-close" aria-hidden="true"></span><h2 class="window-title">Topics</h2></div>
+        <div class="window-body">
         <div class="chips">
           {% for n in (1..6) %}
             {% for group in site.data.topics.groups %}
@@ -140,6 +160,7 @@ layout: default
             {% endfor %}
           {% endfor %}
           <a class="chip all" href="{{ "/categories" | relative_url }}">All topics →</a>
+        </div>
         </div>
       </div>
       {% include ad.html slot="sidebar" %}
