@@ -145,38 +145,38 @@
   /* ------------------------------------------------------------------ */
   var SPRITE_DATA = {
     player: [
-      '................1...............',
-      '...............f1b..............',
-      '..............ff1b0.............',
-      '.............cffcb00............',
-      '.............cffcb00............',
-      '.............cccbb00............',
-      '..............fcbb0.............',
-      '..............fcbb0.............',
-      '..............fcbb0.............',
-      '..............fcbb0.............',
-      '..............fcbb0.............',
-      '..............fcbb0.............',
-      '..............fcbb0.............',
-      '..............fcbb0.............',
-      '..............fcbb0.............',
-      '..............fcbb0.............',
-      '..............fcbb0.............',
-      '..............fcbb0.............',
-      '.......cccccccfcbb0cccccc.......',
-      '....2aaaa2f1bbfcbb0bb11fcb......',
-      '...2a1aaaa2bfcfcbb0cfbffcbf.....',
-      '....222222ffc0fcbb00cfbffcbf....',
-      '....cfffffb1c0fcbb00cfbfffcb....',
-      '...cffffffbfcc00b00ccfbffffcb...',
-      '..cfffffffffbfffffffbfffffffcb..',
-      '.fcffffffffff1fbbbff1fffffffcbf.',
-      '..bbbbbbbbbbbbbbbbbbbbbbbbbbbb..',
-      '.cccccccccccccccccbbbbbbbbbbbbb.',
-      '.cccccccccccccccccbbbbbbbbbbbbb.',
-      '.cccccccccccccccccbbbbbbbbbbbbb.',
-      '.00000000000000000000000000000..',
-      '................................'
+      '................................',
+      '................................',
+      '....000000000000000000000000....',
+      '...0b01fffffffffffff1111280b0...',
+      '...0c01cccccccccccc11111650b0...',
+      '...0c0cccccccccccccccccccc0b0...',
+      '...0bbbbbbbbbbb0bbbbbbbbbbbb0...',
+      '...0bbbbbbbb0009000bbbbbbb0.....',
+      '...0bbbbbbbc99999990bbbbbc0.....',
+      '...0bbbbbbc9980009990bbbbc0.....',
+      '...0bbbbbb09800000990bbbbc0.....',
+      '...0bbbbbb09000000090bbb000.....',
+      '...0bbbbb0990000000990b090bb0...',
+      '...0bbbbbb09000000090bbb00bb0...',
+      '...0bbbbbb09900000990bbbbbbb0...',
+      '...0bbbbbb09990009990bbbbbbb0...',
+      '...0bbbbbbb099999990bbbbbbbb0...',
+      '...0bbbbbbbb0009000bbbbbbbbb0...',
+      '...0bbbbbbbbbbb0bbbbbbbbbbbb0...',
+      '...0bbbbbbbbbb090bbbbbbbbbbb0...',
+      '...0bbbbbbbbb09890bbbbbbbbbb0...',
+      '...0bbbbbbbbb09990bbbbbbbbbb0...',
+      '...0bbbbbbbbbc9990bbbbbbbbbb0...',
+      '...0bbbbbbbbb09990bbbbbbbbbb0...',
+      '...0bbbbbbbbb09990bbbbbbbbbb0...',
+      '...0bbbbbbbbbb090bbbbbbbbbbb0...',
+      '....000000000000000000000000....',
+      '.............887188.............',
+      '..............7177..............',
+      '..............878...............',
+      '...............78...............',
+      '..............887...............'
     ],
     logo: [
       '............9999999999..........................',
@@ -249,15 +249,15 @@
       '00000000'
     ],
     mini: [
-      '...1f....',
-      '..f1b0...',
-      '...cb0...',
-      '...cb0...',
-      '..c000c..',
-      'faaffff..',
-      'ffffffffc',
-      'cccbbbbb0',
-      '.0000000.'
+      '011111110',
+      '0bbbbbbb0',
+      '0b99999b0',
+      '0b90009b.',
+      '0b90009b.',
+      '0b99999b0',
+      '0bb000bb0',
+      '0b09990b0',
+      '0bbbbbbb0'
     ],
     bullet: [
       '11',
@@ -1508,7 +1508,7 @@
   function loseLife() {
     if (!player.alive || player.invuln > 0 || DEBUG.god) return;
     player.alive = false;
-    explode(player.x, player.y + 16, [C.RED, C.LRED, C.LGREY, C.YELLOW, C.WHITE], 28);
+    explode(player.x, player.y + 16, [C.DGREY, C.BROWN, C.ORANGE, C.LGREY, C.WHITE], 28);
     sfx('lose');
     shake = 0.35;
     G.lives--;
@@ -1936,8 +1936,8 @@
         if (fl === 2) rect(px + 15, py + 35, 2, 2, C.ORANGE);
         rect(px + 15, py + 32, 2, 1, C.WHITE);
         drawSprite('player', px, py);
-        // faint pulse on the stick base
-        if (fl === 1) rect(px + 15, py + 20, 2, 1, C.YELLOW);
+        // drive-light blink on the floppy label
+        if (fl === 1) rect(px + 24, py + 4, 1, 1, C.YELLOW);
       }
     }
     particles.forEach(function (p) {
