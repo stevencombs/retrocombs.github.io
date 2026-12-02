@@ -1879,3 +1879,174 @@ input,select,button,textarea,.rcs-page input,.rcs-bar,
   .brand{font-size:18px;white-space:nowrap}
   .menu-btn{padding:0 8px}
 }
+
+/* ==========================================================================
+   Ad blocker notice (first visit). Fixed Workbench window; no layout shift,
+   no page lock. Hidden until detection says the AdSense script was blocked.
+   ========================================================================== */
+
+#rc-adblock-bait{
+  position:absolute;
+  left:-9999px;
+  top:0;
+  width:1px;
+  height:1px;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.adblock-notice[hidden]{display:none !important}
+
+.adblock-notice{
+  position:fixed;
+  z-index:40;
+  right:20px;
+  bottom:20px;
+  width:360px;
+  display:flex;
+  flex-direction:column;
+  margin:0;
+  padding:3px;
+  background:var(--rc-beige);
+  border:2px solid var(--rc-ink);
+  border-radius:0;
+  box-shadow:3px 3px 0 var(--rc-charcoal);
+  overflow:visible;
+  animation:adblock-slide-up .35s ease-out both;
+}
+@keyframes adblock-slide-up{
+  from{transform:translateY(24px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .adblock-notice{animation:none}
+}
+
+.adblock-notice .window-titlebar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  height:32px;
+  padding:0 8px;
+  width:100%;
+  box-sizing:border-box;
+  flex:none;
+  background:var(--st-orange);
+  color:var(--rc-ink);
+}
+.adblock-notice .window-close{
+  flex:none;
+  width:12px;
+  height:12px;
+  padding:0;
+  box-sizing:border-box;
+  background:var(--rc-cream);
+  border:2px solid var(--rc-ink);
+  border-radius:0;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.adblock-notice .window-close:focus-visible{
+  outline:2px solid var(--rc-ink);
+  outline-offset:2px;
+}
+.adblock-notice .window-title{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  height:32px;
+  margin:0;
+  padding:0;
+  font-family:var(--font-retro);
+  font-size:22px;
+  font-weight:400;
+  line-height:1;
+  letter-spacing:.06em;
+  color:inherit;
+  text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  transform:translateY(-1px);
+}
+.adblock-notice .window-body{
+  flex:1 1 auto;
+  background:#fff;
+  padding:16px 16px 14px;
+  border-top:1px solid var(--rc-ink);
+}
+.adblock-notice .window-body p{
+  margin:0 0 14px;
+  font-family:var(--font-sans);
+  font-size:15px;
+  font-weight:400;
+  line-height:1.5;
+  color:var(--rc-ink);
+}
+.adblock-notice .window-body .copy-phone{display:none}
+.adblock-notice .actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.adblock-notice .btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:1 1 auto;
+  min-height:44px;
+  min-width:0;
+  padding:8px 12px;
+  border:2px solid var(--rc-ink);
+  border-radius:0;
+  font-family:var(--font-sans);
+  font-size:15px;
+  font-weight:700;
+  line-height:1.2;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.adblock-notice .btn-primary{
+  background:var(--rc-charcoal);
+  color:var(--rc-cream);
+}
+.adblock-notice .btn-secondary{
+  background:var(--rc-cream);
+  color:var(--rc-ink);
+}
+.adblock-notice .btn:focus-visible{
+  outline:3px solid var(--st-blue);
+  outline-offset:2px;
+}
+.adblock-notice .tip-line{
+  margin:12px 0 0;
+  font-size:13.5px;
+  line-height:1.4;
+}
+.adblock-notice .tip-line a{
+  color:var(--rc-red);
+  font-weight:600;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+
+/* Phone: short full-width bar at the bottom, same chrome, shortened copy. */
+@media (max-width:760px){
+  .adblock-notice{
+    right:10px;
+    left:10px;
+    bottom:10px;
+    width:auto;
+  }
+  .adblock-notice .window-body{padding:12px 12px 10px}
+  .adblock-notice .window-body p{margin:0 0 10px;font-size:14.5px;line-height:1.45}
+  .adblock-notice .window-body .copy-desktop{display:none}
+  .adblock-notice .window-body .copy-phone{display:block}
+  .adblock-notice .tip-line{margin:8px 0 0;font-size:13px}
+}
