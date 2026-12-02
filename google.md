@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Google
+description: "Google services and apps: tips and tricks from retroCombs."
 permalink: google
 ads: light
 wide: true
