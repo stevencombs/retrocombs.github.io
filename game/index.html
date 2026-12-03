@@ -1,0 +1,214 @@
+---
+layout: page
+title: "Floppy Raid"
+description: "Play the retroCombs arcade game, version 1.0: five levels, from the IBM PC to the Commodore final battle. High scores stay on this device."
+permalink: /game/
+robots: "noindex, nofollow"
+sitemap: false
+search: false
+ads: false
+wide: true
+---
+<style>
+  .rc-arcade{max-width:none}
+  .rc-arcade .rc-v{display:inline-block;margin:0 0 14px;padding:2px 8px;background:var(--rc-charcoal);color:var(--rc-cream);font:600 12px/1.2 var(--font-mono, monospace);letter-spacing:.08em;border-radius:0;vertical-align:middle}
+  .rc-arcade .rc-lead{margin:0 0 18px;font-size:17px;max-width:46em}
+  .rc-arcade .rc-window{display:flex;flex-direction:column;background:var(--rc-beige);border:2px solid var(--rc-ink);border-radius:0;box-shadow:3px 3px 0 var(--rc-charcoal);padding:3px;box-sizing:border-box;overflow:visible}
+  .rc-arcade .rc-window + .rc-window{margin-top:22px}
+  .rc-arcade .rc-window .window-titlebar{border-radius:0}
+  .rc-arcade .rc-window .window-body{border-radius:0}
+  .rc-arcade .rc-play .window-body{padding:0;background:#000;line-height:0}
+  #rc-game-wrap{background:#000;text-align:center;line-height:0;max-width:100%;box-sizing:border-box}
+  #rc-game{display:block;margin:0 auto;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:-moz-crisp-edges;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none;background:#000}
+  #rc-game:focus-visible{outline:2px solid var(--st-yellow);outline-offset:0}
+  #rc-game-wrap:fullscreen,#rc-game-wrap:-webkit-full-screen,#rc-game-wrap.rc-fs-fallback{border:0;box-shadow:none;padding:0;margin:0;display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;max-width:none;background:#000}
+  #rc-game-wrap.rc-fs-fallback{position:fixed;inset:0;z-index:9999;border-radius:0}
+  body.rc-fs-lock{overflow:hidden}
+  .rc-arcade .rc-tools{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:12px;background:var(--rc-beige);border-top:1px solid var(--rc-ink)}
+  .rc-arcade .rc-tools button,.rc-arcade .rc-tools .rc-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:8px 16px;border:2px solid var(--rc-ink);border-radius:0;background:var(--rc-charcoal);color:var(--rc-cream);font:700 14px var(--font-sans, sans-serif);text-decoration:none;cursor:pointer}
+  .rc-arcade .rc-tools button:hover,.rc-arcade .rc-tools .rc-btn:hover,.rc-arcade .rc-tools button:focus-visible,.rc-arcade .rc-tools .rc-btn:focus-visible{background:var(--rc-red);border-color:var(--rc-red);color:#fff;text-decoration:none}
+  .rc-arcade .rc-tools button:focus-visible,.rc-arcade .rc-tools .rc-btn:focus-visible{outline:3px solid var(--st-blue);outline-offset:2px}
+  .rc-arcade .rc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:22px}
+  .rc-arcade .rc-window .window-body h3{margin:0 0 10px;font-size:1.05em}
+  .rc-arcade .rc-window .window-body > :last-child{margin-bottom:0}
+  .rc-arcade .rc-window .window-body ul{margin:0;padding-left:1.2em}
+  .rc-arcade kbd{display:inline-block;font:600 12.5px/1.2 var(--font-mono, monospace);background:var(--rc-beige);color:var(--rc-ink);border:2px solid var(--rc-ink);border-bottom-width:3px;border-radius:0;padding:2px 6px;vertical-align:middle}
+  .rc-arcade .rc-stage-list{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
+  .rc-arcade .rc-stage-list li{display:grid;grid-template-columns:3.2em 1fr;gap:10px 14px;padding:12px 0;border-top:1px solid #e3d9c3;width:100%}
+  .rc-arcade .rc-stage-list li:first-child{border-top:0;padding-top:0}
+  .rc-arcade .rc-stage-list li:last-child{padding-bottom:0}
+  .rc-arcade .rc-lv{font:600 13px/1.2 var(--font-mono, monospace);color:var(--rc-charcoal)}
+  .rc-arcade .rc-stage-list h3{margin:0 0 4px;font-size:1.05em}
+  .rc-arcade .rc-stage-list p{margin:0;color:var(--rc-slate)}
+  .rc-arcade table.rc-scores{width:100%;border-collapse:collapse;font:14.5px/1.45 var(--font-mono, monospace)}
+  .rc-arcade table.rc-scores th,.rc-arcade table.rc-scores td{text-align:left;padding:7px 10px;border-bottom:1px solid #e3d9c3;vertical-align:middle}
+  .rc-arcade table.rc-scores th{font-weight:600;color:var(--rc-charcoal);background:var(--rc-cream)}
+  .rc-arcade table.rc-scores td:last-child,.rc-arcade table.rc-scores th:last-child{text-align:right;white-space:nowrap}
+  .rc-arcade table.rc-scores tr:last-child td{border-bottom:0}
+  .rc-arcade .rc-note{margin:12px 0 0;font-size:15px}
+  .rc-arcade .rc-tip{margin:22px 0 0}
+  .rc-arcade .rc-tip .btn{border-radius:0}
+  @media (max-width:760px){
+    .rc-arcade .rc-play{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+    .rc-arcade .rc-stage-list li{grid-template-columns:1fr;gap:4px}
+    .rc-arcade table.rc-scores thead{display:none}
+    .rc-arcade table.rc-scores tr,.rc-arcade table.rc-scores th,.rc-arcade table.rc-scores td{display:block;width:100%;text-align:left;box-sizing:border-box}
+    .rc-arcade table.rc-scores td{padding:2px 10px 8px}
+    .rc-arcade table.rc-scores td:first-child{padding-top:10px;border-bottom:0}
+    .rc-arcade table.rc-scores td:last-child{text-align:left;font-weight:600;white-space:normal}
+  }
+</style>
+<div class="rc-arcade">
+  <p><span class="rc-v">v1.0</span></p>
+  <p class="rc-lead">A five-level arcade game from retroCombs. You fly a 5&nbsp;¼″ floppy through the IBM PC, Apple, ZX Spectrum and Atari, and finish on Commodore. High scores stay on this device. There is no sign-in.</p>
+
+  <div class="rc-window rc-play" id="play">
+    <div class="window-titlebar">
+      <span class="window-close" aria-hidden="true"></span>
+      <h2 class="window-title">{{ page.title }} · v1.0</h2>
+    </div>
+    <div class="window-body">
+      <div id="rc-game-wrap"><canvas id="rc-game" width="320" height="240"></canvas></div>
+      <p class="rc-tools">
+        <button type="button" id="rc-fs">Fullscreen</button>
+        <a class="rc-btn" href="{{ '/game/play.html' | relative_url }}">Open full window</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="rc-grid">
+    <div class="rc-window">
+      <div class="window-titlebar">
+        <span class="window-close" aria-hidden="true"></span>
+        <h2 class="window-title">Keyboard</h2>
+      </div>
+      <div class="window-body">
+        <ul>
+          <li><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to move</li>
+          <li><kbd>Space</kbd> or <kbd>Z</kbd> to fire</li>
+          <li><kbd>Enter</kbd> to start, and to move on after a level or a game over</li>
+          <li><kbd>P</kbd> to pause, <kbd>M</kbd> to mute, <kbd>F</kbd> for fullscreen</li>
+          <li>In fullscreen, <kbd>Esc</kbd> or the Fullscreen button returns to this page. If the browser cannot use fullscreen, the game fills the window instead; <kbd>Esc</kbd> still exits.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rc-window">
+      <div class="window-titlebar">
+        <span class="window-close" aria-hidden="true"></span>
+        <h2 class="window-title">Phone or tablet</h2>
+      </div>
+      <div class="window-body">
+        <ul>
+          <li>Drag on the game to move. The ship fires on its own while your finger is down.</li>
+          <li>Tap the game to start, and to move on after a level or a game over.</li>
+          <li>Use Fullscreen, or Open full window and turn the phone sideways, for a bigger picture.</li>
+          <li>Name entry uses large up, down, left, right and OK targets.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="rc-window">
+    <div class="window-titlebar">
+      <span class="window-close" aria-hidden="true"></span>
+      <h2 class="window-title">The five levels</h2>
+    </div>
+    <div class="window-body">
+      <p>Each level has two waves, then a boss. Clear the bricks around the boss until its ring turns green and reads “SHIELD OPEN!”, then shoot the boss itself. Each level is a little harder than the last, and each boss has its own attacks. Walls and beams show a warning, and there is always a gap you can move through.</p>
+      <ol class="rc-stage-list">
+        <li>
+          <div class="rc-lv">LV 1</div>
+          <div>
+            <h3>IBM PC · THE BEEP BOX</h3>
+            <p>CGA colors and PC speaker beeps. The boss fires blinking cursor blocks, then a disk-read beam that lights up under you before it fires.</p>
+          </div>
+        </li>
+        <li>
+          <div class="rc-lv">LV 2</div>
+          <div>
+            <h3>Apple · THE GREEN SCREEN</h3>
+            <p>Green phosphor and rainbow stripes. Watch for a scanline wall with a marked gap, and shots that split into two colors.</p>
+          </div>
+        </li>
+        <li>
+          <div class="rc-lv">LV 3</div>
+          <div>
+            <h3>ZX Spectrum · THE COLOR CLASH</h3>
+            <p>Rubber keys and rainbow loading stripes. Color-clash columns flash first, then drop; later they come with wiggling shots.</p>
+          </div>
+        </li>
+        <li>
+          <div class="rc-lv">LV 4</div>
+          <div>
+            <h3>Atari · WOODGRAIN WARLORD</h3>
+            <p>Woodgrain and warm oranges. Paddle shots bounce off the sides, a fan of shots sweeps left and right, and the last phase adds TV static.</p>
+          </div>
+        </li>
+        <li>
+          <div class="rc-lv">LV 5</div>
+          <div>
+            <h3>Commodore · CHICKEN LIPS</h3>
+            <p>The final battle, and the longest fight: five boss phases. SID-style waves, a mix of earlier attacks, then a spiral, and a faster spiral with a spread on top.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="rc-window">
+    <div class="window-titlebar">
+      <span class="window-close" aria-hidden="true"></span>
+      <h2 class="window-title">Scoring</h2>
+    </div>
+    <div class="window-body">
+      <p>You start with three ships. The first time your score reaches 50,000 you get one extra ship, with an “EXTRA SHIP!” flash. That bonus does not repeat.</p>
+      <table class="rc-scores">
+        <thead>
+          <tr><th>What</th><th>Points</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Level 1 wave 1, keyboard keys</td><td>50</td></tr>
+          <tr><td>Level 1 wave 2, CGA monitors</td><td>150</td></tr>
+          <tr><td>Level 2 wave 1, disk drives</td><td>60</td></tr>
+          <tr><td>Level 2 wave 2, green screens</td><td>175</td></tr>
+          <tr><td>Level 3 wave 1, tapes</td><td>70</td></tr>
+          <tr><td>Level 3 wave 2, rubber-key computers</td><td>200</td></tr>
+          <tr><td>Level 4 wave 1, cartridges</td><td>80</td></tr>
+          <tr><td>Level 4 wave 2, woodgrain consoles</td><td>225</td></tr>
+          <tr><td>Level 5 wave 1, VIC-20s</td><td>90</td></tr>
+          <tr><td>Level 5 wave 2, Commodore 64s</td><td>250</td></tr>
+          <tr><td>Diving enemy (wave 1)</td><td>double the wave value</td></tr>
+          <tr><td>Hit on a tougher enemy that is not finished</td><td>10</td></tr>
+          <tr><td>Wave clear bonus</td><td>500</td></tr>
+          <tr><td>Chip on a brick that still stands</td><td>5</td></tr>
+          <tr><td>Brick destroyed</td><td>20</td></tr>
+          <tr><td>Hit on the boss, once the ring is open</td><td>50</td></tr>
+          <tr><td>Boss down, levels 1 to 5</td><td>5,000 · 10,000 · 15,000 · 20,000 · 25,000</td></tr>
+          <tr><td>Hidden Disk Mag disk</td><td>1,000</td></tr>
+          <tr><td>Green ring fully cleared while the boss is still up</td><td>250 + 500 + 750 + 1,000</td></tr>
+          <tr><td>Each leftover brick after the boss falls</td><td>25, then 50, 75, 100 and 125 as a combo builds every five bricks</td></tr>
+        </tbody>
+      </table>
+      <p class="rc-note">One shield brick hides a Disk Mag disk. Catch it before it leaves the bottom of the screen.</p>
+    </div>
+  </div>
+
+  <div class="rc-window">
+    <div class="window-titlebar">
+      <span class="window-close" aria-hidden="true"></span>
+      <h2 class="window-title">Name and high scores</h2>
+    </div>
+    <div class="window-body">
+      <p>If your score makes the top 10 on this device, a five-character name entry appears after a game over, and after you finish all five levels. Each slot spins through A–Z, 0–9 and space.</p>
+      <ul>
+        <li>Keyboard: <kbd>↑</kbd> <kbd>↓</kbd> spin the current slot, <kbd>←</kbd> <kbd>→</kbd> move between slots, and <kbd>Space</kbd> or <kbd>Enter</kbd> saves. You can also type a letter or number.</li>
+        <li>Touch: tap the arrows above and below a slot to spin it, and use the left, right and OK buttons. Every target is at least 44 pixels tall.</li>
+        <li>A short blocked-word check runs before the name is saved. If it does not pass, pick another name. An empty name is not saved.</li>
+      </ul>
+      <p>The table keeps the top 10 scores on this device only: name, score and date. It is labeled “YOUR SCORES ON THIS DEVICE.” Nothing is sent to a server, and there is no sign-in. The title screen also shows the table in between start prompts. Scores stay through a reload on this browser, and are lost if you clear the site data, switch browsers or use a private window.</p>
+    </div>
+  </div>
+
+  <p class="rc-tip">If you want to support the channel, <a href="https://paypal.me/stevencombs">leave a tip via PayPal</a>.</p>
+</div>
+<script src="{{ '/game/game.js' | relative_url }}"></script>
