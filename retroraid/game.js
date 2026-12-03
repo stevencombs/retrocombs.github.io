@@ -1,9 +1,9 @@
 /*
- * Retro Raid (5 levels: IBM PC, Apple, ZX Spectrum, Atari, Commodore)
+ * RetroRaid (5 levels: IBM PC, Apple, ZX Spectrum, Atari, Commodore)
  * Plain canvas, no build step, no CDN. Internal resolution 320x240.
  * All art is drawn in code from sprite arrays. Sound is synthesized with Web Audio.
  *
- * Tweak the feel in CONFIG below. Debug: ?debug=1, #debug, or Shift+D three times on the title screen.
+ * Each level has one power-up (see POWERUPS). Tweak the feel in CONFIG below. Debug: ?debug=1, #debug, or Shift+D three times on the title screen.
  */
 (function () {
   'use strict';
@@ -249,6 +249,66 @@
       '0b7777b0',
       '0b7227b0',
       '00000000'
+    ],
+    pu_cga: [
+      '1111111111',
+      '1333344441',
+      '1331341441',
+      '1331341441',
+      '1333344441',
+      '1333344441',
+      '1333344441',
+      '1333344441',
+      '1333344441',
+      '1111111111'
+    ],
+    pu_glow: [
+      '1111111111',
+      '1000000001',
+      '1005555001',
+      '105dddd501',
+      '105dddd501',
+      '105dddd501',
+      '1005555001',
+      '1000000001',
+      '1000000001',
+      '1111111111'
+    ],
+    pu_rainbow: [
+      '1111111111',
+      '1222222221',
+      '1222222221',
+      '1777777771',
+      '1777777771',
+      '1555555551',
+      '1555555551',
+      '1333333331',
+      '1333333331',
+      '1111111111'
+    ],
+    pu_paddle: [
+      '1111111111',
+      '1999999991',
+      '1999999991',
+      '1988888891',
+      '1988888891',
+      '1999999991',
+      '1999919991',
+      '1999999991',
+      '1999999991',
+      '1111111111'
+    ],
+    pu_sid: [
+      '1111111111',
+      '1666666661',
+      '166eeee661',
+      '16eeeeee61',
+      '16e1ee1e61',
+      '16eeeeee61',
+      '16eeeeee61',
+      '16e6ee6e61',
+      '1666666661',
+      '1111111111'
     ],
     mini: [
       '011111110',
@@ -613,7 +673,9 @@
                enemies: enemies.filter(function (e) { return e.hp > 0; }).length, bricks: bricksAlive(),
                boss: boss ? { hp: boss.hp, phase: boss.phase, pattern: boss.pattern, state: boss.state, x: boss.x, y: boss.y, ringOpen: !!boss.ringOpen } : null,
                sideBricks: sideBricksAlive(), ringBricks: ringBricksAlive(),
-               ebullets: ebullets.length, bullets: bullets.length, px: player.x, egg: G.eggFound, pickups: pickups.map(function (p) { return { x: p.x, y: p.y }; }),
+               ebullets: ebullets.length, bullets: bullets.length, px: player.x, egg: G.eggFound, pickups: pickups.map(function (p) { return { x: p.x, y: p.y, kind: p.kind || 'disk' }; }),
+               power: G.pu ? { id: G.pu.id, t: G.pu.t, dur: G.pu.dur, hits: G.pu.hits, pops: G.pu.pops } : null, puStats: G.puStats,
+               ebList: ebullets.map(function (e) { return { x: e.x, y: e.y, vy: e.vy, age: e.age }; }), bulletList: bullets.map(function (b) { return { x: b.x, y: b.y, tint: b.tint, glow: !!b.glow, refl: !!b.refl, pierce: b.pierce }; }),
                enemyList: enemies.filter(function (e) { return e.hp > 0; }).map(function (e) { return { x: e.x, y: e.y, s: e.state, hp: e.hp }; }), banner: G.banner ? G.banner.text : null,
                bossFlash: boss ? boss.flash : 0, ringColor: (boss && bricks.length) ? (boss.ringOpen ? 'green' : 'red') : null, bossBullets: ebullets.filter(function (e) { return e.boss; }).length, debug: DEBUG.on };
     }, clashOn: function () { return !!(boss && boss.clash); },
@@ -644,6 +706,7 @@
       '<li><kbd>S</kbd> clears the side bricks so the boss’s ring turns green.</li>' +
       '<li><kbd>H</kbd> knocks the boss down to its next phase.</li>' +
       '<li><kbd>X</kbd> puts your score 100 points short of the extra ship at 50,000.</li>' +
+      '<li><kbd>P</kbd> drops this level’s power-up at the top of the screen, over your ship. In debug mode <kbd>Shift+P</kbd> pauses.</li>' +
       '</ul>' +
       '</div>';
   }
@@ -866,6 +929,15 @@
     win: function () { [523, 659, 784, 1047, 784, 1047, 1319].forEach(function (f, i) { tone(f, f, 0.14, 0.4, i * 0.12); }); },
     gameover: function () { [392, 330, 262, 196].forEach(function (f, i) { tone(f, f * 0.95, 0.25, 0.4, i * 0.22); }); }
   };
+  // Power-ups: a different pickup blip per level (the argument is the level index), plus an end blip and a pop.
+  SFX.pu = function (i) {
+    if (i === 1) { tone(440, 880, 0.14, 0.3, 0, 'sine'); tone(660, 1320, 0.16, 0.25, 0.08, 'sine'); tone(880, 1760, 0.2, 0.2, 0.16, 'sine'); }   // phosphor swell
+    else if (i === 2) { for (var k = 0; k < 8; k++) tone(k % 2 ? 2400 : 1200, k % 2 ? 2400 : 1200, 0.03, 0.2, k * 0.035); }                        // tape loader squeal
+    else if (i === 3) { tone(494, 494, 0.07, 0.4); tone(392, 392, 0.07, 0.4, 0.09); tone(587, 587, 0.14, 0.4, 0.18); }                             // paddle bloops
+    else { [262, 330, 392, 523, 659, 784].forEach(function (f, k) { tone(f, f, 0.07, 0.28, k * 0.05, 'sawtooth'); }); }                           // SID arpeggio
+  };
+  SFX.puEnd = function () { tone(660, 220, 0.18, 0.3); };
+  SFX.pop = function () { tone(1700, 500, 0.05, 0.3, 0, 'triangle'); };
   SFX.beamWarn = function () { for (var i = 0; i < 3; i++) tone(1800, 1800, 0.03, 0.18, i * 0.18); };
   SFX.beamFire = function () { tone(140, 120, 0.4, 0.3); noise(0.35, 0.25, 1800, 600); };
   SFX.scanWarn = function () { tone(400, 900, 0.18, 0.2); };
@@ -889,7 +961,10 @@
     lose: function () { [660, 440, 330, 220, 110].forEach(function (f, i) { beep(f, 0.08, 0.4, i * 0.09); }); },
     beamWarn: function () { for (var i = 0; i < 3; i++) beep(1800, 0.03, 0.2, i * 0.18); },
     beamFire: function () { for (var i = 0; i < 6; i++) beep(i % 2 ? 180 : 240, 0.06, 0.28, i * 0.06); },
-    extraShip: function () { [523, 659, 784, 1047, 1319, 1568, 2093].forEach(function (f, i) { beep(f, 0.07, 0.35, i * 0.06); }); }
+    extraShip: function () { [523, 659, 784, 1047, 1319, 1568, 2093].forEach(function (f, i) { beep(f, 0.07, 0.35, i * 0.06); }); },
+    pu: function () { [988, 1319, 1760].forEach(function (f, i) { beep(f, 0.06, 0.32, i * 0.06); }); },
+    puEnd: function () { beep(660, 0.06, 0.3); beep(440, 0.08, 0.3, 0.07); },
+    pop: function () { beep(1700, 0.02, 0.25); }
   };
   function sfx(name, a) {
     var lv = (typeof LEVELS !== 'undefined' && G) ? LEVELS[G.levelIdx] : null;
@@ -1090,7 +1165,9 @@
     stage: null,
     eggFound: false,
     banner: null,
-    toast: null
+    toast: null,
+    pu: null,             // the one active power-up: { id, idx, t, dur, hits, pops }
+    puStats: { drops: 0, got: 0, pops: 0, reflects: 0, pierces: 0 }
   };
   try { G.hi = Math.max(G.hi, parseInt(window.localStorage.getItem('rcArcadeHi'), 10) || 0); } catch (e) {}
   try { var _top = JSON.parse(window.localStorage.getItem('rcArcadeScores') || '[]'); if (_top && _top[0] && _top[0].s > G.hi) G.hi = _top[0].s; } catch (e) {}
@@ -1234,6 +1311,7 @@
     G.entryDone = false; G.entry = null;
     G.score = 0; G.lives = CONFIG.player.lives; G.levelIdx = 0; G.eggFound = false;
     G.mode = 'play'; G.modeT = 0; G.paused = false;
+    clearPower();
     applyLevelTheme();
     resetPlayer();
     sfx('start');
@@ -1243,6 +1321,7 @@
   function startLevel(idx) {
     G.levelIdx = clamp(idx, 0, LEVELS.length - 1);
     G.mode = 'play'; G.modeT = 0; G.paused = false;
+    clearPower();
     applyLevelTheme();
     resetPlayer();
     sfx('start');
@@ -1256,6 +1335,7 @@
     G.stageIdx = i;
     G.stage = { def: def, t: 0, introT: CONFIG.introTime, cleared: false, clearT: 0, diveT: 1.5, shootT: 1.5, spawned: false };
     G.toast = null;
+    puArm(G.stage);
     if (def.type === 'swarm') {
       var c = CONFIG.waves[def.cfg];
       G.banner = { t: 2.2, text: c.title, sub: c.sub, c: C.YELLOW };
@@ -1414,6 +1494,7 @@
     if (e.state === 'dive') popup(e.x, e.y - 6, '+' + pts, C.YELLOW);
     sfx('explode');
     e.hp = 0;
+    puOnKill(e);
   }
   function damageEnemy(e) {
     e.hp--;
@@ -1854,6 +1935,7 @@
       pickups.push({ x: k.x + 5, y: k.y, vy: 38, t: 0, w: 8, h: 8, kind: 'disk' });
       popup(k.x + 9, k.y - 4, 'DISK!', C.CYAN);
     }
+    if (boss && !k.ring && G.stage && G.stage.puBoss && !G.stage.puDropped && !G.stage.puGot) puDrop(k.x + k.w / 2, k.y + k.h / 2);
     if (boss && !boss.ringOpen && sideBricksAlive() === 0) openShield();
   }
   function damageBrick(k) {
@@ -1900,6 +1982,97 @@
   function popup(x, y, str, c) { popups.push({ x: x, y: y, text: str, c: c, age: 0, life: 1.1 }); }
 
   /* ------------------------------------------------------------------ */
+  /* Power-ups: one per level, one active at a time                      */
+  /* ------------------------------------------------------------------ */
+  // from: the enemy type that carries it (in the wave of that type). boss: a second drop from the first
+  // side brick you break in the boss fight. dur is seconds of fight time. pts is the pickup score.
+  var POWERUPS = [
+    { id: 'cga',     name: 'CGA BURST',        sub: 'TWIN SHOTS',             from: 'pcmon',  dur: 12, pts: 100, col: C.CYAN,   col2: C.PURPLE },
+    { id: 'glow',    name: 'PHOSPHOR GLOW',    sub: 'SHOTS PIERCE 2 TARGETS', from: 'apple2', dur: 12, pts: 100, col: C.LGREEN, col2: C.GREEN },
+    { id: 'rainbow', name: 'RAINBOW LOADER',   sub: 'ENEMY SHOTS SLOW DOWN',  from: 'zxtape', dur: 8,  pts: 150, col: C.YELLOW, col2: C.CYAN },
+    { id: 'paddle',  name: 'WOODGRAIN PADDLE', sub: 'BLOCKS 3 ENEMY SHOTS',   from: 'vcs',    dur: 10, pts: 150, col: C.ORANGE, col2: C.BROWN, shots: 3 },
+    { id: 'sid',     name: 'SID SPRITE',       sub: 'ORBITER POPS SHOTS',     from: 'c64',    dur: 14, pts: 200, col: C.LBLUE,  col2: C.WHITE, boss: true }
+  ];
+  var PU_SLOW = 0.65;          // Rainbow Loader: enemy shots move at 65% speed
+  var PU_PADDLE_W = 26;
+
+  function puDef() { return POWERUPS[G.levelIdx] || null; }
+  function puActive(id) { return !!(G.pu && G.pu.id === id); }
+  function clearPower() { G.pu = null; }
+  // Called when a stage begins: choose which kill of the carrier enemy type drops the power-up.
+  function puArm(st) {
+    var d = puDef();
+    st.puDropped = false; st.puGot = false; st.puKills = 0; st.puAt = 0; st.puBoss = false;
+    if (!d) return;
+    if (st.def.type === 'boss') { st.puBoss = !!d.boss; return; }
+    var c = CONFIG.waves[st.def.cfg];
+    if (c.sprite !== d.from) return;
+    // Guaranteed: the 3rd to 7th enemy you kill in this wave always carries it.
+    st.puAt = Math.min(c.rows * c.cols - 1, 3 + ((Math.random() * 5) | 0));
+  }
+  function puMakePickup(x, y, idx) {
+    pickups.push({ x: clamp(x - 5, 8, W - 18), y: y - 5, vy: 38, t: 0, w: 10, h: 10, kind: 'power', pu: idx });
+  }
+  function puDrop(x, y) {
+    var d = puDef(); if (!d) return;
+    G.stage.puDropped = true;
+    puMakePickup(x, y, G.levelIdx);
+    G.puStats.drops++;
+    popup(clamp(x, 30, W - 30), y - 10, 'POWER-UP!', d.col);
+  }
+  function puOnKill(e) {
+    var d = puDef(), st = G.stage;
+    if (!d || !st || st.puGot || st.puDropped || !st.puAt || e.kind !== d.from) return;
+    st.puKills++;
+    if (st.puKills >= st.puAt) puDrop(e.x, e.y);
+  }
+  function puMissed() {   // it fell off the bottom: the next kill drops it again
+    var st = G.stage;
+    if (!st || st.puGot) return;
+    st.puDropped = false;
+    if (st.puAt) st.puAt = st.puKills + 1;
+  }
+  function puCollect(pk) {
+    var d = POWERUPS[pk.pu] || puDef();
+    addScore(d.pts);
+    popup(pk.x + 5, pk.y - 4, '+' + d.pts, d.col);
+    G.pu = { id: d.id, idx: pk.pu, t: d.dur, dur: d.dur, hits: 0, pops: 0 };
+    if (G.stage) G.stage.puGot = true;
+    G.puStats.got++;
+    G.toast = { t: 2.4, l1: d.name, l2: d.sub + ' - ' + d.dur + ' SEC', c: d.col };
+    sfx('pu', pk.pu);
+    explode(pk.x + 5, pk.y + 5, [d.col, d.col2, C.WHITE], 14);
+  }
+  function puExpire(msg, col) {
+    G.pu = null;
+    sfx('puEnd');
+    if (player && player.alive) popup(clamp(player.x, 40, W - 40), player.y - 14, msg, col || C.LGREY);
+  }
+  // Fight time only: it holds during the wave banner, wave-clear pause, boss build, pause and while you are down.
+  // Rainbow Loader also holds until enemies can actually shoot: not in a swarm wave, and not while a shooter wave is still flying in.
+  function puUpdate(dt) {
+    var pu = G.pu, st = G.stage;
+    if (!pu || !st) return;
+    if (!player.alive || st.introT > 0 || st.cleared || (boss && boss.state !== 'fight')) return;
+    if (pu.id === 'rainbow' && st.def.type === 'swarm') {
+      if (!CONFIG.waves[st.def.cfg].shootEvery) return;   // swarm waves never shoot
+      for (var i = 0; i < enemies.length; i++) if (enemies[i].hp > 0 && (enemies[i].state === 'wait' || enemies[i].state === 'enter')) return;   // nobody fires until the formation is in
+    }
+    pu.t -= dt;
+    if (pu.t <= 0) puExpire('POWER-UP OVER');
+  }
+  function paddleBox() { return { x: player.x - PU_PADDLE_W / 2, y: player.y - 6, w: PU_PADDLE_W, h: 4 }; }
+  function puOrbit() {
+    var a = G.t * 4.4;
+    return { x: player.x + Math.cos(a) * 26, y: player.y + 10 + Math.sin(a) * 22 };
+  }
+  function debugSpawnPower() {
+    if (G.mode !== 'play' || G.paused || !G.stage) return;
+    puMakePickup(player.x, 22, G.levelIdx);
+    G.puStats.drops++;
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Stage flow                                                          */
   /* ------------------------------------------------------------------ */
   function stageCleared() {
@@ -1913,6 +2086,7 @@
     saveHi();
     G.mode = LEVELS[G.levelIdx + 1] ? 'transition' : 'win'; G.modeT = 0;
     G.banner = null;
+    clearPower();
     ebullets = []; bullets = [];
     sfx('win');
   }
@@ -1920,6 +2094,7 @@
   function loseLife() {
     if (!player.alive || player.invuln > 0 || DEBUG.god) return;
     player.alive = false;
+    clearPower();
     explode(player.x, player.y + 16, [C.DGREY, C.BROWN, C.ORANGE, C.LGREY, C.WHITE], 28);
     sfx('lose');
     shake = 0.35;
@@ -1994,6 +2169,7 @@
     keys[lower] = true;
     audioInit();
     if (k === 'Enter') { pressStart(); e.preventDefault(); }
+    else if (lower === 'p' && DEBUG.on && !e.shiftKey) { /* debug: P drops the power-up, so Shift+P pauses */ }
     else if (lower === 'p' || (k === 'Escape' && !inFullscreen())) togglePause();
     else if (lower === 'm') setMuted(!muted);
     else if (lower === 'f') toggleFullscreen();
@@ -2006,7 +2182,7 @@
       e.preventDefault();
       return;
     }
-    if (DEBUG.on) debugKey(lower);
+    if (DEBUG.on) debugKey(lower, e.shiftKey);
   });
   window.addEventListener('keyup', function (e) {
     var k = e.key; keys[k.length === 1 ? k.toLowerCase() : k] = false;
@@ -2051,14 +2227,14 @@
   function jumpTo(i) {
     if (G.mode !== 'play') {
       if (G.mode === 'title' || G.mode === 'gameover' || G.mode === 'win') { G.score = 0; G.levelIdx = 0; }
-      G.lives = CONFIG.player.lives; G.mode = 'play'; G.modeT = 0; applyLevelTheme(); resetPlayer();
+      G.lives = CONFIG.player.lives; G.mode = 'play'; G.modeT = 0; clearPower(); applyLevelTheme(); resetPlayer();
     }
     G.paused = false;
     if (!player.alive) { resetPlayer(); }
     G.lives = Math.max(G.lives, 1);
     beginStage(i);
   }
-  function debugKey(k) {
+  function debugKey(k, shift) {
     audioInit();
     if (k === '1') { if (G.mode === 'title') startGame(); else jumpTo(0); }
     else if (k === '2') jumpTo(1);
@@ -2069,6 +2245,7 @@
       G.lives = Math.max(G.lives, 1);
       startLevel((G.levelIdx + 1) % LEVELS.length);
     }
+    else if (k === 'p' && !shift) debugSpawnPower();   // drops this level's power-up at the top, over your ship
     else if (k === 'g') { DEBUG.god = !DEBUG.god; }
     else if (k === 'x') { G.score = Math.max(G.score, CONFIG.extraLifeAt - 100); }
     else if (k === 'k') {   // kill everything alive in this stage
@@ -2125,8 +2302,18 @@
     player.x = clamp(player.x, 16, W - 16);
     player.fireT -= dt;
     var wantFire = keys[' '] || keys['z'] || touch.active;
-    if (wantFire && player.fireT <= 0 && bullets.length < P.maxBullets && !(G.stage && G.stage.introT > 0.8 && G.stage.def.type === 'boss' && false)) {
-      bullets.push({ x: player.x - 1, y: player.y + 2, w: 2, h: 5, dir: -1 });
+    var twin = puActive('cga'), own = 0;
+    for (var bi = 0; bi < bullets.length; bi++) if (!bullets[bi].refl) own++;   // paddle returns do not count against your limit
+    if (wantFire && player.fireT <= 0 && own + (twin ? 2 : 1) <= (twin ? 4 : P.maxBullets)) {
+      if (twin) {
+        // CGA Burst: a cyan and a magenta shot side by side, up to 4 on screen
+        bullets.push({ x: player.x - 6, y: player.y + 2, w: 2, h: 5, dir: -1, tint: 0 });
+        bullets.push({ x: player.x + 4, y: player.y + 2, w: 2, h: 5, dir: -1, tint: 1 });
+      } else {
+        var nb = { x: player.x - 1, y: player.y + 2, w: 2, h: 5, dir: -1 };
+        if (puActive('glow')) { nb.glow = true; nb.pierce = 1; nb.seen = []; }   // Phosphor Glow: goes through into a second target
+        bullets.push(nb);
+      }
       player.fireT = P.fireCooldown;
       sfx('shoot');
     }
@@ -2148,17 +2335,24 @@
         for (var j = 0; j < enemies.length && !consumed; j++) {
           var e = enemies[j];
           if (e.hp <= 0 || e.state === 'wait') continue;
-          if (hit(b, { x: e.x - e.w / 2, y: e.y - e.h / 2, w: e.w, h: e.h })) { damageEnemy(e); consumed = true; }
+          if (b.seen && b.seen.indexOf(e) >= 0) continue;
+          if (hit(b, { x: e.x - e.w / 2, y: e.y - e.h / 2, w: e.w, h: e.h })) {
+            damageEnemy(e);
+            if (b.pierce > 0) { b.pierce--; b.seen.push(e); G.puStats.pierces++; } else consumed = true;
+          }
         }
       } else if (boss && boss.state === 'fight') {
         var by = b.y + 1;
         for (var k = 0; k < bricks.length && !consumed; k++) {
           var br = bricks[k];
-          if (br.alive && hit({ x: b.x, y: by, w: b.w, h: b.h }, br)) {
+          if (br.alive && !(b.seen && b.seen.indexOf(br) >= 0) && hit({ x: b.x, y: by, w: b.w, h: b.h }, br)) {
             var res = damageBrick(br);
-            if (res === 'clink') {
+            if (res === 'clink') {   // a closed red ring always stops the shot, glow or not
               b.dir = 1;
               b.y = br.y + br.h + 1;
+              b.pierce = 0;
+            } else if (b.pierce > 0) {
+              b.pierce--; b.seen.push(br); G.puStats.pierces++;
             } else {
               consumed = true;
             }
@@ -2166,19 +2360,23 @@
         }
         if (!consumed && b.dir !== 1 && boss.ringOpen) {
           var lr = { x: boss.x + 2, y: boss.y + boss.bob + 2, w: boss.w - 4, h: boss.h - 4 };
-          if (hit(b, lr)) { damageBoss(); consumed = true; }
+          if (hit(b, lr) && !(b.seen && b.seen.indexOf('boss') >= 0)) {
+            damageBoss();
+            if (b.pierce > 0) { b.pierce--; b.seen.push('boss'); G.puStats.pierces++; } else consumed = true;
+          }
         }
       }
       if (consumed) bullets.splice(i, 1);
     }
     // enemy bullets / missiles
     var pb = playerBox();
+    var eds = dt * (puActive('rainbow') ? PU_SLOW : 1);   // Rainbow Loader: enemy shots at 65% speed
     for (var m = ebullets.length - 1; m >= 0; m--) {
       var eb = ebullets[m];
-      eb.age = (eb.age || 0) + dt;
-      if (eb.amp) { eb.bx += eb.vx * dt; eb.x = eb.bx + Math.sin(eb.age * eb.freq + (eb.ph || 0)) * eb.amp * Math.min(1, eb.age * 2); }
-      else eb.x += eb.vx * dt;
-      eb.y += eb.vy * dt;
+      eb.age = (eb.age || 0) + eds;
+      if (eb.amp) { eb.bx += eb.vx * eds; eb.x = eb.bx + Math.sin(eb.age * eb.freq + (eb.ph || 0)) * eb.amp * Math.min(1, eb.age * 2); }
+      else eb.x += eb.vx * eds;
+      eb.y += eb.vy * eds;
       if (eb.bounce > 0 && ((eb.x < 3 && eb.vx < 0) || (eb.x > W - 3 && eb.vx > 0))) { eb.vx = -eb.vx; eb.bounce--; sfx('clink'); }
       if (eb.splitAt && eb.age >= eb.splitAt) {
         var sa = Math.atan2(eb.vx, eb.vy), sv = Math.hypot(eb.vx, eb.vy);
@@ -2190,6 +2388,30 @@
       }
       if (eb.x < -8 || eb.x > W + 8 || eb.y < -8 || eb.y > H + 8) { ebullets.splice(m, 1); continue; }
       var ehw = eb.hw || 3;
+      if (player.alive && G.pu && G.pu.id === 'paddle' && eb.vy > 0) {
+        // Woodgrain Paddle: bounces the shot back up at the enemies, 3 times
+        var pdl = paddleBox();
+        if (hit({ x: eb.x - (ehw - 1) / 2, y: eb.y - 1, w: ehw, h: 3 }, pdl)) {
+          ebullets.splice(m, 1);
+          bullets.push({ x: eb.x - 1, y: pdl.y - 5, w: 2, h: 5, dir: -1, refl: true });
+          explode(eb.x, pdl.y, [C.ORANGE, C.YELLOW, C.WHITE], 5);
+          sfx('clink');
+          G.puStats.reflects++;
+          if (++G.pu.hits >= POWERUPS[G.pu.idx].shots) puExpire('PADDLE BROKE', C.ORANGE);
+          continue;
+        }
+      }
+      if (player.alive && G.pu && G.pu.id === 'sid') {
+        // SID Sprite: the orbiting sprite pops any shot it touches
+        var orb = puOrbit();
+        if (Math.abs(eb.x - orb.x) < 6 + ehw / 2 && Math.abs(eb.y - orb.y) < 7) {
+          ebullets.splice(m, 1);
+          explode(eb.x, eb.y, [C.LBLUE, C.WHITE, C.CYAN], 6);
+          sfx('pop');
+          G.pu.pops++; G.puStats.pops++;
+          continue;
+        }
+      }
       if (player.alive && hit({ x: eb.x - (ehw - 1) / 2, y: eb.y - 1, w: ehw, h: 3 }, pb)) {
         ebullets.splice(m, 1);
         loseLife();
@@ -2205,14 +2427,15 @@
         }
       }
     }
-    // pickups (Disk Mag disk)
+    // pickups (power-ups, and the Disk Mag disk)
     for (var p = pickups.length - 1; p >= 0; p--) {
       var pk = pickups[p];
       pk.t += dt; pk.y += pk.vy * dt;
       pk.x += Math.sin(pk.t * 4) * 12 * dt;
-      if (pk.y > H + 8) { pickups.splice(p, 1); continue; }
+      if (pk.y > H + 8) { pickups.splice(p, 1); if (pk.kind === 'power') puMissed(); continue; }
       if (player.alive && hit(pk, { x: player.x - 14, y: player.y + 6, w: 28, h: 26 })) {
         pickups.splice(p, 1);
+        if (pk.kind === 'power') { puCollect(pk); continue; }
         addScore(CB.eggPoints);
         popup(pk.x + 4, pk.y - 4, '+' + CB.eggPoints, C.CYAN);
         G.eggFound = true;
@@ -2254,6 +2477,7 @@
     if (st.introT > 0) st.introT -= dt;
 
     updatePlayer(dt);
+    puUpdate(dt);
     updateBullets(dt);
     if (st.def.type === 'swarm') {
       updateSwarm(dt);
@@ -2369,6 +2593,71 @@
   function renderPlay() {
     renderPlayInner();
     if (LEVELS[G.levelIdx].phosphor) renderPhosphor();
+    if (puActive('rainbow')) renderLoaderBorder();
+  }
+  // Power-up drawing
+  function drawPlayerBullet(b) {
+    if (b.tint !== undefined) {            // CGA Burst: cyan and magenta
+      var tc = b.tint ? C.PURPLE : C.CYAN;
+      ctx.globalAlpha = 0.4; rect(b.x, b.y + 5, 2, 3, tc); ctx.globalAlpha = 1;
+      rect(b.x, b.y, 2, 5, tc); rect(b.x, b.y, 2, 1, C.WHITE);
+    } else if (b.glow) {                   // Phosphor Glow: green shot with an afterglow trail
+      ctx.globalAlpha = 0.2; rect(b.x - 1, b.y + 2, 4, 14, C.GREEN);
+      ctx.globalAlpha = 0.45; rect(b.x, b.y + 4, 2, 9, C.LGREEN); ctx.globalAlpha = 1;
+      rect(b.x, b.y, 2, 5, C.LGREEN); rect(b.x, b.y, 2, 1, C.WHITE);
+    } else if (b.refl) {                   // returned by the paddle
+      rect(b.x, b.y, 2, 5, C.ORANGE); rect(b.x, b.y, 2, 1, C.YELLOW);
+    } else drawSprite('bullet', b.x, b.y);
+  }
+  function drawPowerPickup(p) {
+    var d = POWERUPS[p.pu] || POWERUPS[0], on = ((p.t * 8) | 0) % 2 === 0, oc = on ? d.col : C.WHITE;
+    var x = Math.round(p.x), y = Math.round(p.y);
+    ctx.globalAlpha = 0.25; rect(x - 3, y - 3, 16, 16, d.col); ctx.globalAlpha = 1;
+    rect(x - 2, y - 2, 14, 1, oc); rect(x - 2, y + 11, 14, 1, oc); rect(x - 2, y - 1, 1, 12, oc); rect(x + 11, y - 1, 1, 12, oc);
+    drawSprite('pu_' + d.id, x, y);
+  }
+  function renderPowerOnShip() {
+    var pu = G.pu, d = POWERUPS[pu.idx], fade = pu.t < 2 && ((G.t * 8) | 0) % 2 === 0;
+    if (fade) return;
+    if (pu.id === 'paddle') {
+      var pd = paddleBox();
+      rect(pd.x, pd.y, pd.w, pd.h, C.ORANGE); rect(pd.x, pd.y, pd.w, 1, C.YELLOW); rect(pd.x, pd.y + 3, pd.w, 1, C.BROWN);
+      rect(pd.x + 4, pd.y + 2, 6, 1, C.BROWN); rect(pd.x + 14, pd.y + 1, 6, 1, C.BROWN);
+      rect(pd.x - 1, pd.y, 1, pd.h, C.BROWN); rect(pd.x + pd.w, pd.y, 1, pd.h, C.BROWN);
+    } else if (pu.id === 'sid') {
+      var o = puOrbit(), a = G.t * 4.4;
+      for (var k = 1; k <= 3; k++) {
+        ctx.globalAlpha = 0.5 - k * 0.12;
+        rect(player.x + Math.cos(a - k * 0.28) * 26 - 1, player.y + 10 + Math.sin(a - k * 0.28) * 22 - 1, 3, 3, C.LBLUE);
+      }
+      ctx.globalAlpha = 1;
+      var ox = Math.round(o.x) - 4, oy = Math.round(o.y) - 4;
+      rect(ox + 1, oy, 6, 1, C.LBLUE); rect(ox, oy + 1, 8, 5, C.LBLUE); rect(ox + 1, oy + 1, 6, 1, C.CYAN);
+      rect(ox + 2, oy + 3, 1, 1, C.WHITE); rect(ox + 5, oy + 3, 1, 1, C.WHITE);
+      rect(ox, oy + 6, 2, 1, C.LBLUE); rect(ox + 3, oy + 6, 2, 1, C.LBLUE); rect(ox + 6, oy + 6, 2, 1, C.LBLUE);
+    } else if (pu.id === 'cga') {
+      rect(player.x - 7, player.y + 3, 1, 3, C.CYAN); rect(player.x + 6, player.y + 3, 1, 3, C.PURPLE);
+    } else if (pu.id === 'glow') {
+      ctx.globalAlpha = 0.18 + 0.08 * Math.sin(G.t * 8); rect(player.x - 10, player.y - 2, 20, 10, C.LGREEN); ctx.globalAlpha = 1;
+    }
+  }
+  // Rainbow Loader: ZX Spectrum loading stripes run around the border of the screen
+  function renderLoaderBorder() {
+    var t = (G.t * 16) | 0, i, c;
+    ctx.globalAlpha = 0.85;
+    for (i = 0; i < W / 8; i++) { c = ZX_RAIN[(i + t) % 4]; rect(i * 8, 0, 8, 2, c); rect(W - 8 - i * 8, H - 2, 8, 2, c); }
+    for (i = 0; i < H / 8; i++) { c = ZX_RAIN[(i + t) % 4]; rect(0, i * 8, 2, 8, c); rect(W - 2, H - 8 - i * 8, 2, 8, c); }
+    ctx.globalAlpha = 1;
+  }
+  // HUD: icon, a time bar and the name, to the right of the lives
+  function renderPowerHud() {
+    var pu = G.pu; if (!pu) return;
+    var d = POWERUPS[pu.idx], hx = 4 + Math.max(G.lives, 3) * 11 + 4;
+    var low = pu.t < 2 && ((G.t * 6) | 0) % 2 === 0;
+    drawSprite('pu_' + pu.id, hx, 228);
+    rect(hx + 13, 230, 42, 6, C.GREY); rect(hx + 14, 231, 40, 4, C.BLACK);
+    rect(hx + 14, 231, Math.max(1, Math.round(40 * pu.t / pu.dur)), 4, low ? C.WHITE : d.col);
+    text(d.name + (d.shots ? ' X' + (d.shots - pu.hits) : ''), hx + 59, 231, d.col, 1);
   }
   function renderPlayInner() {
     var st = G.stage;
@@ -2399,8 +2688,8 @@
       if (e.hp <= 0 || e.state === 'wait') return;
       drawSprite(e.kind, e.x - e.w / 2, e.y - e.h / 2, e.flash > 0);
     });
-    pickups.forEach(function (p) { drawSprite('disk', p.x, p.y); });
-    bullets.forEach(function (b) { drawSprite('bullet', b.x, b.y); });
+    pickups.forEach(function (p) { if (p.kind === 'power') drawPowerPickup(p); else drawSprite('disk', p.x, p.y); });
+    bullets.forEach(drawPlayerBullet);
     if (boss && boss.beams) renderHazards();
     var blinkOn = ((G.t * 8) | 0) % 2 === 0;
     ebullets.forEach(function (b) {
@@ -2440,6 +2729,7 @@
         // drive-light blink on the floppy label
         if (fl === 1) rect(px + 24, py + 4, 1, 1, C.YELLOW);
       }
+      if (G.pu) renderPowerOnShip();
     }
     particles.forEach(function (p) {
       var a = 1 - p.age / p.life;
@@ -2458,9 +2748,10 @@
     }
     if (G.toast) {
       var tw = Math.max(textWidth(G.toast.l2, 1), 80) + 10;
+      var tc = G.toast.c !== undefined ? G.toast.c : C.CYAN;
       rect(W / 2 - tw / 2, 168, tw, 22, C.BLACK);
-      rect(W / 2 - tw / 2, 168, tw, 1, C.CYAN); rect(W / 2 - tw / 2, 189, tw, 1, C.CYAN);
-      text(G.toast.l1, W / 2, 172, C.CYAN, 1, 'center');
+      rect(W / 2 - tw / 2, 168, tw, 1, tc); rect(W / 2 - tw / 2, 189, tw, 1, tc);
+      text(G.toast.l1, W / 2, 172, tc, 1, 'center');
       text(G.toast.l2, W / 2, 181, C.WHITE, 1, 'center');
     }
     if (G.paused) {
@@ -2494,7 +2785,7 @@
       if (DEBUG.on) {
         text('DEBUG', 4, 3, C.LRED, 1);
         text('1 2 WAVES  3/B BOSS  4 END LEVEL  L NEXT LEVEL', W / 2, 216, C.LRED, 1, 'center');
-        text('SHIFT+1-5 LEVEL  S OPEN  G GOD  H PHASE  K KILL', W / 2, 232, C.LRED, 1, 'center');
+        text('SHIFT+1-5 LEVEL  S OPEN  G GOD  H PHASE  K KILL  P POWER', W / 2, 232, C.LRED, 1, 'center');
       }
       return;
     }
@@ -2508,6 +2799,7 @@
     text('II', 306, 3, C.LGREY, 1);
     if (inPlay) {
       for (var i = 0; i < G.lives; i++) drawSprite('mini', 4 + i * 11, 229);
+      renderPowerHud();
     }
     if (DEBUG.on) {
       var s = '';
@@ -2581,7 +2873,7 @@
     text('RETROCOMBS', W / 2, 26, C.WHITE, 4, 'center', true);
     var sc = [C.RED, C.ORANGE, C.YELLOW, C.GREEN, C.BLUE];
     for (var i = 0; i < 5; i++) rect(W / 2 - 80, 52 + i * 2, 160, 2, sc[i]);
-    text('RETRO RAID', W / 2, 66, C.YELLOW, 3, 'center', true);
+    text('RETRORAID', W / 2, 66, C.YELLOW, 3, 'center', true);
     var bob = Math.round(Math.sin(t * 2) * 3);
     var py = 102 + bob;
     var fl = ((t * 30) | 0) % 3;
@@ -2689,6 +2981,6 @@
 
   // Make the canvas focusable so keys work after clicking it, and show it is ready
   canvas.setAttribute('tabindex', '0');
-  canvas.setAttribute('aria-label', 'retroCombs Arcade beta game canvas');
+  canvas.setAttribute('aria-label', 'RetroRaid game canvas');
   document.documentElement.setAttribute('data-rc-game', 'ready');
 })();
