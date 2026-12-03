@@ -80,16 +80,22 @@
     // The numbers come from one difficulty tier per level, 0 (Level 1) to 4 (the final battle),
     // so the ramp is the same shape everywhere. See SWARM_TIERS / SHOOTER_TIERS below.
     waves: {
-      pckey:  swarmWave(0,   { sprite: 'pckey',  sub: 'KEYBOARD KEYS',     points: 50 }),
-      pcmon:  shooterWave(0, { sprite: 'pcmon',  sub: 'CGA MONITORS',      points: 150 }),
-      disk2:  swarmWave(1,   { sprite: 'disk2',  sub: 'DISK DRIVE SWARM',  points: 60 }),
-      apple2: shooterWave(1, { sprite: 'apple2', sub: 'GREEN SCREENS',     points: 175, spacingY: 19 }),
-      zxtape: swarmWave(2,   { sprite: 'zxtape', sub: 'TAPE SWARM',        points: 70 }),
-      zx48:   shooterWave(2, { sprite: 'zx48',   sub: 'RUBBER KEYS',       points: 200 }),
-      cart:   swarmWave(3,   { sprite: 'cart',   sub: 'CARTRIDGE SWARM',   points: 80 }),
-      vcs:    shooterWave(3, { sprite: 'vcs',    sub: 'WOODGRAIN CONSOLES', points: 225 }),
-      vic20:  swarmWave(4,   { sprite: 'vic20',  sub: 'VIC-20 SWARM',      points: 90 }),
-      c64:    shooterWave(4, { sprite: 'c64',    sub: 'COMMODORE 64',      points: 250 })
+      // Level 1 (IBM): the classic Galaga-style opener, entering from both sides into a centred formation.
+      ibmlogo:     swarmWave(0,   { sprite: 'ibmlogo',     sub: 'IBM-STYLE BADGES',   points: 50 }),
+      pcjr:        shooterWave(0, { sprite: 'pcjr',        sub: 'PCJR MINI PCS',      points: 150 }),
+      // Level 2 (Apple): columns drop in one at a time across a wide formation; wave 2 streams in from the edges.
+      applelogo:   swarmWave(1,   { sprite: 'applelogo',   sub: 'RAINBOW BADGES',     points: 60,  entry: 'columns', spacingX: 42, swayAmp: 8 }),
+      apple2c:     shooterWave(1, { sprite: 'apple2c',     sub: 'APPLE IIC MINIS',    points: 175, spacingY: 19, entry: 'edge', spacingX: 44, swayAmp: 10 }),
+      // Level 3 (ZX): looping sweeps from the top corners into two blocks with a gap between; wave 2 settles off-centre.
+      zxlogo:      swarmWave(2,   { sprite: 'zxlogo',      sub: 'RAINBOW FLASHES',    points: 70,  entry: 'loop', layout: 'split', splitOff: 88, spacingX: 22, swayAmp: 12, dive: 'swoop' }),
+      zx81:        shooterWave(2, { sprite: 'zx81',        sub: 'ZX81 MINIS',         points: 200, layout: 'off', offset: 84, spacingX: 24, swayAmp: 8, dive: 'swoop' }),
+      // Level 4 (Atari): split formation with paired dive-bomb peels; wave 2 crosses over from the far corner and settles off-centre.
+      atarilogo:   swarmWave(3,   { sprite: 'atarilogo',   sub: 'PEAK BADGES',        points: 80,  layout: 'split', splitOff: 92, spacingX: 20, swayAmp: 10, dive: 'swoop', pair: true }),
+      atari2600jr: shooterWave(3, { sprite: 'atari2600jr', sub: 'ATARI 2600 JR MINIS', points: 225, entry: 'cross', layout: 'off', offset: 82, spacingX: 24, swayAmp: 8, dive: 'swoop' }),
+      // Level 5 (Commodore): crossing sweeps from both corners into a split formation with paired swoops;
+      // wave 2 streams in from the edges, then the whole formation swaps sides every 9 seconds.
+      cbmlogo:     swarmWave(4,   { sprite: 'cbmlogo',     sub: 'LIPS BADGES',        points: 90,  entry: 'cross', layout: 'split', splitOff: 90, spacingX: 20, swayAmp: 10, dive: 'swoop', pair: true }),
+      vic20:       shooterWave(4, { sprite: 'vic20',       sub: 'VIC-20 MINIS',       points: 250, entry: 'edge', layout: 'off', offset: 82, spacingX: 24, swayAmp: 8, flip: 9, dive: 'swoop' })
     },
 
     boss: {
@@ -125,6 +131,7 @@
     },
 
     // misc
+    genericLogos: /[?&]generic=1/.test((typeof window !== 'undefined' && window.location && window.location.search) || ''),
     startingHiScore: 0,
     starCount: 40,
     particles: { explosion: 16, brick: 6 }
@@ -309,6 +316,249 @@
       '16e6ee6e61',
       '1666666661',
       '1111111111'
+    ],
+    boss2600: [
+      '.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.',
+      'b00000000000000bbbbbbbbbbbbbbbbbb00000000000000b',
+      'b00b00b00b00b00bffffffffffffffffbb00b00b00b00b0b',
+      'b00b00b00b00b00bccccccccccccccccbb00b00b00b00b0b',
+      'b00b00b00b00b00bcc777777777777ccbb00b00b00b00b0b',
+      'b00b00b00b00b00bcc888888888888ccbb00b00b00b00b0b',
+      'b00b00b00b00b00bcc899999999998ccbb00b00b00b00b0b',
+      'b00b00b00b00b00bcc888888888888ccbb00b00b00b00b0b',
+      'b00b00b00b00b00bcc889999999988ccbb00b00b00b00b0b',
+      'b00b00b00b00b00bcc888888888888ccbb00b00b00b00b0b',
+      'b00b00b00b00b00bccccccccccccccccbb00b00b00b00b0b',
+      'b00b00b00b00b00bcbcccbcccbcccbccbb00b00b00b00b0b',
+      'b0cccccccccccccccccccccccccccccccccccccccccccc0b',
+      'b0ffffffffffffffffffffffffffffffffffffffffffff0b',
+      'b0000000000000000000000000000000000000000000000b',
+      'b00001ff01ff0000000000a222000000001ff01ff000000b',
+      'b0000fff0fff0000000000222200000000fff0fff000000b',
+      'b0000000000000000000000000000000000000000000000b',
+      'b0000000000000000000000000000000000000000000000b',
+      'b9990999990099999099999009999909999900999990999b',
+      'b9999999999999999999999999999999999999999999999b',
+      'b9988888999988888999988888999988888999988888999b',
+      'b9000000009999900999990999990099999099000000999b',
+      'b9990bbbb099999999999999999999999999990bbbb0999b',
+      'b9990bbbb089999888889999888889999888880bbbb0889b',
+      'b9990000009999099999009999909999900999000000999b',
+      'b9999999999999999999999999999999999999999999999b',
+      'b9888999988888999988888999988888999988888999989b',
+      'b9999909999900999990999990099999099999009999909b',
+      'b9000000000000000000000000000000000000000000009b',
+      'b9000000000000000000000000000000000000000000009b',
+      '.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.'
+    ],
+    bossc64: [
+      '.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.',
+      'b1111111111111111111111111111111111111111111111b',
+      'bffffffffffffffffffffffffffffffffffffffffffffffb',
+      'bfc888888888888888888cccccccccccccccccccccccccfb',
+      'bfc997779777779999999ccccccccccccccccca22cccccfb',
+      'bfc997999999999999999ccccccccccccccccc222cccccfb',
+      'bfc997779777779999999cccccccccccccccccccccccccfb',
+      'bfbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbfb',
+      'bfbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbfb',
+      'bfb000000000000000000000000000000000b00000000bfb',
+      'bfb0ff0ff0ff0ff0ff0ff0ff0ff0ff0ff000b07777770bfb',
+      'bfb0cc0cc0cc0cc0cc0cc0cc0cc0cc0cc000b08888880bfb',
+      'bfb0cb0cb0cb0cb0cb0cb0cb0cb0cb0cb000b09999990bfb',
+      'bfb000000000000000000000000000000000b00000000bfb',
+      'bfb000ff0ff0ff0ff0ff0ff0ff0ff0ff0000b07777770bfb',
+      'bfb000cc0cc0cc0cc0cc0cc0cc0cc0cc0000b08888880bfb',
+      'bfb000cb0cb0cb0cb0cb0cb0cb0cb0cb0000b09999990bfb',
+      'bfb000000000000000000000000000000000b00000000bfb',
+      'bfb0ff0ff0ff0ff0ff0ff0ff0ff0ff0ff000b07777770bfb',
+      'bfb0cc0cc0cc0cc0cc0cc0cc0cc0cc0cc000b08888880bfb',
+      'bfb0cb0cb0cb0cb0cb0cb0cb0cb0cb0cb000b09999990bfb',
+      'bfb000000000000000000000000000000000b00000000bfb',
+      'bfb000ff0ff0ff0ff0ff0ff0ff0ff0ff0000b07777770bfb',
+      'bfb000cc0cc0cc0cc0cc0cc0cc0cc0cc0000b08888880bfb',
+      'bfb000cb0cb0cb0cb0cb0cb0cb0cb0cb0000b09999990bfb',
+      'bfb000000000000000000000000000000000b00000000bfb',
+      'bfb00000fffffffffffffffffff000000000b00000000bfb',
+      'bfb00000ccccccccccccccccccc000000000b00000000bfb',
+      'bfbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbfb',
+      'bfccccccccccccccccccccccccccccccccccccccccccccfb',
+      'bcbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcb',
+      '.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.'
+    ],
+    ibmlogo: [
+      '.bbbbbbbbbbbbbb.',
+      'b6e1111111111e6b',
+      'b11111111111111b',
+      'b66666666666666b',
+      'b11111111111111b',
+      'b66666666666666b',
+      'b11111111111111b',
+      'b66666666666666b',
+      'b11111111111111b',
+      '.bbbbbbbbbbbbbb.'
+    ],
+    ibmlogo_alt: [
+      '.bbbbbbbbbbbbbb.',
+      'beeeeeeeeeeeeeeb',
+      'b66666666666666b',
+      'b66000000000066b',
+      'b66033011033066b',
+      'b66033011033066b',
+      'b66000000000066b',
+      'b66666666666666b',
+      'b66666666666666b',
+      '.bbbbbbbbbbbbbb.'
+    ],
+    applelogo: [
+      '.bbbbbbbbbbbbbb.',
+      'b55555555555555b',
+      'b77777777777777b',
+      'b88888888888888b',
+      'b00000000000000b',
+      'b22222222222222b',
+      'b44444444444444b',
+      'b66666666666666b',
+      'b00000000000000b',
+      '.bbbbbbbbbbbbbb.'
+    ],
+    applelogo_alt: [
+      '.bbbbbbbbbbbbbb.',
+      'beeeeeeeeeeeeeeb',
+      'beeeeeeeeeeeeeeb',
+      'bee1111111111eeb',
+      'bee11eeeeee11eeb',
+      'bee11eeeeee11eeb',
+      'bee1111111111eeb',
+      'beeeeeeeeeeeeeeb',
+      'beeeeeeeeeeeeeeb',
+      '.bbbbbbbbbbbbbb.'
+    ],
+    zxlogo: [
+      '.bbbbbbbbbbbbbb.',
+      'bcccccccc022775b',
+      'bccccc000227755b',
+      'b00000002277553b',
+      'b00000022775533b',
+      'b00000227755330b',
+      'b00002277553300b',
+      'b00022775533000b',
+      'b00227755330000b',
+      '.bbbbbbbbbbbbbb.'
+    ],
+    zxlogo_alt: [
+      '.bbbbbbbbbbbbbb.',
+      'b00000000000000b',
+      'b00000000000000b',
+      'b00cccccccccc00b',
+      'b00cffffffffc00b',
+      'b00cffffffffc00b',
+      'b00cccccccccc00b',
+      'b00000000000000b',
+      'b00000000000000b',
+      '.bbbbbbbbbbbbbb.'
+    ],
+    atarilogo: [
+      '........7.......',
+      '......b88b......',
+      '.....b8888b.....',
+      '....b880088b....',
+      '...b88800888b...',
+      '..b8880000888b..',
+      '.b888800008888b.',
+      '.b888800008888b.',
+      '.b888800008888b.',
+      '.b777777777777b.',
+      '..bbbbbbbbbbbb..'
+    ],
+    atarilogo_alt: [
+      '................',
+      '......bbbb......',
+      '.....b2222b.....',
+      '.....b2222b.....',
+      '.....bbbbbb.....',
+      '.......ff.......',
+      '.......ff.......',
+      '.......ff.......',
+      '.......ff.......',
+      '....bccccccb....',
+      '....bbbbbbbb....'
+    ],
+    cbmlogo: [
+      '................',
+      '..77777.........',
+      '.77777..1111111.',
+      '777...9.7777777.',
+      '777.....9999999.',
+      '778.............',
+      '778.....1111111.',
+      '.77888..7777777.',
+      '..88888.9999999.',
+      '................'
+    ],
+    cbmlogo_alt: [
+      '................',
+      '................',
+      '.99999999999999.',
+      '.98888888888889.',
+      '.99999999999999.',
+      '................',
+      '.99999999999999.',
+      '.98888888888889.',
+      '.99999999999999.',
+      '................'
+    ],
+    pcjr: [
+      '.bbbbbbbbbbbbbbbb.',
+      'b1cccccccccccccc1b',
+      'bf02033300444000fb',
+      'bf02000000000000fb',
+      'bffffffffffffffffb',
+      'bffffffffffffffffb',
+      'bfbcbcbcbcbcbcbcfb',
+      'bffffffffffffffffb',
+      'bfbcbcbcbcbcbcbcfb',
+      'bffffffffffffffffb',
+      'bffffbbbbbbbbffffb',
+      'bccccccccccccccccb',
+      '.bbbbbbbbbbbbbbbb.'
+    ],
+    apple2c: [
+      '.bbbbbbbbbbbbbbbb.',
+      'b1cffffffffffffc1b',
+      'bfcccccccccccca2fb',
+      'bffffffffffffffffb',
+      'bfbbbbbbbbb000bbfb',
+      'bffffffffffffffffb',
+      'bfbfbfbfbfbfbfbffb',
+      'bffffffffffffffffb',
+      'bfbfbfbfbfbfbfbffb',
+      'bffffffffffffffffb',
+      'bccccccccccccccccb',
+      '.bbbbbbbbbbbbbbbb.'
+    ],
+    zx81: [
+      '.bbbbbbbbbbbbbb.',
+      'bb111bbbbbb222bb',
+      'b00000000000000b',
+      'b0f0f0f0f0f0f00b',
+      'b00000000000000b',
+      'b0f0f0f0f0f0f00b',
+      'b00000000000000b',
+      'b0f0f0f0f0f0f00b',
+      'b00cccccccccc00b',
+      '.bbbbbbbbbbbbbb.'
+    ],
+    atari2600jr: [
+      '.bbbbbbbbbbbbbbbb.',
+      'bccccccccccccccccb',
+      'bbbbbbbbbbbbbbbbbb',
+      'b00bccccccccccb00b',
+      'b00bbbbbbbbbbbb00b',
+      'b0000000000000000b',
+      'b0cccc0a2220cccc0b',
+      'b0cccc022220cccc0b',
+      'b0000000000000000b',
+      '.bbbbbbbbbbbbbbbb.'
     ],
     mini: [
       '011111110',
@@ -613,6 +863,11 @@
     sprites[k] = buildSprite(SPRITE_DATA[k], false);
     flashSprites[k] = buildSprite(SPRITE_DATA[k], true);
   });
+  // The five wave-1 mini logo targets are simplified pixel nods, not exact artwork. ?generic=1 (or
+  // CONFIG.genericLogos) swaps each for a plain generic badge of the same size.
+  ['ibmlogo', 'applelogo', 'zxlogo', 'atarilogo', 'cbmlogo'].forEach(function (n) {
+    if (CONFIG.genericLogos) { sprites[n] = sprites[n + '_alt']; flashSprites[n] = flashSprites[n + '_alt']; }
+  });
 
   /* ------------------------------------------------------------------ */
   /* 3x5 pixel font                                                      */
@@ -678,7 +933,17 @@
                ebList: ebullets.map(function (e) { return { x: e.x, y: e.y, vy: e.vy, age: e.age }; }), bulletList: bullets.map(function (b) { return { x: b.x, y: b.y, tint: b.tint, glow: !!b.glow, refl: !!b.refl, pierce: b.pierce }; }),
                enemyList: enemies.filter(function (e) { return e.hp > 0; }).map(function (e) { return { x: e.x, y: e.y, s: e.state, hp: e.hp }; }), banner: G.banner ? G.banner.text : null,
                bossFlash: boss ? boss.flash : 0, ringColor: (boss && bricks.length) ? (boss.ringOpen ? 'green' : 'red') : null, bossBullets: ebullets.filter(function (e) { return e.boss; }).length, debug: DEBUG.on };
-    }, clashOn: function () { return !!(boss && boss.clash); },
+    }, haz: function () {
+        var P = CONFIG.player;
+        return { t: G.t, mode: G.mode, px: player.x, py: player.y, alive: player.alive, invuln: player.invuln, hitW: P.hitW, hitH: P.hitH, speed: P.speed,
+          eb: ebullets.map(function (e) { return { x: e.x, y: e.y, vx: e.vx, vy: e.vy, hw: e.hw, amp: e.amp, bx: e.bx, freq: e.freq, ph: e.ph, age: e.age || 0, bounce: e.bounce, splitAt: e.splitAt, splitA: e.splitA, kind: e.kind }; }),
+          beams: boss && boss.beams ? boss.beams.map(function (b) { return { x: b.x, w: b.w, t: b.t, warn: b.warn, live: b.live }; }) : [],
+          scans: boss && boss.scans ? boss.scans.map(function (sc) { return { gx: sc.gx, gw: sc.gw, t: sc.t, warn: sc.warn, speed: sc.speed }; }) : [],
+          clash: boss && boss.clash ? { t: boss.clash.t, cols: boss.clash.cols, speed: boss.clash.speed } : null,
+          y0scan: boss ? WALL_Y + CB.brickRows * BRICK_PY + 3 : 0, cy0: boss ? WALL_Y + CB.brickRows * BRICK_PY + 2 : 0,
+          hitLog: G.dbgHitLog || [], pattern: boss ? boss.pattern : null, phase: boss ? boss.phase : 0, bstate: boss ? boss.state : null,
+          pu: G.pu ? { id: G.pu.id, t: G.pu.t, dur: G.pu.dur, hits: G.pu.hits } : null, slow: puActive('rainbow') ? PU_SLOW : 1 };
+      }, clashOn: function () { return !!(boss && boss.clash); },
       hazards: function () { return boss && boss.beams ? { beams: boss.beams.map(function (b) { return b.t < b.warn ? 'warn' : 'live'; }), scans: boss.scans.length,
         kinds: ebullets.map(function (e) { return e.kind || e.style || 'plain'; }) } : null; },
       extraT: function () { return G.extraT || 0; },
@@ -966,7 +1231,9 @@
     puEnd: function () { beep(660, 0.06, 0.3); beep(440, 0.08, 0.3, 0.07); },
     pop: function () { beep(1700, 0.02, 0.25); }
   };
+  var SFXQ = null;
   function sfx(name, a) {
+    if (SFXQ) { SFXQ.push([name, a]); return; }
     var lv = (typeof LEVELS !== 'undefined' && G) ? LEVELS[G.levelIdx] : null;
     if (lv && lv.beeper && G.mode === 'play' && BEEP[name]) { BEEP[name](a); return; }
     if (SFX[name]) SFX[name](a);
@@ -1002,7 +1269,7 @@
                beam: { every: 2.7, warn: 0.95, live: 0.45, w: 12 },
                beamCursor: { every: 2.3, speed: 68, gap: 7 } }
       },
-      stages: [ { type: 'swarm', cfg: 'pckey' }, { type: 'swarm', cfg: 'pcmon' }, { type: 'boss' } ]
+      stages: [ { type: 'swarm', cfg: 'ibmlogo' }, { type: 'swarm', cfg: 'pcjr' }, { type: 'boss' } ]
     },
     {
       // Apple II-inspired: green phosphor and six rainbow stripes. No apple shape.
@@ -1029,7 +1296,7 @@
                scan3: { every: 3.1, warn: 0.85, speed: 58, gapW: 46, reach: 100 },
                hires3: { every: 2.0, speed: 74, splitAt: 0.6, splitA: 0.32 } }
       },
-      stages: [ { type: 'swarm', cfg: 'disk2' }, { type: 'swarm', cfg: 'apple2' }, { type: 'boss' } ]
+      stages: [ { type: 'swarm', cfg: 'applelogo' }, { type: 'swarm', cfg: 'apple2c' }, { type: 'boss' } ]
     },
     {
       // ZX Spectrum-inspired: black rubber keys, four rainbow corner stripes, color clash.
@@ -1060,7 +1327,7 @@
                full: { every: 1.8, warn: 0.8, cols: 4, speed: 80 },
                fullZig: { every: 1.7, speed: 72, amp: 14, freq: 5 } }
       },
-      stages: [ { type: 'swarm', cfg: 'zxtape' }, { type: 'swarm', cfg: 'zx48' }, { type: 'boss' } ]
+      stages: [ { type: 'swarm', cfg: 'zxlogo' }, { type: 'swarm', cfg: 'zx81' }, { type: 'boss' } ]
     },
     {
       // Atari-inspired: woodgrain, black ribs, warm oranges. Generic shapes, no real logos.
@@ -1069,7 +1336,7 @@
       bossPhases: ['paddle', 'fan', 'paddlefan', 'clash'], bossPhaseAt: [0.72, 0.48, 0.24],
       phaseSub: { paddle: 'PADDLE BOUNCE', fan: 'WOODGRAIN FAN', paddlefan: 'PADDLE + FAN', clash: 'TV STATIC' },
       shotStyle: 'bounce',
-      bossSprite: 'boss2',
+      bossSprite: 'boss2600',
       rowColors: [C.BROWN, C.ORANGE, C.YELLOW, C.LGREY, C.ORANGE, C.BROWN, C.YELLOW],
       clashColors: [C.WHITE, C.LGREY, C.GREY, C.DGREY, C.ORANGE],
       woodRows: true,
@@ -1091,7 +1358,7 @@
                pf: { fanEvery: 2.0, paddleEvery: 1.8 },
                staticPaddle: { every: 2.1 } }
       },
-      stages: [ { type: 'swarm', cfg: 'cart' }, { type: 'swarm', cfg: 'vcs' }, { type: 'boss' } ]
+      stages: [ { type: 'swarm', cfg: 'atarilogo' }, { type: 'swarm', cfg: 'atari2600jr' }, { type: 'boss' } ]
     },
     {
       // The final battle: Commodore, the home team. Longest boss, most phases, the spiral.
@@ -1100,7 +1367,7 @@
       bossPhases: ['sid', 'hits', 'clashsid', 'spiral', 'fury'], bossPhaseAt: [0.8, 0.6, 0.4, 0.2],
       phaseSub: { sid: 'SID WAVES', hits: 'GREATEST HITS', clashsid: 'COLOR CLASH + SID', spiral: 'SLOW SPIRAL', fury: 'SPIRAL + SPREAD' },
       shotStyle: 'sid',
-      bossSprite: 'logo',
+      bossSprite: 'bossc64',
       rowColors: [C.PURPLE, C.BLUE, C.LBLUE, C.CYAN, C.LGREEN, C.YELLOW, C.ORANGE],
       stars: [C.DGREY, C.GREY, C.BLUE, C.DGREY],
       accent: C.LBLUE, bandColor: C.RED,
@@ -1126,7 +1393,7 @@
                        paddle: { speed: 82, ang: 0.6 }, fan: { speed: 78, count: 5, step: 0.3 } },
                clashSid: { every: 1.7, speed: 78, amp: 10, freq: 7 } }
       },
-      stages: [ { type: 'swarm', cfg: 'vic20' }, { type: 'swarm', cfg: 'c64' }, { type: 'boss' } ]
+      stages: [ { type: 'swarm', cfg: 'cbmlogo' }, { type: 'swarm', cfg: 'vic20' }, { type: 'boss' } ]
     }
   ];
   // Boss settings for the current level: CONFIG.boss with the level's overrides on top.
@@ -1355,9 +1622,37 @@
     var v = 1 - u, a = v * v * v, b = 3 * v * v * u, c = 3 * v * u * u, d = u * u * u;
     return { x: a * p0.x + b * p1.x + c * p2.x + d * p3.x, y: a * p0.y + b * p1.y + c * p2.y + d * p3.y };
   }
+  function ease(u) { return u * u * (3 - 2 * u); }
+  // Entry paths. Each returns a function (u, slot) -> {x, y} for u in 0..1, or null to use the classic side bezier.
+  function entryPath(c, e, side) {
+    var style = c.entry || 'sides', sx, sy, i;
+    if (style === 'columns') {                      // each column drops in from the top with a small wiggle
+      var wig = (e.col % 2 ? 1 : -1) * 12;
+      return function (u, s) { var k = ease(u); return { x: s.x + Math.sin(u * Math.PI * 3) * wig * (1 - u), y: -20 + (s.y + 20) * k }; };
+    }
+    if (style === 'edge') {                         // rows stream in from the screen edges, sweeping up and down
+      sx = side < 0 ? -26 : W + 26;
+      var amp = 28 + e.row * 6;
+      return function (u, s) { var k = ease(u); return { x: sx + (s.x - sx) * k, y: s.y - (1 - k) * 10 + Math.sin(u * Math.PI * 2.5) * amp * (1 - k) }; };
+    }
+    if (style === 'loop') {                         // a loop-the-loop from the top corner, then into the slot
+      var cx = side < 0 ? 96 : W - 96, cy = 96, R = 26;
+      sx = side < 0 ? -22 : W + 22; sy = 30;
+      return function (u, s) {
+        if (u < 0.4) { var k = ease(u / 0.4); return { x: sx + (cx - side * R - sx) * k, y: sy + (cy - sy) * k }; }
+        if (u < 0.78) {
+          var th = (u - 0.4) / 0.38 * Math.PI * 2;       // full circle, starting at the outer point
+          return { x: cx - side * R * Math.cos(th), y: cy - R * Math.sin(th) * side * -1 };
+        }
+        var k2 = ease((u - 0.78) / 0.22);
+        return { x: (cx - side * R) + (s.x - (cx - side * R)) * k2, y: cy + (s.y - cy) * k2 };
+      };
+    }
+    return null;
+  }
   function spawnSwarm(c) {
-    var n = 0;
-    // enter in a Galaga-like order: row by row, pairs from the center out
+    var n = 0, st = G.stage;
+    st.offSign = Math.random() < 0.5 ? -1 : 1;     // which side an off-centre formation settles on
     var order = [];
     for (var r = 0; r < c.rows; r++) {
       for (var k = 0; k < c.cols; k++) order.push({ row: r, col: k });
@@ -1367,31 +1662,59 @@
       var ma = Math.abs(a.col - (c.cols - 1) / 2), mb = Math.abs(b.col - (c.cols - 1) / 2);
       return ma - mb;
     });
+    var style = c.entry || 'sides', half = c.cols / 2, rank = { '-1': 0, '1': 0 };
     order.forEach(function (o) {
       var group = Math.floor(n / c.groupSize);
-      var side = (group % 2 === 0) ? -1 : 1;          // alternate left/right entry
+      var side = (group % 2 === 0) ? -1 : 1;          // alternate left/right entry (classic)
+      var blk = o.col < half ? -1 : 1, delay;
+      if (style === 'loop' || style === 'cross') {   // both corners at once, a block per corner
+        side = style === 'loop' ? blk : -blk;
+        var rk = rank[String(blk)]++;
+        delay = CONFIG.introTime * 0.6 + Math.floor(rk / c.groupSize) * c.groupGap + (rk % c.groupSize) * c.stagger;
+      } else if (style === 'columns') {
+        delay = CONFIG.introTime * 0.6 + o.col * 0.34 + o.row * 0.1;
+      } else if (style === 'edge') {
+        side = o.row % 2 === 0 ? -1 : 1;
+        delay = CONFIG.introTime * 0.6 + o.row * 0.55 + (side < 0 ? o.col : c.cols - 1 - o.col) * 0.2;
+      } else {
+        delay = CONFIG.introTime * 0.6 + group * c.groupGap + (n % c.groupSize) * c.stagger;
+      }
       var e = {
         kind: c.sprite, cfg: c, row: o.row, col: o.col,
         hp: c.hp[o.row], maxHp: c.hp[o.row],
         w: SPRITE_DATA[c.sprite][0].length, h: SPRITE_DATA[c.sprite].length,
-        x: -40, y: -40, state: 'wait',
-        delay: CONFIG.introTime * 0.6 + group * c.groupGap + (n % c.groupSize) * c.stagger,
+        x: -40, y: -40, state: 'wait', delay: delay,
         u: 0, flash: 0, side: side, dt: 0
       };
       var sx = side < 0 ? -24 : W + 24;
       e.p0 = { x: sx, y: 50 + (n % c.groupSize) * 6 };
       e.p1 = { x: side < 0 ? W + 20 : -20, y: 70 };
       e.p2 = { x: side < 0 ? 40 : W - 40, y: 175 };
+      if (style === 'cross') {                        // sweep across the top, then drop into the far block
+        e.p0 = { x: sx, y: 26 + (n % c.groupSize) * 6 };
+        e.p1 = { x: W / 2 - side * 40, y: -34 };
+        e.p2 = { x: side < 0 ? W - 30 : 30, y: 70 };
+      }
+      e.path = entryPath(c, e, side);
       enemies.push(e);
       n++;
     });
   }
   function slotPos(e) {
-    var c = e.cfg, t = G.stage.t;
-    return {
-      x: W / 2 + (e.col - (c.cols - 1) / 2) * c.spacingX + Math.sin(t * c.swayFreq) * c.swayAmp,
-      y: c.topY + e.row * c.spacingY + Math.sin(t * c.swayFreq * 1.7) * 2
-    };
+    var c = e.cfg, t = G.stage.t, L = c.layout || 'grid', x, half = c.cols / 2;
+    var colx = (e.col - (c.cols - 1) / 2) * c.spacingX;
+    var sway = Math.sin(t * c.swayFreq) * c.swayAmp;
+    if (L === 'split') {              // two blocks with a clear gap down the middle
+      var blk = e.col < half ? -1 : 1, lc = (e.col % half) - (half - 1) / 2;
+      x = W / 2 + blk * c.splitOff + lc * c.spacingX + blk * sway;
+    } else if (L === 'off') {         // the whole formation settles to one side of the screen (and can swap sides)
+      var sign = G.stage.offSign || 1;
+      if (c.flip) sign = Math.tanh(Math.sin(t * Math.PI / c.flip) * 9) * sign;
+      x = W / 2 + sign * c.offset + colx + sway;
+    } else {
+      x = W / 2 + colx + sway;
+    }
+    return { x: x, y: c.topY + e.row * c.spacingY + Math.sin(t * c.swayFreq * 1.7) * 2 };
   }
   function enemyShoot(e, aimed) {
     var c = e.cfg;
@@ -1427,7 +1750,7 @@
         entering++;
         e.u += dt / c.enterDur;
         var s = slotPos(e), u = Math.min(1, e.u);
-        var p = bez(e.p0, e.p1, e.p2, s, u);
+        var p = e.path ? e.path(u, s) : bez(e.p0, e.p1, e.p2, s, u);
         e.x = p.x; e.y = p.y;
         if (e.u >= 1) { e.state = 'form'; }
       } else if (e.state === 'form') {
@@ -1438,6 +1761,10 @@
         e.dt += dt;
         e.vy = Math.min(e.vy + 90 * dt, c.diveSpeed * 1.8);
         e.y += e.vy * dt;
+        if (e.swoopT > 0) {   // swoop dives peel away to the side first, then curve in on where you are now
+          e.swoopT -= dt;
+          if (e.swoopT <= 0) { var tt2 = Math.max(0.6, (player.y - e.y) / (c.diveSpeed * 1.2)); e.vx = clamp((player.x - e.bx) / tt2, -130, 130); }
+        }
         e.bx += e.vx * dt;
         e.x = e.bx + Math.sin(e.dt * 5 + e.ph) * c.diveWobble;
         if (c.shootEvery && !e.shot && e.dt > 0.5 && e.y < player.y - 40) { e.shot = true; enemyShoot(e, true); }
@@ -1458,11 +1785,11 @@
         var cand = enemies.filter(function (e) { return e.hp > 0 && e.state === 'form'; });
         if (cand.length) {
           var e = cand[(Math.random() * cand.length) | 0];
-          e.state = 'dive'; e.dt = 0; e.bx = e.x; e.shot = false; e.ph = rnd(0, 6);
-          e.vy = c.diveSpeed * 0.6;
-          // fly toward where the player is now over the time it takes to reach the bottom
-          var tt = (player.y - e.y) / (c.diveSpeed * 1.1);
-          e.vx = clamp((player.x - e.x) / Math.max(0.5, tt), -80, 80);
+          startDive(e, c, 0);
+          if (c.pair) {   // a mirrored partner peels off from the other side
+            var mate = enemies.filter(function (m) { return m.hp > 0 && m.state === 'form' && m.row === e.row && m.col === c.cols - 1 - e.col && m !== e; })[0];
+            if (mate) startDive(mate, c, 0.12);
+          }
         }
         st.diveT = rnd(c.diveEvery[0], c.diveEvery[1]);
       }
@@ -1482,14 +1809,24 @@
     if (alive === 0 && !st.cleared) stageCleared();
   }
 
+  function startDive(e, c, lag) {
+    e.state = 'dive'; e.dt = -lag; e.bx = e.x; e.shot = false; e.ph = rnd(0, 6);
+    e.vy = c.diveSpeed * 0.6;
+    // fly toward where the player is now over the time it takes to reach the bottom
+    var tt = (player.y - e.y) / (c.diveSpeed * 1.1);
+    e.vx = clamp((player.x - e.x) / Math.max(0.5, tt), -80, 80);
+    e.swoopT = 0;
+    if (c.dive === 'swoop') { e.swoopT = 0.6; e.vx = (e.x < W / 2 ? -1 : 1) * 95; }
+  }
   function killEnemy(e) {
     var c = e.cfg;
     var pts = c.points * (e.state === 'dive' ? 2 : 1);
     addScore(pts);
-    var KC = { vic20: [C.LGREY, C.BROWN, C.ORANGE, C.WHITE], cart: [C.DGREY, C.ORANGE, C.YELLOW, C.WHITE], vcs: [C.BROWN, C.ORANGE, C.DGREY, C.YELLOW],
-               disk2: [C.LGREY, C.WHITE, C.LRED, C.GREY], apple2: [C.LGREEN, C.GREEN, C.LGREY, C.WHITE],
-               pckey: [C.LGREY, C.WHITE, C.GREY, C.DGREY], pcmon: [C.LGREY, C.CYAN, C.PURPLE, C.GREY, C.WHITE],
-               zxtape: [C.RED, C.YELLOW, C.GREEN, C.CYAN, C.WHITE], zx48: [C.DGREY, C.RED, C.YELLOW, C.GREEN, C.CYAN] };
+    var KC = { vic20: [C.LGREY, C.BROWN, C.ORANGE, C.WHITE], atarilogo: [C.ORANGE, C.YELLOW, C.BLACK, C.WHITE], atari2600jr: [C.DGREY, C.GREY, C.RED, C.WHITE],
+               applelogo: [C.GREEN, C.YELLOW, C.ORANGE, C.RED, C.PURPLE, C.BLUE], apple2c: [C.LGREY, C.WHITE, C.GREY, C.RED],
+               ibmlogo: [C.BLUE, C.WHITE, C.LBLUE, C.CYAN], pcjr: [C.LGREY, C.CYAN, C.PURPLE, C.GREY, C.WHITE],
+               zxlogo: [C.RED, C.YELLOW, C.GREEN, C.CYAN, C.WHITE], zx81: [C.DGREY, C.WHITE, C.RED, C.GREY],
+               cbmlogo: [C.YELLOW, C.ORANGE, C.WHITE, C.BROWN] };
     explode(e.x, e.y, KC[e.kind] || [C.LGREY, C.BROWN, C.ORANGE, C.YELLOW, C.WHITE], CONFIG.particles.explosion);
     if (e.state === 'dive') popup(e.x, e.y - 6, '+' + pts, C.YELLOW);
     sfx('explode');
@@ -1644,7 +1981,7 @@
     var pc = clamp(Math.floor(player.x / 16), 0, 19), cols = [pc], guard = 0;
     while (cols.length < cl.cols && guard++ < 60) {
       var cc2 = (Math.random() * 20) | 0, ok = true;
-      cols.forEach(function (q) { if (Math.abs(q - cc2) < 2) ok = false; });
+      cols.forEach(function (q) { if (Math.abs(q - cc2) < 3) ok = false; });
       if (ok) cols.push(cc2);
     }
     boss.clash = { t: cl.warn, max: cl.warn, cols: cols, speed: cl.speed };
@@ -1709,6 +2046,96 @@
     for (var i = 0; i < cuts.length; i++) if (frac <= cuts[i]) idx = i + 1;
     return idx;
   }
+
+  /* ------------------------------------------------------------------ */
+  /* Fair-fire guard: no boss volley or telegraphed hazard is released   */
+  /* unless a player standing still could still escape it.               */
+  /* ------------------------------------------------------------------ */
+  // Before a boss volley, beam, wall or colour clash goes out, the game tries it, then checks every spot the
+  // ship could run to (the ship stands still for FAIR.react seconds first, a slow human reaction, then moves
+  // at its real speed) against everything already in flight plus the new hazard. If no route is clear the
+  // hazard is pulled back and retried a moment later (and skipped after FAIR.maxHold seconds), so every
+  // hazard that actually fires leaves a reachable safe gap with time to get there.
+  var FAIR = { react: 0.45, horizon: 1.8, dt: 1 / 30, pad: 2.5, grid: 6, retry: 0.12, maxHold: 2.5 };
+  function fairEscape() {
+    if (!player || !player.alive || !boss) return true;
+    var P = CONFIG.player, N = Math.round(FAIR.horizon / FAIR.dt), dt = FAIR.dt, i, j, k;
+    var list = ebullets.map(function (e) {
+      return { x: e.x, y: e.y, vx: e.vx, vy: e.vy, hw: e.hw || 3, amp: e.amp, bx: e.bx, freq: e.freq, ph: e.ph || 0, age: e.age || 0,
+               bounce: e.bounce || 0, splitAt: e.splitAt, splitA: e.splitA };
+    });
+    var y0s = WALL_Y + CB.brickRows * BRICK_PY + 3, cy0 = WALL_Y + CB.brickRows * BRICK_PY + 2;
+    var scansDone = [], clashDone = false, frames = [], beamHit = [];
+    for (k = 1; k <= N; k++) {
+      var tt = k * dt;
+      boss.scans.forEach(function (sc, si) {
+        if (!scansDone[si] && sc.t + tt >= sc.warn) {
+          scansDone[si] = true;
+          for (var x = 5; x < W; x += 10) { if (Math.abs(x - sc.gx) < sc.gw / 2 + 3) continue; list.push({ x: x, y: y0s, vx: 0, vy: sc.speed, hw: 7, age: 0, bounce: 0 }); }
+        }
+      });
+      if (boss.clash && !clashDone && boss.clash.t <= tt) {
+        clashDone = true;
+        boss.clash.cols.forEach(function (q) { for (var s2 = 0; s2 < 2; s2++) list.push({ x: q * 16 + 8, y: cy0 - s2 * 11, vx: 0, vy: boss.clash.speed, hw: 3, age: 0, bounce: 0 }); });
+      }
+      var fr = [];
+      for (j = list.length - 1; j >= 0; j--) {
+        var b = list[j];
+        b.age += dt;
+        if (b.amp) { b.bx += b.vx * dt; b.x = b.bx + Math.sin(b.age * b.freq + b.ph) * b.amp * Math.min(1, b.age * 2); } else b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        if (b.bounce > 0 && ((b.x < 3 && b.vx < 0) || (b.x > W - 3 && b.vx > 0))) { b.vx = -b.vx; b.bounce--; }
+        if (b.splitAt && b.age >= b.splitAt) {
+          var sa = Math.atan2(b.vx, b.vy), sv = Math.hypot(b.vx, b.vy);
+          [-1, 1].forEach(function (sd) { list.push({ x: b.x, y: b.y, vx: Math.sin(sa + sd * b.splitA) * sv, vy: Math.cos(sa + sd * b.splitA) * sv, hw: 3, age: 0, bounce: 0 }); });
+          list.splice(j, 1); continue;
+        }
+        if (b.x < -8 || b.x > W + 8 || b.y < -8 || b.y > H + 8) { list.splice(j, 1); continue; }
+        fr.push(b.x - (b.hw - 1) / 2, b.hw, b.y - 1);
+      }
+      frames.push(fr);
+      var bh = false;
+      for (i = 0; i < boss.beams.length; i++) { var bm = boss.beams[i], bt = bm.t + tt; if (bt >= bm.warn && bt <= bm.warn + bm.live) { bh = true; (beamHit[k] = beamHit[k] || []).push(bm); } }
+    }
+    var top = player.y + 8, bot = player.y + 8 + P.hitH, hw0 = P.hitW / 2 + FAIR.pad;
+    for (var tx = 16; tx <= W - 16; tx += FAIR.grid) {
+      var ok = true;
+      for (k = 1; k <= N && ok; k++) {
+        var t2 = k * dt, px;
+        if (t2 <= FAIR.react) px = player.x;
+        else { var d = tx - player.x; px = player.x + (d < 0 ? -1 : 1) * Math.min(Math.abs(d), P.speed * (t2 - FAIR.react)); }
+        var pl = px - hw0, pr = px + hw0;
+        var bms = beamHit[k];
+        if (bms) for (i = 0; i < bms.length; i++) if (pl < bms[i].x + bms[i].w && pr > bms[i].x) { ok = false; break; }
+        if (!ok) break;
+        var fr2 = frames[k - 1];
+        for (i = 0; i < fr2.length; i += 3) {
+          if (fr2[i] < pr && fr2[i] + fr2[i + 1] > pl && fr2[i + 2] < bot && fr2[i + 2] + 3 > top) { ok = false; break; }
+        }
+      }
+      if (ok) return true;
+    }
+    return false;
+  }
+  // Try a hazard: run it, keep it only if an escape still exists, otherwise roll everything back.
+  function fairTry(fn) {
+    if (!boss || !player.alive) { fn(); return true; }
+    var n0 = ebullets.length, b0 = boss.beams.length, s0 = boss.scans.length, c0 = boss.clash, sh = shake, q = [];
+    SFXQ = q;
+    fn();
+    SFXQ = null;
+    if (fairEscape()) { q.forEach(function (a) { sfx(a[0], a[1]); }); return true; }
+    ebullets.length = n0; boss.beams.length = b0; boss.scans.length = s0; boss.clash = c0; shake = sh;
+    FAIR.held = (FAIR.held || 0) + 1;
+    return false;
+  }
+  // Timer helper: returns the next delay. A held-back volley retries shortly and is skipped after maxHold.
+  function fairFire(fn, every) {
+    if (fairTry(fn)) { boss.hold = 0; return every; }
+    boss.hold = (boss.hold || 0) + FAIR.retry;
+    if (boss.hold >= FAIR.maxHold) { boss.hold = 0; FAIR.skipped = (FAIR.skipped || 0) + 1; return every; }
+    return FAIR.retry;
+  }
   function updateBoss(dt) {
     var b = CB, st = G.stage;
     boss.t += dt;
@@ -1744,50 +2171,52 @@
         tickHazards(dt);
         boss.t2 -= dt;
         if (kind === 'cursor') {                      // IBM phase 1
-          if (boss.fireT <= 0) { fireCursorPair(A.cursor); boss.fireT = A.cursor.every; }
+          if (boss.fireT <= 0) boss.fireT = fairFire(function () { fireCursorPair(A.cursor); }, A.cursor.every);
         } else if (kind === 'diskread') {             // IBM phase 2
-          if (boss.fireT <= 0) { startBeam(A.beam); boss.fireT = A.beam.every; }
-          if (boss.t2 <= 0) { fireCursorPair(A.beamCursor); boss.t2 = A.beamCursor.every; }
+          if (boss.fireT <= 0) boss.fireT = fairFire(function () { startBeam(A.beam); }, A.beam.every);
+          if (boss.t2 <= 0) boss.t2 = fairFire(function () { fireCursorPair(A.beamCursor); }, A.beamCursor.every);
         } else if (kind === 'scan') {                 // Apple phase 1
-          if (boss.fireT <= 0) { startScan(A.scan); boss.fireT = A.scan.every; }
+          if (boss.fireT <= 0) boss.fireT = fairFire(function () { startScan(A.scan); }, A.scan.every);
         } else if (kind === 'hires') {                // Apple phase 2
-          if (boss.fireT <= 0) { fireHires(A.hires); boss.fireT = A.hires.every; }
+          if (boss.fireT <= 0) boss.fireT = fairFire(function () { fireHires(A.hires); }, A.hires.every);
         } else if (kind === 'scanhires') {            // Apple phase 3
-          if (boss.fireT <= 0) { startScan(A.scan3); boss.fireT = A.scan3.every; }
-          if (boss.t2 <= 0) { fireHires(A.hires3); boss.t2 = A.hires3.every; }
+          if (boss.fireT <= 0) boss.fireT = fairFire(function () { startScan(A.scan3); }, A.scan3.every);
+          if (boss.t2 <= 0) boss.t2 = fairFire(function () { fireHires(A.hires3); }, A.hires3.every);
         } else if (kind === 'loading') {              // ZX phase 1
-          if (boss.fireT <= 0) { fireZig(A.zig); boss.fireT = A.zig.every; }
+          if (boss.fireT <= 0) boss.fireT = fairFire(function () { fireZig(A.zig); }, A.zig.every);
         } else if (kind === 'fullclash' || (kind === 'clash' && A.clashZig)) {   // ZX phases 2 and 3
           var fc = kind === 'fullclash' ? A.full : b.p5, fz = kind === 'fullclash' ? A.fullZig : A.clashZig;
-          if (!boss.clash && boss.fireT <= 0) startClash(fc);
+          if (!boss.clash && boss.fireT <= 0) boss.fireT = (fairTry(function () { startClash(fc); }) || (boss.hold = (boss.hold || 0) + FAIR.retry) < FAIR.maxHold) ? boss.fireT : (boss.hold = 0, fc.every);
           tickClash(dt, fc.every);
-          if (boss.t2 <= 0) { fireZig(fz); boss.t2 = fz.every; }
+          if (boss.t2 <= 0) boss.t2 = fairFire(function () { fireZig(fz); }, fz.every);
         } else if (kind === 'paddle') {               // Atari phase 1
-          if (boss.fireT <= 0) { firePaddles(A.paddle); boss.fireT = A.paddle.every; }
+          if (boss.fireT <= 0) boss.fireT = fairFire(function () { firePaddles(A.paddle); }, A.paddle.every);
         } else if (kind === 'fan') {                  // Atari phase 2
-          if (boss.fireT <= 0) { fireFan(A.fan); boss.fireT = A.fan.every; }
+          if (boss.fireT <= 0) boss.fireT = fairFire(function () { fireFan(A.fan); }, A.fan.every);
         } else if (kind === 'paddlefan') {            // Atari phase 3
-          if (boss.fireT <= 0) { fireFan(A.fan); boss.fireT = A.pf.fanEvery; }
-          if (boss.t2 <= 0) { firePaddles(A.paddle); boss.t2 = A.pf.paddleEvery; }
+          if (boss.fireT <= 0) boss.fireT = fairFire(function () { fireFan(A.fan); }, A.pf.fanEvery);
+          if (boss.t2 <= 0) boss.t2 = fairFire(function () { firePaddles(A.paddle); }, A.pf.paddleEvery);
         } else if (kind === 'clash' && A.staticPaddle) {   // Atari phase 4: TV static + paddles
-          if (!boss.clash && boss.fireT <= 0) startClash(b.p5);
+          if (!boss.clash && boss.fireT <= 0) boss.fireT = (fairTry(function () { startClash(b.p5); }) || (boss.hold = (boss.hold || 0) + FAIR.retry) < FAIR.maxHold) ? boss.fireT : (boss.hold = 0, b.p5.every);
           tickClash(dt, b.p5.every);
-          if (boss.t2 <= 0) { firePaddles(A.paddle); boss.t2 = A.staticPaddle.every; }
+          if (boss.t2 <= 0) boss.t2 = fairFire(function () { firePaddles(A.paddle); }, A.staticPaddle.every);
         } else if (kind === 'sid') {                  // Commodore phase 1
-          if (boss.fireT <= 0) { fireSid(A.sid, 3); boss.fireT = A.sid.every; }
+          if (boss.fireT <= 0) boss.fireT = fairFire(function () { fireSid(A.sid, 3); }, A.sid.every);
         } else if (kind === 'hits') {                 // Commodore phase 2: earlier signatures in turn
           if (boss.fireT <= 0) {
             var H2 = A.hits, n = (boss.hitN || 0) % 4;
-            if (n === 0) startBeam(H2.beam);
-            else if (n === 1) startScan(H2.scan);
-            else if (n === 2) firePaddles(H2.paddle);
-            else fireFan({ speed: H2.fan.speed, count: H2.fan.count, step: H2.fan.step, sweep: 0.5, rate: 0.9 });
-            boss.hitN = n + 1; boss.fireT = H2.every;
+            boss.fireT = fairFire(function () {
+              if (n === 0) startBeam(H2.beam);
+              else if (n === 1) startScan(H2.scan);
+              else if (n === 2) firePaddles(H2.paddle);
+              else fireFan({ speed: H2.fan.speed, count: H2.fan.count, step: H2.fan.step, sweep: 0.5, rate: 0.9 });
+            }, H2.every);
+            if (boss.fireT !== FAIR.retry) boss.hitN = n + 1;
           }
         } else if (kind === 'clashsid') {             // Commodore phase 3
-          if (!boss.clash && boss.fireT <= 0) startClash(b.p5);
+          if (!boss.clash && boss.fireT <= 0) boss.fireT = (fairTry(function () { startClash(b.p5); }) || (boss.hold = (boss.hold || 0) + FAIR.retry) < FAIR.maxHold) ? boss.fireT : (boss.hold = 0, b.p5.every);
           tickClash(dt, b.p5.every);
-          if (boss.t2 <= 0) { fireSid(A.clashSid, 1); boss.t2 = A.clashSid.every; }
+          if (boss.t2 <= 0) boss.t2 = fairFire(function () { fireSid(A.clashSid, 1); }, A.clashSid.every);
         } else if (kind === 'single') {
           if (boss.fireT <= 0) { bossFire(aimAngle(), b.p1.speed); sfx('missile'); boss.fireT = b.p1.every; }
         } else if (kind === 'spread') {
@@ -1846,7 +2275,7 @@
           // Only the final battle uses spirals: 'spiral' is the slow one, 'fury' the faster one.
           var sp = kind === 'fury' ? b.p6 : b.p3;
           if (boss.fireT <= 0) {
-            for (var k = 0; k < sp.arms; k++) bossFire(boss.spiral + k * Math.PI * 2 / sp.arms, sp.speed);
+            fairTry(function () { for (var k = 0; k < sp.arms; k++) bossFire(boss.spiral + k * Math.PI * 2 / sp.arms, sp.speed); });
             boss.spiral += sp.step;
             boss.fireT = sp.every;
             if (((boss.spiral / sp.step) | 0) % 6 === 0) sfx('missile');
@@ -1854,8 +2283,7 @@
           boss.spreadT -= dt;
           if (sp.spreadEvery > 0 && boss.spreadT <= 0) {
             var a3 = aimAngle();
-            for (var j = -1; j <= 1; j++) bossFire(a3 + j * 0.3, b.p2.speed);
-            boss.spreadT = sp.spreadEvery;
+            boss.spreadT = fairFire(function () { for (var j = -1; j <= 1; j++) bossFire(a3 + j * 0.3, b.p2.speed); }, sp.spreadEvery);
           }
         }
       }
@@ -1987,11 +2415,11 @@
   // from: the enemy type that carries it (in the wave of that type). boss: a second drop from the first
   // side brick you break in the boss fight. dur is seconds of fight time. pts is the pickup score.
   var POWERUPS = [
-    { id: 'cga',     name: 'CGA BURST',        sub: 'TWIN SHOTS',             from: 'pcmon',  dur: 12, pts: 100, col: C.CYAN,   col2: C.PURPLE },
-    { id: 'glow',    name: 'PHOSPHOR GLOW',    sub: 'SHOTS PIERCE 2 TARGETS', from: 'apple2', dur: 12, pts: 100, col: C.LGREEN, col2: C.GREEN },
-    { id: 'rainbow', name: 'RAINBOW LOADER',   sub: 'ENEMY SHOTS SLOW DOWN',  from: 'zxtape', dur: 8,  pts: 150, col: C.YELLOW, col2: C.CYAN },
-    { id: 'paddle',  name: 'WOODGRAIN PADDLE', sub: 'BLOCKS 3 ENEMY SHOTS',   from: 'vcs',    dur: 10, pts: 150, col: C.ORANGE, col2: C.BROWN, shots: 3 },
-    { id: 'sid',     name: 'SID SPRITE',       sub: 'ORBITER POPS SHOTS',     from: 'c64',    dur: 14, pts: 200, col: C.LBLUE,  col2: C.WHITE, boss: true }
+    { id: 'cga',     name: 'CGA BURST',        sub: 'TWIN SHOTS',             from: 'pcjr',  dur: 12, pts: 100, col: C.CYAN,   col2: C.PURPLE },
+    { id: 'glow',    name: 'PHOSPHOR GLOW',    sub: 'SHOTS PIERCE 2 TARGETS', from: 'apple2c', dur: 12, pts: 100, col: C.LGREEN, col2: C.GREEN },
+    { id: 'rainbow', name: 'RAINBOW LOADER',   sub: 'ENEMY SHOTS SLOW DOWN',  from: 'zxlogo', dur: 8,  pts: 150, col: C.YELLOW, col2: C.CYAN },
+    { id: 'paddle',  name: 'WOODGRAIN PADDLE', sub: 'BLOCKS 3 ENEMY SHOTS',   from: 'atari2600jr',    dur: 10, pts: 150, col: C.ORANGE, col2: C.BROWN, shots: 3 },
+    { id: 'sid',     name: 'SID SPRITE',       sub: 'ORBITER POPS SHOTS',     from: 'vic20',    dur: 14, pts: 200, col: C.LBLUE,  col2: C.WHITE, boss: true }
   ];
   var PU_SLOW = 0.65;          // Rainbow Loader: enemy shots move at 65% speed
   var PU_PADDLE_W = 26;
@@ -2092,6 +2520,7 @@
   }
 
   function loseLife() {
+    if (DEBUG.on && DEBUG.god && player.alive && player.invuln <= 0) (G.dbgHitLog = G.dbgHitLog || []).push(G.t);   // audit: would-be hits in god mode
     if (!player.alive || player.invuln > 0 || DEBUG.god) return;
     player.alive = false;
     clearPower();
@@ -2920,7 +3349,7 @@
         for (var si = 0; si < 4; si++) for (var sk = 0; sk < 25; sk++) rect(270 + si * 6 + sk, 143 - sk, 4, 1, nxt.stripes[si]);
       }
       band(150, 13, C.DGREY, nxt.tagline || '', C.LGREY, 1, false);
-      text(nxt.final ? 'THE LONGEST FIGHT - FIVE BOSS PHASES' : 'A LITTLE FASTER, A LITTLE TOUGHER', W / 2, 168, nxt.final ? C.LRED : C.ORANGE, 1, 'center');
+      text(nxt.final ? 'TWO WAVES, THEN A FIVE-PHASE BOSS' : 'A LITTLE FASTER, A LITTLE TOUGHER', W / 2, 168, nxt.final ? C.LRED : C.ORANGE, 1, 'center');
     }
     if (G.eggFound) text('DISK MAG BONUS FOUND! RETROCOMBS DISK MAG', W / 2, 184, C.LGREEN, 1, 'center');
     if (t > 1.0 && ((t * 2) | 0) % 2 === 0) text(usedTouch ? 'TAP TO CONTINUE' : 'PRESS ENTER TO CONTINUE', W / 2, 202, C.WHITE, 1, 'center');
@@ -2936,7 +3365,7 @@
     for (var i = 0; i < 6; i++) rect(W / 2 - 90, 54 + i * 2, 180, 2, sc[i]);
     text('ALL FIVE LEVELS CLEARED', W / 2, 72, C.CYAN, 1, 'center');
     var bob = Math.round(Math.sin(t * 2) * 2);
-    var WB = [['bossibm', 'IBM', C.CYAN], ['boss3', 'APPLE', C.LGREEN], ['bosszx', 'ZX', C.YELLOW], ['boss2', 'ATARI', C.ORANGE], ['logo', 'COMMODORE', C.LBLUE]];
+    var WB = [['bossibm', 'IBM', C.CYAN], ['boss3', 'APPLE', C.LGREEN], ['bosszx', 'ZX', C.YELLOW], ['boss2600', 'ATARI', C.ORANGE], ['bossc64', 'COMMODORE', C.LBLUE]];
     WB.forEach(function (w, i) {
       var cx = 32 + i * 64;
       drawSprite(w[0], cx - 24, 88 + (i % 2 ? -bob : bob));
