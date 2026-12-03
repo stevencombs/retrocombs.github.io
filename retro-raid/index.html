@@ -10,66 +10,76 @@ ads: false
 wide: true
 ---
 <style>
-  .rc-arcade{max-width:none}
-  .rc-arcade .rc-v{display:inline-block;margin:0 0 14px;padding:2px 8px;background:var(--rc-charcoal);color:var(--rc-cream);font:600 12px/1.2 var(--font-mono, monospace);letter-spacing:.08em;border-radius:0;vertical-align:middle}
-  .rc-arcade .rc-lead{margin:0 0 18px;font-size:17px;max-width:46em}
-  .rc-arcade .rc-window{display:flex;flex-direction:column;background:var(--rc-beige);border:2px solid var(--rc-ink);border-radius:0;box-shadow:3px 3px 0 var(--rc-charcoal);padding:3px;box-sizing:border-box;overflow:visible}
-  .rc-arcade .rc-window + .rc-window{margin-top:22px}
-  .rc-arcade .rc-hook{margin:0 0 12px;font-size:20px;font-weight:700;max-width:46em}
-  .rc-arcade .rc-story p{margin:0 0 12px}
+  /* Spacing scale: 8px multiples. Workbench chrome (2px ink, 3px inset, 3px shadow) stays. */
+  .rc-arcade{--rc-space:8px;--rc-gap:24px;--rc-pad:16px;--rc-bar:40px;max-width:none}
+  .rc-arcade .rc-v{display:inline-block;margin:0 0 var(--rc-pad);padding:2px 8px;background:var(--rc-charcoal);color:var(--rc-cream);font:600 12px/1.2 var(--font-mono, monospace);letter-spacing:.08em;border-radius:0;vertical-align:middle}
+  .rc-arcade .rc-hook{margin:0 0 var(--rc-pad);font-size:20px;font-weight:700;max-width:46em}
+  .rc-arcade .rc-lead{margin:0 0 var(--rc-gap);font-size:17px;max-width:46em}
+  .rc-arcade .rc-window{display:flex;flex-direction:column;background:var(--rc-beige);border:2px solid var(--rc-ink);border-radius:0;box-shadow:3px 3px 0 var(--rc-charcoal);padding:3px;box-sizing:border-box;overflow:visible;min-width:0}
+  .rc-arcade > .rc-window,
+  .rc-arcade > .rc-grid,
+  .rc-arcade > .rc-tip,
+  .rc-arcade > #rc-debug-panel{margin-top:var(--rc-gap)}
+  .rc-arcade .rc-window + .rc-window{margin-top:var(--rc-gap)}
+  .rc-arcade .rc-story p{margin:0 0 var(--rc-pad)}
   .rc-arcade .rc-story p:last-child{margin:0}
-  /* Title bars: undo .prose h2 padding/border/stripe so descenders are not clipped. */
-  .rc-arcade .rc-window .window-titlebar{border-radius:0;height:auto;min-height:32px;overflow:visible;padding:4px 8px}
+  /* Title bars: fixed 40px so descenders fit and every bar is the same height. */
+  .rc-arcade .rc-window .window-titlebar{display:flex;align-items:center;gap:8px;border-radius:0;height:var(--rc-bar);min-height:var(--rc-bar);max-height:var(--rc-bar);overflow:visible;padding:0 8px;box-sizing:border-box;flex:none;align-self:stretch}
   .rc-arcade .rc-window .window-title,
-  .rc-arcade .rc-window h2.window-title{margin:0;padding:0;border:0;height:auto;min-height:0;line-height:1.2;overflow:visible;text-overflow:clip;transform:none;position:static;font-weight:400;letter-spacing:.06em}
+  .rc-arcade .rc-window h2.window-title{margin:0;padding:0;border:0;height:auto;min-height:0;max-height:none;line-height:1.2;overflow:visible;text-overflow:clip;transform:none;position:static;font-weight:400;letter-spacing:.06em;display:flex;align-items:center}
   .rc-arcade .rc-window .window-title::before{content:none}
-  #rc-debug-panel{display:none;margin-top:22px}
+  #rc-debug-panel{display:none}
   body.rc-debug-on #rc-debug-panel{display:flex}
-  #rc-debug-panel .window-body ul{margin:0;padding-left:1.2em}
-  #rc-debug-panel .window-body li{margin:0 0 6px}
+  #rc-debug-panel .window-body ul{margin:0;padding-left:1.25em}
+  #rc-debug-panel .window-body li{margin:0 0 8px}
   #rc-debug-panel .window-body li:last-child{margin:0}
-  .rc-arcade .rc-window .window-body{border-radius:0}
-  .rc-arcade .rc-play .window-body{padding:0;background:#000;line-height:0}
+  .rc-arcade .rc-window .window-body{border-radius:0;flex:1 1 auto;min-height:0;padding:var(--rc-pad);display:flex;flex-direction:column;box-sizing:border-box}
+  .rc-arcade .rc-window .window-body > p{margin:0 0 var(--rc-pad)}
+  .rc-arcade .rc-window .window-body > p:last-child{margin-bottom:0}
+  .rc-arcade .rc-play .window-body{padding:0;background:#000;line-height:0;display:block}
   #rc-game-wrap{background:#000;text-align:center;line-height:0;max-width:100%;box-sizing:border-box}
   #rc-game{display:block;margin:0 auto;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:-moz-crisp-edges;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none;background:#000}
   #rc-game:focus-visible{outline:2px solid var(--st-yellow);outline-offset:0}
   #rc-game-wrap:fullscreen,#rc-game-wrap:-webkit-full-screen,#rc-game-wrap.rc-fs-fallback{border:0;box-shadow:none;padding:0;margin:0;display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;max-width:none;background:#000}
   #rc-game-wrap.rc-fs-fallback{position:fixed;inset:0;z-index:9999;border-radius:0}
   body.rc-fs-lock{overflow:hidden}
-  .rc-arcade .rc-tools{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:12px;background:var(--rc-beige);border-top:1px solid var(--rc-ink)}
+  .rc-arcade .rc-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:var(--rc-pad);background:var(--rc-beige);border-top:1px solid var(--rc-ink);line-height:normal}
   .rc-arcade .rc-tools button,.rc-arcade .rc-tools .rc-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:8px 16px;border:2px solid var(--rc-ink);border-radius:0;background:var(--rc-charcoal);color:var(--rc-cream);font:700 14px var(--font-sans, sans-serif);text-decoration:none;cursor:pointer}
   .rc-arcade .rc-tools button:hover,.rc-arcade .rc-tools .rc-btn:hover,.rc-arcade .rc-tools button:focus-visible,.rc-arcade .rc-tools .rc-btn:focus-visible{background:var(--rc-red);border-color:var(--rc-red);color:#fff;text-decoration:none}
   .rc-arcade .rc-tools button:focus-visible,.rc-arcade .rc-tools .rc-btn:focus-visible{outline:3px solid var(--st-blue);outline-offset:2px}
-  .rc-arcade .rc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:22px;align-items:start}
-  /* Adjacent window stack margin must not apply inside the two-column grid. */
-  .rc-arcade .rc-grid > .rc-window{margin-top:0}
-  .rc-arcade .rc-window .window-body h3{margin:0 0 10px;font-size:1.05em}
+  .rc-arcade .rc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--rc-gap);margin-top:var(--rc-gap);align-items:stretch}
+  .rc-arcade .rc-grid > .rc-window{margin-top:0;height:100%;min-height:100%}
+  .rc-arcade .rc-window .window-body h3{margin:0 0 8px;font-size:1.05em}
   .rc-arcade .rc-window .window-body > :last-child{margin-bottom:0}
-  .rc-arcade .rc-window .window-body ul{margin:0;padding-left:1.2em}
-  .rc-arcade kbd{display:inline-block;font:600 12.5px/1.2 var(--font-mono, monospace);background:var(--rc-beige);color:var(--rc-ink);border:2px solid var(--rc-ink);border-bottom-width:3px;border-radius:0;padding:2px 6px;vertical-align:middle}
+  .rc-arcade .rc-window .window-body ul{margin:0;padding-left:1.25em}
+  .rc-arcade .rc-window .window-body li{margin:0 0 8px}
+  .rc-arcade .rc-window .window-body li:last-child{margin-bottom:0}
+  .rc-arcade kbd{display:inline-block;font:600 12.5px/1.2 var(--font-mono, monospace);background:var(--rc-beige);color:var(--rc-ink);border:2px solid var(--rc-ink);border-bottom-width:3px;border-radius:0;padding:4px 8px;vertical-align:middle}
   .rc-arcade .rc-stage-list{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
-  .rc-arcade .rc-stage-list li{display:grid;grid-template-columns:3.2em 1fr;gap:10px 14px;padding:12px 0;border-top:1px solid #e3d9c3;width:100%}
+  .rc-arcade .rc-stage-list li{display:grid;grid-template-columns:3.2em 1fr;gap:8px 16px;padding:16px 0;border-top:1px solid #e3d9c3;width:100%;margin:0}
   .rc-arcade .rc-stage-list li:first-child{border-top:0;padding-top:0}
   .rc-arcade .rc-stage-list li:last-child{padding-bottom:0}
   .rc-arcade .rc-lv{font:600 13px/1.2 var(--font-mono, monospace);color:var(--rc-charcoal)}
-  .rc-arcade .rc-stage-list h3{margin:0 0 4px;font-size:1.05em}
+  .rc-arcade .rc-stage-list h3{margin:0 0 8px;font-size:1.05em}
   .rc-arcade .rc-stage-list p{margin:0;color:var(--rc-slate)}
-  .rc-arcade table.rc-scores{width:100%;border-collapse:collapse;font:14.5px/1.45 var(--font-mono, monospace)}
-  .rc-arcade table.rc-scores th,.rc-arcade table.rc-scores td{text-align:left;padding:7px 10px;border-bottom:1px solid #e3d9c3;vertical-align:middle}
+  .rc-arcade table.rc-scores{width:100%;border-collapse:collapse;font:14.5px/1.45 var(--font-mono, monospace);margin:0}
+  .rc-arcade table.rc-scores th,.rc-arcade table.rc-scores td{text-align:left;padding:8px 16px;border-bottom:1px solid #e3d9c3;vertical-align:middle}
   .rc-arcade table.rc-scores th{font-weight:600;color:var(--rc-charcoal);background:var(--rc-cream)}
   .rc-arcade table.rc-scores td:last-child,.rc-arcade table.rc-scores th:last-child{text-align:right;white-space:nowrap}
   .rc-arcade table.rc-scores tr:last-child td{border-bottom:0}
-  .rc-arcade .rc-note{margin:12px 0 0;font-size:15px}
-  .rc-arcade .rc-tip{margin:22px 0 0}
+  .rc-arcade table.rc-scores th:first-child,.rc-arcade table.rc-scores td:first-child{padding-left:0}
+  .rc-arcade table.rc-scores th:last-child,.rc-arcade table.rc-scores td:last-child{padding-right:0}
+  .rc-arcade .rc-note{margin:16px 0 0;font-size:15px}
+  .rc-arcade .rc-tip{margin:var(--rc-gap) 0 0}
   .rc-arcade .rc-tip .btn{border-radius:0}
   @media (max-width:760px){
-    .rc-arcade .rc-play{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
-    .rc-arcade .rc-stage-list li{grid-template-columns:1fr;gap:4px}
+    .rc-arcade .rc-stage-list li{grid-template-columns:1fr;gap:8px}
     .rc-arcade table.rc-scores thead{display:none}
     .rc-arcade table.rc-scores tr,.rc-arcade table.rc-scores th,.rc-arcade table.rc-scores td{display:block;width:100%;text-align:left;box-sizing:border-box}
-    .rc-arcade table.rc-scores td{padding:2px 10px 8px}
-    .rc-arcade table.rc-scores td:first-child{padding-top:10px;border-bottom:0}
-    .rc-arcade table.rc-scores td:last-child{text-align:left;font-weight:600;white-space:normal}
+    .rc-arcade table.rc-scores td{padding:0 0 8px}
+    .rc-arcade table.rc-scores td:first-child{padding-top:16px;padding-left:0;border-bottom:0}
+    .rc-arcade table.rc-scores td:last-child{text-align:left;font-weight:600;white-space:normal;padding-right:0}
+    .rc-arcade table.rc-scores tr:first-child td:first-child{padding-top:0}
   }
 </style>
 <div class="rc-arcade">
