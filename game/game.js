@@ -1,5 +1,5 @@
 /*
- * retroCombs Arcade - BETA (5 levels: IBM PC, Apple, ZX Spectrum, Atari, Commodore)
+ * Floppy Raid (5 levels: IBM PC, Apple, ZX Spectrum, Atari, Commodore)
  * Plain canvas, no build step, no CDN. Internal resolution 320x240.
  * All art is drawn in code from sprite arrays. Sound is synthesized with Web Audio.
  *
@@ -2451,7 +2451,6 @@
     text('II', 306, 3, C.LGREY, 1);
     if (inPlay) {
       for (var i = 0; i < G.lives; i++) drawSprite('mini', 4 + i * 11, 229);
-      text('BETA', W - 4, 233, C.ORANGE, 1, 'right');
     }
     if (DEBUG.on) {
       var s = '';
@@ -2525,7 +2524,7 @@
     text('RETROCOMBS', W / 2, 26, C.WHITE, 4, 'center', true);
     var sc = [C.RED, C.ORANGE, C.YELLOW, C.GREEN, C.BLUE];
     for (var i = 0; i < 5; i++) rect(W / 2 - 80, 52 + i * 2, 160, 2, sc[i]);
-    text('ARCADE', W / 2, 66, C.YELLOW, 3, 'center', true);
+    text('FLOPPY RAID', W / 2, 66, C.YELLOW, 3, 'center', true);
     var bob = Math.round(Math.sin(t * 2) * 3);
     var py = 102 + bob;
     var fl = ((t * 30) | 0) % 3;
@@ -2540,7 +2539,6 @@
     text('P PAUSE  M MUTE  F FULLSCREEN', W / 2, 186, C.LGREY, 1, 'center');
     text('TOUCH: DRAG TO MOVE, AUTO-FIRE', W / 2, 194, C.GREY, 1, 'center');
     text('HI ' + pad(G.hi, 6), W / 2, 208, C.YELLOW, 1, 'center');
-    text('BETA - ROUGH DRAFT, TELL ME HOW IT FEELS', W / 2, 224, C.ORANGE, 1, 'center');
   }
 
   // A full-width band with its text vertically centered inside it.
