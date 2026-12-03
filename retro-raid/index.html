@@ -40,7 +40,9 @@ wide: true
   .rc-arcade .rc-tools button,.rc-arcade .rc-tools .rc-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:8px 16px;border:2px solid var(--rc-ink);border-radius:0;background:var(--rc-charcoal);color:var(--rc-cream);font:700 14px var(--font-sans, sans-serif);text-decoration:none;cursor:pointer}
   .rc-arcade .rc-tools button:hover,.rc-arcade .rc-tools .rc-btn:hover,.rc-arcade .rc-tools button:focus-visible,.rc-arcade .rc-tools .rc-btn:focus-visible{background:var(--rc-red);border-color:var(--rc-red);color:#fff;text-decoration:none}
   .rc-arcade .rc-tools button:focus-visible,.rc-arcade .rc-tools .rc-btn:focus-visible{outline:3px solid var(--st-blue);outline-offset:2px}
-  .rc-arcade .rc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:22px}
+  .rc-arcade .rc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:22px;align-items:start}
+  /* Adjacent window stack margin must not apply inside the two-column grid. */
+  .rc-arcade .rc-grid > .rc-window{margin-top:0}
   .rc-arcade .rc-window .window-body h3{margin:0 0 10px;font-size:1.05em}
   .rc-arcade .rc-window .window-body > :last-child{margin-bottom:0}
   .rc-arcade .rc-window .window-body ul{margin:0;padding-left:1.2em}
@@ -233,7 +235,7 @@ wide: true
         <li>A short blocked-word check runs before the name is saved. If it does not pass, pick another name. An empty name is not saved.</li>
       </ul>
       <p>The table keeps the top 10 scores on this device only: name, score and date. It is labeled “YOUR SCORES ON THIS DEVICE.” Nothing is sent to a server, and there is no sign-in. The title screen also shows the table in between start prompts. Scores stay through a reload on this browser, and are lost if you clear the site data, switch browsers or use a private window.</p>
-      <p>Share your score screenshots in #🕹️-floppy-raid on the retroCombs Discord (for channel members) and challenge your fellow retroCombians.</p>
+      <p>Share your score screenshots in #🕹️-retro-raid on the retroCombs Discord (for channel members) and challenge your fellow retroCombians.</p>
     </div>
   </div>
 
