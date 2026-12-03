@@ -636,9 +636,12 @@
   var wrap = document.getElementById('rc-game-wrap') || canvas.parentNode;
   var standalone = document.body.classList.contains('rc-standalone');
 
+  function inFullscreen() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement || (wrap && wrap.classList.contains('rc-fs-fallback')));
+  }
   function fit() {
     var dpr = window.devicePixelRatio || 1;
-    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    var fs = inFullscreen();
     var availW, availH;
     if (standalone || fs) {
       availW = window.innerWidth; availH = window.innerHeight;
@@ -646,6 +649,7 @@
     } else {
       availW = wrap.clientWidth; availH = Math.max(240, window.innerHeight * 0.82);
     }
+    // Integer scale so pixels stay sharp (nearest-neighbor, no fractional stretch).
     var scale = Math.floor(Math.min(availW * dpr / W, availH * dpr / H));
     if (scale < 1) scale = 1;
     canvas.style.width = (W * scale / dpr) + 'px';
@@ -654,16 +658,40 @@
   }
   window.addEventListener('resize', fit);
   document.addEventListener('fullscreenchange', fit);
+  document.addEventListener('webkitfullscreenchange', fit);
   fit();
 
+  function exitFullscreen() {
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    if (wrap) wrap.classList.remove('rc-fs-fallback');
+    document.body.classList.remove('rc-fs-lock');
+    fit();
+  }
+  function enterFallbackFullscreen() {
+    if (!wrap) return;
+    wrap.classList.add('rc-fs-fallback');
+    document.body.classList.add('rc-fs-lock');
+    fit();
+  }
   function toggleFullscreen() {
-    var el = wrap;
-    if (document.fullscreenElement) { document.exitFullscreen(); return; }
-    var req = el.requestFullscreen || el.webkitRequestFullscreen;
-    if (req) { try { req.call(el); } catch (e) {} }
+    if (inFullscreen()) { exitFullscreen(); return; }
+    var req = wrap && (wrap.requestFullscreen || wrap.webkitRequestFullscreen);
+    if (req) {
+      try {
+        var p = req.call(wrap);
+        if (p && p.catch) p.catch(function () { enterFallbackFullscreen(); });
+      } catch (e) { enterFallbackFullscreen(); }
+    } else enterFallbackFullscreen();
   }
   var fsBtn = document.getElementById('rc-fs');
-  if (fsBtn) fsBtn.addEventListener('click', toggleFullscreen);
+  if (fsBtn) fsBtn.addEventListener('click', function () { toggleFullscreen(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && inFullscreen()) {
+      e.preventDefault();
+      exitFullscreen();
+    }
+  });
 
   /* ------------------------------------------------------------------ */
   /* Utilities                                                           */
@@ -1910,7 +1938,7 @@
     keys[lower] = true;
     audioInit();
     if (k === 'Enter') { pressStart(); e.preventDefault(); }
-    else if (lower === 'p' || k === 'Escape') togglePause();
+    else if (lower === 'p' || (k === 'Escape' && !inFullscreen())) togglePause();
     else if (lower === 'm') setMuted(!muted);
     else if (lower === 'f') toggleFullscreen();
     else if (G.mode === 'title' && (k === ' ' || lower === 'z')) pressStart();
