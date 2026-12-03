@@ -1,5 +1,5 @@
 /*
- * Floppy Raid (5 levels: IBM PC, Apple, ZX Spectrum, Atari, Commodore)
+ * Retro Raid (5 levels: IBM PC, Apple, ZX Spectrum, Atari, Commodore)
  * Plain canvas, no build step, no CDN. Internal resolution 320x240.
  * All art is drawn in code from sprite arrays. Sound is synthesized with Web Audio.
  *
@@ -623,9 +623,65 @@
       scores: function () { return loadScores(); }, entry: function () { return G.entry ? { name: entryName(), slot: G.entry.slot, err: G.entry.err, rank: G.entry.rank } : null; },
       blocked: function (n) { return nameBlocked(n); }, die: function () { DEBUG.god = false; player.invuln = 0; G.lives = 1; loseLife(); }, entryBox: function () { return ENTRY_UI; } };
   }
+  function debugPanelHtml() {
+    return '<div class="window-titlebar">' +
+      '<span class="window-close" aria-hidden="true"></span>' +
+      '<h2 class="window-title">Debug keys</h2>' +
+      '</div>' +
+      '<div class="window-body">' +
+      '<p>Debug mode is on. Shift+D three times turns it off.</p>' +
+      '<ul>' +
+      '<li>Turn on with <kbd>?debug=1</kbd> in the address, <kbd>#debug</kbd>, or Shift+D three times on the title screen.</li>' +
+      '<li><kbd>?speed=N</kbd> runs the game faster, up to 8× (for example <kbd>?debug=1&amp;speed=2</kbd>).</li>' +
+      '<li><kbd>1</kbd> starts the game, or jumps to stage 1 of the current level.</li>' +
+      '<li><kbd>2</kbd> jumps to stage 2.</li>' +
+      '<li><kbd>3</kbd> or <kbd>B</kbd> jumps straight to the boss.</li>' +
+      '<li><kbd>4</kbd> finishes the current level.</li>' +
+      '<li><kbd>L</kbd> goes to the next level, and wraps back to Level 1 after the last one.</li>' +
+      '<li><kbd>Shift+1</kbd> to <kbd>Shift+5</kbd> jump to the start of Levels 1 to 5.</li>' +
+      '<li><kbd>G</kbd> turns god mode (you can’t die) on and off.</li>' +
+      '<li><kbd>K</kbd> kills everything alive in the current stage.</li>' +
+      '<li><kbd>S</kbd> clears the side bricks so the boss’s ring turns green.</li>' +
+      '<li><kbd>H</kbd> knocks the boss down to its next phase.</li>' +
+      '<li><kbd>X</kbd> puts your score 100 points short of the extra ship at 50,000.</li>' +
+      '</ul>' +
+      '</div>';
+  }
+  function syncDebugPanel() {
+    var el = document.getElementById('rc-debug-panel');
+    if (!DEBUG.on) {
+      if (document.body) document.body.classList.remove('rc-debug-on');
+      if (el) {
+        el.hidden = true;
+        el.setAttribute('aria-hidden', 'true');
+        el.innerHTML = '';
+      }
+      return;
+    }
+    if (document.body) document.body.classList.add('rc-debug-on');
+    if (!el) {
+      el = document.createElement('aside');
+      el.id = 'rc-debug-panel';
+      el.className = 'rc-window';
+      var host = document.querySelector('.rc-arcade') || document.body;
+      var tip = host.querySelector && host.querySelector('.rc-tip');
+      if (tip) host.insertBefore(el, tip);
+      else host.appendChild(el);
+    }
+    el.hidden = false;
+    el.removeAttribute('hidden');
+    el.setAttribute('aria-hidden', 'false');
+    el.innerHTML = debugPanelHtml();
+  }
+  function announceDebug() {
+    if (document.body) document.body.classList.toggle('rc-debug-on', !!DEBUG.on);
+    try { window.dispatchEvent(new CustomEvent('rc-debug', { detail: { on: !!DEBUG.on } })); } catch (e) {}
+    syncDebugPanel();
+  }
   function setDebug(on) {
     DEBUG.on = !!on;
     if (DEBUG.on) attachDebugApi();
+    announceDebug();
   }
 
   var canvas = document.getElementById('rc-game');
@@ -2034,6 +2090,7 @@
     }
   }
   if (DEBUG.on) attachDebugApi();
+  announceDebug();
   window.addEventListener('hashchange', function () {
     var d = readDebugFromLocation();
     if (d.on) {
@@ -2524,7 +2581,7 @@
     text('RETROCOMBS', W / 2, 26, C.WHITE, 4, 'center', true);
     var sc = [C.RED, C.ORANGE, C.YELLOW, C.GREEN, C.BLUE];
     for (var i = 0; i < 5; i++) rect(W / 2 - 80, 52 + i * 2, 160, 2, sc[i]);
-    text('FLOPPY RAID', W / 2, 66, C.YELLOW, 3, 'center', true);
+    text('RETRO RAID', W / 2, 66, C.YELLOW, 3, 'center', true);
     var bob = Math.round(Math.sin(t * 2) * 3);
     var py = 102 + bob;
     var fl = ((t * 30) | 0) % 3;

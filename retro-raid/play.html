@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Retro Raid v1.0 · retroCombs</title>
+<link rel="icon" href="https://retrocombs.com/favicon.ico">
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#bbb;font:13px/1.4 system-ui,sans-serif;overflow:hidden}
+  body.rc-debug-on{overflow:auto;height:auto;min-height:100%}
+  #rc-debug-panel{display:none;margin:24px auto;max-width:640px;width:calc(100% - 32px);box-sizing:border-box;background:#D9CDAD;border:2px solid #333;box-shadow:3px 3px 0 #464646;padding:3px;color:#333}
+  body.rc-debug-on #rc-debug-panel{display:block}
+  #rc-debug-panel .window-titlebar{display:flex;align-items:center;gap:8px;height:40px;min-height:40px;padding:0 8px;box-sizing:border-box;background:#464646;color:#F5ECDD}
+  #rc-debug-panel .window-close{flex:none;width:12px;height:12px;background:#F5ECDD;border:2px solid #333;box-sizing:border-box}
+  #rc-debug-panel .window-title{margin:0;padding:0;border:0;font:22px/1.2 VT323,ui-monospace,monospace;letter-spacing:.06em;font-weight:400;color:inherit;display:flex;align-items:center;transform:none}
+  #rc-debug-panel .window-body{padding:16px;background:#F5ECDD}
+  #rc-debug-panel .window-body p{margin:0 0 16px}
+  #rc-debug-panel .window-body ul{margin:0;padding-left:1.25em}
+  #rc-debug-panel .window-body li{margin:0 0 8px}
+  #rc-debug-panel kbd{display:inline-block;font:600 12.5px/1.2 ui-monospace,monospace;background:#D9CDAD;color:#333;border:2px solid #333;border-bottom-width:3px;padding:2px 6px}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  body.rc-fs-lock{overflow:hidden}
+  #rc-game-wrap{display:flex;align-items:center;justify-content:center;flex:1 1 auto;width:100%;min-height:0;background:#000}
+  #rc-game-wrap:fullscreen,#rc-game-wrap:-webkit-full-screen,#rc-game-wrap.rc-fs-fallback{position:fixed;inset:0;z-index:9999;width:100vw;height:100vh;max-width:none;flex:none}
+  #rc-game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:-moz-crisp-edges;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none;background:#000}
+  #rc-foot{flex:0 0 auto;padding:8px 16px;text-align:center}
+  #rc-foot a,#rc-foot button{color:#eeee77;background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;padding:8px 6px;min-height:44px}
+</style>
+</head>
+<body class="rc-standalone">
+<div id="rc-game-wrap"><canvas id="rc-game" width="320" height="240"></canvas></div>
+<div id="rc-foot">Retro Raid v1.0 · Arrows/A-D move · Space/Z fire · P pause · M mute · Enter start · Touch: drag to move ·
+  <button type="button" id="rc-fs">Fullscreen</button>
+  · <a href="./">Back to the game page</a></div>
+<aside id="rc-debug-panel" class="rc-window" hidden aria-hidden="true"></aside>
+<script src="game.js"></script>
+</body>
+</html>

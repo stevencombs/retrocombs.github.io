@@ -52,8 +52,12 @@ defaults:
       path: "yolobox"
     values:
       sitemap: false
-  # The retroCombs Arcade beta is not linked from the site nav. It already
-  # sends noindex. Keep game/index.html and game/play.html out of sitemap.xml.
+  # Retro Raid is not linked from the site nav. It already sends noindex.
+  # Keep retro-raid/ and the /game/ redirect stubs out of sitemap.xml.
+  - scope:
+      path: "retro-raid"
+    values:
+      sitemap: false
   - scope:
       path: "game"
     values:
