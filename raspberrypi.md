@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Raspberry Pi Presentation
+description: "Slides and notes from my Raspberry Pi presentation on physical computing, making and education."
 permalink: raspberrypi
 ---
 

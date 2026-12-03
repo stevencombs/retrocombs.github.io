@@ -1,9 +1,11 @@
 ---
 layout: pages
 title: Privacy Policy
+description: "How retrocombs.com handles data, including the retroCombs Channel Companion app and its use of YouTube and Google APIs."
 permalink: /privacy
 ads: false
 comments: false
+window: true
 ---
 
 Last updated: November 10, 2026

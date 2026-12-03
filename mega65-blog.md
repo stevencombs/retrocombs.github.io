@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: 'My MEGA65 Blog Posts'
+description: "Every MEGA65 post and video from the retroCombs bench, including the User's Guide series."
 permalink: mega65-blog
 ads: light
 wide: true

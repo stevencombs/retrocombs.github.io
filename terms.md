@@ -1,9 +1,11 @@
 ---
 layout: pages
 title: Terms of Service
+description: "The terms for using retrocombs.com, including affiliate links and the retroCombs Channel Companion app."
 permalink: /terms
 ads: false
 comments: false
+window: true
 ---
 
 Last updated: October 21, 2026

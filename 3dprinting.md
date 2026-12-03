@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: 3D Printing
+description: "Posts from my 3D printing journey: assembling and using a Creality Ender-3, and what I learned along the way."
 permalink: 3dprinting
 ads: light
 wide: true

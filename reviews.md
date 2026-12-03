@@ -5,7 +5,6 @@ permalink: /reviews
 description: "Every retroCombs post with a joystick score in one table. Sort by product, brand, rating, price, type, channel or date."
 ads: light
 wide: true
-explore_page: true
 ---
 
 Every post where I give a joystick score, in one table. Select a column heading to sort it. The scale and bands match the review box on each post: a half step takes the band of the whole number below it, and 0.5 is GAME OVER.

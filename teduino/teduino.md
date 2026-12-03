@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: 'TEDuino: The TED (264) Series Commodore Datasette Reimagined'
+description: "Resource page for the TEDuino project, a Datasette reimagined for the Commodore TED (264) series, from my Plus/4 series."
 permalink: teduino
 category: commodore
 comments: false

@@ -44,7 +44,7 @@ layout: default
           <span class="window-title">{{ channel.name }}</span>
         </div>
         <div class="window-body">
-        <p class="tag">{{ channel.tag }}</p>
+        {% if channel.tag and channel.style != "tech" %}<p class="tag">{{ channel.tag }}</p>{% endif %}
         <div class="vids">
           {% for video in channel.videos %}
           <a class="vid" href="{{ video.url }}">
@@ -66,7 +66,7 @@ layout: default
     <h2>From the blog</h2>
     <p class="sub">Written companions, how-tos, and notes from the workbench. <a href="{{ "/feed.xml" | relative_url }}">Subscribe via RSS</a></p>
     <div class="posts" id="blog-row-1">
-      <article class="post archive-tile" id="archive-tile" hidden data-src="{{ "/archive-posts.json" | relative_url }}">
+      <article class="post archive-tile" id="archive-tile" data-src="{{ "/archive-posts.json" | relative_url }}">
         <div class="window-titlebar">
           <span class="window-close" aria-hidden="true"></span>
           <span class="window-title">From the Archives</span>
@@ -75,11 +75,11 @@ layout: default
         <div class="archive-body">
         <div class="archive-mark">
           <svg class="archive-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-            <rect x="8" y="6" width="48" height="52" rx="3" fill="var(--rc-charcoal)"/>
+            <rect x="8" y="6" width="48" height="52" rx="0" fill="var(--rc-charcoal)"/>
             <rect x="14" y="6" width="28" height="18" fill="var(--rc-beige)"/>
             <rect x="18" y="10" width="20" height="8" fill="var(--rc-slate)"/>
             <rect x="44" y="8" width="6" height="5" fill="var(--st-blue)"/>
-            <rect x="16" y="32" width="32" height="18" rx="1" fill="var(--rc-cream)"/>
+            <rect x="16" y="32" width="32" height="18" rx="0" fill="var(--rc-cream)"/>
             <rect x="28" y="36" width="8" height="8" fill="var(--rc-red)"/>
             <rect x="18" y="50" width="10" height="2" fill="var(--st-yellow)"/>
           </svg>
@@ -89,11 +89,11 @@ layout: default
           <img class="archive-photo" alt="" hidden>
         </div>
         <time datetime=""></time>
-        <h4><a href=""></a></h4>
-        <p class="archive-excerpt"></p>
+        <h3><a href=""></a></h3>
+        <p class="archive-excerpt">Looking through the archives…</p>
+        </div>
         <div class="archive-topic">
           <a class="pill" href="" hidden></a>
-        </div>
         </div>
         <div class="archive-nav">
           <button type="button" class="archive-prev" aria-label="Previous archive post" disabled>
@@ -111,8 +111,8 @@ layout: default
         <p class="sr-only" data-archive-status aria-live="polite"></p>
       </article>
       {%- assign static_index = site.static_files | map: "path" | join: "||" | prepend: "||" | append: "||" -%}
-      {% for post in site.posts limit:8 %}
-      {% if forloop.index == 5 %}
+      {% for post in site.posts limit:11 %}
+      {% if forloop.index == 4 %}
     </div>
     {% include ad.html slot="feed" %}
     <div class="posts" id="blog-row-2">
@@ -123,14 +123,14 @@ layout: default
           <time class="window-title" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
         </div>
         <div class="window-body">
-        <h4><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
         {%- capture thumb_url -%}{%- include post-thumb.html post=post -%}{%- endcapture -%}
         {%- assign thumb_url = thumb_url | strip -%}
         <a class="post-photo" href="{{ post.url | relative_url }}">
           {%- if thumb_url != "" -%}
           <img src="{{ thumb_url | escape }}" alt="{{ post.title | escape }}" width="640" height="360" loading="lazy">
           {%- else -%}
-          <span class="post-card-mark" aria-hidden="true">rc</span>
+          <span class="post-card-mark" aria-hidden="true">rC</span>
           <span class="post-card-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <span class="sr-only">{{ post.title | escape }}</span>
           {%- endif -%}

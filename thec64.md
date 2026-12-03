@@ -7,7 +7,7 @@ ads: light
 wide: true
 ---
 
-<img class="category" src="/images/design/commodore.svg" width="20%" />
+<img class="category" src="/images/design/commodore.svg" alt="" width="20%" />
 
 {% comment %} Copy: Editor edits applied (Wave 2). {% endcomment %}
 Everything I've written about the Retro Games Ltd machines: THEC64, THEC64 Mini, THEVIC20 and THEA500 Mini. Start with the tips and the Carousel guide, update your firmware, then see the whole lineup.

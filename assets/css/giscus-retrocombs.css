@@ -1,5 +1,9 @@
 /* retroCombs theme for the giscus iframe.
-   Variable names follow giscus's light theme. Colors are the site palette. */
+   Loaded by giscus from https://retrocombs.com/assets/css/giscus-retrocombs.css
+   (data-theme). GitHub Pages sends Access-Control-Allow-Origin: * on this
+   file, which is what the giscus.app frame needs.
+   Colors are the site palette from assets/css/style.scss :root.
+   The iframe cannot see the page's variables, so they are repeated here. */
 
 @font-face {
   font-family: "Inter";
@@ -23,101 +27,118 @@
   src: url("https://retrocombs.com/assets/fonts/inter/inter-700.woff2") format("woff2");
 }
 
-/* The widget is loaded inside a giscus.app iframe. Pin light colors so a
-   dark OS color-scheme cannot leave inherited text and borders white while
-   the cream page shows through the transparent frame. */
-html,
+:root,
+html {
+  --rc-charcoal: #464646;
+  --rc-slate: #636054;
+  --rc-ink: #333333;
+  --rc-beige: #D9CDAD;
+  --rc-cream: #F5ECDD;
+  --rc-red: #B51E18;
+  --st-red: #ED230D;
+  --st-orange: #FF9400;
+  --font-family-sans: "Inter", system-ui, "Helvetica Neue", sans-serif;
+  --font-family-default: var(--font-family-sans);
+  color-scheme: light;
+  background-color: var(--rc-cream);
+  color: var(--rc-ink);
+  font-family: var(--font-family-default);
+}
+
 body,
 main {
   color-scheme: light;
-  background-color: #F5ECDD;
-  color: #333333;
+  background-color: var(--rc-cream);
+  color: var(--rc-ink);
+  font-family: var(--font-family-default);
 }
 
 main {
-  font-family: "Inter", system-ui, "Helvetica Neue", sans-serif;
-  --color-prettylights-syntax-comment: #636054;
-  --color-prettylights-syntax-constant: #464646;
-  --color-prettylights-syntax-entity: #B51E18;
-  --color-prettylights-syntax-storage-modifier-import: #333333;
-  --color-prettylights-syntax-entity-tag: #464646;
-  --color-prettylights-syntax-keyword: #B51E18;
-  --color-prettylights-syntax-string: #636054;
-  --color-prettylights-syntax-variable: #464646;
-  --color-prettylights-syntax-brackethighlighter-unmatched: #B51E18;
-  --color-prettylights-syntax-invalid-illegal-text: #F5ECDD;
-  --color-prettylights-syntax-invalid-illegal-bg: #B51E18;
-  --color-prettylights-syntax-carriage-return-text: #F5ECDD;
-  --color-prettylights-syntax-carriage-return-bg: #B51E18;
-  --color-prettylights-syntax-string-regexp: #464646;
-  --color-prettylights-syntax-markup-list: #333333;
-  --color-prettylights-syntax-markup-heading: #333333;
-  --color-prettylights-syntax-markup-italic: #333333;
-  --color-prettylights-syntax-markup-bold: #333333;
-  --color-prettylights-syntax-markup-deleted-text: #B51E18;
-  --color-prettylights-syntax-markup-deleted-bg: #F5ECDD;
-  --color-prettylights-syntax-markup-inserted-text: #333333;
-  --color-prettylights-syntax-markup-inserted-bg: #D9CDAD;
-  --color-prettylights-syntax-markup-changed-text: #464646;
-  --color-prettylights-syntax-markup-changed-bg: #F5ECDD;
-  --color-prettylights-syntax-markup-ignored-text: #F5ECDD;
-  --color-prettylights-syntax-markup-ignored-bg: #636054;
-  --color-prettylights-syntax-meta-diff-range: #636054;
-  --color-prettylights-syntax-brackethighlighter-angle: #636054;
-  --color-prettylights-syntax-sublimelinter-gutter-mark: #636054;
-  --color-prettylights-syntax-constant-other-reference-link: #464646;
-  --color-btn-text: #333333;
-  --color-btn-bg: #F5ECDD;
-  --color-btn-border: #636054;
-  --color-btn-shadow: 0 1px 0 rgb(70 70 70 / 6%);
-  --color-btn-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 40%);
-  --color-btn-hover-bg: #D9CDAD;
-  --color-btn-hover-border: #FF9400;
-  --color-btn-active-bg: #D9CDAD;
-  --color-btn-active-border: #464646;
-  --color-btn-selected-bg: #D9CDAD;
-  --color-btn-primary-text: #F5ECDD;
-  --color-btn-primary-bg: #B51E18;
-  --color-btn-primary-border: #B51E18;
-  --color-btn-primary-shadow: 0 1px 0 rgb(70 70 70 / 12%);
-  --color-btn-primary-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 16%);
-  --color-btn-primary-hover-bg: #FF9400;
-  --color-btn-primary-hover-border: #FF9400;
-  --color-btn-primary-selected-bg: #8f1813;
-  --color-btn-primary-selected-shadow: inset 0 1px 0 rgb(51 51 51 / 20%);
-  --color-btn-primary-disabled-text: rgb(245 236 221 / 80%);
-  --color-btn-primary-disabled-bg: #d9cdad;
-  --color-btn-primary-disabled-border: #d9cdad;
-  --color-action-list-item-default-hover-bg: rgb(217 205 173 / 55%);
-  --color-segmented-control-bg: #D9CDAD;
-  --color-segmented-control-button-bg: #F5ECDD;
-  --color-segmented-control-button-selected-border: #636054;
-  --color-fg-default: #333333;
-  --color-fg-muted: #636054;
-  --color-fg-subtle: #636054;
-  --color-canvas-default: #F5ECDD;
-  --color-canvas-overlay: #F5ECDD;
-  --color-canvas-inset: #D9CDAD;
-  --color-canvas-subtle: #F5ECDD;
-  --color-border-default: #636054;
-  --color-border-muted: #636054;
-  --color-neutral-muted: rgb(99 96 84 / 16%);
-  --color-accent-fg: #B51E18;
-  --color-accent-emphasis: #B51E18;
-  --color-accent-muted: rgb(181 30 24 / 35%);
-  --color-accent-subtle: #F5ECDD;
-  --color-success-fg: #464646;
-  --color-attention-fg: #636054;
-  --color-attention-muted: rgb(217 205 173 / 70%);
-  --color-attention-subtle: #F5ECDD;
-  --color-danger-fg: #B51E18;
-  --color-danger-muted: rgb(181 30 24 / 28%);
-  --color-danger-subtle: #F5ECDD;
-  --color-primer-shadow-inset: inset 0 1px 0 rgb(217 205 173 / 40%);
-  --color-scale-gray-1: #D9CDAD;
-  --color-scale-blue-1: #F5ECDD;
-  --color-social-reaction-bg-hover: var(--color-scale-gray-1);
-  --color-social-reaction-bg-reacted-hover: #D9CDAD;
+  --color-prettylights-syntax-comment: var(--rc-slate);
+  --color-prettylights-syntax-constant: var(--rc-charcoal);
+  --color-prettylights-syntax-entity: var(--rc-red);
+  --color-prettylights-syntax-storage-modifier-import: var(--rc-ink);
+  --color-prettylights-syntax-entity-tag: var(--rc-charcoal);
+  --color-prettylights-syntax-keyword: var(--rc-red);
+  --color-prettylights-syntax-string: var(--rc-slate);
+  --color-prettylights-syntax-variable: var(--rc-charcoal);
+  --color-prettylights-syntax-brackethighlighter-unmatched: var(--rc-red);
+  --color-prettylights-syntax-invalid-illegal-text: var(--rc-cream);
+  --color-prettylights-syntax-invalid-illegal-bg: var(--rc-red);
+  --color-prettylights-syntax-carriage-return-text: var(--rc-cream);
+  --color-prettylights-syntax-carriage-return-bg: var(--rc-red);
+  --color-prettylights-syntax-string-regexp: var(--rc-charcoal);
+  --color-prettylights-syntax-markup-list: var(--rc-ink);
+  --color-prettylights-syntax-markup-heading: var(--rc-ink);
+  --color-prettylights-syntax-markup-italic: var(--rc-ink);
+  --color-prettylights-syntax-markup-bold: var(--rc-ink);
+  --color-prettylights-syntax-markup-deleted-text: var(--rc-red);
+  --color-prettylights-syntax-markup-deleted-bg: var(--rc-cream);
+  --color-prettylights-syntax-markup-inserted-text: var(--rc-ink);
+  --color-prettylights-syntax-markup-inserted-bg: var(--rc-beige);
+  --color-prettylights-syntax-markup-changed-text: var(--rc-charcoal);
+  --color-prettylights-syntax-markup-changed-bg: var(--rc-cream);
+  --color-prettylights-syntax-markup-ignored-text: var(--rc-cream);
+  --color-prettylights-syntax-markup-ignored-bg: var(--rc-slate);
+  --color-prettylights-syntax-meta-diff-range: var(--rc-slate);
+  --color-prettylights-syntax-brackethighlighter-angle: var(--rc-slate);
+  --color-prettylights-syntax-sublimelinter-gutter-mark: var(--rc-slate);
+  --color-prettylights-syntax-constant-other-reference-link: var(--rc-charcoal);
+  --color-btn-text: var(--rc-ink);
+  --color-btn-bg: var(--rc-cream);
+  --color-btn-border: var(--rc-charcoal);
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-hover-bg: var(--rc-beige);
+  --color-btn-hover-border: var(--rc-charcoal);
+  --color-btn-active-bg: var(--rc-beige);
+  --color-btn-active-border: var(--rc-ink);
+  --color-btn-selected-bg: var(--rc-beige);
+  /* White on #ED230D is 4.33:1. At 19px / 700 the label is large text,
+     so it clears WCAG AA (3:1). Ink on this red is only 2.92:1. */
+  --color-btn-primary-text: #fff;
+  --color-btn-primary-bg: var(--st-red);
+  --color-btn-primary-border: var(--st-red);
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: var(--st-orange);
+  --color-btn-primary-hover-border: var(--st-orange);
+  --color-btn-primary-hover-text: var(--rc-ink);
+  --color-btn-primary-selected-bg: var(--rc-red);
+  --color-btn-primary-selected-shadow: none;
+  --color-btn-primary-disabled-text: var(--rc-ink);
+  --color-btn-primary-disabled-bg: var(--rc-beige);
+  --color-btn-primary-disabled-border: var(--rc-charcoal);
+  --color-action-list-item-default-hover-bg: var(--rc-beige);
+  --color-segmented-control-bg: var(--rc-beige);
+  --color-segmented-control-button-bg: var(--rc-cream);
+  --color-segmented-control-button-selected-border: var(--rc-charcoal);
+  --color-fg-default: var(--rc-ink);
+  --color-fg-muted: var(--rc-slate);
+  --color-fg-subtle: var(--rc-slate);
+  --color-canvas-default: var(--rc-cream);
+  --color-canvas-overlay: var(--rc-cream);
+  --color-canvas-inset: var(--rc-cream);
+  --color-canvas-subtle: var(--rc-cream);
+  --color-border-default: var(--rc-charcoal);
+  --color-border-muted: var(--rc-slate);
+  --color-neutral-muted: var(--rc-beige);
+  --color-accent-fg: var(--rc-red);
+  --color-accent-emphasis: var(--rc-red);
+  --color-accent-muted: var(--rc-beige);
+  --color-accent-subtle: var(--rc-cream);
+  --color-success-fg: var(--rc-charcoal);
+  --color-attention-fg: var(--rc-ink);
+  --color-attention-muted: var(--rc-beige);
+  --color-attention-subtle: var(--rc-cream);
+  --color-danger-fg: var(--rc-red);
+  --color-danger-muted: var(--rc-beige);
+  --color-danger-subtle: var(--rc-cream);
+  --color-primer-shadow-inset: none;
+  --color-scale-gray-1: var(--rc-beige);
+  --color-scale-blue-1: var(--rc-cream);
+  --color-social-reaction-bg-hover: var(--rc-beige);
+  --color-social-reaction-bg-reacted-hover: var(--rc-cream);
 }
 
 main .pagination-loader-container {
@@ -128,25 +149,107 @@ main .gsc-loading-image {
   background-image: url("https://github.githubassets.com/images/mona-loading-default.gif");
 }
 
-/* Primer paints the sign-in control from these classes. Keep the fill red
-   and the hover orange even if a variable is ignored. */
+/* giscus sets some corners with logical properties (border-start-start-radius)
+   and .btn { border-radius: .375rem }. Zero both, and use !important so the
+   bundled stylesheet cannot put the curve back. */
+main .gsc-comment-box,
+main .gsc-comment-box-tabs,
+main .gsc-comment-box-write,
+main .gsc-comment-box-textarea,
+main .gsc-comment-box-textarea-extras,
+main .gsc-comment-box-preview,
+main .gsc-comment-box-main,
+main .btn,
+main .BtnGroup,
+main .BtnGroup-item,
+main .form-control,
+main .gsc-social-reaction-summary-item,
+main .gsc-reactions-button,
+main .gsc-direct-reaction-button,
+main .gsc-emoji-button,
+main .gsc-reply-box,
+main .gsc-replies,
+main .gsc-pagination-button,
+main .gsc-comment-box-tabs button,
+main .rounded,
+main .rounded-t,
+main .rounded-md,
+main .rounded-b-md,
+main .rounded-full {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+
+main .gsc-comment-box,
+main .gsc-comment-box-textarea,
+main .gsc-comment-box-textarea-extras,
+main .gsc-comment-box-preview,
+main .gsc-comment-box-write {
+  background-color: var(--rc-cream);
+  color: var(--rc-ink);
+  border-color: var(--rc-charcoal);
+}
+
+main .gsc-comment-box-textarea::placeholder {
+  color: var(--rc-slate);
+  opacity: 1;
+}
+
+main .gsc-comment-box-textarea:disabled {
+  background-color: var(--rc-cream);
+  color: var(--rc-slate);
+}
+
+main .BtnGroup {
+  background-color: var(--rc-beige);
+}
+
+main .BtnGroup-item.BtnGroup-item--selected,
+main .BtnGroup-item.BtnGroup-item--selected .btn {
+  background-color: var(--rc-cream);
+  color: var(--rc-ink);
+}
+
+main .gsc-social-reaction-summary-item,
+main .gsc-reactions-button {
+  background-color: var(--rc-beige);
+  color: var(--rc-ink);
+  border-color: var(--rc-charcoal);
+}
+
+main .gsc-social-reaction-summary-item.has-reacted {
+  background-color: var(--rc-cream);
+  color: var(--rc-red);
+  border-color: var(--rc-red);
+}
+
 main a.btn-primary,
 main button.btn-primary {
-  color: #F5ECDD;
-  background-color: #B51E18;
-  border-color: #B51E18;
+  color: #fff;
+  background-color: var(--st-red);
+  border-color: var(--st-red);
+  border-radius: 0 !important;
+  box-shadow: none;
+  font-family: var(--font-family-sans);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.2;
 }
+
 main a.btn-primary:hover,
 main button.btn-primary:hover,
 main a.btn-primary:focus-visible,
 main button.btn-primary:focus-visible {
-  color: #333333;
-  background-color: #FF9400;
-  border-color: #FF9400;
+  color: var(--rc-ink);
+  background-color: var(--st-orange);
+  border-color: var(--st-orange);
 }
-main .gsc-comment-box,
-main .gsc-comment-box-textarea,
-main .gsc-comment-box-tabs,
-main .btn {
-  border-color: #636054;
+
+main a.btn-primary:focus-visible,
+main button.btn-primary:focus-visible {
+  outline: 3px solid var(--rc-ink);
+  outline-offset: 2px;
 }

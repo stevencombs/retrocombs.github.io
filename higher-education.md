@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Higher Education
+description: "Posts about higher education: academics, logistics and administration, drawn from a long career in the field."
 permalink: /higher-education
 ads: light
 wide: true

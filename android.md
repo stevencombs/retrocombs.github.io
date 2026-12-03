@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Android
+description: "Posts about Android, the mobile operating system I use every day: tips, setups and how-tos from retroCombs."
 permalink: android
 ads: light
 wide: true

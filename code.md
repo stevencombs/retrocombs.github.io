@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Code
+description: "Code projects and experiments by Steven Combs, including Alfred workflows and snippets. Use them at your own risk."
 permalink: code
 ads: light
 wide: true

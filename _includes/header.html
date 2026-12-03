@@ -35,12 +35,12 @@
           <div class="grid">
             {% for group in site.data.topics.groups %}
             <div>
-              <h6>{{ group.name }}</h6>
+              <p class="menu-h">{{ group.name }}</p>
               <ul>
                 {% for topic in group.items %}
                 {% capture count %}{% include topic-count.html categories=topic.categories %}{% endcapture %}
                 {% assign count = count | strip %}
-                <li><a class="{% if count == "0" %}empty{% endif %}" href="{{ topic.url | relative_url }}">{{ topic.name }}<span>{{ count }}</span></a></li>
+                {% unless count == "0" %}<li><a href="{{ topic.url | relative_url }}">{{ topic.name }}<span>{{ count }}</span></a></li>{% endunless %}
                 {% endfor %}
               </ul>
             </div>
@@ -91,7 +91,7 @@
             {% endif %}
             {% endfor %}
           {% endfor %}
-          <a class="allt" href="{{ "/categories" | relative_url }}">All topics{% if empties != "" %} (incl. {{ empties }}){% endif %} →</a>
+          <a class="allt" href="{{ "/categories" | relative_url }}">All topics →</a>
         </div>
       </details>
     </li>

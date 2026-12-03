@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: Writing
+description: "Writing posts and tools: how I write with Ulysses and Markdown, plus notes from a lifetime of writing."
 permalink: writing
 ads: light
 wide: true

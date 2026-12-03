@@ -2,18 +2,18 @@
   <div class="stripes">{% include stripes.html %}</div>
   <div class="wrap">
     <div>
-      <h5>{{ site.title }}</h5>
+      <p class="foot-h">{{ site.title }}</p>
       <p>Exploring and combing the best of retro computing and modern technology to educate and entertain.</p>
     </div>
     {% include follow.html %}
     <div class="site-links">
-      <h5>Site</h5>
+      <p class="foot-h">Site</p>
       <ul>
-        <li><a href="{{ "/mega65-users-guide" | relative_url }}">MEGA65 User's Guide</a></li>
+        <li><a href="{{ "/mega65-users-guide" | relative_url }}">MEGA65 Guide</a></li>
         <li><a href="{{ "/mega65" | relative_url }}">MEGA65 Resource Page</a></li>
         <li><a href="{{ "/projects" | relative_url }}">Projects</a></li>
         <li><a href="{{ "/categories" | relative_url }}">All topics</a></li>
-        <li><a href="{{ "/supporters" | relative_url }}">Supporters</a></li>
+        <li><a href="{{ "/supporters" | relative_url }}">Support</a></li>
         <li><a href="{{ "/privacy" | relative_url }}">Privacy</a></li>
         <li><a href="{{ "/terms" | relative_url }}">Terms</a></li>
         <li><a href="mailto:{{ site.email }}">Contact · {{ site.email }}</a></li>
@@ -22,9 +22,6 @@
   </div>
   <div class="legal">
     {% include affiliate-disclosure.html variant="footer" %}
-    {% if page.layout == "home" %}
-    <p><strong>retroCombs Channel Companion.</strong> retroCombs Channel Companion is the private tool Steven uses to manage his own YouTube channels, retroCombs and retroCombs Tech. With his Google sign-in, it reads his channel analytics (including revenue and CPM), membership levels, and caption lists, and it drafts updates to his own videos' titles, descriptions, and tags that he reviews and approves before anything changes. It isn't available to other users. <a href="{{ "/privacy" | relative_url }}">Privacy Policy</a> · <a href="{{ "/terms" | relative_url }}">Terms</a></p>
-    {% endif %}
     <p class="site-copy">© 2026 Steven B. Combs, Ph.D. All rights reserved.</p>
   </div>
 </footer>

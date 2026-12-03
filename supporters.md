@@ -1,7 +1,10 @@
 ---
 layout: pages
 title: retroCombs Supporters (THE BEST IN THE WORLD!)
+description: "Meet the retroCombs supporters and see how to join with a YouTube membership, from the Commodore PET tier to MEGA65."
 permalink: supporters
+window: true
+window_title: Supporters
 ads: false
 redirect_from:
   - /membership

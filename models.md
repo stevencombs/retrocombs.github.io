@@ -1,6 +1,7 @@
 ---
 layout: pages
 title: 3D Models
+description: "Posts about 3D modeling and the models I have designed and shared."
 permalink: models
 ads: light
 wide: true
