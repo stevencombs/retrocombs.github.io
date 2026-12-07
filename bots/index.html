@@ -12,7 +12,7 @@ sitemap: false
 <title>retroCombs bot team · how a day flows</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=Press+Start+2P&amp;family=VT323&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#F5ECDD; --beige:#D9CDAD; --slate:#636054; --charcoal:#464646; --ink:#333333; --red:#B51E18;
@@ -231,7 +231,7 @@ button:focus-visible,select:focus-visible,.bot:focus-visible,.hub:focus-visible,
 <header>
   <div class="logo" aria-hidden="true">🧭</div>
   <div class="brand">
-    <small>retroCombs bot team · 14 bots · 1 chief of staff</small>
+    <small>retroCombs bot team · 14 bots, including a Chief of Staff who routes the work</small>
     <h1>retroCombs<br>Bot Team</h1>
     <div class="ribbon"><i style="background:var(--st-red)"></i><i style="background:var(--st-orange)"></i><i style="background:var(--st-yellow)"></i><i style="background:var(--st-green)"></i><i style="background:var(--st-blue)"></i></div>
   </div>
@@ -245,10 +245,10 @@ button:focus-visible,select:focus-visible,.bot:focus-visible,.hub:focus-visible,
 
 <div class="realbar">
   <span class="real">real</span>
-  <span><b>14</b> bots on the new roster</span><span class="sep">|</span>
-  <span><b>1</b> item open on APPROVALS.md</span><span class="sep">|</span>
-  <span><b>17</b> retrocombs.com PRs merged in Dec (#153–#171)</span>
-  <span style="margin-left:auto;font-size:10.5px;color:var(--slate)">as of Dec 7, 2026, 6:45 AM ET</span>
+  <span><b>14</b> bots, including a Chief of Staff who routes the work</span><span class="sep">|</span>
+  <span><b>1</b> item on Open approvals on HOME.md</span><span class="sep">|</span>
+  <span><b>18</b> retrocombs.com PRs merged in Dec (#153–#168, #171, #172)</span>
+  <span style="margin-left:auto;font-size:10.5px;color:var(--slate)">as of Dec 7, 2026, 7:23 AM ET</span>
 </div>
 
 <div class="tl">
@@ -260,7 +260,7 @@ button:focus-visible,select:focus-visible,.bot:focus-visible,.hub:focus-visible,
     <div class="fill" id="fill"></div>
     <div id="ticks"></div>
     <div class="knob" id="knob"></div>
-    <div class="tlabels"><span style="left:0">00:00</span><span style="left:9%">overnight · work queues, nothing ships</span><span style="right:0">23:59</span></div>
+    <div class="tlabels"><span style="left:0">00:00</span><span style="left:9%">overnight · work queues</span><span style="right:0">23:59</span></div>
   </div>
   <div class="tctl">
     <button class="tbtn play" id="play2" type="button" aria-label="Pause">❚❚ pause</button>
@@ -271,7 +271,7 @@ button:focus-visible,select:focus-visible,.bot:focus-visible,.hub:focus-visible,
 <div class="hint">Drag the playhead (or use ← → on it) to replay the example day. Click a bot for its lane and recent jobs. Hover a log entry to see who handled it.</div>
 
 <main class="card" id="main">
-  <div class="cap"><b>1 chief of staff</b> · 14 bots · <b>nothing ships without Steven's OK</b> <span class="ex" style="margin-left:6px">example day · simulated</span></div>
+  <div class="cap"><b>14 bots, including a Chief of Staff who routes the work</b> · plus a few project specialists · <b>anything that needs Steven's OK waits for his answer</b> <span class="ex" style="margin-left:6px">example day · simulated</span></div>
   <div class="flow" id="flow">
     <svg id="wires"></svg>
     <div class="srcs">
@@ -290,7 +290,7 @@ button:focus-visible,select:focus-visible,.bot:focus-visible,.hub:focus-visible,
         <small>routes work · runs the Workspace calendar · catches wrong-bot requests</small></div>
     </div>
     <div class="team">
-      <div class="sect">team · 14 bots</div>
+      <div class="sect">core roster</div>
       <div class="bots" id="bots"></div>
       <div class="legend" id="legend"></div>
     </div>
@@ -303,10 +303,10 @@ button:focus-visible,select:focus-visible,.bot:focus-visible,.hub:focus-visible,
       <svg class="donut" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--beige)" stroke-width="6"/><circle id="dn" cx="21" cy="21" r="15.9" fill="none" stroke="var(--st-green)" stroke-width="6" stroke-dasharray="0 100" transform="rotate(-90 21 21)"/><text id="dnt" x="21" y="24" text-anchor="middle" font-family="VT323" font-size="9" fill="#333333">0%</text></svg>
     </div>
     <div class="card panel gate">
-      <div class="top"><div class="sect" style="--c:var(--st-green)">approval gate <span class="ex">example</span></div><div class="rule">nothing ships without your approval</div></div>
+      <div class="top"><div class="sect" style="--c:var(--st-green)">approval gate <span class="ex">example</span></div><div class="rule">Anything that needs Steven's OK waits for his answer, and another bot's say-so never counts.</div></div>
       <div class="boxes" id="boxes"><span class="today">needed an OK today <b id="gN">0</b> / 12</span></div>
-      <div class="steps">lane check › house rules › brand & facts › <b>Steven's OK</b> › ship</div>
-      <div class="howok">Only Steven's own tick ✅ on APPROVALS.md, his 👍 on that proposal, or an explicit yes counts. Another bot's say-so never does.</div>
+      <div class="steps">lane check › house rules › brand &amp; facts › <b>Steven's OK</b> › ship</div>
+      <div class="howok">Since Dec 3, every bot sends its approval asks to Chief of Staff, which shows Steven the cards and relays his answers word for word. Only Steven's own words count: his answer on a Chief of Staff card, an explicit yes in chat, or a tick on the note. 👍 approves one proposal and 👎 means hold. Another bot's say-so never counts.</div>
     </div>
   </div>
 
@@ -338,15 +338,15 @@ button:focus-visible,select:focus-visible,.bot:focus-visible,.hub:focus-visible,
         <div class="realbox">
           <h3><span class="real">real</span> &nbsp;where things actually stand</h3>
           <ul style="padding-left:16px;margin:0">
-            <li><b>14</b> bots on the new roster, 1 chief of staff routing them <small>(roster, Nov 12–13)</small></li>
-            <li><b>1</b> item open on APPROVALS.md: KS2 fit print (on hold) <small>(vault, last edited Dec 1)</small></li>
-            <li><b>17</b> retrocombs.com pull requests merged in December, #153 to #171 <small>(GitHub, Dec 7)</small></li>
-            <li>Latest: <b>#171</b> Data: refresh /bots numbers (Dec 4, 2026) <small>(Dec 4)</small></li>
+            <li><b>14</b> bots, including a Chief of Staff who routes the work, plus a few project specialists <small>(created Nov 12–15; routing moved to Chief of Staff Nov 21; cutover Nov 30)</small></li>
+            <li>HOME.md Open approvals (OT-147, KS2 rev B PLA fit print, on hold) <small>(last edited Dec 6, 2026, 3:12 PM ET)</small></li>
+            <li><b>18</b> retrocombs.com pull requests merged in December (#153–#168, #171, #172) <small>(GitHub, Dec 7)</small></li>
+            <li>Latest: <b>#172</b> Data: refresh /bots numbers (Dec 7, 2026) <small>(Dec 7, 6:40 AM ET)</small></li>
           </ul>
         </div>
         <div class="card" style="margin-top:12px;padding:14px 16px;background:var(--cream)">
           <div class="px" style="font-size:10px;line-height:1.9">request › route › draft<br>› check › your OK › ship</div>
-          <div style="font-size:11.5px;color:var(--slate);margin-top:6px">Every job gets checked. Only work with Steven's OK goes live.</div>
+          <div style="font-size:11.5px;color:var(--slate);margin-top:6px">Every job gets checked. Anything that needs Steven's OK waits for his answer, and another bot's say-so never counts.</div>
         </div>
       </div>
     </div>
@@ -354,7 +354,7 @@ button:focus-visible,select:focus-visible,.bot:focus-visible,.hub:focus-visible,
 </main>
 
 <section class="card log">
-  <div class="top"><div class="sect" style="--c:var(--st-blue)">activity log <span class="ex">example entries</span></div><small>every job checked · only work with Steven's OK goes live</small></div>
+  <div class="top"><div class="sect" style="--c:var(--st-blue)">activity log <span class="ex">example entries</span></div><small>every job checked · anything that needs Steven's OK waits for his answer</small></div>
   <div class="filters">
     <label for="fBot">bot</label><select id="fBot"><option value="all">All bots</option></select>
     <span>status</span><span class="chips" role="group" aria-label="Filter by status">
@@ -369,7 +369,7 @@ button:focus-visible,select:focus-visible,.bot:focus-visible,.hub:focus-visible,
 </section>
 
 <footer>
-  <b>About the numbers.</b> Everything tagged <span class="ex">example</span> is a simulated day that shows how work flows through the team. Those counters, the chart and the log are not real activity. Figures tagged <span class="real">real</span> come from the bot roster, APPROVALS.md in the vault, and the stevencombs/retrocombs.github.io pull request list, checked Nov 25, 2026. No view or reach numbers are shown.
+  <b>About the numbers.</b> Everything tagged <span class="ex">example</span> is a simulated day that shows how work flows through the team. Those counters, the chart and the log are not real activity. Figures tagged <span class="real">real</span> come from Open approvals on HOME.md, the HOME.md roster, and the stevencombs/retrocombs.github.io pull request list, as of Dec 7, 2026, 7:23 AM ET. Handled approvals are kept in 2026-12_approvals-log.md. No view or reach numbers are shown.
   Sources are the places the team actually works from. Bot lanes come from the vault's HOME.md roster. The timeline, speed controls, bot details and log filters only replay the example day; recent jobs in a bot's panel are example entries unless tagged <span class="real">real</span>.
 </footer>
 </div>
@@ -400,7 +400,7 @@ const SRC=[
  ["💬","Discord + your chats","@mentions and requests"]
 ];
 const BOTS=[
- ["✅","Librarian","vault, Drive, APPROVALS.md","cmd"],
+ ["✅","Librarian","vault, business Drive, approvals list on HOME.md and the approvals log","cmd"],
  ["🔍","Auditor","bots, access, rule drift","cmd"],
  ["🤝","Partnerships","brand mail, deals, media kit","biz"],
  ["💰","Revenue","revenue, affiliates, tax prep","biz"],
@@ -410,21 +410,20 @@ const BOTS=[
  ["✍️","Editor","style and tone for channel writing","cre"],
  ["📖","Author's Desk","Silverbird and long-form writing","cre"],
  ["🎨","Brand Kit","logos, colors, fonts, graphics","aud"],
- ["📣","Audience","YouTube, schedule, Discord, socials","aud"],
- ["🤖","retroBot","Discord voice in #water-cooler","aud"],
+ ["📣","Audience","YouTube, schedule, Discord, socials; retroBot is the Discord voice","aud"],
  ["💻","Developer","website, blog, apps, Mac tools","bld"],
  ["🛠️","Workbench Tech","retro computers, CAD, 3D printing","bld"]
 ];
 // Example events: [hour, source, bot, text, outcome]  outcome: done | ok | held | wait(->later ok)
 const EV=[
- [0.6,5,11,"retroBot · answered a #water-cooler mention","done"],
+ [0.6,5,10,"Audience · retroBot answered a #water-cooler mention","done"],
  [1.4,3,0,"Librarian · nightly vault tidy, dry run only","done"],
- [2.3,4,12,"Developer · site fix ready as a PR, queued for Steven","gate"],
+ [2.3,4,11,"Developer · site fix PR, ask sent to Chief of Staff","gate"],
  [3.2,2,10,"Audience · fresh upload check","done"],
  [4.1,3,1,"Auditor · access check, no drift found","done"],
  [5.0,0,2,"Partnerships · reply draft for a brand email","gate"],
  [6.2,1,4,"Retro Producer · filming package draft","done"],
- [7.1,4,12,"Developer · Steven's 👍 → PR merged","okprev"],
+ [7.1,4,11,"Developer · Steven's 👍 in chat → PR merged","okprev"],
  [7.6,3,7,"Editor · style pass on a blog post","done"],
  [8.3,0,2,"Partnerships · Steven: “yes, send it”","okprev"],
  [8.9,2,5,"Tech Producer · title and description options","gate"],
@@ -432,18 +431,18 @@ const EV=[
  [10.2,5,4,"Retro Producer · livestream run sheet","done"],
  [10.9,2,5,"Tech Producer · Steven picked option 2","okprev"],
  [11.5,3,6,"Video Editor · cut list and XML timeline","done"],
- [12.2,1,10,"Audience · Discord post draft","gate"],
+ [12.2,1,10,"Audience · Discord post draft sent to Chief of Staff","gate"],
  [12.8,3,9,"Brand Kit · no OK yet, thumbnail waits","heldprev"],
- [13.4,4,13,"Workbench Tech · KS2 case notes","done"],
+ [13.4,4,12,"Workbench Tech · KS2 case notes","done"],
  [14.1,0,3,"Revenue · affiliate link check","done"],
- [14.7,1,10,"Audience · Steven ticked ✅ → posted","okprev"],
+ [14.7,1,10,"Audience · Steven answered yes on the Chief of Staff card → posted","okprev"],
  [15.3,3,8,"Author's Desk · chapter consistency pass","done"],
- [16.0,4,12,"Developer · companion blog post as a PR","gate"],
+ [16.0,4,11,"Developer · companion blog post as a PR","gate"],
  [16.6,2,10,"Audience · weekly numbers to the vault","done"],
- [17.2,3,1,"Auditor · flagged a rule conflict","gate"],
- [17.9,4,12,"Developer · Steven: “approve, merge it”","okprev"],
- [18.5,5,11,"retroBot · answered a #water-cooler mention","done"],
- [19.2,3,0,"Librarian · approvals routed to bots","done"],
+ [17.2,3,1,"Auditor · flagged a rule conflict, ask sent to Chief of Staff","gate"],
+ [17.9,4,11,"Developer · Steven: “approve, merge it”","okprev"],
+ [18.5,5,10,"Audience · retroBot answered a #water-cooler mention","done"],
+ [19.2,3,0,"Librarian · updated the December approvals log","done"],
  [19.8,1,4,"Retro Producer · Disk Mag page refresh","gate"],
  [20.5,3,1,"Auditor · fix held, Steven wants to talk first","heldprev"],
  [21.1,0,2,"Partnerships · media kit update","gate"],
@@ -609,17 +608,17 @@ rowsEl.addEventListener("keydown",ev=>{const r=ev.target.closest(".lr");if(r&&(e
 // VERIFY: lane wording against HOME.md if the roster changes after Nov 20, 2026.
 const NOTES={
  3:["Affiliate links belong to Revenue."],
- 12:["Code changes go through branches and pull requests.","No merge without Steven's OK."]
+ 11:["Code changes go through branches and pull requests.","No merge without Steven's OK."]
 };
 // Real, sourced work (GitHub pull requests, stevencombs/retrocombs.github.io). Only add items that can be checked.
-const REAL={12:[["#116","bot team dashboard at retrocombs.com/bots","merged Nov 20"],["#115","COBI M60 Patton post stills","merged Nov 20"],["#114","video stills for 14 older posts","merged Nov 20"]]};
+const REAL={11:[["#166","Add a first-visit ad blocker notice","merged Dec 2"],["#164","Show the archive topic chip, and theme post comments","merged Dec 2"],["#162","Site review fixes: contrast, tap targets, a11y, SEO","merged Dec 2"]]};
 let openIdx=null, opener=null;
 function fillDlg(){const i=openIdx,h=curH,body=$("dBody"),dlg=$("dlg");
   if(i===-1){dlg.style.setProperty("--g","var(--st-blue)");
     const n=EV.filter(e=>e[0]<=h).length;
     body.innerHTML=`<div class="dhead"><div class="em">🧭</div><div><h2 id="dTitle">Chief of Staff</h2><span class="grp" style="--g:var(--st-blue)">routes the team</span></div></div>
     <h3>lane</h3><p>Routes work · runs the Workspace calendar · catches wrong-bot requests.</p>
-    <h3>house rules</h3><ul><li>Every job is routed to the bot whose lane it is.</li><li>Nothing ships without Steven's OK. Another bot's say-so never counts.</li></ul>
+    <h3>house rules</h3><ul><li>Every job is routed to the bot whose lane it is.</li><li>Anything that needs Steven's OK waits for his answer, and another bot's say-so never counts.</li></ul>
     <h3>routed so far <span class="ex">example</span></h3><p><b class="mono" style="font-size:26px;font-weight:400">${n}</b> example jobs routed by ${fmt(h)}.</p>`;return}
   const b=BOTS[i];dlg.style.setProperty("--g",G[b[3]]);
   const mine=EV.filter(e=>e[2]===i&&e[0]<=h).slice().reverse(), all=EV.filter(e=>e[2]===i).length;
@@ -628,7 +627,7 @@ function fillDlg(){const i=openIdx,h=curH,body=$("dBody"),dlg=$("dlg");
   const real=(REAL[i]||[]).map(r=>`<li><b>${r[0]}</b> ${r[1]} <small style="color:var(--slate)">(${r[2]})</small></li>`).join("");
   body.innerHTML=`<div class="dhead"><div class="em">${b[0]}</div><div><h2 id="dTitle">${b[1]}</h2><span class="grp">${GN[b[3]]}</span></div></div>
    <h3>lane <small style="text-transform:none;letter-spacing:0">(from the HOME.md roster)</small></h3><p>${b[2][0].toUpperCase()+b[2].slice(1)}.</p>
-   <h3>house rules</h3><ul>${notes}<li>Works in this lane only; wrong-bot requests go back to the Chief of Staff.</li><li>Nothing ships without Steven's OK.</li></ul>
+   <h3>house rules</h3><ul>${notes}<li>Works in this lane only; wrong-bot requests go back to the Chief of Staff.</li><li>Anything that needs Steven's OK waits for his answer, and another bot's say-so never counts.</li></ul>
    ${real?`<h3>recent work <span class="real">real</span></h3><ul>${real}</ul><p style="font-size:11px;color:var(--slate)">Source: retrocombs.com pull requests on GitHub.</p>`:""}
    <h3>recent jobs <span class="ex">example</span></h3>
    ${jobs?`<ul class="jobs">${jobs}</ul>`:`<p style="color:var(--slate)">No example jobs yet at ${fmt(h)}. Drag the playhead later in the day.</p>`}
