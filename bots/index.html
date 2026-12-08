@@ -91,7 +91,7 @@ main.card{padding:16px 18px 14px;position:relative}
 .team{z-index:2}
 .team .sect{--c:var(--red)}
 .bots{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.bot{padding:6px 8px 6px 9px;position:relative;display:flex;gap:8px;align-items:center;border-left:6px solid var(--g);transition:box-shadow .3s,border-color .3s,transform .3s}
+.bot{min-height:43px;padding:6px 8px 6px 9px;position:relative;display:flex;gap:8px;align-items:center;border-left:6px solid var(--g);transition:box-shadow .3s,border-color .3s,transform .3s}
 .bot .em{font-size:20px;width:24px;text-align:center}
 .bot b{font-size:12px;display:block;white-space:nowrap}
 .bot small{font-size:10px;color:var(--slate);display:block;line-height:1.2}
@@ -231,7 +231,7 @@ button:focus-visible,select:focus-visible,.bot:focus-visible,.hub:focus-visible,
 <header>
   <div class="logo" aria-hidden="true">🧭</div>
   <div class="brand">
-    <small>retroCombs bot team · 14 bots, including a Chief of Staff who routes the work</small>
+    <small>retroCombs bot team · 16 bots, including a Chief of Staff who routes the work</small>
     <h1>retroCombs<br>Bot Team</h1>
     <div class="ribbon"><i style="background:var(--st-red)"></i><i style="background:var(--st-orange)"></i><i style="background:var(--st-yellow)"></i><i style="background:var(--st-green)"></i><i style="background:var(--st-blue)"></i></div>
   </div>
@@ -271,7 +271,7 @@ button:focus-visible,select:focus-visible,.bot:focus-visible,.hub:focus-visible,
 <div class="hint">Drag the playhead (or use ← → on it) to replay the example day. Click a bot for its lane and recent jobs. Hover a log entry to see who handled it.</div>
 
 <main class="card" id="main">
-  <div class="cap"><b>14 bots, including a Chief of Staff who routes the work</b> · plus a few project specialists · <b>anything that needs Steven's OK waits for his answer</b> <span class="ex" style="margin-left:6px">example day · simulated</span></div>
+  <div class="cap"><b>16 bots, including a Chief of Staff who routes the work</b> · plus a few project specialists · <b>anything that needs Steven's OK waits for his answer</b> <span class="ex" style="margin-left:6px">example day · simulated</span></div>
   <div class="flow" id="flow">
     <svg id="wires"></svg>
     <div class="srcs">
@@ -412,7 +412,9 @@ const BOTS=[
  ["🎨","Brand Kit","logos, colors, fonts, graphics","aud"],
  ["📣","Audience","YouTube, schedule, Discord, socials; retroBot is the Discord voice","aud"],
  ["💻","Developer","website, blog, apps, Mac tools","bld"],
- ["🛠️","Workbench Tech","retro computers, CAD, 3D printing","bld"]
+ ["🛠️","Workbench Tech","retro computers, FreeCAD, 3D printing, electronics","bld"],
+ ["📊","GrokGauge","GrokGauge macOS menu bar app and Homebrew releases","bld"],
+ ["🤖","StackChan Lab (test)","","bld"]
 ];
 // Example events: [hour, source, bot, text, outcome]  outcome: done | ok | held | wait(->later ok)
 const EV=[
@@ -626,7 +628,7 @@ function fillDlg(){const i=openIdx,h=curH,body=$("dBody"),dlg=$("dlg");
   const notes=(NOTES[i]||[]).map(x=>`<li>${x}</li>`).join("");
   const real=(REAL[i]||[]).map(r=>`<li><b>${r[0]}</b> ${r[1]} <small style="color:var(--slate)">(${r[2]})</small></li>`).join("");
   body.innerHTML=`<div class="dhead"><div class="em">${b[0]}</div><div><h2 id="dTitle">${b[1]}</h2><span class="grp">${GN[b[3]]}</span></div></div>
-   <h3>lane <small style="text-transform:none;letter-spacing:0">(from the HOME.md roster)</small></h3><p>${b[2][0].toUpperCase()+b[2].slice(1)}.</p>
+   ${b[2]?`<h3>lane <small style="text-transform:none;letter-spacing:0">(from the HOME.md roster)</small></h3><p>${b[2][0].toUpperCase()+b[2].slice(1)}.</p>`:""}
    <h3>house rules</h3><ul>${notes}<li>Works in this lane only; wrong-bot requests go back to the Chief of Staff.</li><li>Anything that needs Steven's OK waits for his answer, and another bot's say-so never counts.</li></ul>
    ${real?`<h3>recent work <span class="real">real</span></h3><ul>${real}</ul><p style="font-size:11px;color:var(--slate)">Source: retrocombs.com pull requests on GitHub.</p>`:""}
    <h3>recent jobs <span class="ex">example</span></h3>
