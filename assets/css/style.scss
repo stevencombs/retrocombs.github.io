@@ -429,7 +429,13 @@ img.category{width:20%;min-width:110px;border-radius:0}
 }
 @media (max-width:1023px){
   .layout{grid-template-columns:minmax(0,1fr)}
-  aside.rail{position:static;grid-template-columns:1fr 1fr}
+  /* The rail drops under the post here. One column by default, so a lone
+     Topics box fills the width instead of sitting at half width. */
+  aside.rail{position:static;grid-template-columns:1fr}
+}
+/* Tablet widths: two rail boxes (series list + Topics) sit side by side. */
+@media (min-width:761px) and (max-width:1023px){
+  aside.rail:has(> .box ~ .box){grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
   .post-head h1{font-size:26px;letter-spacing:-.5px}
