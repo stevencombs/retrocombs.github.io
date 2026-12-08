@@ -87,7 +87,7 @@ Title: _This Gadget Records TV Like Magic!_ (Tech channel)
 
 {% include youtube.html id="nnl47mjZGM0" title="This Gadget Records TV Like Magic!" upload_date="2025-10-19T00:53:23Z" duration="PT19M50S" cta="false" channel="tech" %}
 
-{% include member-cta.html channel="tech" %}
+{% include member-cta.html channel="retrocombs" %}
 
 ## VIDEO ERRATA {#video-errata}
 
