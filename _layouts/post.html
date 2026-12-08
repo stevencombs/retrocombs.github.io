@@ -76,14 +76,19 @@ layout: default
       </article>
       {% include ad.html slot="end" %}
       {% comment %}
-        channel: tech marks an @retroCombs-tech post. The membership strip
-        stays off until site.tech_memberships is true in _config.yml.
+        End-of-post support box. Every post shows the same layout: the
+        "Join the channel" membership graphic, the Disk Mag line, then PayPal.
+        channel: tech marks an @retroCombs-tech post. That channel does not
+        offer memberships (site.tech_memberships is false in _config.yml), so
+        Tech posts show the main @retrocombs membership graphic too, with a
+        lead line that says it is the main channel's membership. If Tech ever
+        turns on memberships, set site.tech_memberships to true and Tech posts
+        switch to the Tech channel's /join page (their lead line and the Disk
+        Mag line would then need a fresh look).
       {% endcomment %}
-      {% assign show_member_strip = true %}
-      {% if page.channel == "tech" %}
-        {% unless site.tech_memberships %}
-          {% assign show_member_strip = false %}
-        {% endunless %}
+      {% assign tech_own_membership = false %}
+      {% if page.channel == "tech" and site.tech_memberships %}
+        {% assign tech_own_membership = true %}
       {% endif %}
       <section class="support-strip" aria-label="Support retroCombs">
         <div class="window-titlebar">
@@ -91,15 +96,17 @@ layout: default
           <span class="window-title">Support retroCombs</span>
         </div>
         <div class="window-body support-body">
-        {% if show_member_strip %}
-          {% if page.channel == "tech" %}
-            {% include member-cta.html channel="tech" variant="strip" %}
-          {% else %}
-            {% include member-cta.html channel="retrocombs" variant="strip" %}
-            {% comment %} Editor edits applied; Revenue OK'd placement (Wave 2). {% endcomment %}
-            <p class="support-diskmag">Members at the C128 (Bil Herd Approved!) Producer tier and up also get the <a href="{{ "/diskmag/" | relative_url }}">retroCombs Disk Mag</a> after every livestream.</p>
-          {% endif %}
+        {% if tech_own_membership %}
+          {% include member-cta.html channel="tech" variant="strip" %}
+        {% elsif page.channel == "tech" %}
+          {% include member-cta.html channel="retrocombs" variant="strip" lead_text="Enjoying the videos? Become a member of the main retroCombs channel on YouTube:" %}
+        {% else %}
+          {% include member-cta.html channel="retrocombs" variant="strip" %}
         {% endif %}
+        {% unless tech_own_membership %}
+          {% comment %} Editor edits applied; Revenue OK'd placement (Wave 2). {% endcomment %}
+          <p class="support-diskmag">Members at the C128 (Bil Herd Approved!) Producer tier and up also get the <a href="{{ "/diskmag/" | relative_url }}">retroCombs Disk Mag</a> after every livestream.</p>
+        {% endunless %}
         <div class="btns">
           <a class="btn red" href="https://paypal.me/stevencombs"><span class="rc-follow-icon" style="--rc-icon: url('{{ "/images/icons/paypal.svg" | relative_url }}')" aria-hidden="true"></span>Tip on PayPal</a>
         </div>

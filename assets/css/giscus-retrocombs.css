@@ -253,3 +253,77 @@ main button.btn-primary:focus-visible {
   outline: 3px solid var(--rc-ink);
   outline-offset: 2px;
 }
+
+/* Discussion reactions: move the block to the right so it sits on the
+   "0 comments – powered by giscus" row, lined up with the right edge of the
+   comment editor (Steven, 2026-12-07). .gsc-comments becomes display:contents,
+   so its header, editor and timeline join the .gsc-main grid directly. */
+main .gsc-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  row-gap: 1rem;
+  align-items: center;
+}
+main .gsc-comments {
+  display: contents;
+}
+main .gsc-comments > .gsc-header {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+main .gsc-reactions {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem .625rem;
+}
+/* Keep the count as a small inline label left of the reaction buttons. */
+main .gsc-reactions-count {
+  font-size: .875rem;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+main .gsc-reactions > div {
+  margin-top: 0;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+main .gsc-comments > .gsc-comment-box,
+main .gsc-comments > .gsc-timeline {
+  grid-column: 1 / -1;
+}
+/* The add-reaction menu opens downward; anchor it to the right so it stays
+   inside the frame now that the button is at the right edge. */
+main .gsc-reactions .gsc-reactions-popover.bottom {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+main .gsc-reactions .gsc-reactions-popover.open.bottom.left:before {
+  inset-inline-start: auto;
+  inset-inline-end: 9px;
+}
+main .gsc-reactions .gsc-reactions-popover.open.bottom.left:after {
+  inset-inline-start: auto;
+  inset-inline-end: 10px;
+}
+
+/* Narrow frames (phones): "0 comments – powered by giscus" needs the full
+   width, so the reactions drop to their own row directly under it, still
+   right-aligned with the comment editor below. */
+@media (max-width: 420px) {
+  main .gsc-comments > .gsc-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  main .gsc-reactions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
