@@ -37,7 +37,7 @@ In this Commodore Plus/4 retroCombs episode and companion blog post, I cover Cha
 - [Series Information](#series-information)
 - [Companion Disk Image](#companion-disk-image)
 - [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4, Chapter 6 - Beginning BASIC Programming_](#youtube-video-_retrocombs-commodore-plus4-chapter-6---beginning-basic-programming_)
+- [YouTube Video: _retroCombs: Commodore Plus/4, Chapter 6 - Beginning BASIC Programming_](#youtube-video-retrocombs-commodore-plus4-chapter-6---beginning-basic-programming)
 - [Video Errata](#video-errata)
 - [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
 - [Key to Keys](#key-to-keys)
@@ -66,7 +66,7 @@ This is not an all-inclusive chapter and you will not become a master programmer
 
 This episode is a small part of my larger Commodore Plus/4 series. You can read the entire series and view additional resources at:
 
-</plus4>
+[https://retrocombs.com/plus4](/plus4)
 
 ## Companion Disk Image
 
@@ -115,8 +115,8 @@ Below are the links I mention in the video. All Amazon links are affiliate links
 1. [Commodore Plus/4 User's Manual Series](/plus4)
 2. [TEDuino - A TED Series inspired Datasette powered by Tapuino](/teduino-1)
 3. [Pi1541 Assembly and First Use](/pi1541-1)
-4. [ Project](https://mega65.org/)
-4. [ Dev Kit](https://shop.trenz-electronic.de/en/Products/MEGA65/)
+4. [MEGA 65 Project](https://mega65.org/)
+4. [MEGA 65 Dev Kit](https://shop.trenz-electronic.de/en/Products/MEGA65/)
 5. TheVIC20 - U.S. Listing
 6. [THEVIC20 - U.K. Listing](https://amzn.to/3CA7anp)
 
@@ -141,7 +141,7 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 ## Introduction
 
 1. Thank you to all my viewers and especially for those who provide feedback.
-2. .d81 disk image is now available [here](/plus4#companion-disk-image).
+2. .d81 disk image is now available [here](/plus4#companion-disk).
 4. Don't forget to [subscribe to the channel](https://www.youtube.com/stevencombs)!
 5. I have some great content coming up for retro-computing fans.
 

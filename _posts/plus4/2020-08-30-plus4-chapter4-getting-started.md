@@ -35,9 +35,9 @@ In this Commodore Plus/4 retroCombs episode, I cover chapter 4 of the Commodore 
 <!-- TOC -->
 
 - [Series Information](#series-information)
-- [Companion Disk Image (In Progress)](#companion-disk-image-in-progress)
+- [Companion Disk Image (In Progress)](#companion-disk-image)
 - [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4 User's Guide, Chapter 4 - Getting Started_](#youtube-video-_retrocombs-commodore-plus4-users-guide-chapter-4---getting-started_)
+- [YouTube Video: _retroCombs: Commodore Plus/4 User's Guide, Chapter 4 - Getting Started_](#youtube-video-retrocombs-commodore-plus4-users-guide-chapter-4---getting-started)
 - [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
 - [Key to Keys](#key-to-keys)
 - [Episode Errata](#episode-errata)
@@ -51,7 +51,7 @@ In this Commodore Plus/4 retroCombs episode, I cover chapter 4 of the Commodore 
 - [More about PRINTing on the Screen](#more-about-printing-on-the-screen)
 - [Screen Windows](#screen-windows)
 - [Random Thoughts](#random-thoughts)
-- [Join the Fun](#joi[Screen Windows](#screen-windows)n-the-fun)
+- [Join the Fun](#join-the-fun)
 
 <!-- /TOC -->
 
@@ -59,7 +59,7 @@ In this Commodore Plus/4 retroCombs episode, I cover chapter 4 of the Commodore 
 
 This episode is a small part of my larger Commodore Plus/4 series. You can read the entire series and view additional resources at:
 
-</plus4>
+[https://retrocombs.com/plus4](/plus4)
 
 ## Companion Disk Image
 
