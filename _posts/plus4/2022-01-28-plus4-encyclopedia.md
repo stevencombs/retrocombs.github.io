@@ -81,7 +81,7 @@ Before the blog post, I must add a HUGE thanks to [Robin](https://twitter.com/8B
 
 This blog post and companion video are part of my larger Commodore Plus/4 series. You can read the entire series and view additional resources at:
 
-</plus4>
+[https://retrocombs.com/plus4](/plus4)
 
 ## Companion Disk Image
 
@@ -148,7 +148,7 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 
 1. If you found value in the Plus/4 series, [leave a tip](https://paypal.me/stevencombs).
 2. Don't forget to [subscribe to the channel](https://www.youtube.com/stevencombs)!
-3. A .d81 disk image is available [here](/plus4#companion-disk-image).
+3. A .d81 disk image is available [here](/plus4#companion-disk).
 
 ## Encyclopedia Introduction
 
@@ -178,7 +178,7 @@ Breaking the command down:
 
 Additional command conventions include:
 
-- **|**: select from the list of limited arguments
+- **\|**: select from the list of limited arguments
 - `…`: use of multiple arguments
 - `()`: the argument must include the parenthesis
 

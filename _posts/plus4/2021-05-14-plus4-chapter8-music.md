@@ -32,7 +32,7 @@ Despite these limits, you can still have some fun as it appropriately demonstrat
 - [Series Information](#series-information)
 - [Companion Disk Image](#companion-disk-image)
 - [User's Manual](#users-manual)
-- [YouTube Video: _‌Commodore Plus/4 User's Manual \| Chapter 8 - Making Sound and Music \| Beeps, boops and bops!_](#youtube-video-_‌commodore-plus4-users-manual--chapter-8---making-sound-and-music--beeps-boops-and-bops_)
+- [YouTube Video: _‌Commodore Plus/4 User's Manual \| Chapter 8 - Making Sound and Music \| Beeps, boops and bops!_](#youtube-video-commodore-plus4-users-manual--chapter-8---making-sound-and-music--beeps-boops-and-bops)
 - [Video Errata](#video-errata)
 - [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
 - [Key to Keys](#key-to-keys)
@@ -59,7 +59,7 @@ Despite these limits, you can still have some fun as it appropriately demonstrat
 
 This episode is a small part of my larger Commodore Plus/4 series. You can read the entire series and view additional resources at:
 
-</plus4>
+[https://retrocombs.com/plus4](/plus4)
 
 ## Companion Disk Image
 
@@ -131,7 +131,7 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 
 1. Thank you to all my 1500+ subscribers viewers! Glad there are niche folks who like my content.
 2. Don't forget to [subscribe to the channel](https://www.youtube.com/stevencombs)!
-2. .d81 disk image is available [here](/plus4#companion-disk-image).
+2. .d81 disk image is available [here](/plus4#companion-disk).
 5. A lot of good feedback on my last blog post/video; [Transfer BASIC Programs in Print to Physical Commodore Computers](/print-to-commodore) where I share my technique to move printed programs from, say, users's manuals, to a physical Commodore computer or emulator.
 
 ## Introduction
