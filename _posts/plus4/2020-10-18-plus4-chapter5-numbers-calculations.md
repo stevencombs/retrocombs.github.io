@@ -75,7 +75,7 @@ I use the following file name convention to make it easy to locate specific prog
 <img src="/images/design/floppy-disk-small.png" align="right">Sample Program Name: `02 RCOMBS SCROLL.PRG`
 
 * `02` - The chapter number
-* `RCOMBS SCROLL` - my self assigned name for the BASIC program which will be immediately identifiable if you follow along.
+* `RCOMBS SCROLL` - my self-assigned name for the BASIC program which will be immediately identifiable if you follow along.
 
 ## User's Manual
 
@@ -101,7 +101,7 @@ In the video below, I work through Chapter 5 of the user's manual.
 
 ## Video Errata
 
-Robin, from [8-Bit Show and Tell](https://www.youtube.com/channel/UC3gRBswFkuteshdwMZAQafQ) points out:
+Robin, from [8-Bit Show and Tell](https://www.youtube.com/channel/UC3gRBswFkuteshdwMZAQafQ), points out:
 
     I'm enjoying this! At about 14:30 you mention how integer variables are truncated if assigned a float - this is correct, but then you say that 12.75 would be rounded to 13; it would actually be truncated to 12. Even 12.99999 would be truncated to 12 if assigned to an integer variable. If you want rounding, you'd need to do something like A% = 12.75 + 0.5. The INT() function isn't needed, but may improve readability.
 
@@ -138,7 +138,7 @@ No feedback from previous episode. I must have gotten most things correct!
 ## Introduction
 
 1. Thanks to all my viewers for the feedback.
-2. .d81 disk image is now available [here](/plus4#companion-disk).
+2. The .d81 disk image is now available [here](/plus4#companion-disk).
 3. Proud of the companion website for this episode. Check it out!
 4. Don't forget to [subscribe to the channel](https://www.youtube.com/stevencombs)!
 
@@ -146,7 +146,7 @@ I'm going to feel a bit like a math teacher in this episode! But an easy one. No
 
 ## Numbers and Basic Operations
 
-1. We'll talk about mathematical operators, but relational operators should appear when get deeper into programming. Operators are shown in the image below:
+1. We'll talk about mathematical operators, but relational operators should appear when we get deeper into programming. Operators are shown in the image below:
 
     ![Basic Mathematical and Relational Operators](/plus4/images/operators-slide.png)
 
@@ -174,7 +174,7 @@ I'm going to feel a bit like a math teacher in this episode! But an easy one. No
     20 ? 2*2,4/2
     ```
 
-2. You can print both a calculation, the result of a calculation, or the calculation and the result in a line of BASIC code as shown below:
+2. You can print a calculation, the result of a calculation, or the calculation and the result in a line of BASIC code as shown below:
 
     ```realbasic
     10 ? "2001/2010"
@@ -186,7 +186,7 @@ I'm going to feel a bit like a math teacher in this episode! But an easy one. No
 
 1. Immediate mode allows us to use the Plus/4 like a calculator without creating a BASIC program and using the `RUN` command. Enter the calculation on a new line preceded by the `PRINT` command or the `?` character. Below are a few examples:
 
-    > **TIP:** ? = PRINT in Commodore BASIC)
+    > **TIP:** ? = PRINT in Commodore BASIC
 
     ```realbasic
     ? 3-6 ⏎
@@ -224,7 +224,7 @@ I'm going to feel a bit like a math teacher in this episode! But an easy one. No
 
 ## Using Variables
 
-1. Variable are an important concept to both algebra and programming.
+1. Variables are an important concept in both algebra and programming.
 2. A variable is a placeholder for a value.
 3. There are three types of variables in Commodore BASIC as shown in the table below:
 
@@ -232,7 +232,7 @@ TYPE           | SYMBOL | DESCRIPTION                     | EXAMPLES  | SAMPLE V
 :--------------|:-------|:--------------------------------|:----------|:-------------------------
 Floating Point | n/a    | Real (Decimal) or Whole Numbers | X, AB, T4 | 23.5, 12, 1.3E+2
 Integer        | %      | Whole Numbers                   | X%, AI%   | 15, 102, 3
-Text String    | $      | Letters, Numbers, Characters    | X$, MS$   | "TOTAL:" , "DAY 1", "CBM"
+Text String    | $      | Letters, Numbers, Characters    | X$, MS$   | "TOTAL:", "DAY 1", "CBM"
 
 ## Mid Video Retro Break
 
@@ -242,7 +242,7 @@ Text String    | $      | Letters, Numbers, Characters    | X$, MS$   | "TOTAL:"
 
 1. Commodore BASIC 3.5 includes numeric functions such as the trigonometric SIN function. A listing can be found on page 151 along with all other Commodore BASIC commands.
 2. A function uses the format: `FUNCTION(X)` where function equals a specific function (such as SIN) and the `X` between the `(` and `)` is a specific value the function will act upon.
-3. Below is a sample program that uses the `SQR(X)` function, or Square Root of a number to print the square root of 1, 2, 3, 4, and 5:
+3. Below is a sample program that uses the `SQR(X)` function, or square root of a number, to print the square root of 1, 2, 3, 4, and 5:
 
     ```realbasic
     10 FOR X=1TO5
@@ -272,7 +272,7 @@ Text String    | $      | Letters, Numbers, Characters    | X$, MS$   | "TOTAL:"
     ```
     **💾 On Disk:** `05 RANDOM 1-5`
 
-5. It is also possible to create your own unique function to use throughout a program. If the function is used regularly in a program, this can save memory and speed of operation. Below is an example of a program below that will alternate a line of text on the screen various colors:
+5. It is also possible to create your own unique function to use throughout a program. If the function is used regularly in a program, this can save memory and speed of operation. Below is an example of a program that will alternate a line of text on the screen in various colors:
 
     ```realbasic
     10 DEF FNR(X)=INT(X*RND(1))+1
@@ -287,7 +287,7 @@ Text String    | $      | Letters, Numbers, Characters    | X$, MS$   | "TOTAL:"
 
 ## Final Thoughts
 
-This chapter provides the cursory basics of number and calculations. I recommend you check out more functions on page 151 in the user's manual. Of particular interest is that most of the examples I provide can be accomplished using the [Python](https://www.python.org/) interpreter on a modern computer. On that note, the concepts used here will help anyone who wants to learn program BASICs (pun intended).
+This chapter provides the cursory basics of number and calculations. I recommend you check out more functions on page 151 in the user's manual. Of particular interest is that most of the examples I provide can be accomplished using the [Python](https://www.python.org/) interpreter on a modern computer. On that note, the concepts used here will help anyone who wants to learn programming BASICs (pun intended).
 
 ## Join the Fun
 
