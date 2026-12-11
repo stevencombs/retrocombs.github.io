@@ -39,7 +39,7 @@ In this Commodore Plus/4 retroCombs episode and companion blog post, I cover Cha
 - [Series Information](#series-information)
 - [Companion Disk Image](#companion-disk-image)
 - [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4, Chapter 7 - Using Graphics and Color_](#youtube-video-_retrocombs-commodore-plus4-chapter-7---using-graphics-and-color_)
+- [YouTube Video: _retroCombs: Commodore Plus/4, Chapter 7 - Using Graphics and Color_](#youtube-video-retrocombs-commodore-plus4-chapter-7---using-graphics-and-color)
 - [Video Errata](#video-errata)
 - [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
 - [Key to Keys](#key-to-keys)
@@ -63,7 +63,7 @@ In this Commodore Plus/4 retroCombs episode and companion blog post, I cover Cha
   - [SQUARE PROGRAM](#square-program)
   - [ROTATE SQUARE PROGRAM](#rotate-square-program)
   - [FILL RECTANG PROGRAM](#fill-rectang-program)
-  - [SPIROGRAPH^® PROGRAM](#spirograph^®-program)
+  - [SPIROGRAPH^® PROGRAM](#spirograph-program)
   - [MODERN ART PROGRAM](#modern-art-program)
   - [Drawing Circles](#drawing-circles)
   - [SHAPES PROGRAM](#shapes-program)
@@ -80,7 +80,7 @@ In this Commodore Plus/4 retroCombs episode and companion blog post, I cover Cha
 
 This episode is a small part of my larger Commodore Plus/4 series. You can read the entire series and view additional resources at:
 
-</plus4>
+[https://retrocombs.com/plus4](/plus4)
 
 ## Companion Disk Image
 
@@ -113,7 +113,7 @@ Below are the links for previous chapters covered:
 
 ## YouTube Video: _retroCombs: Commodore Plus/4, Chapter 7 - Using Graphics and Color_
 
-In the video below, I work through Chapter 6 of the user's manual.
+In the video below, I work through Chapter 7 of the user's manual.
 
 {% include youtube.html id="APEsf1tgf30" title="YouTube Video: _retroCombs: Commodore Plus/4, Chapter 7 - Using Graphics and Color" cta="false" %}
 
@@ -150,9 +150,9 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 ## Introduction
 
 1. Thank you to all my viewers and the feedback.
-2. .d81 disk image is available [here](/plus4#companion-disk-image).
+2. .d81 disk image is available [here](/plus4#companion-disk).
 4. Don't forget to [subscribe to the channel](https://www.youtube.com/stevencombs)!
-5. Hope you've been keeping up with my retro-computing content like my latest project, the [Combian pi/400](/combianpi400-1). I love this [Combian 64](https://cmaiolino.wordpress.com/) and [Raspberry Pi 400](https://link.amazon/B0379LyFy) mash-up. Other than my [ Dev Kit](/mega65-1), It's my new favorite modern emulation system. I plan to do more with it in the near future.
+5. Hope you've been keeping up with my retro-computing content like my latest project, the [Combian pi/400](/combianpi400-1). I love this [Combian 64](https://cmaiolino.wordpress.com/) and [Raspberry Pi 400](https://link.amazon/B0379LyFy) mash-up. Other than my [MEGA 65 Dev Kit](/mega65-1), It's my new favorite modern emulation system. I plan to do more with it in the near future.
 
 ## Graphics Characters
 
@@ -397,7 +397,7 @@ Want to draw a line that continues from the previous? No need to remember or typ
 
 ![Continue the previous line](/plus4/images/continue-line.png)
 
-Want to complete the triangle? Type `DRAW 1 TO 0,0` and hit `⏎`. We will learn how we can fill in that area in the [Squares, Circles, Polygons, and Painting](#squares-circles-polygons-and-painting) section below.pa
+Want to complete the triangle? Type `DRAW 1 TO 0,0` and hit `⏎`. We will learn how we can fill in that area in the [Squares, Circles, Polygons, and Painting](#squares-circles-polygons-and-painting) section below.
 
 Let's break down the `DRAW` command syntax:
 
@@ -560,7 +560,7 @@ Time to create modern art; a bunch of colorful rectangles drawn on the screen ov
 
 ![Modern Art](/plus4/images/modern-art.png)
 
-As this codes runs, notice as the rectangles begin to overlap each other, the color of the previous rectangle is affected and overwritten several pixels in front of the new area drawn. This is a limitation of the graphic mode used. It only supports two colors per 8 x 8 area. In the [Drawing Circles](#link) section, we'll use multi-color mode to overcome this limitation.
+As this codes runs, notice as the rectangles begin to overlap each other, the color of the previous rectangle is affected and overwritten several pixels in front of the new area drawn. This is a limitation of the graphic mode used. It only supports two colors per 8 x 8 area. In the [Drawing Circles](#drawing-circles) section, we'll use multi-color mode to overcome this limitation.
 
 > **NOTE:** We have a new BASIC command in line `10`. `TRAP` intercepts errors in programming conditions. It then writes the line number where the error occurred to variable `EL` (error line). A programmer can redirect their programming code to a specific line after the error. Think of it as a `GOTO` for errors. In this example, the `TRAP` command creatively exits graphics mode. When the user hits the R/S key, an error is produced. Without the `TRAP` command, the program would simply stop and freeze on the graphics screen. The user then types a `GRAPHIC` command blindly to get back to a text screen. Instead, the program exits the graphics screen gracefully to a text screen with a soft color palette to a R/S key press has occurred.
 

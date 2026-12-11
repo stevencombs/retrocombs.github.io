@@ -37,7 +37,7 @@ In this Commodore Plus/4 retroCombs episode, I cover chapter 5 of the Commodore 
 - [Series Information](#series-information)
 - [Companion Disk Image](#companion-disk-image)
 - [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4, Chapter 5 - Numbers and Calculations_](#youtube-video-_retrocombs-commodore-plus4-chapter-5---numbers-and-calculations_)
+- [YouTube Video: _retroCombs: Commodore Plus/4, Chapter 5 - Numbers and Calculations_](#youtube-video-retrocombs-commodore-plus4-chapter-5---numbers-and-calculations)
 - [Video Errata](#video-errata)
 - [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
 - [Key to Keys](#key-to-keys)
@@ -62,7 +62,7 @@ In this Commodore Plus/4 retroCombs episode, I cover chapter 5 of the Commodore 
 
 This episode is a small part of my larger Commodore Plus/4 series. You can read the entire series and view additional resources at:
 
-</plus4>
+[https://retrocombs.com/plus4](/plus4)
 
 ## Companion Disk Image
 
@@ -89,7 +89,7 @@ Below are the links for previous chapters covered:
 2. [Chapter 1 - Unpacking and Setting Up](/plus4/users-manual/p4um-chapter-1.pdf)
 3. [Chapter 2 - Using the Keyboard and the Screen](/plus4/users-manual/p4um-chapter-2.pdf)
 4. [Chapter 3 - Using Software](/plus4/users-manual/p4um-chapter-3.pdf)
-5. [Chapter 4 - Getting Started](/plus4/users-manual/p4um-chapter-4	.pdf)
+5. [Chapter 4 - Getting Started](/plus4/users-manual/p4um-chapter-4.pdf)
 
 ## YouTube Video: _retroCombs: Commodore Plus/4, Chapter 5 - Numbers and Calculations_
 
@@ -113,7 +113,7 @@ Below are the links I mention in the video.
 
 1. [Commodore Plus/4 User's Manual Series](/plus4)
 2. [TEDuino - A TED Series inspired Datasette powered by Tapuino](/teduino-1)
-3. [The Tapuino Project](/tap](/teduino-1)
+3. [The Tapuino Project](/tapuino-1)
 
 ## Key to Keys
 
@@ -138,7 +138,7 @@ No feedback from previous episode. I must have gotten most things correct!
 ## Introduction
 
 1. Thanks to all my viewers for the feedback.
-2. .d81 disk image is now available [here](/plus4#companion-disk-image).link).
+2. .d81 disk image is now available [here](/plus4#companion-disk).
 3. Proud of the companion website for this episode. Check it out!
 4. Don't forget to [subscribe to the channel](https://www.youtube.com/stevencombs)!
 
@@ -232,7 +232,7 @@ TYPE           | SYMBOL | DESCRIPTION                     | EXAMPLES  | SAMPLE V
 :--------------|:-------|:--------------------------------|:----------|:-------------------------
 Floating Point | n/a    | Real (Decimal) or Whole Numbers | X, AB, T4 | 23.5, 12, 1.3E+2
 Integer        | %      | Whole Numbers                   | X%, AI%   | 15, 102, 3
-Text String    | $      | Letters, Numbers, Characters    | X$, MS$   | "TOTAL:" , "DAY 1", "CBM"won't spend time on relational operators. They should appear again in a programming chapter.
+Text String    | $      | Letters, Numbers, Characters    | X$, MS$   | "TOTAL:" , "DAY 1", "CBM"
 
 ## Mid Video Retro Break
 
@@ -287,7 +287,7 @@ Text String    | $      | Letters, Numbers, Characters    | X$, MS$   | "TOTAL:"
 
 ## Final Thoughts
 
-This chapter provides the cursory basics of number and calculations. I recommend you check out more functions on page 151 in the user's manual. Of particular interest is that most of the examples I provide can be accomplished using the [Python](https://www.python.org/) interpreter on a modern computer. On that note, the concepts used here will help anyone who wants to learn program BASICs (pun intended).ic Functions
+This chapter provides the cursory basics of number and calculations. I recommend you check out more functions on page 151 in the user's manual. Of particular interest is that most of the examples I provide can be accomplished using the [Python](https://www.python.org/) interpreter on a modern computer. On that note, the concepts used here will help anyone who wants to learn program BASICs (pun intended).
 
 ## Join the Fun
 

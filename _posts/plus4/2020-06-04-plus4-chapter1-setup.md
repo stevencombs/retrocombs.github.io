@@ -33,9 +33,9 @@ In the next Commodore Plus/4 retroCombs episode, I open the Commodore Plus/4 man
 <!-- TOC -->
 
 - [Series Information](#series-information)
-- [Companion Disk Image (In Progress)](#companion-disk-image-in-progress)
+- [Companion Disk Image (In Progress)](#companion-disk-image)
 - [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4 User's Manual, Chapter 1 - Unpacking and Setting Up_](#youtube-video-_retrocombs-commodore-plus4-users-manual-chapter-1---unpacking-and-setting-up_)
+- [YouTube Video: _retroCombs: Commodore Plus/4 User's Manual, Chapter 1 - Unpacking and Setting Up_](#youtube-video-retrocombs-commodore-plus4-users-manual-chapter-1---unpacking-and-setting-up)
 - [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
 - [Key to Keys](#key-to-keys)
 - [Episode Errata](#episode-errata)
@@ -48,7 +48,7 @@ In the next Commodore Plus/4 retroCombs episode, I open the Commodore Plus/4 man
 
 This episode is part of a series. You can read the entire series and view additional resources at:
 
-</plus4>
+[https://retrocombs.com/plus4](/plus4)
 
 ## Companion Disk Image
 

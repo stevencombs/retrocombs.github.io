@@ -37,9 +37,9 @@ In this Commodore Plus/4 retroCombs episode, I cover chapter 3 of the Commodore 
 <!-- TOC -->
 
 - [Series Information](#series-information)
-- [Companion Disk Image (In Progress)](#companion-disk-image-in-progress)
+- [Companion Disk Image (In Progress)](#companion-disk-image)
 - [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4 User's Manual, Chapter 3 - Using Software_](#youtube-video-_retrocombs-commodore-plus4-users-manual-chapter-3---using-software_)
+- [YouTube Video: _retroCombs: Commodore Plus/4 User's Manual, Chapter 3 - Using Software_](#youtube-video-retrocombs-commodore-plus4-users-manual-chapter-3---using-software)
 - [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
 - [Key to Keys](#key-to-keys)
 - [Episode Errata](#episode-errata)
@@ -65,7 +65,7 @@ In this Commodore Plus/4 retroCombs episode, I cover chapter 3 of the Commodore 
 
 This episode is a small part of my larger Commodore Plus/4 series. You can read the entire series and view additional resources at:
 
-</plus4>
+[https://retrocombs.com/plus4](/plus4)
 
 ## Companion Disk Image
 
