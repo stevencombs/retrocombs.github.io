@@ -113,7 +113,7 @@ Below are the links for previous chapters covered:
 
 ## YouTube Video: _retroCombs: Commodore Plus/4, Chapter 7 - Using Graphics and Color_
 
-In the video below, I work through Chapter 6 of the user's manual.
+In the video below, I work through Chapter 7 of the user's manual.
 
 {% include youtube.html id="APEsf1tgf30" title="YouTube Video: _retroCombs: Commodore Plus/4, Chapter 7 - Using Graphics and Color" cta="false" %}
 

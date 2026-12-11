@@ -116,7 +116,6 @@ THANKS TO EVERYONE FOR THE FEEDBACK!!! It makes this project more fun and I'm (r
 
 ## Episode Contents
 
-Because the Commodore Plus/4 keyboard is so different from modern keyboards, I devised a modern key nomenclature to identify keystroke combinations as shown in the table below:
 In this episode I describe and demonstrate each of the items below:
 
 1. Upper-case versus lower-case mode: Default is upper-case graphics mode. Switch between them with `⇧` + `C=`.
