@@ -37,9 +37,9 @@ In this blog post and the companions video, I run through each concept and prese
 <!-- TOC -->
 
 - [Series Information](#series-information)
-- [Companion Disk Image (In Progress)](#companion-disk-image-in-progress)
+- [Companion Disk Image (In Progress)](#companion-disk-image)
 - [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4 User's Manual, Chapter 2 - Using the Keyboard and the Screen_](#youtube-video-_retrocombs-commodore-plus4-users-manual-chapter-2---using-the-keyboard-and-the-screen_)
+- [YouTube Video: _retroCombs: Commodore Plus/4 User's Manual, Chapter 2 - Using the Keyboard and the Screen_](#youtube-video-retrocombs-commodore-plus4-users-manual-chapter-2---using-the-keyboard-and-the-screen)
 - [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
 - [Key to Keys](#key-to-keys)
 - [Episode Errata](#episode-errata)
@@ -53,7 +53,7 @@ In this blog post and the companions video, I run through each concept and prese
 
 This episode is part of a series. You can read the entire series and view additional resources at:
 
-</plus4>
+[https://retrocombs.com/plus4](/plus4)
 
 ## Companion Disk Image
 

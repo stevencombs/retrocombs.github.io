@@ -35,9 +35,9 @@ Today I unveil the first in a new theme of posts, **retroCombs**. This theme is 
 <!-- TOC -->
 
 - [Series Information](#series-information)
-- [Companion Disk Image (In Progress)](#companion-disk-image-in-progress)
+- [Companion Disk Image (In Progress)](#companion-disk-image)
 - [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4 User's Manual, Chapter 0 - Open the Box_](#youtube-video-_retrocombs-commodore-plus4-users-manual-chapter-0---open-the-box_)
+- [YouTube Video: _retroCombs: Commodore Plus/4 User's Manual, Chapter 0 - Open the Box_](#youtube-video-retrocombs-commodore-plus4-users-manual-chapter-0---open-the-box)
 - [Key to Keys](#key-to-keys)
 - [Episode Errata](#episode-errata)
 - [Random Thoughts](#random-thoughts)
@@ -48,7 +48,7 @@ Today I unveil the first in a new theme of posts, **retroCombs**. This theme is 
 
 This episode is part of a series. You can read the entire series and view additional resources at:
 
-</plus4>
+[https://retrocombs.com/plus4](/plus4)
 
 ## Companion Disk Image
 
