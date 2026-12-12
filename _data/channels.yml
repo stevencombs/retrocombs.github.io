@@ -8,17 +8,10 @@
   channel_id: UCjdKGdIl5leQfhJZiHUYFbQ
   videos:
     - id: kGvEQ8Gsaa4
-      title: "Ⓜ️️ I Tested the C128 Core on the MEGA65 — It’s Incredible"
+      title: "Ⓜ️ Turning My MEGA≡65 Into a Commodore 128"
       url: https://www.youtube.com/watch?v=kGvEQ8Gsaa4
       published: "2026-12-06"
       thumbnail: https://i.ytimg.com/vi/kGvEQ8Gsaa4/hqdefault.jpg
-      width: 480
-      height: 360
-    - id: 7aSffADPV4A
-      title: "🔴️ Is the C64 Ultimate 1.2.1 update worth it? Live Test + News 🕹️"
-      url: https://www.youtube.com/watch?v=7aSffADPV4A
-      published: "2026-12-01"
-      thumbnail: https://i.ytimg.com/vi/7aSffADPV4A/hqdefault.jpg
       width: 480
       height: 360
     - id: hUIA8Qu-788
@@ -28,11 +21,18 @@
       thumbnail: https://i.ytimg.com/vi/hUIA8Qu-788/hqdefault.jpg
       width: 480
       height: 360
-    - id: 9ThGnhYXRjY
-      title: "🔴️ The C128 Core on MEGA65 Is Better Than I Expected!"
-      url: https://www.youtube.com/watch?v=9ThGnhYXRjY
-      published: "2026-11-16"
-      thumbnail: https://i.ytimg.com/vi/9ThGnhYXRjY/hqdefault.jpg
+    - id: RkOF3pAsjNU
+      title: "🌺 I Spent $6 at a Honolulu Vintage Show: Here’s What I Found!"
+      url: https://www.youtube.com/watch?v=RkOF3pAsjNU
+      published: "2026-10-19"
+      thumbnail: https://i.ytimg.com/vi/RkOF3pAsjNU/hqdefault.jpg
+      width: 480
+      height: 360
+    - id: IhNteMTglD8
+      title: "🐉️ From 4KB to 240 Colors: The Evolution of Roguecraft DX on the MEGA65"
+      url: https://www.youtube.com/watch?v=IhNteMTglD8
+      published: "2026-02-08"
+      thumbnail: https://i.ytimg.com/vi/IhNteMTglD8/hqdefault.jpg
       width: 480
       height: 360
 - name: "@retroCombs-tech"
