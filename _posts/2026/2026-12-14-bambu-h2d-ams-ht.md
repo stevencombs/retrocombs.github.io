@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'Bambu Lab H2D With an AMS HT: Setup Snags, a First Print, and My Own FreeCAD Design'
+title: 'Bambu Lab H2D With an AMS HT: Setup and First Print (2026)'
 date: '2026-12-14'
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
@@ -34,17 +34,17 @@ product: "Bambu Lab H2D"
 brand: "Bambu Lab"
 ---
 
-<!-- PENDING STEVEN: the joystick rating below (4 out of 5) is a proposal from Developer. Confirm or change it before this post merges. -->
+This is a lot of packaging for one 3D printer. The Bambu Lab H2D is my first real 3D printer: two nozzles in one toolhead, an AMS 2 Pro on top, and an AMS HT beside it. I took it from the shipping box to a joystick holder I designed myself in FreeCAD, and I left every snag in the video. This post is the companion, so it skips the play-by-play and adds what I looked up afterward: the official specs, what the AMS HT actually does, why my third-party spools misbehaved, how to dry filament in these units, and the tips I wish I had on day zero.
 
-This is a lot of packaging for one 3D printer. The Bambu Lab H2D is my first real 3D printer: two nozzles in one toolhead, an AMS 2 Pro on top, and an AMS HT beside it. I took it from the shipping box to a joystick holder I designed myself in FreeCAD, and I left every snag in the video. This post is the companion. It skips the play-by-play and adds what I looked up afterward: the official specs, what the AMS HT actually does, why my third-party spools misbehaved, how to dry filament in these units, and the tips I wish I had on day zero.
+<!-- PENDING STEVEN: the joystick rating below (4 out of 5) is a proposal from Developer. Confirm or change it before this post merges. -->
 
 ![Five Atari CX40+ joysticks in white 3D-printed holders with red Atari logos, hanging on an IKEA pegboard](/images/posts/2026-12-14-bambu-h2d-ams-ht.jpg)
 
-*Full disclosure: I bought the Bambu Lab H2D, the AMS HT and everything else in this video with my own money. Bambu Lab did not send me anything or pay for the video or this post. There are no affiliate links in this post.*
+*Disclosure Statement: I bought the Bambu Lab H2D, the AMS HT and everything else in this video with my own money. Bambu Lab did not send me anything or pay for the video or this post. There are no affiliate links in this post.*
 
 {% include review-box.html
    score="4"
-   summary="PENDING STEVEN (proposed 4 of 5). Clean first prints, painless auto-loading and real multi-material printing. Setup took patience: a heavy lift, buried shipping screws, a binding cardboard spool and an AMS HT that would not show up at first."
+   summary="Clean first prints, easy auto-loading and real multi-material printing. Setup took patience: a heavy lift, buried shipping screws, a binding cardboard spool and an AMS HT that would not show up at first."
    note="I bought this myself. Not sponsored or gifted. Rating is after a first print and one custom design, not months of use."
    product="Bambu Lab H2D"
    channel="tech" %}
@@ -107,7 +107,7 @@ Check out the [supporters page](/supporters) to learn about my supporters and ho
 
 Title: _🖨️ I Bought a Bambu Labs H2D AMS HT: What I Learned with a Custom Print!_
 
-{% include youtube.html id="RCEpeGdjrYc" title="I Bought a Bambu Labs H2D AMS HT: What I Learned with a Custom Print!" upload_date="2026-12-02T22:00:14Z" duration="PT13M17S" cta="false" channel="tech" %}
+{% include youtube.html id="RCEpeGdjrYc" title="🖨️ I Bought a Bambu Labs H2D AMS HT: What I Learned with a Custom Print!" upload_date="2026-12-02T22:00:14Z" duration="PT13M17S" cta="false" channel="tech" %}
 
 {% include member-cta.html channel="tech" %}
 
@@ -118,7 +118,7 @@ As of December 14, 2026:
 1. **It's Bambu Lab, not Bambu Labs.** The video title and thumbnail say "Bambu Labs." The company name is Bambu Lab. ([Bambu Lab launch announcement](https://blog.bambulab.com/bambu-lab-launches-h2d-to-rethink-personal-manufacturing/))
 2. **The AMS on top is the AMS 2 Pro.** In most of the video I call it the "AMS 2." The unit that ships inside the H2D AMS Combo is the AMS 2 Pro; I say its full name once, on Super Bowl Sunday. ([Bambu Lab launch announcement](https://blog.bambulab.com/bambu-lab-launches-h2d-to-rethink-personal-manufacturing/))
 3. **The AMS HT "cable order."** I said the H2D will not see the AMS HT unless the HT plugs into the *first* 6-pin port on the back of the AMS 2 Pro. Bambu's guide says each AMS has two 6-pin ports for daisy-chaining and does not say one port is required for the HT. After I re-plugged it, the HT also asked for a firmware update, so my fix may have been a seated connector or the update rather than the port. If your HT does not show up, reseat both 6-pin cables, use the new-style cable that came with the AMS 2 Pro or HT, and check for a firmware update. <!-- VERIFY: Steven, can you reproduce the problem with the HT in the other port? --> ([Multi-AMS connection guide](https://wiki.bambulab.com/ams/manual/multi-model-AMS-compatibility-guide), [AMS HT connection guide](https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide))
-4. **What the Vision Encoder does.** I said the Vision Encoder plate gives "higher calibration." More exactly, it is used only for the Motion Accuracy Calibration, where the toolhead camera reads the plate's pattern to correct X/Y motion. It is not a print surface. Take it out when calibration finishes, and only place it on a bed at room temperature. ([Motion accuracy calibration](https://wiki.bambulab.com/en/h2/manual/motion-accuracy))
+4. **What the Vision Encoder does.** I said the Vision Encoder plate gives "higher calibration." More exactly, it is used only for the Motion Accuracy Calibration, where the toolhead camera reads the plate's pattern to correct X/Y motion, and it is not a print surface. Take it out when calibration finishes, and only place it on a bed at room temperature. ([Motion accuracy calibration](https://wiki.bambulab.com/en/h2/manual/motion-accuracy))
 5. **The top vent works both ways.** I said the automatic top vent "helps hold the temperature" and that it popping up mid-print meant the chamber was where it needed to be. Bambu describes the top vent as the air inlet that opens with the rear exhaust grille in cooling mode, the mode used for PLA. In heating mode, for ABS, ASA, PC and similar, both close to hold heat in. So the vent opening during my PLA print was the printer letting heat out, which is what PLA wants. ([H2 Series cooling fan system](https://wiki.bambulab.com/en/h2/manual/cooling-fan-system))
 6. **How the spools "tell" the AMS what's loaded.** Bambu Lab spools carry RFID tags, and the AMS reads them for type, color and remaining filament. My Overture spools have no Bambu RFID tag, which is why slots A3 and A4 showed a question mark until I set them by hand. That is expected behavior, not a fault. ([AMS HT connection guide, RFID module](https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide), [AMS 2 Pro store page](https://us.store.bambulab.com/products/ams-2-pro))
 7. **The cool plate is a SuperTack.** In the extras box I called it the "Bambu Cool Plate." The label reads Bambu Cool Plate (SuperTack), model FAP040, the H2D-size version.
@@ -169,7 +169,7 @@ Three things connect the HT to an H2D: a PTFE tube for filament, a 6-pin cable f
 
 Data is a daisy chain: printer to AMS 2 Pro, AMS 2 Pro to HT. Bambu warns that a 6-pin cable from a first-generation AMS can cause unstable communication, so use the new cable that comes with the AMS 2 Pro or HT. ([AMS HT connection guide](https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide))
 
-When an AMS joins an H2D for the first time, the printer runs AMS setup to work out which nozzle each unit feeds. Mine quoted about 20 minutes. ([AMS HT workflow](https://wiki.bambulab.com/en/ams-ht/Intr-to-ams-ht-workflow-and-features))
+When an AMS joins an H2D for the first time, the printer runs AMS setup to work out which nozzle each unit feeds, and mine quoted about 20 minutes. ([AMS HT workflow](https://wiki.bambulab.com/en/ams-ht/Intr-to-ams-ht-workflow-and-features))
 
 ![The H2D touchscreen showing the AMS 2 Pro with four PLA slots at 32 percent humidity, the AMS HT slot HT-A at 36 percent, and an external spool](/images/posts/2026-12-14-bambu-h2d-ams-ht/ams-setup-screen.jpg)
 
@@ -236,10 +236,10 @@ That two-color logo is where the H2D earns its keep for me. On my AnkerMake, a p
 > **Tip:** Slice for the nozzle that will actually print. On a later job, the printer warned that the left nozzle did not match the slicing filament, and the first layer failed. Don't continue past that warning. In Bambu Studio, set the filament mapping yourself and confirm which nozzle lays down the first layer before you walk away.
 {: .tip}
 
-> **Tip:** Run the Motion Accuracy Calibration with the Vision Encoder on a cool bed, then take the encoder out. It is not a print surface. After a successful run, the printer turns on Motion Accuracy Enhancement under Settings > Print Options.
+> **Tip:** Run the Motion Accuracy Calibration with the Vision Encoder on a cool bed, then take the encoder out, and it is not a print surface. After a successful run, the printer turns on Motion Accuracy Enhancement under Settings > Print Options.
 {: .tip}
 
-> **Tip:** Leave the chamber light on during prints. Bambu Handy warns that turning it off can hurt nozzle clumping and spaghetti detection.
+> **Tip:** Leave the chamber light on during prints. Bambu Handy warns that turning it off can make it harder for the printer to detect nozzle clumping and spaghetti.
 {: .tip}
 
 > **Tip:** TPU does not auto-feed through the AMS HT. Bambu provides a separate TPU outlet: feed it by hand through a PTFE tube, and the HT still works as a dry box.
@@ -303,4 +303,4 @@ The H2D asked a lot on day one: a heavy lift, screws in hard-to-reach places, a 
 
 What should I design and print next? Tell me in the [comments below this post](#comments), not on the YouTube page. If this post helped, [leave a tip](https://paypal.me/stevencombs). Questions you'd rather not post? Email me at <steven@retrocombs.com>.
 
-That's it for me, retroCombs, out.
+That's it for me. retroCombs, OUT!
