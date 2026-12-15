@@ -29,18 +29,16 @@ image:
   height: 720
   alt: 'Five Atari CX40+ joysticks in white 3D-printed holders with red Atari logos, hanging on an IKEA pegboard'
 kind: review
-rating: 4 # PENDING STEVEN: proposed rating, not confirmed
+rating: 4
 product: "Bambu Lab H2D"
 brand: "Bambu Lab"
 ---
 
-This is a lot of packaging for one 3D printer. The Bambu Lab H2D is my first real 3D printer: two nozzles in one toolhead, an AMS 2 Pro on top, and an AMS HT beside it. I took it from the shipping box to a joystick holder I designed myself in FreeCAD, and I left every snag in the video. This post is the companion, so it skips the play-by-play and adds what I looked up afterward: the official specs, what the AMS HT actually does, why my third-party spools misbehaved, how to dry filament in these units, and the tips I wish I had on day zero.
-
-<!-- PENDING STEVEN: the joystick rating below (4 out of 5) is a proposal from Developer. Confirm or change it before this post merges. -->
+This is a lot of packaging for one 3D printer. The [Bambu Lab H2D](https://link.amazon/B01kbOJO1) is my first real 3D printer: two nozzles in one toolhead, an AMS 2 Pro on top, and an AMS HT beside it. I took it from the shipping box to a joystick holder I designed myself in FreeCAD, and I left every snag in the video. This post is the companion, so it skips the play-by-play and adds what I looked up afterward: the official specs, what the AMS HT actually does, why my third-party spools misbehaved, how to dry filament in these units, and the tips I wish I had on day zero.
 
 ![Five Atari CX40+ joysticks in white 3D-printed holders with red Atari logos, hanging on an IKEA pegboard](/images/posts/2026-12-14-bambu-h2d-ams-ht.jpg)
 
-*Disclosure Statement: I bought the Bambu Lab H2D, the AMS HT and everything else in this video with my own money. Bambu Lab did not send me anything or pay for the video or this post. There are no affiliate links in this post.*
+*Disclosure Statement: I bought the Bambu Lab H2D, the AMS HT and everything else in this video with my own money. Bambu Lab did not send me anything or pay for the video or this post. Links in this post are affiliate links, so I may earn a commission if you buy through them.*
 
 {% include review-box.html
    score="4"
@@ -77,13 +75,11 @@ This is a lot of packaging for one 3D printer. The Bambu Lab H2D is my first rea
 
 ### Video Mention Links {#video-mention-links}
 
-<!-- Revenue: product link for the Bambu Lab H2D AMS Combo would go here. No affiliate links in this post until Steven approves one. -->
+- 🖨️ Bambu Lab H2D AMS Combo HT Bundle: <https://link.amazon/B01kbOJO1>
 - 🖨️ Bambu Lab H2D launch announcement and configurations: <https://blog.bambulab.com/bambu-lab-launches-h2d-to-rethink-personal-manufacturing/>
-<!-- Revenue: product link for the AMS HT would go here. -->
 - 🌡️ Bambu Lab AMS HT (official store page): <https://us.store.bambulab.com/products/ams-ht>
 - 🧵 Bambu Lab AMS 2 Pro (official store page): <https://us.store.bambulab.com/products/ams-2-pro>
-<!-- Revenue: product link for the Atari CX40+ joystick would go here. -->
-- 🕹️ Atari CX40+ joystick: see the [video description](https://www.youtube.com/watch?v=RCEpeGdjrYc) for current buying links
+- 🕹️ Atari CX40+ Joystick: <https://amzn.to/479CFmD>
 - 🪵 IKEA BEKVÄM kitchen cart (not a sponsor): <https://www.ikea.com/us/en/p/bekvaem-kitchen-cart-beech-70240351/>
 - 📐 FreeCAD: <https://www.freecad.org/>
 
@@ -116,12 +112,12 @@ Title: _🖨️ I Bought a Bambu Labs H2D AMS HT: What I Learned with a Custom P
 As of December 14, 2026:
 
 1. **It's Bambu Lab, not Bambu Labs.** The video title and thumbnail say "Bambu Labs." The company name is Bambu Lab. ([Bambu Lab launch announcement](https://blog.bambulab.com/bambu-lab-launches-h2d-to-rethink-personal-manufacturing/))
-2. **The AMS on top is the AMS 2 Pro.** In most of the video I call it the "AMS 2." The unit that ships inside the H2D AMS Combo is the AMS 2 Pro; I say its full name once, on Super Bowl Sunday. ([Bambu Lab launch announcement](https://blog.bambulab.com/bambu-lab-launches-h2d-to-rethink-personal-manufacturing/))
-3. **The AMS HT "cable order."** I said the H2D will not see the AMS HT unless the HT plugs into the *first* 6-pin port on the back of the AMS 2 Pro. Bambu's guide says each AMS has two 6-pin ports for daisy-chaining and does not say one port is required for the HT. After I re-plugged it, the HT also asked for a firmware update, so my fix may have been a seated connector or the update rather than the port. If your HT does not show up, reseat both 6-pin cables, use the new-style cable that came with the AMS 2 Pro or HT, and check for a firmware update. <!-- VERIFY: Steven, can you reproduce the problem with the HT in the other port? --> ([Multi-AMS connection guide](https://wiki.bambulab.com/ams/manual/multi-model-AMS-compatibility-guide), [AMS HT connection guide](https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide))
+2. **The AMS on top is the AMS 2 Pro.** In most of the video I leave off the Pro. The unit that ships inside the H2D AMS Combo is the AMS 2 Pro; I say its full name once, on Super Bowl Sunday. ([Bambu Lab launch announcement](https://blog.bambulab.com/bambu-lab-launches-h2d-to-rethink-personal-manufacturing/))
+3. **The AMS HT "cable order."** I said the H2D will not see the AMS HT unless the HT plugs into the *first* 6-pin port on the back of the AMS 2 Pro. Bambu's guide says each AMS has two 6-pin ports for daisy-chaining and does not say one port is required for the HT. After I re-plugged it, the HT also asked for a firmware update, so my fix may have been a seated connector or the update rather than the port. If your HT does not show up, reseat both 6-pin cables, use the new-style cable that came with the AMS 2 Pro or HT, and check for a firmware update. ([Multi-AMS connection guide](https://wiki.bambulab.com/ams/manual/multi-model-AMS-compatibility-guide), [AMS HT connection guide](https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide))
 4. **What the Vision Encoder does.** I said the Vision Encoder plate gives "higher calibration." More exactly, it is used only for the Motion Accuracy Calibration, where the toolhead camera reads the plate's pattern to correct X/Y motion, and it is not a print surface. Take it out when calibration finishes, and only place it on a bed at room temperature. ([Motion accuracy calibration](https://wiki.bambulab.com/en/h2/manual/motion-accuracy))
 5. **The top vent works both ways.** I said the automatic top vent "helps hold the temperature" and that it popping up mid-print meant the chamber was where it needed to be. Bambu describes the top vent as the air inlet that opens with the rear exhaust grille in cooling mode, the mode used for PLA. In heating mode, for ABS, ASA, PC and similar, both close to hold heat in. So the vent opening during my PLA print was the printer letting heat out, which is what PLA wants. ([H2 Series cooling fan system](https://wiki.bambulab.com/en/h2/manual/cooling-fan-system))
 6. **How the spools "tell" the AMS what's loaded.** Bambu Lab spools carry RFID tags, and the AMS reads them for type, color and remaining filament. My Overture spools have no Bambu RFID tag, which is why slots A3 and A4 showed a question mark until I set them by hand. That is expected behavior, not a fault. ([AMS HT connection guide, RFID module](https://wiki.bambulab.com/en/ams-ht/manual/intro-and-connection-guide), [AMS 2 Pro store page](https://us.store.bambulab.com/products/ams-2-pro))
-7. **The cool plate is a SuperTack.** In the extras box I called it the "Bambu Cool Plate." The label reads Bambu Cool Plate (SuperTack), model FAP040, the H2D-size version.
+7. **The plate is the Smooth PEI plate.** In the extras box I called it the "Bambu Cool Plate." It is the Smooth PEI plate.
 
 ## AT A GLANCE: H2D SPECS {#at-a-glance}
 
@@ -200,18 +196,16 @@ Source: [Filament drying guide for AMS 2 Pro and AMS HT](https://wiki.bambulab.c
 
 ## THE FIRST PRINT AND THE TOP VENT {#first-print}
 
-I printed the built-in Scraper Grip from the HT, in Overture matte black on the Textured PEI plate. Two things I understand better now:
+I printed the built-in Scraper Grip from the HT, in Overture matte black on the Smooth PEI plate. Two things I understand better now:
 
 - **Which nozzle prints what is decided when you slice.** On a dual-nozzle printer, Bambu Studio groups filaments by nozzle. The default is Filament-Saving mode, which minimizes purge waste. Convenience mode follows what is already loaded in your AMS units, and Custom mode lets you assign each filament yourself. After slicing, check that each filament sits in an AMS connected to the nozzle it was grouped to. Otherwise you cannot pick it when you send the job. ([Filament grouping for dual-nozzle printers](https://wiki.bambulab.com/en/software/bambu-studio/manual/dual-nozzles-slicing-filament-grouping))
 - **The vent opening was cooling, not heating.** See errata item 5. For PLA, the H2D runs in cooling mode, and the top vent and rear grille open together to move air through the chamber.
 
 ## FROM FREECAD TO THE PEGBOARD {#freecad-to-pegboard}
 
-A built-in model proves the printer works. I wanted to prove I could use it. The holder for my Atari CX40+ started as a dimensioned sketch in FreeCAD: the profile, the hooks that drop into the IKEA pegboard, and the cradle for the joystick. Then I extruded it into a solid and checked it from every side. The body prints in white with the Atari logo in red.
+A built-in model proves the printer works. I wanted to prove I could use it. The holder for my [Atari CX40+ Joystick](https://amzn.to/479CFmD) started as a dimensioned sketch in FreeCAD: the profile, the hooks that drop into the IKEA pegboard, and the cradle for the joystick. Then I extruded it into a solid and checked it from every side. The body prints in white with the Atari logo in red.
 
 That two-color logo is where the H2D earns its keep for me. On my AnkerMake, a part like this meant separate prints. Here the model goes to Bambu Studio, the logo gets its own filament, and the slicer handles the swaps.
-
-<!-- VERIFY: Steven, do you want to add the holder's print settings, print time or a MakerWorld/Printables link to the model? None are stated in the video. -->
 
 ## TIPS AND TRICKS {#tips-and-tricks}
 
@@ -251,7 +245,7 @@ Sources: [H2D Unboxing Guide](https://wiki.bambulab.com/en/h2/manual/unboxing-h2
 
 My 3D printing started in May 2019 with a [Creality Ender-3](/3dprinting), which I assembled myself and learned to [level by hand](/level-creality-ender-3). After that came an AnkerMake. Both taught me what a printer should not make you do: hand-feed filament through a hot nozzle, split a two-color part into separate prints, and babysit the first layer.
 
-Bambu Lab announced the H2D on March 25, 2025, as its flagship. It was the company's first dual-nozzle printer, and it added an optional laser and a cutting module. At launch it came in four configurations, from the printer alone to Laser Full Combos with a 10 W or 40 W laser. The H2D AMS Combo, the one I bought, adds the AMS 2 Pro. The launch announcement also introduced the Vision Encoder system, rated at 50 µm motion accuracy, and eddy-current calibration for the X/Y offset between the two nozzles. ([Bambu Lab launch announcement](https://blog.bambulab.com/bambu-lab-launches-h2d-to-rethink-personal-manufacturing/))
+Bambu Lab announced the H2D on March 25, 2025, as its flagship. It was the company's first dual-nozzle printer, and it added an optional laser and a cutting module. At launch it came in four configurations, from the printer alone to Laser Full Combos with a 10 W or 40 W laser. The [H2D AMS Combo](https://link.amazon/B01kbOJO1), the one I bought, adds the AMS 2 Pro. The launch announcement also introduced the Vision Encoder system, rated at 50 µm motion accuracy, and eddy-current calibration for the X/Y offset between the two nozzles. ([Bambu Lab launch announcement](https://blog.bambulab.com/bambu-lab-launches-h2d-to-rethink-personal-manufacturing/))
 
 My H2D has the cutting module and pen tool, but no laser module.
 
@@ -259,7 +253,7 @@ My H2D has the cutting module and pen tool, but no laser module.
 
 **Wins after the first prints:**
 
-- First-print quality: tight lines, good layers and a clean textured bottom, better than I was getting on my AnkerMake
+- First-print quality: tight lines, good layers and a clean bottom, better than I was getting on my AnkerMake
 - Auto-loading: snip the end, push it in, and the AMS takes it from there
 - Real multi-material printing with two nozzles and two AMS units
 - Quieter than my AnkerMake (my ears, not a meter)
@@ -275,8 +269,6 @@ My H2D has the cutting module and pen tool, but no laser module.
 **Who should buy it:** someone moving up from a single-color printer who wants multi-material printing and filament drying in one system, and has the room and the help to lift it.
 
 **Who should pause:** anyone who only prints one color of PLA, or who doesn't want to manage AMS units, cables and spool rules.
-
-<!-- PENDING STEVEN: proposed joystick rating 4 out of 5 (EXTRA LIFE). Reason: first prints, auto-loading and multi-material printing delivered, but setup had real friction (heavy lift, buried screws, HT detection, cardboard spool) and there is no long-term data yet. -->
 
 ## SOURCES {#sources}
 
