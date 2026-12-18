@@ -52,8 +52,12 @@ defaults:
       path: "yolobox"
     values:
       sitemap: false
-  # Retro Raid is not linked from the site nav. It already sends noindex.
-  # Keep retro-raid/ and the /game/ redirect stubs out of sitemap.xml.
+  # RetroRaid is not linked from the site nav. It already sends noindex.
+  # Keep retroraid/ and the old retro-raid/ and /game/ redirect stubs out of sitemap.xml.
+  - scope:
+      path: "retroraid"
+    values:
+      sitemap: false
   - scope:
       path: "retro-raid"
     values:
