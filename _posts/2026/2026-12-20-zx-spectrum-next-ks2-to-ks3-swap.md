@@ -203,6 +203,8 @@ Run `.pisend -q` first. The version command won't answer until that first comman
 
 The Upgrade Board came with the system microSD card already in the board. The bigger Artix-7 FPGA is the reason this board can run the QL and C64 cores. There was no battery in the box, which matters later.
 
+![The new ZX Spectrum Next KS3 board on the work mat, with its SD card alongside.](/images/posts/2026-12-20-zx-spectrum-next-ks2-to-ks3-swap/ks3-unboxing.webp)
+
 I pulled the shipped card, put it in my Mac's reader, and copied everything into a new backup folder on my Mac desktop. Then I had a look around the card: the KS3-Extras games, such as Captain SquareJaw, and the `machines` folder with the QL core.
 
 ### 4. Opening the case (02:52)
@@ -218,6 +220,8 @@ One of the screws fought back on the way out. Here's a tip from the bench: two o
 
 This is the part that scares me. The ribbons are fragile, so I went slowly.
 
+![Inside the opened Next case: the KS2 board, two keyboard ribbon cables and the Raspberry Pi Zero.](/images/posts/2026-12-20-zx-spectrum-next-ks2-to-ks3-swap/ks2-ribbons-pizero.webp)
+
 1. Lift the daughterboard ribbon latch with a small flathead screwdriver to free that ribbon.
 2. Pull the keyboard ribbons straight out, gently. On the stream I rocked the first one out slowly, then did the small one.
 3. Swap the Pi Zero's old 16 GB card for the new AlpineNext card.
@@ -226,6 +230,8 @@ This is the part that scares me. The ribbons are fragile, so I went slowly.
 ### 6. Chat saves the day: the CR2032 battery (05:41)
 
 Then chat caught something I'd missed: "Don't forget the battery." Thank you, chat!
+
+![Fitting the CR2032 coin battery into its holder on the KS3 board.](/images/posts/2026-12-20-zx-spectrum-next-ks2-to-ks3-swap/ks3-pizero-battery.webp)
 
 The KS3 doesn't come with a CR2032, and without one the clock resets when you power off, unless Wi-Fi sets the time. I popped the CR2032 out of the old KS2 board and slid it under the clip on the KS3. It's much easier to do while the case is still open, so don't skip it.
 
@@ -238,6 +244,8 @@ The KS3 doesn't come with a CR2032, and without one the clock resets when you po
 
 ### 8. Daughterboard and screws (07:23)
 
+![Connecting the daughterboard ribbon cable on the KS3, with the Pi Zero mounted below.](/images/posts/2026-12-20-zx-spectrum-next-ks2-to-ks3-swap/ks3-daughterboard-ribbon.webp)
+
 1. Connect the daughterboard ribbon. It lays on and slides in. At one point I thought it looked crooked, so I checked it again.
 2. **Stop and check the daughterboard ribbon.** Make sure it's centered on both ends, on the mainboard and on the daughterboard, before any SD card goes in. Kickstarter Update #40 says vibration in transit made this ribbon slip slightly on about 17 to 20 percent of machines, and a slipped ribbon can damage any card you put in.
 3. Check that the SD card, the battery and the Raspberry Pi are all in place.
@@ -249,6 +257,8 @@ One screw lesson: the two holes with the metal bushings are for the case's exter
 ### 9. First power-on with the case open (09:18)
 
 With the case still open, I connected HDMI and the original Next power supply, and powered on. The Next's test card came up. Testing with the case open means that if something is wrong, you can fix it without taking the case apart again.
+
+![First power-on test card after the KS3 swap.](/images/posts/2026-12-20-zx-spectrum-next-ks2-to-ks3-swap/ks3-open-case-test.webp)
 
 ### 10. Closing the case (09:52)
 
@@ -288,6 +298,8 @@ Chat reminded me what comes next: hold **U** at boot to update the core.
 
 The new boot screen looked much nicer, with the firmware and core versions on it. I held **U** at boot, and the updater showed "Board Id ZX Next Issue 5" and version 3.03.03 while it verified the checksum. I answered **Y** and let it finish. Never cut the power while it flashes.
 
+![The ZX Spectrum Next core updater screen for ZX Next Issue 5, version 3.03.03.](/images/posts/2026-12-20-zx-spectrum-next-ks2-to-ks3-swap/ks3-core-update.webp)
+
 When it was done: "We are upgraded."
 
 ### 15. The new boot menu (14:48)
@@ -298,9 +310,13 @@ After the update, my Next showed NextZXOS 2.10a, core 3.03.03 and firmware 1.46.
 
 The new Select Core menu shows the ZX Spectrum Next, the Commodore 64 and the Sinclair QL, and you can update cores right from that menu. I updated the Sinclair QL core, then the C64 core. As I said on the stream, it's a huge quality-of-life upgrade.
 
+![The new Select Core menu showing the Sinclair QL core.](/images/posts/2026-12-20-zx-spectrum-next-ks2-to-ks3-swap/ks3-core-menu.webp)
+
 ### 17. The INFO screen (17:08)
 
 Hold **I** at boot for the INFO screen. Mine showed ZX Spectrum Next (KS3), the A35T FPGA, 4096K, the RTC, the ESP and the Pi Zero, and it listed both the internal and external SD cards. It's a quick way to confirm the new board, the memory, the Pi and both drives in one place.
+
+![The Info screen showing ZX Spectrum Next (KS3), A35T FPGA and 4096K.](/images/posts/2026-12-20-zx-spectrum-next-ks2-to-ks3-swap/ks3-info-screen.webp)
 
 ### 18. Sign-off (17:36)
 
