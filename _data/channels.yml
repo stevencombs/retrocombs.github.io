@@ -7,6 +7,20 @@
   url: https://www.youtube.com/@retroCombs
   channel_id: UCjdKGdIl5leQfhJZiHUYFbQ
   videos:
+    - id: jtyReU0G55U
+      title: "🧰️ The ZX Spectrum Next KS3 Swap | Everything You Need to Know"
+      url: https://www.youtube.com/watch?v=jtyReU0G55U
+      published: "2026-12-20"
+      thumbnail: https://i.ytimg.com/vi/jtyReU0G55U/hqdefault.jpg
+      width: 480
+      height: 360
+    - id: dOTBrtZd_50
+      title: "🔴️ ZX Spectrum Next KS2 to KS3 Board Swap: Full Livestream"
+      url: https://www.youtube.com/watch?v=dOTBrtZd_50
+      published: "2026-12-20"
+      thumbnail: https://i.ytimg.com/vi/dOTBrtZd_50/hqdefault.jpg
+      width: 480
+      height: 360
     - id: OAqIOpXupQk
       title: "THEA1200 Unboxing: Full-Size Amiga Keyboard"
       url: https://www.youtube.com/watch?v=OAqIOpXupQk
@@ -19,20 +33,6 @@
       url: https://www.youtube.com/watch?v=kGvEQ8Gsaa4
       published: "2026-12-06"
       thumbnail: https://i.ytimg.com/vi/kGvEQ8Gsaa4/hqdefault.jpg
-      width: 480
-      height: 360
-    - id: 7aSffADPV4A
-      title: "🔴️ Is the C64 Ultimate 1.2.1 update worth it? Live Test + News 🕹️"
-      url: https://www.youtube.com/watch?v=7aSffADPV4A
-      published: "2026-12-01"
-      thumbnail: https://i.ytimg.com/vi/7aSffADPV4A/hqdefault.jpg
-      width: 480
-      height: 360
-    - id: hUIA8Qu-788
-      title: "⁉️️ I Didn't Expect To Find THIS in a Hawaiʻi Retro Store!"
-      url: https://www.youtube.com/watch?v=hUIA8Qu-788
-      published: "2026-11-29"
-      thumbnail: https://i.ytimg.com/vi/hUIA8Qu-788/hqdefault.jpg
       width: 480
       height: 360
 - name: "@retroCombs-tech"
