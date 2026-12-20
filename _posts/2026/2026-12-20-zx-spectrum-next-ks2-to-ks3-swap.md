@@ -55,6 +55,8 @@ This post is the text companion to the edited video. It follows the same order a
 ### Affiliate Links {#affiliate-links}
 
 - 🧠 [microSD Cards](https://amzn.to/3IYL3Kn)
+- 🛒 [Fanttik Products (Amazon search)](https://link.amazon/B06MkXEaH)
+- 🔋 [Duracell Everyday Power Lithium Coin Batteries (CR2032, 9 Count)](https://link.amazon/A0b6IMO3g)
 
 Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.
 As an Amazon Associate I earn from qualifying purchases.
@@ -146,7 +148,7 @@ System/Next 26.11a is NextZXOS v2.10a, core 3.03.03 and firmware 1.46. Check the
 
 ### Tools and parts
 
-- A Phillips screwdriver, used by hand
+- A Phillips screwdriver, used by hand ([Fanttik Products](https://link.amazon/B06MkXEaH))
 - Labeled dishes or a tray for the screws
 - An anti-static strap, or a habit of touching grounded metal
 - A small flathead screwdriver, to lift the daughterboard ribbon latch
@@ -154,7 +156,7 @@ System/Next 26.11a is NextZXOS v2.10a, core 3.03.03 and firmware 1.46. Check the
 - Your computer with an SD card reader
 - A new microSD card for the Pi Zero. SpecNext asks for a 16 GB card. I used a spare 32 GB card.
 - A spare SD card for the update card. I reused the old 16 GB card from my Pi Zero.
-- A CR2032 battery, if your KS2 doesn't have one to move over. The KS3 doesn't come with one.
+- A CR2032 battery, if your KS2 doesn't have one to move over. The KS3 doesn't come with one. [Duracell Everyday Power Lithium Coin Batteries (CR2032, 9 Count)](https://link.amazon/A0b6IMO3g)
 
 ### Safety rules
 
