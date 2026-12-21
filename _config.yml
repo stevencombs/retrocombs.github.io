@@ -67,6 +67,11 @@ defaults:
       path: "shop.html"
     values:
       sitemap: false
+  # Unlisted holiday gift-unwrap page. Keep it out of sitemap.xml.
+  - scope:
+      path: "santa-combs-gift"
+    values:
+      sitemap: false
 
 # Giscus. Comments render only when category_id is set and the page
 # does not set comments: false.

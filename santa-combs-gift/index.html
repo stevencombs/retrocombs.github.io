@@ -1,0 +1,574 @@
+---
+layout: null
+permalink: /santa-combs-gift/
+sitemap: false
+search: false
+---
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>A holiday gift from Santa Combs · retroCombs</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <style>
+    @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/inter/inter-400.woff2") format("woff2")}
+    @font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("/assets/fonts/inter/inter-600.woff2") format("woff2")}
+    @font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/inter/inter-700.woff2") format("woff2")}
+    @font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url("/assets/fonts/inter/inter-800.woff2") format("woff2")}
+    @font-face{font-family:"VT323";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/vt323/VT323-Regular.woff2") format("woff2")}
+
+    :root{
+      --cream:#F5ECDD;
+      --charcoal:#1E2226;
+      --crimson:#B8292F;
+      --pine:#2E5A44;
+      --gold:#D4A843;
+      --st-red:#ED230D;
+      --st-orange:#FF9400;
+      --st-yellow:#F8E131;
+      --st-green:#60D838;
+      --st-blue:#00A5FF;
+      --space:8px;
+      --pad:24px;
+      --gap:16px;
+      --card:560px;
+      --btn-h:52px;
+      --font-sans:"Inter",system-ui,"Helvetica Neue",sans-serif;
+      --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+      --font-retro:"VT323",ui-monospace,monospace;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%}
+    body{
+      font-family:var(--font-sans);
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(212,168,67,.18), transparent 55%),
+        radial-gradient(800px 400px at 100% 100%, rgba(46,90,68,.18), transparent 50%),
+        var(--charcoal);
+      color:var(--cream);
+      line-height:1.55;
+    }
+
+    .stripes{display:grid;grid-template-columns:repeat(5,1fr);height:8px}
+    .stripes i:nth-child(1){background:var(--st-red)}
+    .stripes i:nth-child(2){background:var(--st-orange)}
+    .stripes i:nth-child(3){background:var(--st-yellow)}
+    .stripes i:nth-child(4){background:var(--st-green)}
+    .stripes i:nth-child(5){background:var(--st-blue)}
+
+    .page{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+    .stage{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:calc(var(--space)*4) calc(var(--space)*2) calc(var(--space)*5);
+    }
+
+    .card{
+      width:min(100%, var(--card));
+      background:var(--cream);
+      color:var(--charcoal);
+      border:2px solid var(--gold);
+      box-shadow:0 18px 40px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    .card-stripe{height:8px}
+    .card-body{padding:var(--pad)}
+
+    .kicker{
+      margin:0 0 var(--space);
+      font-family:var(--font-retro);
+      font-size:22px;
+      letter-spacing:.08em;
+      color:var(--pine);
+      text-align:center;
+    }
+    h1{
+      margin:0 0 var(--gap);
+      font-family:var(--font-display);
+      font-size:clamp(28px, 6vw, 36px);
+      line-height:1.15;
+      font-weight:700;
+      text-align:center;
+      color:var(--charcoal);
+    }
+    .from{
+      margin:0 0 calc(var(--space)*3);
+      text-align:center;
+      font-size:15px;
+      color:#4a463c;
+    }
+    .from strong{color:var(--crimson);font-weight:700}
+
+    .gift-to{
+      margin:0 0 calc(var(--space)*3);
+      text-align:center;
+      font-family:var(--font-display);
+      font-size:22px;
+      color:var(--pine);
+    }
+
+    .gift-scene{
+      position:relative;
+      height:168px;
+      margin:0 auto calc(var(--space)*3);
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+    }
+    .sparkles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .sparkles span{
+      position:absolute;
+      width:8px;height:8px;
+      background:var(--gold);
+      transform:rotate(45deg) scale(0);
+      opacity:0;
+    }
+    .sparkles span:nth-child(1){left:18%;top:22%}
+    .sparkles span:nth-child(2){left:78%;top:18%;background:var(--crimson)}
+    .sparkles span:nth-child(3){left:12%;top:58%;background:var(--st-yellow)}
+    .sparkles span:nth-child(4){left:84%;top:52%}
+    .sparkles span:nth-child(5){left:30%;top:10%;background:var(--cream);box-shadow:0 0 0 1px var(--gold)}
+    .sparkles span:nth-child(6){left:68%;top:8%;background:var(--pine)}
+    .sparkles span:nth-child(7){left:48%;top:4%}
+    .sparkles span:nth-child(8){left:22%;top:78%;background:var(--crimson)}
+
+    .gift{
+      position:relative;
+      width:148px;
+      height:132px;
+    }
+    .gift-box{
+      position:absolute;
+      left:10px;right:10px;bottom:0;
+      height:92px;
+      background:
+        linear-gradient(90deg, transparent 46%, var(--gold) 46%, var(--gold) 54%, transparent 54%),
+        var(--pine);
+      border:2px solid #234736;
+      box-shadow:inset 0 0 0 6px rgba(245,236,221,.08);
+    }
+    .gift-lid{
+      position:absolute;
+      left:0;right:0;bottom:86px;
+      height:28px;
+      background:
+        linear-gradient(90deg, transparent 46%, var(--gold) 46%, var(--gold) 54%, transparent 54%),
+        #35684e;
+      border:2px solid #234736;
+      transform-origin:left center;
+      z-index:2;
+    }
+    .gift-ribbon-v{
+      position:absolute;
+      left:50%;
+      bottom:0;
+      width:16px;
+      height:114px;
+      margin-left:-8px;
+      background:var(--crimson);
+      z-index:3;
+    }
+    .bow{
+      position:absolute;
+      left:50%;
+      bottom:108px;
+      width:72px;
+      height:36px;
+      margin-left:-36px;
+      z-index:4;
+    }
+    .bow:before,.bow:after{
+      content:"";
+      position:absolute;
+      top:4px;
+      width:30px;height:24px;
+      background:var(--crimson);
+      border:2px solid #8e1f24;
+      border-radius:16px 16px 4px 16px;
+    }
+    .bow:before{left:2px;transform:rotate(-18deg)}
+    .bow:after{right:2px;border-radius:16px 16px 16px 4px;transform:rotate(18deg)}
+    .bow i{
+      position:absolute;
+      left:50%;
+      top:12px;
+      width:16px;height:16px;
+      margin-left:-8px;
+      background:var(--gold);
+      border:2px solid #b0892e;
+      border-radius:50%;
+      z-index:1;
+    }
+    .seal{
+      position:absolute;
+      right:18px;
+      bottom:18px;
+      width:34px;height:34px;
+      border-radius:50%;
+      background:radial-gradient(circle at 35% 30%, #e8c56a, var(--gold) 55%, #b0892e);
+      border:2px solid #8d6b22;
+      z-index:5;
+      box-shadow:0 1px 0 rgba(0,0,0,.2);
+    }
+    .seal:after{
+      content:"";
+      position:absolute;
+      inset:8px;
+      border:1.5px solid rgba(30,34,38,.35);
+      border-radius:50%;
+    }
+
+    .lead{
+      margin:0 0 calc(var(--space)*3);
+      text-align:center;
+      font-size:16px;
+      color:#3d3a33;
+    }
+
+    .actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:var(--gap);
+      align-items:stretch;
+    }
+    .actions.single{grid-template-columns:1fr}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:var(--btn-h);
+      padding:12px 16px;
+      border:2px solid var(--charcoal);
+      background:var(--charcoal);
+      color:var(--cream);
+      font:700 15px/1.25 var(--font-sans);
+      text-align:center;
+      text-decoration:none;
+      cursor:pointer;
+      width:100%;
+      white-space:nowrap;
+    }
+    .btn.primary{background:var(--crimson);border-color:var(--crimson);color:#fff}
+    .btn.secondary{background:var(--cream);border-color:var(--pine);color:var(--pine)}
+    .btn.unwrap{background:var(--crimson);border-color:var(--crimson);color:#fff;font-size:16px}
+    .btn:hover,.btn:focus-visible{filter:brightness(1.06)}
+    .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    .btn[hidden],.panel[hidden],.gift-to[hidden]{display:none !important}
+
+    .replay{
+      display:block;
+      margin:var(--gap) auto 0;
+      background:none;
+      border:0;
+      padding:8px;
+      color:var(--pine);
+      font:600 14px/1.3 var(--font-sans);
+      text-decoration:underline;
+      cursor:pointer;
+    }
+    .replay:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+    .signoff{
+      margin:calc(var(--space)*3) 0 0;
+      text-align:center;
+      font-size:14px;
+      color:#4a463c;
+    }
+    .home-link{
+      display:inline-flex;
+      margin-top:var(--gap);
+      color:var(--crimson);
+      font-weight:700;
+      text-decoration:none;
+    }
+    .home-link:hover,.home-link:focus-visible{text-decoration:underline}
+    .fallback-actions{text-align:center}
+
+    .is-unwrapping .gift-lid{
+      animation:lid-lift .7s ease forwards;
+    }
+    .is-unwrapping .gift-ribbon-v,
+    .is-unwrapping .bow{
+      animation:ribbon-away .55s ease forwards;
+    }
+    .is-unwrapping .sparkles span{
+      animation:sparkle .9s ease forwards;
+    }
+    .is-unwrapping .sparkles span:nth-child(2){animation-delay:.08s}
+    .is-unwrapping .sparkles span:nth-child(3){animation-delay:.12s}
+    .is-unwrapping .sparkles span:nth-child(4){animation-delay:.16s}
+    .is-unwrapping .sparkles span:nth-child(5){animation-delay:.05s}
+    .is-unwrapping .sparkles span:nth-child(6){animation-delay:.18s}
+    .is-unwrapping .sparkles span:nth-child(7){animation-delay:.1s}
+    .is-unwrapping .sparkles span:nth-child(8){animation-delay:.2s}
+
+    @keyframes lid-lift{
+      0%{transform:translateY(0) rotate(0)}
+      100%{transform:translate(-18px,-46px) rotate(-18deg)}
+    }
+    @keyframes ribbon-away{
+      0%{opacity:1;transform:scaleX(1)}
+      100%{opacity:0;transform:scaleX(.2) translateY(-12px)}
+    }
+    @keyframes sparkle{
+      0%{opacity:0;transform:rotate(45deg) scale(0)}
+      35%{opacity:1;transform:rotate(45deg) scale(1.2)}
+      100%{opacity:0;transform:rotate(45deg) scale(.4) translateY(-18px)}
+    }
+
+    @media (max-width:560px){
+      :root{--pad:20px}
+      .stage{padding:calc(var(--space)*3) calc(var(--space)*2) calc(var(--space)*4);align-items:flex-start}
+      .actions{grid-template-columns:1fr}
+      .btn{white-space:normal}
+      h1{font-size:28px}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .is-unwrapping .gift-lid,
+      .is-unwrapping .gift-ribbon-v,
+      .is-unwrapping .bow,
+      .is-unwrapping .sparkles span{animation:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <main class="stage">
+      <article class="card" id="gift-card">
+        <div class="stripes card-stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="card-body">
+          <p class="kicker">retroCombs holiday post</p>
+          <h1>Santa Combs &amp; The Lovely Accountant</h1>
+          <p class="from">A wrapped gift from <strong>Santa Combs</strong> and <strong>The Lovely Accountant</strong></p>
+
+          <section class="panel" id="wrapped-panel" hidden>
+            <p class="gift-to" id="gift-to" hidden>For <span id="gift-to-name"></span></p>
+            <div class="gift-scene" aria-hidden="true">
+              <div class="sparkles">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="gift">
+                <div class="gift-lid"></div>
+                <div class="gift-box"></div>
+                <div class="gift-ribbon-v"></div>
+                <div class="bow"><i></i></div>
+                <div class="seal"></div>
+              </div>
+            </div>
+            <p class="lead">Your holiday gift is wrapped and waiting. Tap below to unwrap it.</p>
+            <div class="actions single">
+              <button class="btn unwrap" id="unwrap-btn" type="button">Click to Unwrap Your Gift 🎁</button>
+            </div>
+          </section>
+
+          <section class="panel" id="open-panel" hidden>
+            <p class="gift-to" id="open-to" hidden>For <span id="open-to-name"></span></p>
+            <p class="lead" id="open-lead">Your gift card is ready to open or download.</p>
+            <div class="actions">
+              <a class="btn primary" id="open-pdf" target="_blank" rel="noopener noreferrer">Open Your Gift Card PDF →</a>
+              <a class="btn secondary" id="download-pdf" target="_blank" rel="noopener noreferrer">Download PDF</a>
+            </div>
+            <button class="replay" id="replay-btn" type="button">Replay Chime</button>
+            <p class="signoff">Warmest holiday wishes from Santa Combs &amp; The Lovely Accountant<br>retroCombs</p>
+          </section>
+
+          <section class="panel" id="fallback-panel" hidden>
+            <p class="lead">This gift link looks incomplete or is missing its gift code. Please open the full wrapped-gift link from your Santa Combs email, and the present will be waiting for you.</p>
+            <div class="fallback-actions">
+              <a class="home-link" href="https://retrocombs.com">Visit retroCombs</a>
+            </div>
+            <p class="signoff">Warmest holiday wishes from Santa Combs &amp; The Lovely Accountant<br>retroCombs</p>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var ID_RE = /^[A-Za-z0-9_-]{20,60}$/;
+      var card = document.getElementById("gift-card");
+      var wrappedPanel = document.getElementById("wrapped-panel");
+      var openPanel = document.getElementById("open-panel");
+      var fallbackPanel = document.getElementById("fallback-panel");
+      var unwrapBtn = document.getElementById("unwrap-btn");
+      var replayBtn = document.getElementById("replay-btn");
+      var openPdf = document.getElementById("open-pdf");
+      var downloadPdf = document.getElementById("download-pdf");
+      var giftTo = document.getElementById("gift-to");
+      var giftToName = document.getElementById("gift-to-name");
+      var openTo = document.getElementById("open-to");
+      var openToName = document.getElementById("open-to-name");
+      var unwrapTimer = null;
+      var audioCtx = null;
+      var currentId = "";
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      function parseGiftHash() {
+        var params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+        var rawId = params.get("id") || "";
+        var rawTo = params.get("to");
+        var handle = rawTo == null ? "" : String(rawTo).trim();
+        var id = ID_RE.test(rawId) ? rawId : "";
+        return { id: id, to: handle };
+      }
+
+      function viewUrl(id) {
+        return "https://drive.google.com/file/d/" + id + "/view";
+      }
+
+      function downloadUrl(id) {
+        return "https://drive.google.com/uc?export=download&id=" + id;
+      }
+
+      function setHandle(wrapEl, nameEl, handle) {
+        if (handle) {
+          nameEl.textContent = handle;
+          wrapEl.hidden = false;
+        } else {
+          nameEl.textContent = "";
+          wrapEl.hidden = true;
+        }
+      }
+
+      function hideAll() {
+        wrappedPanel.hidden = true;
+        openPanel.hidden = true;
+        fallbackPanel.hidden = true;
+        card.classList.remove("is-unwrapping");
+      }
+
+      function showFallback() {
+        currentId = "";
+        hideAll();
+        openPdf.removeAttribute("href");
+        downloadPdf.removeAttribute("href");
+        fallbackPanel.hidden = false;
+      }
+
+      function showWrapped(gift) {
+        currentId = gift.id;
+        hideAll();
+        setHandle(giftTo, giftToName, gift.to);
+        setHandle(openTo, openToName, gift.to);
+        openPdf.href = viewUrl(gift.id);
+        downloadPdf.href = downloadUrl(gift.id);
+        wrappedPanel.hidden = false;
+      }
+
+      function showOpened() {
+        hideAll();
+        openPanel.hidden = false;
+        openPdf.focus();
+      }
+
+      function renderFromHash() {
+        if (unwrapTimer) {
+          window.clearTimeout(unwrapTimer);
+          unwrapTimer = null;
+        }
+        var gift = parseGiftHash();
+        if (!gift.id) {
+          showFallback();
+          return;
+        }
+        showWrapped(gift);
+      }
+
+      function playHolidayChime() {
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          var ctx = audioCtx;
+          var now = ctx.currentTime;
+          var master = ctx.createGain();
+          master.gain.setValueAtTime(0.0001, now);
+          master.gain.exponentialRampToValueAtTime(0.22, now + 0.03);
+          master.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+          master.connect(ctx.destination);
+
+          var notes = [
+            { f: 523.25, t: 0.00, d: 1.35, g: 0.18 },
+            { f: 659.25, t: 0.09, d: 1.40, g: 0.17 },
+            { f: 783.99, t: 0.18, d: 1.45, g: 0.16 },
+            { f: 987.77, t: 0.28, d: 1.55, g: 0.15 },
+            { f: 1174.66, t: 0.38, d: 1.70, g: 0.14 },
+            { f: 1318.51, t: 0.50, d: 1.55, g: 0.11 },
+            { f: 1567.98, t: 0.62, d: 1.80, g: 0.10 }
+          ];
+
+          for (var i = 0; i < notes.length; i++) {
+            scheduleBell(ctx, master, notes[i], now);
+          }
+        } catch (err) {
+          /* Audio is optional; unwrapping must continue. */
+        }
+      }
+
+      function scheduleBell(ctx, dest, note, start) {
+        var t0 = start + note.t;
+        var partials = [
+          { mul: 1, type: "sine", gain: 1 },
+          { mul: 2.003, type: "sine", gain: 0.28 },
+          { mul: 3.01, type: "triangle", gain: 0.08 },
+          { mul: 4.07, type: "sine", gain: 0.04 }
+        ];
+        for (var p = 0; p < partials.length; p++) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = partials[p].type;
+          osc.frequency.setValueAtTime(note.f * partials[p].mul, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.exponentialRampToValueAtTime(note.g * partials[p].gain, t0 + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + note.d);
+          osc.connect(gain);
+          gain.connect(dest);
+          osc.start(t0);
+          osc.stop(t0 + note.d + 0.05);
+        }
+      }
+
+      unwrapBtn.addEventListener("click", function () {
+        if (!currentId) return;
+        playHolidayChime();
+        if (reduceMotion.matches) {
+          showOpened();
+          return;
+        }
+        card.classList.add("is-unwrapping");
+        unwrapBtn.disabled = true;
+        unwrapTimer = window.setTimeout(function () {
+          unwrapTimer = null;
+          unwrapBtn.disabled = false;
+          showOpened();
+        }, 780);
+      });
+
+      replayBtn.addEventListener("click", function () {
+        playHolidayChime();
+      });
+
+      window.addEventListener("hashchange", renderFromHash);
+      renderFromHash();
+    })();
+  </script>
+</body>
+</html>

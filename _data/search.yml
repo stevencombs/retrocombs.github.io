@@ -87,6 +87,8 @@ exclude:
   - /categories.html
   - /sitemap.html
   - /rss/
+  - /santa-combs-gift/
+  - /santa-combs-gift/index.html
   - /web/1999/01/01/markdown-test-post.html
 # Words of body text kept per entry (titles, topics and tags are always kept).
 words: 350
