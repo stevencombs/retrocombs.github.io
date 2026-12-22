@@ -13,6 +13,18 @@ permalink: /mega-markdown/
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="canonical" href="https://retrocombs.com/mega-markdown/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MEGA#Markdown · A Markdown editor for the MEGA65">
+  <meta property="og:description" content="FINALLY. A MARKDOWN EDITOR WORTHY OF YOUR MEGA65. Let's markdown like it's 1992!">
+  <meta property="og:url" content="https://retrocombs.com/mega-markdown/">
+  <meta property="og:image" content="https://retrocombs.com/mega-markdown/assets/mega-markdown-v1_magazine-ad-hero.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="MEGA#Markdown v1.0 magazine-ad hero with software box and 3.5-inch floppy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MEGA#Markdown · A Markdown editor for the MEGA65">
+  <meta name="twitter:description" content="FINALLY. A MARKDOWN EDITOR WORTHY OF YOUR MEGA65. Let's markdown like it's 1992!">
+  <meta name="twitter:image" content="https://retrocombs.com/mega-markdown/assets/mega-markdown-v1_magazine-ad-hero.png">
   <style>
     @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/inter/inter-400.woff2") format("woff2")}
     @font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("/assets/fonts/inter/inter-600.woff2") format("woff2")}
@@ -144,13 +156,21 @@ permalink: /mega-markdown/
     .btn.gold{background:var(--st-yellow);color:var(--ink)}
     .btn.gold:hover{background:var(--ink);color:var(--st-yellow);border-color:var(--ink)}
 
+    .ad-banner{
+      margin:0;
+      background:var(--ink);
+      border-bottom:3px solid var(--ink);
+    }
+    .ad-banner img{
+      width:100%;
+      height:auto;
+      display:block;
+    }
     .product-frame{
       height:100%;
       display:flex;flex-direction:column;
       border:3px solid var(--ink);
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.28), transparent 28%),
-        var(--paper-2);
+      background:var(--paper);
       box-shadow:8px 8px 0 var(--ink);
       min-height:420px;
     }
@@ -160,37 +180,13 @@ permalink: /mega-markdown/
       font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
     }
     .box-shot{
-      flex:1;display:grid;place-items:center;padding:24px;
-      background:
-        repeating-linear-gradient(90deg, transparent 0 18px, rgba(26,24,22,.04) 18px 19px),
-        #E7D8BE;
+      flex:1;display:grid;place-items:center;padding:16px;
+      background:var(--paper);
     }
-    .box-mock{
-      width:min(100%, 280px);
-      aspect-ratio:3/4;
-      border:3px solid var(--ink);
-      background:#1A1816;
-      color:var(--paper);
-      display:flex;flex-direction:column;
-      box-shadow:10px 12px 0 rgba(26,24,22,.25);
-      overflow:hidden;
-    }
-    .box-mock .lid{padding:16px 16px 8px}
-    .box-mock .lid b{display:block;font-family:var(--font-display);font-size:34px;line-height:.9}
-    .box-mock .lid b span{color:var(--st-yellow)}
-    .box-mock .lid small{display:block;margin-top:8px;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
-    .box-mock .rainbow{display:grid;grid-template-columns:repeat(5,1fr);height:10px;margin:8px 16px}
-    .box-mock .rainbow i:nth-child(1){background:var(--st-red)}
-    .box-mock .rainbow i:nth-child(2){background:var(--st-orange)}
-    .box-mock .rainbow i:nth-child(3){background:var(--st-yellow)}
-    .box-mock .rainbow i:nth-child(4){background:var(--st-green)}
-    .box-mock .rainbow i:nth-child(5){background:var(--st-blue)}
-    .box-mock .screen{
-      margin:12px 16px;flex:1;background:#3B4CCA;border:2px solid #9BB0FF;
-      color:#fff;font-family:var(--font-mono);font-size:22px;padding:10px;line-height:1.15;
-    }
-    .box-mock footer{
-      padding:10px 16px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    .box-shot img{
+      width:min(100%, 420px);
+      height:auto;
+      display:block;
     }
     .slot-note{
       margin:0;padding:10px 12px;border-top:2px dashed var(--ink);
@@ -361,6 +357,9 @@ permalink: /mega-markdown/
 </head>
 <body>
   <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <figure class="ad-banner">
+    <img src="/mega-markdown/assets/mega-markdown-v1_magazine-ad-hero.png" width="1920" height="1080" alt="MEGA#Markdown v1.0 magazine advertisement: Finally. A Markdown editor worthy of your MEGA65.">
+  </figure>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="/mega-markdown/">
@@ -405,24 +404,12 @@ permalink: /mega-markdown/
             <div class="product-frame">
               <header>
                 <span>Software box</span>
-                <span>Hero graphic</span>
+                <span>3.5" floppy</span>
               </header>
-              <!-- Brand Kit placeholder: swap in mega-markdown/assets/hero-software-box.png when the software-box hero PNG is delivered.
-                   Example:
-                   <img src="/mega-markdown/assets/hero-software-box.png" alt="MEGA#Markdown software box">
-              -->
-              <div class="box-shot" role="img" aria-label="Placeholder for the upcoming MEGA#Markdown software-box hero graphic">
-                <div class="box-mock">
-                  <div class="lid">
-                    <b>MEGA<span>#</span><br>Markdown</b>
-                    <small>Markdown editor for MEGA65</small>
-                  </div>
-                  <div class="rainbow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-                  <div class="screen">READY.<br># HEADING<br>* LIST_</div>
-                  <footer>retroCombs · v1.04</footer>
-                </div>
+              <div class="box-shot">
+                <img src="/mega-markdown/assets/mega-markdown-v1_box-hero-cutout.png" width="1486" height="1592" alt="MEGA#Markdown v1.0 software box and 3.5-inch floppy disk">
               </div>
-              <p class="slot-note">Placeholder slot for Brand Kit file <code>mega-markdown/assets/hero-software-box.png</code>.</p>
+              <p class="slot-note">Brand Kit product shot: software box and labeled 3.5" floppy, cut out on cream paper.</p>
             </div>
           </aside>
         </div>

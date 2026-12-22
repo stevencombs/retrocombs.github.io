@@ -202,7 +202,7 @@ permalink: /mega-markdown/guide/
 
     .callout{
       display:grid;
-      grid-template-columns:88px minmax(0,1fr);
+      grid-template-columns:128px minmax(0,1fr);
       gap:16px;
       align-items:stretch;
       margin:16px 0;
@@ -213,9 +213,14 @@ permalink: /mega-markdown/guide/
       display:grid;place-items:center;
       border-right:2px solid var(--ink);
       background:#F5ECDD;
-      min-height:88px;
+      min-height:128px;
+      padding:8px;
     }
-    .callout .art svg{width:72px;height:72px}
+    .callout .art img{
+      width:112px;height:112px;
+      object-fit:contain;
+      background:transparent;
+    }
     .callout .copy{padding:12px 14px 12px 0}
     .callout .label{
       display:inline-block;
@@ -269,7 +274,7 @@ permalink: /mega-markdown/guide/
     @media (max-width: 560px){
       .wrap{width:min(100% - 24px, var(--page))}
       .callout{grid-template-columns:1fr}
-      .callout .art{border-right:0;border-bottom:2px solid var(--ink);min-height:96px}
+      .callout .art{border-right:0;border-bottom:2px solid var(--ink);min-height:128px}
       .callout .copy{padding:12px 14px}
     }
   </style>
@@ -339,14 +344,7 @@ permalink: /mega-markdown/guide/
 
         <div class="callout callout-note">
           <div class="art">
-            <!-- Brand Kit placeholder: swap in /mega-markdown/assets/retrobot-note.png
-                 <img src="/mega-markdown/assets/retrobot-note.png" alt="retroBot NOTE">
-            -->
-            <svg viewBox="0 0 72 72" aria-hidden="true">
-              <rect x="4" y="4" width="64" height="64" fill="#F5ECDD" stroke="#1A1816" stroke-width="3"/>
-              <circle cx="36" cy="24" r="6" fill="#1A1816"/>
-              <rect x="32" y="34" width="8" height="22" fill="#1A1816"/>
-            </svg>
+            <img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE">
           </div>
           <div class="copy">
             <p class="label">NOTE</p>
@@ -387,13 +385,7 @@ RUN</pre>
 
         <div class="callout callout-tip">
           <div class="art">
-            <!-- Brand Kit placeholder: swap in /mega-markdown/assets/retrobot-tip.png
-                 <img src="/mega-markdown/assets/retrobot-tip.png" alt="retroBot TIP">
-            -->
-            <svg viewBox="0 0 72 72" aria-hidden="true">
-              <rect x="4" y="4" width="64" height="64" fill="#F5ECDD" stroke="#1A1816" stroke-width="3"/>
-              <path d="M36 14 L42 30 H58 L45 40 L50 56 L36 46 L22 56 L27 40 L14 30 H30 Z" fill="#1A1816"/>
-            </svg>
+            <img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP">
           </div>
           <div class="copy">
             <p class="label">TIP</p>
@@ -470,13 +462,7 @@ RUN</pre>
 
         <div class="callout callout-trick">
           <div class="art">
-            <!-- Brand Kit placeholder: swap in /mega-markdown/assets/retrobot-trick.png
-                 <img src="/mega-markdown/assets/retrobot-trick.png" alt="retroBot TRICK">
-            -->
-            <svg viewBox="0 0 72 72" aria-hidden="true">
-              <rect x="4" y="4" width="64" height="64" fill="#F5ECDD" stroke="#1A1816" stroke-width="3"/>
-              <path d="M22 38 L32 48 L52 24" fill="none" stroke="#1A1816" stroke-width="6" stroke-linecap="square"/>
-            </svg>
+            <img src="/mega-markdown/assets/retrobot-trick.png" width="512" height="512" alt="retroBot TRICK">
           </div>
           <div class="copy">
             <p class="label">TRICK</p>
@@ -494,15 +480,7 @@ RUN</pre>
 
         <div class="callout callout-feature">
           <div class="art">
-            <!-- Brand Kit placeholder: swap in /mega-markdown/assets/retrobot-feature.png
-                 <img src="/mega-markdown/assets/retrobot-feature.png" alt="retroBot FEATURE">
-            -->
-            <svg viewBox="0 0 72 72" aria-hidden="true">
-              <rect x="4" y="4" width="64" height="64" fill="#F5ECDD" stroke="#1A1816" stroke-width="3"/>
-              <rect x="16" y="18" width="40" height="8" fill="#ED230D"/>
-              <rect x="16" y="30" width="40" height="8" fill="#FF9400"/>
-              <rect x="16" y="42" width="40" height="8" fill="#00A5FF"/>
-            </svg>
+            <img src="/mega-markdown/assets/retrobot-feature.png" width="512" height="512" alt="retroBot FEATURE">
           </div>
           <div class="copy">
             <p class="label">FEATURE</p>
@@ -559,14 +537,7 @@ RUN</pre>
 
         <div class="callout callout-note">
           <div class="art">
-            <!-- Brand Kit placeholder: swap in /mega-markdown/assets/retrobot-note.png
-                 <img src="/mega-markdown/assets/retrobot-note.png" alt="retroBot NOTE">
-            -->
-            <svg viewBox="0 0 72 72" aria-hidden="true">
-              <rect x="4" y="4" width="64" height="64" fill="#F5ECDD" stroke="#1A1816" stroke-width="3"/>
-              <circle cx="36" cy="24" r="6" fill="#1A1816"/>
-              <rect x="32" y="34" width="8" height="22" fill="#1A1816"/>
-            </svg>
+            <img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE">
           </div>
           <div class="copy">
             <p class="label">NOTE</p>
@@ -629,13 +600,7 @@ RUN</pre>
         </ol>
         <div class="callout callout-tip">
           <div class="art">
-            <!-- Brand Kit placeholder: swap in /mega-markdown/assets/retrobot-tip.png
-                 <img src="/mega-markdown/assets/retrobot-tip.png" alt="retroBot TIP">
-            -->
-            <svg viewBox="0 0 72 72" aria-hidden="true">
-              <rect x="4" y="4" width="64" height="64" fill="#F5ECDD" stroke="#1A1816" stroke-width="3"/>
-              <path d="M36 14 L42 30 H58 L45 40 L50 56 L36 46 L22 56 L27 40 L14 30 H30 Z" fill="#1A1816"/>
-            </svg>
+            <img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP">
           </div>
           <div class="copy">
             <p class="label">TIP</p>
