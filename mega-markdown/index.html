@@ -1,0 +1,654 @@
+---
+layout: null
+permalink: /mega-markdown/
+---
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEGA#Markdown · A Markdown editor for the MEGA65 · retroCombs</title>
+  <meta name="description" content="MEGA#Markdown is a Markdown editor for the MEGA65. Let's markdown like it's 1992!">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://retrocombs.com/mega-markdown/">
+  <style>
+    @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/inter/inter-400.woff2") format("woff2")}
+    @font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("/assets/fonts/inter/inter-600.woff2") format("woff2")}
+    @font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/inter/inter-700.woff2") format("woff2")}
+    @font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url("/assets/fonts/inter/inter-800.woff2") format("woff2")}
+    @font-face{font-family:"VT323";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/vt323/VT323-Regular.woff2") format("woff2")}
+    @font-face{font-family:"Press Start 2P";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/press-start-2p/PressStart2P-Regular.woff2") format("woff2")}
+
+    :root{
+      --paper:#F5ECDD;
+      --paper-2:#EFE3CF;
+      --ink:#1A1816;
+      --muted:#5C564C;
+      --rule:#1A1816;
+      --red:#C41E16;
+      --st-red:#ED230D;
+      --st-orange:#FF9400;
+      --st-yellow:#F8E131;
+      --st-green:#60D838;
+      --st-blue:#00A5FF;
+      --st-purple:#B44CFF;
+      --space:8px;
+      --pad:24px;
+      --gap:16px;
+      --page:1120px;
+      --radius:4px;
+      --font-sans:"Inter",system-ui,"Helvetica Neue",sans-serif;
+      --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+      --font-mono:"VT323",ui-monospace,monospace;
+      --font-px:"Press Start 2P",ui-monospace,monospace;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:var(--font-sans);
+      background:var(--paper);
+      color:var(--ink);
+      line-height:1.55;
+      overflow-x:hidden;
+    }
+    img{max-width:100%;height:auto;display:block}
+    a{color:var(--ink)}
+    a:hover{color:var(--red)}
+
+    .stripes{display:grid;grid-template-columns:repeat(6,1fr);height:10px}
+    .stripes i:nth-child(1){background:var(--st-red)}
+    .stripes i:nth-child(2){background:var(--st-orange)}
+    .stripes i:nth-child(3){background:var(--st-yellow)}
+    .stripes i:nth-child(4){background:var(--st-green)}
+    .stripes i:nth-child(5){background:var(--st-blue)}
+    .stripes i:nth-child(6){background:var(--st-purple)}
+
+    .wrap{width:min(100% - 32px, var(--page));margin-inline:auto}
+
+    .topbar{
+      position:sticky;top:0;z-index:20;
+      background:rgba(245,236,221,.96);
+      border-bottom:2px solid var(--ink);
+      backdrop-filter:blur(8px);
+    }
+    .topbar-inner{
+      display:flex;align-items:center;gap:16px;
+      min-height:72px;padding:8px 0;
+    }
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+    .brand img{width:48px;height:48px;border:2px solid var(--ink);background:#636054}
+    .brand strong{display:block;font-family:var(--font-display);font-size:18px;letter-spacing:.02em;line-height:1.1}
+    .brand small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 16px;margin-left:auto}
+    .nav a{
+      font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      text-decoration:none;border-bottom:2px solid transparent;padding:4px 0;
+    }
+    .nav a:hover{border-bottom-color:var(--red)}
+
+    .kicker{
+      display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+      padding:16px 0 8px;border-bottom:3px solid var(--ink);
+      font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    }
+    .kicker span{color:var(--muted)}
+
+    .hero{padding:32px 0 24px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
+      gap:24px;
+      align-items:stretch;
+    }
+    .hero-copy,.hero-art{min-width:0;display:flex;flex-direction:column}
+    .hero-copy{height:100%;align-items:flex-start}
+    .hero-copy .deck,.hero-copy .cta-row,.hero-copy .slot-note{align-self:stretch}
+    .hero-copy .cta-row{margin-top:auto}
+    .eyebrow{
+      display:inline-block;margin:0 0 12px;
+      font-family:var(--font-px);font-size:10px;letter-spacing:.04em;
+      background:var(--ink);color:var(--st-yellow);padding:8px 10px;
+    }
+    h1{
+      margin:0 0 12px;
+      font-family:var(--font-display);
+      font-size:clamp(32px,5.4vw,58px);
+      line-height:.95;
+      letter-spacing:-.02em;
+      text-wrap:balance;
+    }
+    .tagline{
+      margin:0 0 16px;
+      font-family:var(--font-display);
+      font-style:italic;
+      font-size:clamp(22px,3vw,32px);
+      color:var(--red);
+    }
+    .deck{margin:0 0 24px;font-size:17px;max-width:42em}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:48px;padding:10px 16px;
+      border:2px solid var(--ink);
+      background:var(--ink);color:var(--paper);
+      font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+      text-decoration:none;text-align:center;
+    }
+    .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+    .btn.ghost{background:transparent;color:var(--ink)}
+    .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+    .btn.gold{background:var(--st-yellow);color:var(--ink)}
+    .btn.gold:hover{background:var(--ink);color:var(--st-yellow);border-color:var(--ink)}
+
+    .product-frame{
+      height:100%;
+      display:flex;flex-direction:column;
+      border:3px solid var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.28), transparent 28%),
+        var(--paper-2);
+      box-shadow:8px 8px 0 var(--ink);
+      min-height:420px;
+    }
+    .product-frame header{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:10px 12px;border-bottom:2px solid var(--ink);
+      font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    }
+    .box-shot{
+      flex:1;display:grid;place-items:center;padding:24px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 18px, rgba(26,24,22,.04) 18px 19px),
+        #E7D8BE;
+    }
+    .box-mock{
+      width:min(100%, 280px);
+      aspect-ratio:3/4;
+      border:3px solid var(--ink);
+      background:#1A1816;
+      color:var(--paper);
+      display:flex;flex-direction:column;
+      box-shadow:10px 12px 0 rgba(26,24,22,.25);
+      overflow:hidden;
+    }
+    .box-mock .lid{padding:16px 16px 8px}
+    .box-mock .lid b{display:block;font-family:var(--font-display);font-size:34px;line-height:.9}
+    .box-mock .lid b span{color:var(--st-yellow)}
+    .box-mock .lid small{display:block;margin-top:8px;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+    .box-mock .rainbow{display:grid;grid-template-columns:repeat(5,1fr);height:10px;margin:8px 16px}
+    .box-mock .rainbow i:nth-child(1){background:var(--st-red)}
+    .box-mock .rainbow i:nth-child(2){background:var(--st-orange)}
+    .box-mock .rainbow i:nth-child(3){background:var(--st-yellow)}
+    .box-mock .rainbow i:nth-child(4){background:var(--st-green)}
+    .box-mock .rainbow i:nth-child(5){background:var(--st-blue)}
+    .box-mock .screen{
+      margin:12px 16px;flex:1;background:#3B4CCA;border:2px solid #9BB0FF;
+      color:#fff;font-family:var(--font-mono);font-size:22px;padding:10px;line-height:1.15;
+    }
+    .box-mock footer{
+      padding:10px 16px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    }
+    .slot-note{
+      margin:0;padding:10px 12px;border-top:2px dashed var(--ink);
+      font-size:12px;color:var(--muted);
+    }
+
+    .section{padding:40px 0;border-top:3px solid var(--ink)}
+    .section h2{
+      margin:0 0 8px;
+      font-family:var(--font-display);
+      font-size:clamp(28px,4vw,42px);
+      line-height:1;
+    }
+    .section .lede{margin:0 0 24px;max-width:48em;color:var(--muted);font-size:16px}
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
+      align-items:stretch;
+    }
+    .feature{
+      display:flex;flex-direction:column;
+      min-height:100%;
+      border:2px solid var(--ink);
+      background:var(--paper);
+      padding:16px;
+    }
+    .feature .num{
+      font-family:var(--font-px);font-size:10px;color:var(--red);margin-bottom:10px;
+    }
+    .feature h3{margin:0 0 8px;font-size:18px;line-height:1.2}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    .panel{
+      display:flex;flex-direction:column;
+      border:2px solid var(--ink);
+      background:var(--paper-2);
+      min-height:100%;
+    }
+    .panel h3{
+      margin:0;padding:12px 16px;border-bottom:2px solid var(--ink);
+      font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+    }
+    .panel .body{padding:16px;flex:1}
+
+    .crt{
+      border:10px solid #2A2724;
+      border-radius:18px;
+      background:#111;
+      box-shadow:inset 0 0 0 3px #4A453C, 8px 8px 0 var(--ink);
+      overflow:hidden;
+    }
+    .crt-screen{
+      position:relative;
+      aspect-ratio:16/9;
+      background:
+        radial-gradient(circle at 50% 40%, #2A3348, #0B0D12 70%);
+      color:#D7E7FF;
+      display:grid;place-items:center;
+      text-align:center;
+      padding:24px;
+    }
+    .crt-screen:after{
+      content:"";
+      position:absolute;inset:0;pointer-events:none;
+      background:repeating-linear-gradient(to bottom, rgba(255,255,255,.05) 0 1px, transparent 1px 3px);
+    }
+    .crt-screen strong{
+      display:block;font-family:var(--font-px);font-size:12px;line-height:1.6;color:var(--st-yellow);
+    }
+    .crt-screen p{margin:12px 0 0;max-width:28em;color:#C9D4EA}
+
+    .label-frame{
+      border:2px solid var(--ink);
+      background:#fff;
+      padding:16px;
+    }
+    .print-banner{
+      margin:16px 0 0;
+      padding:12px 14px;
+      border:3px solid var(--red);
+      background:#FFF4C8;
+      font-weight:800;
+    }
+
+    .steps{display:grid;gap:16px}
+    .step{
+      display:grid;
+      grid-template-columns:64px minmax(0,1fr);
+      gap:16px;
+      border:2px solid var(--ink);
+      background:var(--paper);
+      padding:16px;
+      align-items:start;
+    }
+    .step .n{
+      width:64px;height:64px;
+      display:grid;place-items:center;
+      background:var(--ink);color:var(--st-yellow);
+      font-family:var(--font-display);font-size:32px;font-weight:700;
+    }
+    .step h3{margin:0 0 8px;font-size:18px}
+    .step p, .step li{margin:0;color:var(--ink)}
+    .step ul{margin:8px 0 0;padding-left:18px}
+    code, .cmd{
+      font-family:var(--font-mono);
+      font-size:20px;
+      background:#E7D8BE;
+      padding:0 4px;
+    }
+    pre.basic{
+      margin:12px 0 0;
+      padding:12px 14px;
+      background:#1A1816;color:#F8E131;
+      font-family:var(--font-mono);font-size:22px;line-height:1.25;
+      overflow:auto;
+    }
+
+    .coupon{
+      display:grid;
+      grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);
+      gap:0;
+      border:3px dashed var(--ink);
+      background:
+        repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(26,24,22,.03) 10px, rgba(26,24,22,.03) 20px),
+        #FFF8EA;
+    }
+    .coupon .left, .coupon .right{padding:24px}
+    .coupon .right{border-left:3px dashed var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+    .coupon h2{margin:0 0 8px;font-family:var(--font-display);font-size:32px}
+    .spec-list{margin:16px 0 0;padding:0;list-style:none}
+    .spec-list li{
+      display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;
+      padding:8px 0;border-top:1px solid rgba(26,24,22,.25);font-size:14px;
+    }
+    .spec-list b{letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+
+    footer.site{
+      margin-top:24px;
+      border-top:3px solid var(--ink);
+      padding:24px 0 40px;
+    }
+    .foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:16px}
+    .foot-links a{font-weight:700;font-size:13px}
+    .fine{margin:0;font-size:13px;color:var(--muted);max-width:70em}
+
+    @media (max-width: 900px){
+      .hero-grid, .feature-grid, .split, .coupon{grid-template-columns:1fr}
+      .coupon .right{border-left:0;border-top:3px dashed var(--ink)}
+      .product-frame{min-height:0}
+      .topbar-inner{align-items:flex-start;flex-direction:column}
+      .nav{margin-left:0;justify-content:flex-start}
+    }
+    @media (max-width: 560px){
+      .wrap{width:min(100% - 24px, var(--page))}
+      .step{grid-template-columns:1fr}
+      .spec-list li{grid-template-columns:1fr;gap:4px}
+      h1{font-size:30px}
+    }
+  </style>
+</head>
+<body>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/mega-markdown/">
+        <img src="/mega-markdown/assets/logo-v3.svg" width="48" height="48" alt="MEGA#Markdown logo">
+        <span>
+          <strong>MEGA#Markdown</strong>
+          <small>retroCombs Media, LLC</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="MEGA#Markdown">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#floppy">3.5" Floppy</a>
+        <a href="/mega-markdown/guide/">User's Guide</a>
+        <a href="https://retrocombs.com/">retrocombs.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="kicker">
+        <strong>COMPUTE! Gazette era · MEGA65 software</strong>
+        <span>Full-page advertisement · v1.04</span>
+      </div>
+
+      <section class="hero" id="download">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">NEW FOR MEGA65</p>
+            <h1>FINALLY. A MARKDOWN EDITOR WORTHY OF YOUR MEGA65.</h1>
+            <p class="tagline">Let's markdown like it's 1992!</p>
+            <p class="deck">Write plain-text Markdown on a real MEGA65: 40 or 80 columns, drop-down menus, a 1351 mouse, a rainbow Preview, and files that open on a Mac, on GitHub, or in a blog. One single <code>.prg</code> that fits in a Freezer slot.</p>
+            <div class="cta-row">
+              <a class="btn gold" href="https://github.com/stevencombs/mega-markdown/releases">Download .d81 Release</a>
+              <a class="btn" href="/mega-markdown/guide/">Read the User's Guide</a>
+              <a class="btn ghost" href="https://github.com/stevencombs/mega-markdown">View Source on GitHub</a>
+            </div>
+            <p class="slot-note" style="border:0;padding:12px 0 0">The v1.0 <code>.d81</code> disk image release package contains the <code>MEGA-MARKDOWN</code> PRG and <code>DEMO.MD</code> SEQ.</p>
+          </div>
+          <aside class="hero-art">
+            <div class="product-frame">
+              <header>
+                <span>Software box</span>
+                <span>Hero graphic</span>
+              </header>
+              <!-- Brand Kit placeholder: swap in mega-markdown/assets/hero-software-box.png when the software-box hero PNG is delivered.
+                   Example:
+                   <img src="/mega-markdown/assets/hero-software-box.png" alt="MEGA#Markdown software box">
+              -->
+              <div class="box-shot" role="img" aria-label="Placeholder for the upcoming MEGA#Markdown software-box hero graphic">
+                <div class="box-mock">
+                  <div class="lid">
+                    <b>MEGA<span>#</span><br>Markdown</b>
+                    <small>Markdown editor for MEGA65</small>
+                  </div>
+                  <div class="rainbow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="screen">READY.<br># HEADING<br>* LIST_</div>
+                  <footer>retroCombs · v1.04</footer>
+                </div>
+              </div>
+              <p class="slot-note">Placeholder slot for Brand Kit file <code>mega-markdown/assets/hero-software-box.png</code>.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2>Look what this Markdown editor can do</h2>
+        <p class="lede">Every highlight below comes from the MEGA#Markdown v1.04 User's Manual. No mystery features. Just the keys, menus, and files a MEGA65 writer actually uses.</p>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="num">01</div>
+            <h3>40 &amp; 80 columns, soft wrap</h3>
+            <p>CAPS LOCK down is 80 columns, up is 40. CTRL+W, MEGA+4, or F7 switches any time. Lines wrap at whole words.</p>
+          </article>
+          <article class="feature">
+            <div class="num">02</div>
+            <h3>Menus + 1351 mouse</h3>
+            <p>Press CTRL+P or MEGA+P, or click the menu bar. File, Edit, Format, View, Prefs, and Help drop down like a real desk.</p>
+          </article>
+          <article class="feature">
+            <div class="num">03</div>
+            <h3>20-step undo / redo</h3>
+            <p>CTRL+Z undoes and CTRL+Y redoes, up to 20 steps. Typing a word counts as one step.</p>
+          </article>
+          <article class="feature">
+            <div class="num">04</div>
+            <h3>SHIFT + cursor selection</h3>
+            <p>Hold SHIFT and move with the cursor keys. The selection shows in reverse yellow, and the status bar shows SEL.</p>
+          </article>
+          <article class="feature">
+            <div class="num">05</div>
+            <h3>GitHub-style task lists</h3>
+            <p>Write <code>- [ ]</code> and <code>- [x]</code>. MEGA+5 adds a task item, then ticks or unticks the box.</p>
+          </article>
+          <article class="feature">
+            <div class="num">06</div>
+            <h3>Rainbow Preview</h3>
+            <p>CTRL+U shows headings in rainbow colours, bold, italic, code, links, quotes, and task boxes the way the page will look.</p>
+          </article>
+          <article class="feature">
+            <div class="num">07</div>
+            <h3>Four themes</h3>
+            <p>Classic MEGA65 Blue, Dark Charcoal, Retro Amber, and Retro Green. Editor and Preview themes can be set separately.</p>
+          </article>
+          <article class="feature">
+            <div class="num">08</div>
+            <h3>Counts + MEGA65 clock</h3>
+            <p>The status bar shows live word and character counts plus the date and clock from the MEGA65 real-time clock.</p>
+          </article>
+          <article class="feature">
+            <div class="num">09</div>
+            <h3>Attic RAM autosave</h3>
+            <p>Unsaved text copies to Attic RAM on your interval. After a reset, MEGA#Markdown offers crash recovery.</p>
+          </article>
+          <article class="feature">
+            <div class="num">10</div>
+            <h3>Floppy &amp; SD browser</h3>
+            <p>Open files from a D81 floppy or the SD card. Press M for the <code>.md only</code> filter. SD files must already exist and be large enough.</p>
+          </article>
+          <article class="feature">
+            <div class="num">11</div>
+            <h3>One .prg, Freezer-ready</h3>
+            <p>MEGA#Markdown is one single <code>.prg</code> (50,658 bytes). Load it, save a Freezer slot, and resume writing later.</p>
+          </article>
+          <article class="feature">
+            <div class="num">12</div>
+            <h3>Plain Markdown files</h3>
+            <p>Your text stays simple characters, so the same <code>.md</code> file opens anywhere: Mac, GitHub, or a blog.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commercial">
+      <div class="wrap">
+        <h2>As seen on the 8-bit airwaves</h2>
+        <p class="lede">A 16:9 retro CRT frame is reserved for the 1980s-style commercial. Drop the YouTube embed in when the spot launches.</p>
+        <div class="split">
+          <div class="panel">
+            <h3>Broadcast spot</h3>
+            <div class="body">
+              <div class="crt">
+                <!-- Commercial placeholder: when the 1980s MEGA#Markdown spot launches, replace the .crt-screen contents with a YouTube iframe.
+                     Example:
+                     <iframe src="https://www.youtube.com/embed/YOUTUBE_VIDEO_ID" title="MEGA#Markdown commercial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                -->
+                <div class="crt-screen">
+                  <div>
+                    <strong>PLEASE STAND BY</strong>
+                    <p>MEGA#Markdown commercial coming soon. This 16:9 CRT frame is ready for the YouTube embed.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>On the air card</h3>
+            <div class="body">
+              <p>Picture a late-night computer show: rainbow bars, a spinning 3.5" disk, and a MEGA65 loading <code>MEGA-MARKDOWN</code>. Until that reel arrives, this panel keeps the magazine spread balanced with the CRT.</p>
+              <p>Meanwhile, load the editor yourself:</p>
+              <pre class="basic">DLOAD "MEGA-MARKDOWN"
+RUN</pre>
+              <p style="margin-top:16px">The loading screen frames the title with MEGA65 rainbow stripes. Press any key, or wait a few seconds, and you are in the editor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="floppy">
+      <div class="wrap">
+        <h2>Printable 3.5-Inch Floppy Disk Label Pack</h2>
+        <p class="lede">Dress a real disk like a 1992 software release. The close-up shows the Brand Kit label; the PDF is a 100% vector US Letter sheet.</p>
+        <div class="split">
+          <div class="panel">
+            <h3>Label close-up</h3>
+            <div class="body">
+              <div class="label-frame">
+                <img src="/mega-markdown/assets/mega-markdown-v1_floppy-label_closeup.png" width="1540" height="1350" alt="MEGA#Markdown v1.0 3.5-inch floppy disk label close-up">
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>US Letter print sheet</h3>
+            <div class="body">
+              <p>Download the vector PDF and print a full sheet of MEGA#Markdown labels for your 3.5" floppies.</p>
+              <p class="print-banner">Print at 100% / Actual Size (do not "Fit to Page") so labels match real 3.5" floppy disks.</p>
+              <p style="margin-top:16px">
+                <a class="btn gold" href="/mega-markdown/assets/mega-markdown-v1_floppy-label_letter.pdf" download>Download letter PDF</a>
+              </p>
+              <p class="slot-note" style="border:0;padding:16px 0 0">File: <code>/mega-markdown/assets/mega-markdown-v1_floppy-label_letter.pdf</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="write-floppy">
+      <div class="wrap">
+        <h2>Write MEGA#Markdown to a Real 3.5" Floppy Disk</h2>
+        <p class="lede">A 4-step MEGA65 hardware workflow: put the D81 on the SD card, mount both drives, copy or clone, then load from the real disk.</p>
+        <div class="steps">
+          <article class="step">
+            <div class="n">1</div>
+            <div>
+              <h3>Put the disk image on the SD card</h3>
+              <p>Put <code>MEGA-MARKDOWN.D81</code> in the root of the MEGA65 SD card. Using M65Connect or <code>mega65_ftp</code> avoids macOS fragmentation.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="n">2</div>
+            <div>
+              <h3>Mount the real floppy and the D81</h3>
+              <p>Mount the internal 3.5" floppy on Unit 8 (<code>MOUNT</code>, or Freezer <code>0</code> → <code>- INTERNAL 3.5" -</code>, ensuring unit <code>8</code>) and <code>MEGA-MARKDOWN.D81</code> on Unit 9 (<code>MOUNT "MEGA-MARKDOWN.D81",U9</code>, or Freezer <code>1</code> → select image, ensuring unit <code>9</code>). Verify with <code>DIR U9</code>.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="n">3</div>
+            <div>
+              <h3>Copy the files, or clone the disk</h3>
+              <p>Either copy just the two files to a formatted floppy, or clone the whole disk.</p>
+              <ul>
+                <li>Format if needed: <code>HEADER "MEGA#MARKDOWN",IRC</code></li>
+                <li>Copy files: <code>COPY "MEGA-MARKDOWN",U9 TO U8</code> and <code>COPY "DEMO.MD",U9 TO U8</code></li>
+                <li>Or clone: <code>BACKUP U9 TO U8</code> (no formatting needed; takes a few minutes with no progress bar)</li>
+              </ul>
+            </div>
+          </article>
+          <article class="step">
+            <div class="n">4</div>
+            <div>
+              <h3>Verify, then load from the floppy</h3>
+              <p>Verify with <code>DIR</code>, then:</p>
+              <pre class="basic">DLOAD "MEGA-MARKDOWN"
+RUN</pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="coupon">
+      <div class="wrap">
+        <div class="coupon">
+          <div class="left">
+            <h2>Mail-order spec coupon</h2>
+            <p>Clip this corner of the magazine. MEGA#Markdown v1.04 is a Markdown editor for the MEGA65, published by retroCombs Media, LLC.</p>
+            <ul class="spec-list">
+              <li><b>Machine</b><span>MEGA65, ROM 920413 or newer, or Xemu with a MEGA65 ROM</span></li>
+              <li><b>Media</b><span><code>mega-markdown.d81</code> on the SD card, or <code>mega-markdown.prg</code> alone</span></li>
+              <li><b>Program</b><span>One single <code>.prg</code> (50,658 bytes), Freezer-slot ready</span></li>
+              <li><b>Display</b><span>40 or 80 columns, soft word wrap, four themes</span></li>
+              <li><b>Files</b><span>Floppy (D81) and SD card browser with <code>.md only</code> filter</span></li>
+              <li><b>License</b><span>MIT License · Copyright (C) 2027 retroCombs Media, LLC</span></li>
+            </ul>
+          </div>
+          <div class="right">
+            <div>
+              <p class="eyebrow">ORDER TODAY</p>
+              <p>Download the <code>.d81</code> release, read the User's Guide, or browse the source.</p>
+            </div>
+            <div class="cta-row">
+              <a class="btn gold" href="https://github.com/stevencombs/mega-markdown/releases">Download .d81 Release</a>
+              <a class="btn" href="/mega-markdown/guide/">User's Guide</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="stripes" aria-hidden="true" style="margin-bottom:16px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="foot-links">
+        <a href="https://retrocombs.com/">retrocombs.com</a>
+        <a href="/mega-markdown/guide/">User's Guide</a>
+        <a href="https://github.com/stevencombs/mega-markdown">GitHub source</a>
+        <a href="https://paypal.me/stevencombs">Tip on PayPal</a>
+      </div>
+      <p class="fine">AI-use disclosure: MEGA#Markdown is built with help from AI tools (code, tests and docs), directed and reviewed by retroCombs Media, LLC.</p>
+      <p class="fine">Copyright (C) 2027 retroCombs Media, LLC. MIT License.</p>
+    </div>
+  </footer>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</body>
+</html>
