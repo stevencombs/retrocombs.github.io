@@ -36,11 +36,11 @@ Today, we have two cameras. One follows me around, and not in a creepy way, whil
 
 ![Insta360 Link 2 Pro on Steven Combs oak desk in front of a mechanical keyboard and Stream Deck, with a white Link 2 in the background](/images/posts/2026-12-22-insta360-link-2-pro-vs-link-2c.jpg)
 
-*Full disclosure: Insta360 sent the Link 2 Pro, Link 2C, Link 2 Series Carry Case, and Mini 2-in-1 Tripod 2.0 for this review. They didn't pay me and only asked to check it for accuracy. I bought the original Link and the Link 2 myself. When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network. As an Amazon Associate I earn from qualifying purchases.*
+*Full disclosure: Insta360 sent the Link 2 Pro, Link 2C, Link 2 Series Carry Case, and Mini 2-in-1 Tripod 2.0 for this review. They didn't pay me and only asked to check it for accuracy. I bought the original Link and the Link 2 myself. Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network. As an Amazon Associate I earn from qualifying purchases.*
 
 {% include review-box.html
    score="4.5"
-   summary="Two complementary 4K webcams: the Link 2 Pro brings a larger 1/1.3-inch dual-native ISO sensor and 2-axis gimbal tracking, while the Link 2C stays rock-solid as a compact overhead desk camera with a real sliding privacy shutter."
+   summary="Two complementary 4K webcams: the Link 2 Pro brings a larger 1/1.3-inch dual-native ISO sensor and 2-axis gimbal tracking, while the Link 2C works reliably as a compact overhead desk camera with a real sliding privacy shutter."
    note="Review units provided by Insta360 (Link 2 Pro, Link 2C, Carry Case, and Mini 2-in-1 Tripod 2.0); not paid or sponsored. Original Link and Link 2 bought with my own money. Proposed rating pending Steven's final pick."
    product="Insta360 Link 2 Pro & Link 2C"
    channel="tech" %}
@@ -67,8 +67,8 @@ Today, we have two cameras. One follows me around, and not in a creepy way, whil
 
 ### Video Mention Links {#video-mention-links}
 
-* Insta360 Link 2 Pro: [Amazon](https://link.amazon/B00RYqRiv) | [Insta360 Store](https://link.amazon/B05A1hrD9)
-* Insta360 Link 2C: [Amazon](https://link.amazon/B0i0ppiKO) | [Insta360 Store](https://link.amazon/B05A1hrD9)
+* Insta360 Link 2 Pro: [Amazon](https://link.amazon/B00RYqRiv) \| [Insta360 Store](https://link.amazon/B05A1hrD9)
+* Insta360 Link 2C: [Amazon](https://link.amazon/B0i0ppiKO) \| [Insta360 Store](https://link.amazon/B05A1hrD9)
 * Insta360 Link 2 Series Carry Case: [Amazon](https://link.amazon/B0ezLK75Q)
 * Insta360 Mini 2-in-1 Tripod 2.0: [Amazon](https://link.amazon/B044FYP1e) *(see Video Errata below)*
 * Jebutu 22-inch Magic Arm (overhead mount): [Amazon](https://link.amazon/B00tMol53)
@@ -100,7 +100,7 @@ If you find these hands-on tests useful, you can support the blog and channel wi
 
 I'm a bit of a webcam snob. I want my picture—not me, since that's impossible—to look and sound better than everyone else in the meeting. My webcam history with Insta360 goes back to the original Link from 2022, which got the job done, though I fought with its tracking enough that "serviceable" is about the warmest praise I can give it. In 2024 I upgraded to the Link 2, which fixed the tracking and quickly became my favorite daily webcam, especially once I wired it up to my Stream Deck. So the question I carried into this test was simple: as someone who lives with a Link 2 every day, is the Pro actually worth the upgrade? And where does the little Link 2C fit in?
 
-The [Link 2 Pro](https://youtu.be/SQq-92A9o0c?t=89) comes out of the box first, and on paper it brings the headline hardware upgrade: a larger **1/1.3-inch sensor** with **Dual Native ISO (100–3200)** behind a **24 mm equivalent f/1.9 lens** (83.9° diagonal FOV, 71.4° horizontal FOV), all riding on a **two-axis gimbal**. You also get two microphones (one directional and one omni) with AI noise-canceling and four pickup modes, autofocus from 12 cm to infinity, up to 4× digital zoom, and video up to 4K at 30 fps or 1080p at 60 fps. And yes, that magnetic mount holds on with one sturdy magnet and includes a standard 1/4-inch tripod thread.
+The [Link 2 Pro](https://youtu.be/SQq-92A9o0c?t=89) comes out of the box first, and on paper it brings the headline hardware upgrade: a larger **1/1.3-inch sensor** with **Dual Native ISO (100–3200)** behind a **24 mm equivalent f/1.9 lens** (83.9° diagonal FOV, 71.4° horizontal FOV), all riding on a **two-axis gimbal**. You also get two microphones (one directional and one omni) with AI noise-canceling and four pickup modes, autofocus from 12 cm to infinity, up to 4× digital zoom, and video up to 4K at 30 fps or 1080p at 60 fps. And yes, that mount holds on with one sturdy magnet and includes a standard 1/4-inch tripod thread.
 
 The [Link 2C](https://youtu.be/SQq-92A9o0c?t=119) is the one that stays put. It uses a **1/2-inch sensor** (ISO 100–3200) behind a **26 mm equivalent f/1.8 lens** (79.5° diagonal FOV, 67° horizontal FOV) with **no gimbal whatsoever**, so it keeps you in frame by digitally cropping into its 4K image. It focuses as close as 10 cm, carries a single microphone with three audio modes, records the same 4K 30 and 1080p 60 as the Pro, and adds a physical sliding privacy shutter over the lens—a small touch I really appreciate.
 
@@ -109,7 +109,7 @@ The [Link 2C](https://youtu.be/SQq-92A9o0c?t=119) is the one that stays put. It 
 * **Insta360 Link 2 Pro:** 1/1.3-inch sensor with Dual Native ISO (100–3200), 24 mm f/1.9 lens (83.9° DFOV), two-axis gimbal, two microphones (directional + omni), four audio modes, autofocus 12 cm–∞, 4K 30 / 1080p 60, USB-C (USB 2.0, 5V/1A), 102.5 g camera / 167.5 g with magnetic mount. ([Official specs](https://www.insta360.com/specs/link2pro))
 * **Insta360 Link 2C:** 1/2-inch sensor (ISO 100–3200), 26 mm f/1.8 lens (79.5° DFOV), fixed mount with digital auto-framing (no gimbal), sliding privacy shutter, single microphone, three audio modes, autofocus 10 cm–∞, 4K 30 / 1080p 60, USB-C (USB 2.0, 5V/1A). ([Official specs](https://www.insta360.com/specs/link2))
 
-Why does the sensor jump matter in real life? Moving from a 1/2-inch sensor to a 1/1.3-inch sensor noticeably increases total light-gathering area, and Dual Native ISO gives the Link 2 Pro a second, cleaner base sensitivity when you drop the room lights—meaning less shadow noise before software denoise kicks in. In a basement office with zero natural window light, that's the exact scenario where a bigger sensor earns its keep.
+Why does the sensor jump matter in real life? Moving from a 1/2-inch sensor to a 1/1.3-inch sensor noticeably increases total light-gathering area, and Dual Native ISO gives the Link 2 Pro a second, cleaner base sensitivity when you drop the room lights—meaning less shadow noise before software denoise kicks in. In a basement office with zero natural light, that's the exact scenario where a bigger sensor earns its keep.
 
 Insta360 also tucked in two accessories: the **Link 2 Series Carry Case**, which holds one camera plus the magnetic mount, tripod, and USB adapter, and the **Mini 2-in-1 Tripod 2.0**, which folds out for a desk or extends to about 58 cm as a selfie stick.
 
@@ -141,7 +141,7 @@ To test [autofocus](https://youtu.be/SQq-92A9o0c?t=437), I held an Atari 2600 Im
 
 ## STREAM DECK PRESETS FOR BOTH CAMERAS {#stream-deck-presets}
 
-One reason Insta360's webcams have stayed on my desk is [Elgato Stream Deck integration](https://youtu.be/SQq-92A9o0c?t=492) through the official [Insta360 Webcam plugin on the Elgato Marketplace](https://marketplace.elgato.com/product/insta360-webcam-1824b564-d54e-496d-bd73-198cb12ec9c4). On my Stream Deck, I mapped the top row to the Link 2 Pro's tracking and presets, and the second row to the 2C's standard view, closer crop, and auto-framing, which zooms in slightly based on what's sitting on the desk. Being able to punch into a tight view or toggle tracking with one physical key press—without hunting for a floating window—is a huge quality-of-life upgrade in OBS.
+One reason Insta360's webcams have stayed on my desk is [Elgato Stream Deck integration](https://youtu.be/SQq-92A9o0c?t=492) through the official [Insta360 Webcam plugin on the Elgato Marketplace](https://marketplace.elgato.com/product/insta360-webcam-1824b564-d54e-496d-bd73-198cb12ec9c4). On my Stream Deck, I mapped the top row to the Link 2 Pro's tracking and presets, and the second row to the 2C's standard view, closer crop, and auto-framing, which zooms in slightly based on what's sitting on the desk. Being able to punch into a tight view or toggle tracking with one physical key press—without hunting for a floating window—is a real quality-of-life upgrade in OBS.
 
 ## FOUR GENERATIONS ON ONE DESK {#four-generations}
 
@@ -161,7 +161,7 @@ Once the hardware was mounted, I built a [face view and a top view in OBS](https
 
 ## TIPS AND TRICKS FOR A DUAL-CAMERA MAC DESK {#tips-and-tricks}
 
-* **Use direct camera sources in OBS for 60 fps:** Per [Insta360's OBS Connection Tutorial](https://onlinemanual.insta360.com/link2c/en-us/operating-tutorials/reframe-live/obs), OBS supports adding multiple Link series cameras simultaneously as separate **Video Capture Device** sources. Bypassing the Link Controller Virtual Camera unlocks 1080p60 on macOS (Virtual Camera caps at 30 fps and requires macOS 13.0 or later).
+* **Use direct camera sources in OBS for 60 fps:** Per [Insta360's OBS Connection Tutorial](https://onlinemanual.insta360.com/link2c/en-us/operating-tutorials/reframe-live/obs), OBS supports adding multiple Link series cameras simultaneously as separate **Video Capture Device** sources. Bypassing the Link Controller Virtual Camera gives you 1080p60 on macOS (Virtual Camera caps at 30 fps and requires macOS 13.0 or later).
 * **Dial in each camera in Link Controller first, then close the window:** Because Link Controller focuses on one active camera at a time, set your baseline exposure, HDR, and white balance on each camera individually before launching OBS. Once OBS is running, use Stream Deck presets to switch framing without reopening Link Controller.
 * **Lock white balance in Kelvin for picture-in-picture:** Both cameras support manual white balance from 2000K to 10000K. Matching both cameras to your key light's exact Kelvin temperature keeps skin tones and desk surfaces consistent when both feeds are on screen together.
 * **Watch your USB power budget:** Each Link 2 series camera draws 5V/1A over USB-C (USB 2.0). If you plug two 4K webcams into an unpowered hub, expect dropped frames or disconnects—give each camera a direct port on your Mac or a powered Thunderbolt/USB hub.
