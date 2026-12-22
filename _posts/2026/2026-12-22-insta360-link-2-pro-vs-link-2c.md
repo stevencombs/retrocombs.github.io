@@ -41,7 +41,7 @@ Today, we have two cameras. One follows me around, and not in a creepy way, whil
 {% include review-box.html
    score="4.5"
    summary="Two complementary 4K webcams: the Link 2 Pro brings a larger 1/1.3-inch dual-native ISO sensor and 2-axis gimbal tracking, while the Link 2C works reliably as a compact overhead desk camera with a real sliding privacy shutter."
-   note="Review units provided by Insta360 (Link 2 Pro, Link 2C, Carry Case, and Mini 2-in-1 Tripod 2.0); not paid or sponsored. Original Link and Link 2 bought with my own money. Proposed rating pending Steven's final pick."
+   note="Review units provided by Insta360 (Link 2 Pro, Link 2C, Carry Case, and Mini 2-in-1 Tripod 2.0); not paid or sponsored. Original Link and Link 2 bought with my own money."
    product="Insta360 Link 2 Pro & Link 2C"
    channel="tech" %}
 
