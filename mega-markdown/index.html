@@ -262,6 +262,17 @@ permalink: /mega-markdown/
     }
     .spec-list b{letter-spacing:.06em;text-transform:uppercase;font-size:12px}
 
+    .beta-warning{
+      margin:16px 0 0;padding:16px 18px;
+      border:3px solid var(--ink);background:#FFF4C8;
+    }
+    .beta-warning strong{
+      display:block;margin:0 0 6px;
+      font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+    }
+    .beta-warning p{margin:0;font-size:16px;max-width:70em}
+    .beta-warning a{font-weight:700}
+
     .github-invite{
       border:3px solid var(--ink);background:var(--paper-2);padding:20px 24px;
     }
@@ -321,8 +332,13 @@ permalink: /mega-markdown/
     <div class="wrap">
       <div class="kicker">
         <strong>MEGA≡65 software from retroCombs</strong>
-        <span>Version 1.05</span>
+        <span>v0.7 Beta</span>
       </div>
+
+      <aside class="beta-warning" role="note">
+        <strong>Beta warning</strong>
+        <p>MEGA#Markdown is currently in Beta (v0.7) and not at stable 1.0 yet. Beta testers are invited to try it out and help isolate and report issues at <a href="https://github.com/stevencombs/mega-markdown">https://github.com/stevencombs/mega-markdown</a>.</p>
+      </aside>
 
       <section class="hero" id="download">
         <div class="hero-grid">
@@ -333,11 +349,11 @@ permalink: /mega-markdown/
             <p class="deck">Remember typing up a document on your Commodore and hoping the printer liked it? MEGA#Markdown brings that feeling to plain-text writing on your MEGA≡65. You get 40 or 80 columns, drop-down menus, support for a 1351 mouse and a rainbow Preview, and your files stay plain Markdown, so they open on a Mac, on GitHub or in a blog. It's a single .prg that fits in a Freezer slot.</p>
             <div class="cta-block">
               <div class="cta-row">
-                <a class="btn gold" href="https://github.com/stevencombs/mega-markdown/releases">Download .d81 Release</a>
+                <a class="btn gold" href="https://github.com/stevencombs/mega-markdown/releases">Download v0.7 Beta</a>
                 <a class="btn" href="/mega-markdown/guide/">Read the User's Guide</a>
               </div>
               <a class="text-link" href="https://github.com/stevencombs/mega-markdown">View Source on GitHub</a>
-              <p class="hero-note">Grab <code>mega-markdown.d81</code> or <code>mega-markdown.prg</code> from the GitHub releases. The v1.05 disk image includes <code>AUTOBOOT.C65</code>, so it auto-boots MEGA#Markdown on the MEGA≡65. You can still load <code>MEGA-MARKDOWN</code> with <code>DLOAD "MEGA-MARKDOWN"</code> and <code>RUN</code>. The image also includes a <code>DEMO.MD</code> file.</p>
+              <p class="hero-note">Grab <code>mega-markdown.d81</code> or <code>mega-markdown.prg</code> from the GitHub releases. The v0.7 Beta disk image includes <code>AUTOBOOT.C65</code>, so it auto-boots MEGA#Markdown on the MEGA≡65. You can still load <code>MEGA-MARKDOWN</code> with <code>DLOAD "MEGA-MARKDOWN"</code> and <code>RUN</code>. The image also includes a <code>DEMO.MD</code> file.</p>
               <p class="hero-note">Found a bug, or have a fix in mind? File an issue or send a pull request at <a href="https://github.com/stevencombs/mega-markdown">https://github.com/stevencombs/mega-markdown</a>.</p>
             </div>
           </div>
@@ -364,7 +380,7 @@ permalink: /mega-markdown/
     <section class="section" id="features">
       <div class="wrap">
         <h2>What MEGA#Markdown can do</h2>
-        <p class="lede">Here's what's in version 1.05. The User's Guide covers every key and menu in detail.</p>
+        <p class="lede">Here's what's in v0.7 Beta. The User's Guide covers every key and menu in detail.</p>
 
         <div class="feature-group">
           <h3>Writing</h3>
@@ -488,8 +504,8 @@ RUN</pre>
       <div class="wrap">
         <div class="coupon">
           <div class="left">
-            <h2>MEGA#Markdown v1.05 specifications</h2>
-            <p>MEGA#Markdown v1.05 is a Markdown editor for the MEGA≡65, published by retroCombs Media, LLC.</p>
+            <h2>MEGA#Markdown v0.7 Beta specifications</h2>
+            <p>MEGA#Markdown v0.7 Beta is a Markdown editor for the MEGA≡65, published by retroCombs Media, LLC.</p>
             <ul class="spec-list">
               <li><b>Machine</b><span>MEGA≡65, ROM 920413 or newer, or Xemu with a MEGA≡65 ROM</span></li>
               <li><b>Media</b><span><code>mega-markdown.d81</code> on the SD card, or <code>mega-markdown.prg</code> alone</span></li>
@@ -506,7 +522,7 @@ RUN</pre>
               <p>Questions, bug reports, and suggested fixes belong on the project page: <a href="https://github.com/stevencombs/mega-markdown">https://github.com/stevencombs/mega-markdown</a>. You're welcome to open an issue or contribute a change.</p>
             </div>
             <div class="cta-row">
-              <a class="btn gold" href="https://github.com/stevencombs/mega-markdown/releases">Download .d81 Release</a>
+              <a class="btn gold" href="https://github.com/stevencombs/mega-markdown/releases">Download v0.7 Beta</a>
               <a class="btn" href="/mega-markdown/guide/">User's Guide</a>
             </div>
           </div>
