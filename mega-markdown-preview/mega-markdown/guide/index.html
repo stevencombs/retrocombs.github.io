@@ -210,6 +210,7 @@
           </div>
         </div>
         <h3>1.2 Loading</h3>
+        <p>Mount <code>mega-markdown.d81</code> and reset. The disk includes <code>AUTOBOOT.C65</code>, so it auto-boots MEGA#Markdown on the MEGA≡65. You can also load it by hand:</p>
         <pre>DLOAD "MEGA-MARKDOWN"
 RUN</pre>
         <p>The loading screen appears: the MEGA≡65 rainbow stripes in red, orange, yellow, green, light blue and purple frame the title on both sides. Press any key (or wait a few seconds) and you're in the editor.</p>
@@ -280,7 +281,7 @@ RUN</pre>
         <div class="table-wrap"><table>
           <thead><tr><th>Menu</th><th>Items</th></tr></thead>
           <tbody>
-            <tr><td><strong>File</strong></td><td>New, Open..., Save, Save as..., Save to floppy, Load from floppy, Save to SD card, Load from SD card, Quit</td></tr>
+            <tr><td><strong>File</strong></td><td>New, Open..., Save, Save as..., Quit</td></tr>
             <tr><td><strong>Edit</strong></td><td>Undo, Redo, Mark selection, Cut, Copy, Paste, Find, Find next, Replace, Go to line</td></tr>
             <tr><td><strong>Format</strong></td><td>Heading 1-3, Bold, Italic, Inline code, Code block, Bullet list, Numbered list, Blockquote, Link, Image, Horizontal rule, Task item (v1.04)</td></tr>
             <tr><td><strong>View</strong></td><td>Preview, 80/40 columns, Heading outline</td></tr>
@@ -390,13 +391,15 @@ RUN</pre>
       <section class="chapter" id="ch6">
         <h2>Chapter 6: Files: floppy and SD card</h2>
         <h3>6.1 Open, Save, Save as, New</h3>
+        <p>File &gt; Open..., Save, and Save as... handle the floppy and the SD card. The floppy can be a physical 3.5" disk in drive 8 or a mounted <code>.d81</code> disk image.</p>
         <ul>
           <li><strong>File &gt; Open...</strong> Press <code>F</code> for the floppy or <code>S</code> for the SD card.</li>
-          <li>The file list opens in a framed window. The drive and the <code>[.md only: On/Off]</code> setting sit at the top, <code>.md</code> files are highlighted, and the keys are listed at the bottom.</li>
+          <li>The file list opens in a framed window. The drive and the <code>[.md only: On/Off]</code> setting sit at the top, <code>.md</code> files are highlighted, and <code>[OPEN]</code> / <code>[CANCEL]</code> sit at the bottom.</li>
           <li>Choose a file with UP/DOWN and RETURN. ESC puts your text back as it was.</li>
+          <li>With a 1351 mouse, move onto a row to highlight it, click once to select it, and click the selected row again to open it. Click <code>[OPEN]</code> or <code>[CANCEL]</code>, or <code>&lt;</code> / <code>&gt;</code> to change page when the list is longer than the window.</li>
           <li>Press <code>M</code> to show only <code>.md</code> files. The header then shows <code>[.md only: On]</code>. Press <code>M</code> again for all files. The setting stays until you quit.</li>
-          <li><strong>File &gt; Save</strong> saves to the file and drive you last used. <strong>File &gt; Save as...</strong> lets you pick a drive, then a file to overwrite. On the floppy, press <code>N</code> to type a new name. <strong>File &gt; New</strong> starts an empty <code>UNTITLED.MD</code>.</li>
         </ul>
+        <p><strong>File &gt; Save</strong> saves to the file and drive you last used. <strong>File &gt; Save as...</strong> lets you pick a drive, then a file to overwrite. On the floppy, press <code>N</code> to type a new name. <strong>File &gt; New</strong> starts an empty <code>UNTITLED.MD</code>.</p>
         <p>Shortcuts that skip the file window: <code>CTRL+D</code> / <code>CTRL+L</code> (floppy save/load) and <code>CTRL+B</code> / <code>CTRL+R</code> (SD save/load).</p>
         <h3>6.2 Unsaved changes</h3>
         <p>If your text has unsaved changes, New, Open and Quit ask first:</p>
@@ -461,7 +464,7 @@ RUN</pre>
 
       <section class="chapter" id="ch11">
         <h2>Chapter 11: Writing to a Real 3.5" Floppy Disk</h2>
-        <p>Here's how to put MEGA#Markdown on a real 3.5" floppy in four steps.</p>
+        <p>Here's how to put MEGA#Markdown on a real 3.5" floppy in four steps. <code>mega-markdown.d81</code> includes <code>AUTOBOOT.C65</code>, so a mounted disk image auto-boots MEGA#Markdown on the MEGA≡65. You can still load <code>MEGA-MARKDOWN</code> with <code>DLOAD "MEGA-MARKDOWN"</code> and <code>RUN</code>.</p>
         <div class="steps">
           <article class="step">
             <div class="n">1</div>
@@ -487,8 +490,8 @@ RUN</pre>
               <h3>Copy the files, or clone the disk</h3>
               <ul>
                 <li>If the floppy is unformatted, format it with <code>HEADER "MEGA#MARKDOWN",IRC</code>.</li>
-                <li>Copy both files: <code>COPY "MEGA-MARKDOWN",U9 TO U8</code> and <code>COPY "DEMO.MD",U9 TO U8</code>.</li>
-                <li>Or clone the whole disk with <code>BACKUP U9 TO U8</code>. No formatting is needed. It takes a few minutes and shows no progress bar.</li>
+                <li>Copy both files: <code>COPY "MEGA-MARKDOWN",U9 TO U8</code> and <code>COPY "DEMO.MD",U9 TO U8</code>. To keep auto-boot on the real floppy, also copy <code>AUTOBOOT.C65</code>.</li>
+                <li>Or clone the whole disk with <code>BACKUP U9 TO U8</code>. No formatting is needed. It takes a few minutes and shows no progress bar, and the clone keeps <code>AUTOBOOT.C65</code>.</li>
               </ul>
             </div>
           </article>
@@ -496,7 +499,7 @@ RUN</pre>
             <div class="n">4</div>
             <div>
               <h3>Verify, then load from the floppy</h3>
-              <p>Verify with <code>DIR</code>, then:</p>
+              <p>Verify with <code>DIR</code>. If the floppy includes <code>AUTOBOOT.C65</code>, reset the MEGA≡65 and the disk auto-boots MEGA#Markdown. You can still load it by hand:</p>
               <pre>DLOAD "MEGA-MARKDOWN"
 RUN</pre>
             </div>

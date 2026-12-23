@@ -325,7 +325,7 @@
                 <a class="btn" href="/mega-markdown/guide/">Read the User's Guide</a>
               </div>
               <a class="text-link" href="https://github.com/stevencombs/mega-markdown">View Source on GitHub</a>
-              <p class="hero-note">The v1.05 .d81 disk image includes the MEGA-MARKDOWN program and a DEMO.MD file.</p>
+              <p class="hero-note">The v1.05 <code>mega-markdown.d81</code> includes <code>AUTOBOOT.C65</code>, so the disk image auto-boots MEGA#Markdown on the MEGA≡65. You can still load <code>MEGA-MARKDOWN</code> with <code>DLOAD "MEGA-MARKDOWN"</code> and <code>RUN</code>. The image also includes a <code>DEMO.MD</code> file.</p>
             </div>
           </div>
           <aside class="hero-art">
@@ -357,7 +357,7 @@
           <h3>Writing</h3>
           <div class="feature-grid">
             <article class="feature"><div class="num">01</div><h4>40 &amp; 80 columns, soft wrap</h4><p>CAPS LOCK down is 80 columns, up is 40. <code>CTRL+W</code>, <code>MEGA+4</code>, or <code>F7</code> switches any time. Lines wrap at whole words.</p></article>
-            <article class="feature"><div class="num">02</div><h4>Menus + 1351 mouse</h4><p>Press <code>CTRL+P</code> or <code>MEGA+P</code>, or click the menu bar. File, Edit, Format, View, Prefs, and Help drop down.</p></article>
+            <article class="feature"><div class="num">02</div><h4>Menus + 1351 mouse</h4><p>Press <code>CTRL+P</code> or <code>MEGA+P</code>, or click the menu bar. File is New, Open..., Save, Save as..., and Quit. Open, Save, and Save as work with a physical 3.5" floppy, a mounted <code>.d81</code>, or the SD card. The file selector follows the keyboard and the 1351 mouse.</p></article>
             <article class="feature"><div class="num">03</div><h4>20-step undo / redo</h4><p><code>CTRL+Z</code> undoes and <code>CTRL+Y</code> redoes, up to 20 steps. Typing a word counts as one step.</p></article>
             <article class="feature"><div class="num">04</div><h4>SHIFT + cursor selection</h4><p>Hold SHIFT and move with the cursor keys. The selection shows in reverse yellow, and the status bar shows SEL.</p></article>
             <article class="feature"><div class="num">05</div><h4>GitHub-style task lists</h4><p>Write <code>- [ ]</code> and <code>- [x]</code>. <code>MEGA+5</code> adds a task item, then ticks or unticks the box.</p></article>
@@ -383,7 +383,7 @@
         <div class="feature-group">
           <h3>Files and loading</h3>
           <div class="feature-grid">
-            <article class="feature"><div class="num">10</div><h4>Floppy &amp; SD browser</h4><p>Open files from a D81 floppy or the SD card. Press <code>M</code> for the <code>.md only</code> filter. SD files must already exist and be large enough.</p></article>
+            <article class="feature"><div class="num">10</div><h4>Floppy &amp; SD browser</h4><p>Open, Save, and Save as work with a physical 3.5" floppy, a mounted <code>.d81</code>, or the SD card. Hover a file to highlight it, click to select, then click again or <code>[OPEN]</code> to open. <code>[CANCEL]</code> and <code>&lt;</code> <code>&gt;</code> page the list. Press <code>M</code> for the <code>.md only</code> filter. SD files must already exist and be large enough.</p></article>
             <article class="feature"><div class="num">11</div><h4>One .prg, Freezer-ready</h4><p>MEGA#Markdown is one single <code>.prg</code> (~51 KB). Load it, save a Freezer slot, and resume writing later.</p></article>
             <article class="feature"><div class="num">12</div><h4>Plain Markdown files</h4><p>Your text stays simple characters, so the same <code>.md</code> file opens on a Mac, on GitHub or in a blog.</p></article>
           </div>
@@ -453,8 +453,8 @@
               <h3>Copy the files, or clone the disk</h3>
               <ul>
                 <li>If the floppy is unformatted, format it with <code>HEADER "MEGA#MARKDOWN",IRC</code>.</li>
-                <li>Copy both files: <code>COPY "MEGA-MARKDOWN",U9 TO U8</code> and <code>COPY "DEMO.MD",U9 TO U8</code>.</li>
-                <li>Or clone the whole disk with <code>BACKUP U9 TO U8</code>. No formatting is needed. It takes a few minutes and shows no progress bar.</li>
+                <li>Copy both files: <code>COPY "MEGA-MARKDOWN",U9 TO U8</code> and <code>COPY "DEMO.MD",U9 TO U8</code>. To keep auto-boot on the real floppy, also copy <code>AUTOBOOT.C65</code>.</li>
+                <li>Or clone the whole disk with <code>BACKUP U9 TO U8</code>. No formatting is needed. It takes a few minutes and shows no progress bar, and the clone keeps <code>AUTOBOOT.C65</code>.</li>
               </ul>
             </div>
           </article>
@@ -462,7 +462,7 @@
             <div class="n">4</div>
             <div>
               <h3>Verify, then load from the floppy</h3>
-              <p>Verify with <code>DIR</code>, then:</p>
+              <p>Verify with <code>DIR</code>. If the floppy includes <code>AUTOBOOT.C65</code>, reset the MEGA≡65 and the disk auto-boots MEGA#Markdown. You can still load it by hand:</p>
               <pre class="basic">DLOAD "MEGA-MARKDOWN"
 RUN</pre>
             </div>
