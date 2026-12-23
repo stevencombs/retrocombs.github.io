@@ -105,6 +105,11 @@
     .callout-trick .label{background:var(--st-orange);color:var(--ink)}
     .callout-feature .label{background:var(--st-blue);color:var(--ink)}
     .callout-note .label{background:var(--st-green);color:var(--ink)}
+    .callout-try .label{background:var(--st-yellow);color:var(--ink)}
+    .try-label{margin:16px 0 6px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .github-note{margin:16px 0 0;padding:14px 16px;border:2px solid var(--ink);background:var(--paper)}
+    .github-note p{margin:0}
+    .github-note a{font-weight:700}
 
     .keys-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .key-row{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,1.1fr);gap:12px;align-items:center;border:2px solid var(--ink);padding:10px 12px;background:var(--paper);min-height:64px}
@@ -155,6 +160,7 @@
       <nav class="nav" aria-label="MEGA#Markdown">
         <a href="/mega-markdown/">Landing</a>
         <a href="/mega-markdown/guide/" aria-current="page">User's Guide</a>
+        <a href="/mega-markdown/guide/#tutorial">Tutorial</a>
         <a href="/mega-markdown/roadmap/">Roadmap</a>
       </nav>
     </div>
@@ -165,6 +171,9 @@
       <p class="who">Published by retroCombs Media, LLC</p>
       <h1>MEGA#Markdown v1.05 User's Guide</h1>
       <p>Thanks for downloading MEGA#Markdown, a Markdown editor for the MEGA≡65. Your text stays as plain characters (# for a heading, * for a list), so it opens anywhere: on a Mac, on GitHub or in a blog. This guide walks you through every key, menu and setting in version 1.05.</p>
+      <div class="github-note">
+        <p>The program lives at <a href="https://github.com/stevencombs/mega-markdown">https://github.com/stevencombs/mega-markdown</a>. If you spot a problem, want to suggest a fix, or would like to contribute a change, open an issue or send a pull request there.</p>
+      </div>
       <pre class="ready">    **** MEGA#MARKDOWN V1.05 ****
  PUBLISHED BY RETROCOMBS MEDIA, LLC
   64K WORDS OF IDEAS FREE. READY.</pre>
@@ -178,6 +187,7 @@
         <h2>Contents</h2>
         <ol>
           <li><a href="#ch1">Getting started</a></li>
+          <li><a href="#tutorial">Tutorial: your first note</a></li>
           <li><a href="#ch2">Typing and editing</a></li>
           <li><a href="#ch3">Menus and the mouse</a></li>
           <li><a href="#ch4">Preview</a></li>
@@ -226,6 +236,99 @@ RUN</pre>
         <p>The last line is the status bar: the file name (a <code>*</code> means unsaved changes), line and column, word and character counts, the autosave indicator (<code>AS</code>, with the time of the last autosave), and the date and clock from the MEGA≡65's real-time clock. You can switch each item off in Preferences.</p>
         <h3>1.4 40 or 80 columns</h3>
         <p>Like the C128 core, CAPS LOCK picks the width: key down is 80 columns, key up is 40. You can also press <code>CTRL+W</code>, <code>MEGA+4</code> or <code>F7</code> at any time.</p>
+        <p>When the editor is on the screen, try the <a href="#tutorial">hands-on Tutorial</a>. It walks you through a first note, a few edits, copy and paste, Preview, and File &gt; Save.</p>
+      </section>
+
+      <section class="chapter" id="tutorial">
+        <h2>Tutorial: Your first Markdown note</h2>
+        <p>Pull up a chair. If you have used a VIC-20 or Commodore 64 manual, this chapter will feel familiar: short steps, a screen to copy, and a friendly "Try this now!" when it is your turn at the keyboard.</p>
+        <p>MEGA#Markdown starts with an empty <code>UNTITLED.MD</code>. We will type a small note, tidy it up, copy a line, look at the Preview, and save the file. Every key below is one this guide already lists.</p>
+
+        <h3>1. Create a simple Markdown document</h3>
+        <p>A Markdown note is ordinary typing with a few marks. A line that starts with <code># </code> is a heading. Two asterisks make <strong>bold</strong>. One asterisk makes <em>italic</em>. A line that starts with <code>* </code> is a bullet.</p>
+        <p class="try-label">Try this now!</p>
+        <p>Type the note below. Press <code>RETURN</code> at the end of each line. Leave the blank lines where you see them.</p>
+        <div class="screen-wrap">
+          <pre># Saturday notes
+
+The MEGA≡65 is ready for a quiet afternoon of writing.
+Markdown keeps the words **plain** and *easy* to read.
+
+* coffee
+* floppy labels
+* a new note_</pre>
+        </div>
+        <div class="callout callout-try">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+          <div class="copy">
+            <p class="label">TRY THIS NOW!</p>
+            <p>After you type <code>* coffee</code> and press <code>RETURN</code>, the next <code>* </code> appears by itself. Type the next two bullets, then press <code>RETURN</code> on an empty marker to end the list.</p>
+          </div>
+        </div>
+        <p>Your screen should look much like the block above. The marks stay visible while you edit. That is the point: the file is still plain text.</p>
+
+        <h3>2. Make a few edits</h3>
+        <p>The cursor keys move one character or one row at a time. <code>HOME</code> goes to the start of the line. <code>DEL</code> deletes the character to the left. <code>INST</code> deletes the character to the right. <code>MEGA+←</code> and <code>MEGA+→</code> jump to the start of a word.</p>
+        <p class="try-label">Try this now!</p>
+        <ol>
+          <li>Move to the word <code>quiet</code> in the first paragraph.</li>
+          <li>Use <code>DEL</code> or <code>INST</code> to remove <code>quiet</code>, then type <code>calm</code>.</li>
+          <li>Suppose you typed <code>afternon</code> by mistake. Put the cursor after the bad letter, press <code>DEL</code>, and type the missing <code>o</code>.</li>
+          <li>Move to the end of the bullet list and add one more line: <code>* a cup of tea</code>.</li>
+        </ol>
+        <div class="callout callout-note">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+          <div class="copy">
+            <p class="label">NOTE</p>
+            <p>If a change goes too far, press <code>CTRL+Z</code> to undo it. <code>CTRL+Y</code> redoes the step. You can undo up to 20 steps.</p>
+          </div>
+        </div>
+
+        <h3>3. Select, copy, and paste</h3>
+        <p>Hold <code>SHIFT</code> and press the cursor keys to select text. The selection shows in reverse yellow, and the status bar shows <code>SEL</code>. Use the left <code>SHIFT</code> key with LEFT and UP.</p>
+        <p>With text selected, <code>CTRL+C</code> copies, <code>CTRL+X</code> cuts, and <code>CTRL+V</code> pastes. You can also open the menus with <code>CTRL+P</code> or <code>MEGA+P</code> and choose Edit &gt; Copy or Edit &gt; Paste. The Edit menu also lists Undo, Redo, Mark selection, Cut, Find, Find next, Replace, and Go to line.</p>
+        <p class="try-label">Try this now!</p>
+        <ol>
+          <li>Put the cursor at the start of <code>* coffee</code>.</li>
+          <li>Hold <code>SHIFT</code> and press <code>→</code> until the whole line is selected. <code>SHIFT+↓</code> selects a row at a time if that is easier.</li>
+          <li>Press <code>CTRL+C</code>, or choose Edit &gt; Copy.</li>
+          <li>Move to a new blank line under the list and press <code>CTRL+V</code>, or choose Edit &gt; Paste.</li>
+        </ol>
+        <div class="screen-wrap">
+          <pre>* coffee
+* floppy labels
+* a new note
+* a cup of tea
+* coffee_</pre>
+        </div>
+        <div class="callout callout-trick">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-trick.png" width="512" height="512" alt="retroBot TRICK"></div>
+          <div class="copy">
+            <p class="label">TRICK</p>
+            <p>You can also mark a stretch of text with <code>CTRL+K</code>. Put the cursor at one end, press <code>CTRL+K</code>, move to the other end with the plain cursor keys, then copy or paste. Press <code>CTRL+K</code> again to drop the mark. <code>ESC</code> clears a selection.</p>
+          </div>
+        </div>
+        <p>With nothing selected, copy and cut take the whole line. Press a cursor key without <code>SHIFT</code> and the selection goes away.</p>
+
+        <h3>4. Preview the note, then save it</h3>
+        <p>Press <code>CTRL+U</code> to open Preview. The heading turns rainbow-coloured, the <code>#</code> marks hide, and bold, italic, and bullets show the way the finished note will look.</p>
+        <p class="try-label">Try this now!</p>
+        <ol>
+          <li>Press <code>CTRL+U</code> and look over the formatted note. UP and DOWN scroll a row.</li>
+          <li>Press <code>ESC</code> to return cleanly to the editor. Your text is still there, marks and all.</li>
+          <li>Press <code>CTRL+P</code> or <code>MEGA+P</code>, open the File menu, and choose Save. The File menu is New, Open..., Save, Save as..., and Quit.</li>
+        </ol>
+        <div class="callout callout-feature">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-feature.png" width="512" height="512" alt="retroBot FEATURE"></div>
+          <div class="copy">
+            <p class="label">FEATURE</p>
+            <p>This is a new <code>UNTITLED.MD</code> note, so File &gt; Save as... is the friendly choice the first time. Pick the floppy or the SD card. On the floppy, press <code>N</code> and type a name such as <code>NOTES.MD</code>. After that, File &gt; Save writes back to the same file and drive.</p>
+          </div>
+        </div>
+        <p>Well done. You have written a heading, a short paragraph, bold and italic words, and a bullet list. You have edited a line, copied it, previewed the note, and saved it. Chapters 2 through 6 cover the same keys in more detail whenever you want them.</p>
+        <div class="github-note">
+          <p>If a step in this Tutorial does not match what you see on the MEGA≡65, tell us at <a href="https://github.com/stevencombs/mega-markdown">https://github.com/stevencombs/mega-markdown</a>. File an issue, suggest a fix, or contribute a change.</p>
+        </div>
       </section>
 
       <section class="chapter" id="ch2">
@@ -460,6 +563,9 @@ RUN</pre>
           </tbody>
         </table></div>
         <p>Happy writing from retroCombs!</p>
+        <div class="github-note">
+          <p>Still stuck, or ready to help? Visit <a href="https://github.com/stevencombs/mega-markdown">https://github.com/stevencombs/mega-markdown</a> to file an issue, suggest a fix, or contribute a pull request.</p>
+        </div>
       </section>
 
       <section class="chapter" id="ch11">
