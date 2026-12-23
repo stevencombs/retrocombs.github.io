@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEGA#Markdown Roadmap · retroCombs</title>
+  <meta name="description" content="The MEGA#Markdown roadmap: shipped v1.05 and the writing features planned through 2027.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://retrocombs.com/mega-markdown/roadmap/">
+  <style>
+    @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/inter/inter-400.woff2") format("woff2")}
+    @font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/inter/inter-700.woff2") format("woff2")}
+    @font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url("/assets/fonts/inter/inter-800.woff2") format("woff2")}
+    @font-face{font-family:"VT323";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/vt323/VT323-Regular.woff2") format("woff2")}
+
+    :root{
+      --paper:#F5ECDD; --paper-2:#EFE3CF; --ink:#1A1816; --muted:#3F3A34; --red:#9E1812;
+      --st-red:#ED230D; --st-orange:#FF9400; --st-yellow:#F8E131; --st-green:#60D838; --st-blue:#00A5FF; --st-purple:#B44CFF;
+      --page:1120px;
+      --font-sans:"Inter",system-ui,"Helvetica Neue",sans-serif;
+      --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+      --font-basic:"VT323",ui-monospace,monospace;
+      --font-code:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{font-family:var(--font-sans);background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden;overflow-wrap:break-word}
+    img{max-width:100%;height:auto;display:block}
+    a{color:var(--ink)}
+    a:hover{color:var(--red)}
+    .stripes{display:grid;grid-template-columns:repeat(6,1fr);height:10px}
+    .stripes i:nth-child(1){background:var(--st-red)}
+    .stripes i:nth-child(2){background:var(--st-orange)}
+    .stripes i:nth-child(3){background:var(--st-yellow)}
+    .stripes i:nth-child(4){background:var(--st-green)}
+    .stripes i:nth-child(5){background:var(--st-blue)}
+    .stripes i:nth-child(6){background:var(--st-purple)}
+    .wrap{width:min(100% - 32px, var(--page));max-width:100%;margin-inline:auto}
+    .timeline,.milestone,.mock-wrap,.screen,.mac{max-width:100%;min-width:0}
+    .screen{width:100%}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(245,236,221,.96);border-bottom:2px solid var(--ink)}
+    .topbar-inner{display:flex;align-items:center;gap:16px;min-height:72px;padding:8px 0}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+    .brand img{width:48px;height:48px;border:2px solid var(--ink);background:#636054}
+    .brand strong{display:block;font-family:var(--font-display);font-size:18px;line-height:1.1}
+    .brand small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 16px;margin-left:auto}
+    .nav a{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid transparent;padding:4px 0}
+    .nav a:hover,.nav a[aria-current="page"]{border-bottom-color:var(--red)}
+
+    .hero{padding:28px 0 8px}
+    .hero h1{margin:0 0 8px;font-family:var(--font-display);font-size:clamp(32px,5vw,52px);line-height:.95}
+    .hero p{margin:0;max-width:46em;font-size:17px}
+
+    .timeline{display:grid;gap:20px;padding:24px 0 8px}
+    .milestone{border:2px solid var(--ink);background:var(--paper);padding:16px}
+    .mile-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
+    .mile-head h2{margin:0;font-family:var(--font-display);font-size:28px;line-height:1}
+    .when{font-size:14px;font-weight:700}
+    .badge{display:inline-block;padding:4px 8px;border:2px solid var(--ink);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+    .badge-shipped{background:var(--st-green)}
+    .badge-next{background:var(--st-yellow)}
+    .badge-planned{background:var(--paper-2)}
+    .milestone p{margin:0 0 12px;font-size:16px}
+    .milestone ul{margin:0 0 12px;padding-left:18px}
+
+    .mock-wrap{margin-top:12px}
+    .scroll-hint{display:none;margin:0 0 6px;font-size:13px;font-weight:700}
+    .screen{
+      border:3px solid var(--ink);
+      background:#3B4CCA;
+      color:#fff;
+      font-family:var(--font-basic);
+      font-size:20px;
+      line-height:1.15;
+      overflow-x:auto;
+      min-width:0;
+    }
+    .screen.dark{background:#1E2226;color:#E8E4DC}
+    .screen .bar,.screen .status{background:#1A1816;color:var(--st-yellow);padding:4px 8px;white-space:nowrap}
+    .screen .body{padding:8px;min-width:520px}
+    .goal{height:10px;margin:6px 8px 8px;border:2px solid var(--ink);background:#EFE3CF}
+    .goal i{display:block;height:100%;width:62%;background:var(--st-green)}
+    .split-mock{display:grid;grid-template-columns:1fr 1fr;min-width:640px}
+    .split-mock .pane{padding:8px;border-right:2px solid rgba(255,255,255,.35)}
+    .split-mock .pane:last-child{border-right:0;background:#2A3348}
+    .hl-h{color:#F8E131}
+    .hl-b{color:#FFB4A8;font-weight:700}
+    .hl-c{color:#9BE7FF}
+    .hl-t{color:#B6F59A}
+    .picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .swatch{border:2px solid #fff;padding:6px;font-size:18px}
+    table.mock{width:100%;border-collapse:collapse;font-family:var(--font-basic);font-size:20px}
+    table.mock th, table.mock td{border:1px solid #fff;padding:4px 8px;text-align:left}
+
+    .mac{
+      border:3px solid var(--ink);
+      background:#E8E4DC;
+      color:var(--ink);
+      overflow:hidden;
+    }
+    .mac-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#D9D3C7;border-bottom:2px solid var(--ink);font-size:13px;font-weight:700}
+    .dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--ink)}
+    .mac-body{display:grid;grid-template-columns:180px minmax(0,1fr);min-height:180px}
+    .mac-side{border-right:2px solid var(--ink);padding:10px;background:#F5ECDD;font-size:14px}
+    .mac-main{padding:12px}
+    .mac-main p{margin:0 0 8px;font-size:14px}
+    .file{padding:6px 8px;border:1px solid var(--ink);margin-bottom:6px;background:#fff;font-family:var(--font-code);font-size:13px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--st-yellow);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.04em;text-decoration:none}
+    .btn.dark{background:var(--ink);color:var(--paper)}
+    .vote{margin:28px 0 8px;border:3px solid var(--ink);background:var(--paper-2);padding:20px 24px}
+    .vote h2{margin:0 0 8px;font-family:var(--font-display);font-size:32px}
+    .vote p{margin:0 0 12px}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .text-link{font-weight:700}
+
+    footer.site{margin-top:24px;border-top:3px solid var(--ink);padding:24px 0 40px}
+    .foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px}
+    .foot-links a{font-weight:700;font-size:13px}
+    .fine{margin:0 0 8px;font-size:14px}
+
+    @media (max-width: 900px){
+      .topbar-inner{flex-direction:column;align-items:flex-start}
+      .nav{margin-left:0}
+      .mac-body{grid-template-columns:1fr}
+      .mac-side{border-right:0;border-bottom:2px solid var(--ink)}
+    }
+    @media (max-width: 560px){
+      .wrap{width:min(100% - 24px, var(--page))}
+      .scroll-hint{display:block}
+    }
+  </style>
+</head>
+<body>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/mega-markdown/">
+        <img src="/mega-markdown/assets/logo-v3.svg" width="48" height="48" alt="MEGA#Markdown logo">
+        <span>
+          <strong>MEGA#Markdown Roadmap</strong>
+          <small>retroCombs Media, LLC</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="MEGA#Markdown">
+        <a href="/mega-markdown/">Landing</a>
+        <a href="/mega-markdown/guide/">User's Guide</a>
+        <a href="/mega-markdown/roadmap/" aria-current="page">Roadmap</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>What ships next</h1>
+      <p>MEGA#Markdown v1.05 is out. Here's the path from that launch release through the writing tools planned for 2027. When a milestone ships, its badge changes from Planned or Next Up to Shipped.</p>
+    </section>
+
+    <section class="timeline" aria-label="Roadmap milestones">
+      <article class="milestone">
+        <div class="mile-head">
+          <h2>v1.05</h2>
+          <span class="when">Dec 2026</span>
+          <span class="badge badge-shipped">Shipped</span>
+        </div>
+        <p>Launch release for the MEGA≡65 Markdown editor.</p>
+        <ul>
+          <li>40/80-column editing, drop-down menus, and 1351 mouse support</li>
+          <li>Rainbow Preview, four themes, and Attic RAM autosave</li>
+          <li>GitHub-style task lists</li>
+          <li>Clean BASIC <code>READY.</code> exit, with quit confirmation</li>
+        </ul>
+      </article>
+
+      <article class="milestone">
+        <div class="mile-head">
+          <h2>v1.1 · Writing Comfort</h2>
+          <span class="when">Jan 2027</span>
+          <span class="badge badge-next">Next Up</span>
+        </div>
+        <p>Distraction-free focus mode hides the menu and status bars, with an optional session word-count goal. Reusable snippets and templates cover frontmatter, headers, and quick inserts.</p>
+        <div class="mock-wrap">
+          <p class="scroll-hint">Scroll sideways →</p>
+          <div class="screen" role="img" aria-label="Mockup of focus mode with a word-count goal bar">
+            <div class="bar">FOCUS · goal 500 words</div>
+            <div class="goal" aria-hidden="true"><i></i></div>
+            <div class="body">
+              # Saturday notes<br>
+              The rain kept the street quiet.<br>
+              I wrote until the goal bar filled.<br>
+              312 / 500 words
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="milestone">
+        <div class="mile-head">
+          <h2>v1.2 · Polish &amp; Structure</h2>
+          <span class="when">Feb 2027</span>
+          <span class="badge badge-planned">Planned</span>
+        </div>
+        <p>Custom colour themes and a bundled 8×8 font switcher, saved in <code>MM.CFG</code>. Preview gains Markdown tables and footnotes, with a Format menu table helper.</p>
+        <div class="mock-wrap">
+          <p class="scroll-hint">Scroll sideways →</p>
+          <div class="screen dark" role="img" aria-label="Mockup of a Markdown table in Preview and a font and palette picker">
+            <div class="bar">PREVIEW · table</div>
+            <div class="body">
+              <table class="mock">
+                <thead><tr><th>Item</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Disk label</td><td>Printed</td></tr>
+                  <tr><td>DEMO.MD</td><td>On the floppy</td></tr>
+                </tbody>
+              </table>
+              <div class="picker">
+                <div class="swatch">Palette · Classic</div>
+                <div class="swatch">Font · 8×8</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="milestone">
+        <div class="mile-head">
+          <h2>v1.5 · Live Color &amp; Export</h2>
+          <span class="when">Mar–Apr 2027</span>
+          <span class="badge badge-planned">Planned</span>
+        </div>
+        <p>Live colour Markdown syntax highlighting while you type, plus direct <code>.html</code> export to floppy or SD.</p>
+        <div class="mock-wrap">
+          <p class="scroll-hint">Scroll sideways →</p>
+          <div class="screen dark" role="img" aria-label="Mockup of live colour syntax highlighting while typing">
+            <div class="bar">EDIT · live colour</div>
+            <div class="body">
+              <span class="hl-h"># Launch notes</span><br>
+              Write <span class="hl-b">**bold**</span> and <span class="hl-c">`code`</span> in colour.<br>
+              <span class="hl-t">- [x] Print the labels</span><br>
+              - [ ] Copy DEMO.MD
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="milestone">
+        <div class="mile-head">
+          <h2>v1.6 · Power Writing</h2>
+          <span class="when">May 2027</span>
+          <span class="badge badge-planned">Planned</span>
+        </div>
+        <p>An 80-column split-screen live preview: edit on the left, rendered Markdown on the right. Attic RAM spell check comes with it.</p>
+        <div class="mock-wrap">
+          <p class="scroll-hint">Scroll sideways →</p>
+          <div class="screen" role="img" aria-label="Mockup of an 80-column split-screen editor and live Preview">
+            <div class="bar">EDIT  |  PREVIEW</div>
+            <div class="split-mock">
+              <div class="pane"># Field notes<br><br>**Rain** on the keys.<br>- [ ] Save NOTES.MD</div>
+              <div class="pane">Field notes<br><br>Rain on the keys.<br>☐ Save NOTES.MD</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="milestone">
+        <div class="mile-head">
+          <h2>v2.0 · Connected MEGA≡65</h2>
+          <span class="when">Summer 2027</span>
+          <span class="badge badge-planned">Planned</span>
+        </div>
+        <p>Multi-document editing, plus a native Mac companion app for pushing and pulling Markdown over the network, with one-click “Pull &amp; Open in iA Writer”.</p>
+        <div class="mock-wrap">
+          <div class="mac" role="img" aria-label="Mockup of the macOS companion app connected to a MEGA≡65">
+            <div class="mac-bar"><span class="dot" style="background:#ED230D"></span><span class="dot" style="background:#F8E131"></span><span class="dot" style="background:#60D838"></span> MEGA#Markdown Companion</div>
+            <div class="mac-body">
+              <div class="mac-side">
+                <strong>MEGA≡65</strong>
+                <p>Connected · Ethernet</p>
+                <div class="file">NOTES.MD</div>
+                <div class="file">DEMO.MD</div>
+                <div class="file">LETTER.MD</div>
+              </div>
+              <div class="mac-main">
+                <p>NOTES.MD is ready to pull from the MEGA≡65.</p>
+                <span class="btn">Pull &amp; Open in iA Writer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="vote" id="vote">
+      <h2>Vote on what ships next</h2>
+      <p>Tell us which milestone matters most. The roadmap updates as each one ships, and GitHub Discussions is the place to vote.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/stevencombs/mega-markdown/discussions">Vote on GitHub Discussions</a>
+        <a class="text-link" href="https://github.com/stevencombs/mega-markdown/issues">Suggest a feature</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="stripes" aria-hidden="true" style="margin-bottom:16px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="foot-links">
+        <a href="/mega-markdown/">Landing</a>
+        <a href="/mega-markdown/guide/">User's Guide</a>
+        <a href="/mega-markdown/roadmap/">Roadmap</a>
+        <a href="https://github.com/stevencombs/mega-markdown">GitHub</a>
+        <a href="https://retrocombs.com/">retrocombs.com</a>
+        <a href="https://paypal.me/stevencombs">Tip on PayPal</a>
+      </div>
+      <p class="fine">© 2026 retroCombs Media, LLC. MIT License.</p>
+    </div>
+  </footer>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</body>
+</html>
