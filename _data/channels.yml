@@ -7,10 +7,17 @@
   url: https://www.youtube.com/@retroCombs
   channel_id: UCjdKGdIl5leQfhJZiHUYFbQ
   videos:
+    - id: IPA_PDsDCK4
+      title: "🔴️ 🎹 Jingle Bells on C64 Ultimate: Learn Heartbeat Live!"
+      url: https://www.youtube.com/watch?v=IPA_PDsDCK4
+      published: "2026-12-23"
+      thumbnail: https://i.ytimg.com/vi/IPA_PDsDCK4/hqdefault.jpg
+      width: 480
+      height: 360
     - id: DcxnBDNOIyc
       title: "🔴️ Commodore 64C Ultimate Founders Edition: First Look & Power On"
       url: https://www.youtube.com/watch?v=DcxnBDNOIyc
-      published: "2026-12-21"
+      published: "2026-12-23"
       thumbnail: https://i.ytimg.com/vi/DcxnBDNOIyc/hqdefault.jpg
       width: 480
       height: 360
@@ -26,13 +33,6 @@
       url: https://www.youtube.com/watch?v=dOTBrtZd_50
       published: "2026-12-20"
       thumbnail: https://i.ytimg.com/vi/dOTBrtZd_50/hqdefault.jpg
-      width: 480
-      height: 360
-    - id: OAqIOpXupQk
-      title: "💾️ THEA1200: The Full-Size Amiga Keyboard We've Been Waiting For"
-      url: https://www.youtube.com/watch?v=OAqIOpXupQk
-      published: "2026-12-19"
-      thumbnail: https://i.ytimg.com/vi/OAqIOpXupQk/hqdefault.jpg
       width: 480
       height: 360
 - name: "@retroCombs-tech"
