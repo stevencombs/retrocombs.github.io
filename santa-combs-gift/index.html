@@ -110,18 +110,23 @@ search: false
     }
     .from strong{color:var(--crimson);font-weight:700}
 
-    .gift-to{
+    .gift-hit{
+      display:block;
+      width:100%;
       margin:0 0 calc(var(--space)*3);
-      text-align:center;
-      font-family:var(--font-display);
-      font-size:22px;
-      color:var(--pine);
+      padding:0;
+      border:0;
+      background:transparent;
+      cursor:pointer;
     }
-
+    .gift-hit:focus-visible{
+      outline:3px solid var(--gold);
+      outline-offset:4px;
+    }
     .gift-scene{
       position:relative;
       height:168px;
-      margin:0 auto calc(var(--space)*3);
+      margin:0 auto;
       display:flex;
       align-items:flex-end;
       justify-content:center;
@@ -238,11 +243,10 @@ search: false
 
     .actions{
       display:grid;
-      grid-template-columns:1fr 1fr;
+      grid-template-columns:1fr;
       gap:var(--gap);
       align-items:stretch;
     }
-    .actions.single{grid-template-columns:1fr}
     .btn{
       display:inline-flex;
       align-items:center;
@@ -259,16 +263,39 @@ search: false
       width:100%;
       white-space:nowrap;
     }
-    .btn.primary{background:var(--crimson);border-color:var(--crimson);color:#fff}
-    .btn.secondary{background:var(--cream);border-color:var(--pine);color:var(--pine)}
     .btn.unwrap{background:var(--crimson);border-color:var(--crimson);color:#fff;font-size:16px}
     .btn:hover,.btn:focus-visible{filter:brightness(1.06)}
     .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-    .btn[hidden],.panel[hidden],.gift-to[hidden]{display:none !important}
+    .btn[hidden],.panel[hidden]{display:none !important}
+
+    .greeting{
+      margin:0 0 var(--gap);
+      font-family:var(--font-display);
+      font-size:clamp(24px, 5vw, 30px);
+      line-height:1.2;
+      font-weight:700;
+      text-align:center;
+      color:var(--pine);
+    }
+    .thanks,
+    .gift-note{
+      margin:0 0 var(--gap);
+      text-align:center;
+      font-size:16px;
+      color:#3d3a33;
+    }
+    .gift-note{
+      margin-bottom:calc(var(--space)*3);
+      padding:var(--gap);
+      background:#efe4cf;
+      border:2px solid var(--gold);
+      text-align:left;
+    }
+    .gift-note strong{color:var(--crimson);font-weight:700}
 
     .replay{
       display:block;
-      margin:var(--gap) auto 0;
+      margin:0 auto;
       background:none;
       border:0;
       padding:8px;
@@ -285,15 +312,6 @@ search: false
       font-size:14px;
       color:#4a463c;
     }
-    .home-link{
-      display:inline-flex;
-      margin-top:var(--gap);
-      color:var(--crimson);
-      font-weight:700;
-      text-decoration:none;
-    }
-    .home-link:hover,.home-link:focus-visible{text-decoration:underline}
-    .fallback-actions{text-align:center}
 
     .is-unwrapping .gift-lid{
       animation:lid-lift .7s ease forwards;
@@ -330,7 +348,6 @@ search: false
     @media (max-width:560px){
       :root{--pad:20px}
       .stage{padding:calc(var(--space)*3) calc(var(--space)*2) calc(var(--space)*4);align-items:flex-start}
-      .actions{grid-template-columns:1fr}
       .btn{white-space:normal}
       h1{font-size:28px}
     }
@@ -354,43 +371,33 @@ search: false
           <h1>Santa Combs &amp; The Lovely Accountant</h1>
           <p class="from">A wrapped gift from <strong>Santa Combs</strong> and <strong>The Lovely Accountant</strong></p>
 
-          <section class="panel" id="wrapped-panel" hidden>
-            <p class="gift-to" id="gift-to" hidden>For <span id="gift-to-name"></span></p>
-            <div class="gift-scene" aria-hidden="true">
-              <div class="sparkles">
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
+          <section class="panel" id="wrapped-panel">
+            <button class="gift-hit" id="gift-hit" type="button" aria-label="Unwrap your holiday gift">
+              <div class="gift-scene" aria-hidden="true">
+                <div class="sparkles">
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="gift">
+                  <div class="gift-lid"></div>
+                  <div class="gift-box"></div>
+                  <div class="gift-ribbon-v"></div>
+                  <div class="bow"><i></i></div>
+                  <div class="seal"></div>
+                </div>
               </div>
-              <div class="gift">
-                <div class="gift-lid"></div>
-                <div class="gift-box"></div>
-                <div class="gift-ribbon-v"></div>
-                <div class="bow"><i></i></div>
-                <div class="seal"></div>
-              </div>
-            </div>
-            <p class="lead">Your holiday gift is wrapped and waiting. Tap below to unwrap it.</p>
-            <div class="actions single">
+            </button>
+            <p class="lead">Your holiday gift is wrapped and waiting. Tap the present, or the button below, to unwrap it.</p>
+            <div class="actions">
               <button class="btn unwrap" id="unwrap-btn" type="button">Click to Unwrap Your Gift 🎁</button>
             </div>
           </section>
 
           <section class="panel" id="open-panel" hidden>
-            <p class="gift-to" id="open-to" hidden>For <span id="open-to-name"></span></p>
-            <p class="lead" id="open-lead">Your gift card is ready to open or download.</p>
-            <div class="actions">
-              <a class="btn primary" id="open-pdf" target="_blank" rel="noopener noreferrer">Open Your Gift Card PDF →</a>
-              <a class="btn secondary" id="download-pdf" target="_blank" rel="noopener noreferrer">Download PDF</a>
-            </div>
+            <p class="greeting">Ho ho ho, Executive Producers!</p>
+            <p class="thanks">Santa Combs and The Lovely Accountant send you a warm holiday thank-you. Your kindness, encouragement, and Executive Producer support keep retroCombs cheerful all year long. We wrapped this extra bit of holiday cheer just for you.</p>
+            <p class="gift-note">The <strong>PDF attached to your email</strong> is your <strong>Heartbeat Soundtracker Gold</strong> gift card and license. Open the PDF attached right to your email to claim your gift.</p>
             <button class="replay" id="replay-btn" type="button">Replay Chime</button>
-            <p class="signoff">Warmest holiday wishes from Santa Combs &amp; The Lovely Accountant<br>retroCombs</p>
-          </section>
-
-          <section class="panel" id="fallback-panel" hidden>
-            <p class="lead">This gift link looks incomplete or is missing its gift code. Please open the full wrapped-gift link from your Santa Combs email, and the present will be waiting for you.</p>
-            <div class="fallback-actions">
-              <a class="home-link" href="https://retrocombs.com">Visit retroCombs</a>
-            </div>
             <p class="signoff">Warmest holiday wishes from Santa Combs &amp; The Lovely Accountant<br>retroCombs</p>
           </section>
         </div>
@@ -400,93 +407,25 @@ search: false
 
   <script>
     (function () {
-      var ID_RE = /^[A-Za-z0-9_-]{20,60}$/;
       var card = document.getElementById("gift-card");
       var wrappedPanel = document.getElementById("wrapped-panel");
       var openPanel = document.getElementById("open-panel");
-      var fallbackPanel = document.getElementById("fallback-panel");
+      var giftHit = document.getElementById("gift-hit");
       var unwrapBtn = document.getElementById("unwrap-btn");
       var replayBtn = document.getElementById("replay-btn");
-      var openPdf = document.getElementById("open-pdf");
-      var downloadPdf = document.getElementById("download-pdf");
-      var giftTo = document.getElementById("gift-to");
-      var giftToName = document.getElementById("gift-to-name");
-      var openTo = document.getElementById("open-to");
-      var openToName = document.getElementById("open-to-name");
       var unwrapTimer = null;
       var audioCtx = null;
-      var currentId = "";
+      var unwrapping = false;
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      function parseGiftHash() {
-        var params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-        var rawId = params.get("id") || "";
-        var rawTo = params.get("to");
-        var handle = rawTo == null ? "" : String(rawTo).trim();
-        var id = ID_RE.test(rawId) ? rawId : "";
-        return { id: id, to: handle };
-      }
-
-      function viewUrl(id) {
-        return "https://drive.google.com/file/d/" + id + "/view";
-      }
-
-      function downloadUrl(id) {
-        return "https://drive.google.com/uc?export=download&id=" + id;
-      }
-
-      function setHandle(wrapEl, nameEl, handle) {
-        if (handle) {
-          nameEl.textContent = handle;
-          wrapEl.hidden = false;
-        } else {
-          nameEl.textContent = "";
-          wrapEl.hidden = true;
-        }
-      }
-
-      function hideAll() {
-        wrappedPanel.hidden = true;
-        openPanel.hidden = true;
-        fallbackPanel.hidden = true;
-        card.classList.remove("is-unwrapping");
-      }
-
-      function showFallback() {
-        currentId = "";
-        hideAll();
-        openPdf.removeAttribute("href");
-        downloadPdf.removeAttribute("href");
-        fallbackPanel.hidden = false;
-      }
-
-      function showWrapped(gift) {
-        currentId = gift.id;
-        hideAll();
-        setHandle(giftTo, giftToName, gift.to);
-        setHandle(openTo, openToName, gift.to);
-        openPdf.href = viewUrl(gift.id);
-        downloadPdf.href = downloadUrl(gift.id);
-        wrappedPanel.hidden = false;
-      }
-
       function showOpened() {
-        hideAll();
+        wrappedPanel.hidden = true;
         openPanel.hidden = false;
-        openPdf.focus();
-      }
-
-      function renderFromHash() {
-        if (unwrapTimer) {
-          window.clearTimeout(unwrapTimer);
-          unwrapTimer = null;
-        }
-        var gift = parseGiftHash();
-        if (!gift.id) {
-          showFallback();
-          return;
-        }
-        showWrapped(gift);
+        card.classList.remove("is-unwrapping");
+        unwrapping = false;
+        unwrapBtn.disabled = false;
+        giftHit.disabled = false;
+        replayBtn.focus();
       }
 
       function playHolidayChime() {
@@ -546,8 +485,9 @@ search: false
         }
       }
 
-      unwrapBtn.addEventListener("click", function () {
-        if (!currentId) return;
+      function unwrapGift() {
+        if (unwrapping) return;
+        unwrapping = true;
         playHolidayChime();
         if (reduceMotion.matches) {
           showOpened();
@@ -555,19 +495,18 @@ search: false
         }
         card.classList.add("is-unwrapping");
         unwrapBtn.disabled = true;
+        giftHit.disabled = true;
         unwrapTimer = window.setTimeout(function () {
           unwrapTimer = null;
-          unwrapBtn.disabled = false;
           showOpened();
         }, 780);
-      });
+      }
 
+      giftHit.addEventListener("click", unwrapGift);
+      unwrapBtn.addEventListener("click", unwrapGift);
       replayBtn.addEventListener("click", function () {
         playHolidayChime();
       });
-
-      window.addEventListener("hashchange", renderFromHash);
-      renderFromHash();
     })();
   </script>
 </body>
