@@ -280,20 +280,22 @@ search: false
     .greeting:focus{outline:none}
     .greeting:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
     .thanks,
-    .gift-note{
+    .gift-note,
+    .creator-thanks{
       margin:0 0 var(--gap);
       text-align:center;
       font-size:16px;
       color:#3d3a33;
     }
     .gift-note{
-      margin-bottom:calc(var(--space)*3);
       padding:var(--gap);
       background:#efe4cf;
       border:2px solid var(--gold);
       text-align:left;
     }
-    .gift-note strong{color:var(--crimson);font-weight:700}
+    .gift-note strong,
+    .creator-thanks strong{color:var(--crimson);font-weight:700}
+    .creator-thanks{margin-bottom:calc(var(--space)*3)}
 
     .replay{
       display:block;
@@ -402,6 +404,7 @@ search: false
             <p class="greeting">Ho ho ho, Executive Producers!</p>
             <p class="thanks">Santa Combs and The Lovely Accountant send you a warm holiday thank-you. Your kindness, encouragement, and Executive Producer support keep retroCombs cheerful all year long. We wrapped this extra bit of holiday cheer just for you.</p>
             <p class="gift-note">The <strong>PDF attached to your email</strong> is your <strong>Heartbeat Soundtracker Gold</strong> gift card and license. Open the PDF attached to your email to claim your gift.</p>
+            <p class="creator-thanks">Please also take a moment to thank <strong>Aleksi Eeben</strong>, creator of Heartbeat Soundtracker, for his kind support of the retroCombs channel.</p>
             <button class="replay" id="replay-btn" type="button">Replay Chime</button>
             <p class="signoff">Warmest holiday wishes from Santa Combs &amp; The Lovely Accountant<br>retroCombs</p>
           </section>
