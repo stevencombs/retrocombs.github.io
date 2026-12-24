@@ -222,7 +222,7 @@ permalink: /mega-markdown/guide/
         <h3>1.1 What you need</h3>
         <ul>
           <li>A MEGA≡65 (ROM 920413 or newer), or Xemu on your computer with a MEGA≡65 ROM.</li>
-          <li><code>mega-markdown.d81</code> on the SD card (or <code>mega-markdown.prg</code> alone). The v0.7 Beta build is posting shortly on the <a href="https://github.com/stevencombs/mega-markdown/releases">GitHub releases</a> page, once real-hardware verification wraps up.</li>
+          <li><code>mega-markdown.d81</code> on the SD card (or <code>mega-markdown.prg</code> alone). Download the v0.7 Beta build from the <a href="https://github.com/stevencombs/mega-markdown/releases">GitHub releases</a> page.</li>
           <li>For SD saves: a file such as <code>NOTES.MD</code> already on the SD card (see Chapter 6).</li>
         </ul>
         <div class="callout callout-note">
@@ -335,7 +335,7 @@ Markdown keeps the words **plain** and *easy* to read.
           <div class="art"><img src="/mega-markdown/assets/retrobot-feature.png" width="512" height="512" alt="retroBot FEATURE"></div>
           <div class="copy">
             <p class="label">FEATURE</p>
-            <p>This is a new <code>UNTITLED.MD</code> note, so File > Save as... is the friendly choice the first time. Pick the floppy or the SD card. On the floppy, press <code>N</code> and type a name such as <code>NOTES.MD</code>. After that, File > Save writes back to the same file and drive.</p>
+            <p>This is a new <code>UNTITLED.MD</code> note, so File > Save as... is the friendly choice the first time. Pick the floppy or the SD card. The <code>NAME</code> field is prefilled with the current name: type a name such as <code>NOTES.MD</code>, then press <code>RETURN</code> or click <code>[SAVE]</code>. On the SD card, the file must already exist; Hyppo DOS can only overwrite. After that, File > Save writes back to the same file and drive.</p>
           </div>
         </div>
         <p>Well done. You have written a heading, a short paragraph, bold and italic words, and a bullet list. You have edited a line, copied it, previewed the note, and saved it. Chapters 2 through 6 cover the same keys in more detail whenever you want them.</p>
@@ -515,7 +515,7 @@ Markdown keeps the words **plain** and *easy* to read.
           <li>With a 1351 mouse, move onto a row to highlight it, click once to select it, and click the selected row again to open it. Click <code>[OPEN]</code> or <code>[CANCEL]</code>, or <code><</code> / <code>></code> to change page when the list is longer than the window.</li>
           <li>Press <code>M</code> to show only <code>.md</code> files. The header then shows <code>[.md only: On]</code>. Press <code>M</code> again for all files. The setting stays until you quit.</li>
         </ul>
-        <p><strong>File > Save</strong> saves to the file and drive you last used. <strong>File > Save as...</strong> lets you pick a drive, then a file to overwrite. On the floppy, press <code>N</code> to type a new name. <strong>File > New</strong> starts an empty <code>UNTITLED.MD</code>.</p>
+        <p><strong>File > Save</strong> saves to the file and drive you last used. <strong>File > Save as...</strong> lets you pick a drive. The <code>NAME</code> field is prefilled with the current name: type to edit it, or move through the list to copy a name into the field, then press <code>RETURN</code> or click <code>[SAVE]</code>. On the SD card, the file must already exist; Hyppo DOS can overwrite a file but cannot create one. <strong>File > New</strong> starts an empty <code>UNTITLED.MD</code>.</p>
         <p>Shortcuts that skip the file window: <code>CTRL+D</code> / <code>CTRL+L</code> (floppy save/load) and <code>CTRL+B</code> / <code>CTRL+R</code> (SD save/load).</p>
         <h3>6.2 Unsaved changes</h3>
         <p>If your text has unsaved changes, New, Open and Quit ask first:</p>
@@ -564,8 +564,10 @@ Markdown keeps the words **plain** and *easy* to read.
           <thead><tr><th>You see</th><th>What to do</th></tr></thead>
           <tbody>
             <tr><td><code>DISK: NO DRIVE 8 (MOUNT A D81)</code></td><td>Mount a D81 as drive 8 (Xemu: <code>-8 file.d81</code>, or the Freezer's disk menu on a MEGA≡65).</td></tr>
-            <tr><td><code>SD: FILE MISSING</code></td><td>Put the file on the SD card first (Chapter 6.3).</td></tr>
-            <tr><td><code>SD: FILE IS 0 BYTES, MAKE IT 64KB</code> or <code>SD: FILE ... B, TEXT ... B</code></td><td>The SD file is too small. Make it bigger (64 KB works for most notes).</td></tr>
+            <tr><td><code>SD: OVERWRITE EXISTING FILE ONLY</code></td><td>The SD card file must already exist. Put it on the card first (Chapter 6.3).</td></tr>
+            <tr><td><code>SD: FILE 0 BYTES</code> or <code>SD: FILE ... B, TEXT ... B</code></td><td>The SD file is empty or too small. Make it bigger (64 KB works for most notes).</td></tr>
+            <tr><td><code>DISK: D81 READ FAILED</code></td><td>The mounted D81 could not be read. Remount the disk image and try again.</td></tr>
+            <tr><td><code>DISK: SAVE FAIL</code></td><td>The floppy or D81 save did not finish. Check the disk and try again.</td></tr>
             <tr><td><code>SD WRITE ERR $xx</code></td><td>The SD DOS refused the write. Note the code and check the card.</td></tr>
             <tr><td>Function keys do nothing on a Mac</td><td>macOS uses F1-F12 for brightness and media. Hold fn, or use the CTRL shortcuts.</td></tr>
             <tr><td>CAPS LOCK doesn't switch 40/80 in Xemu</td><td>Use CTRL+W.</td></tr>
