@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.seo_title %}{% include seo-head.html %}{% else %}{% seo %}{% endif %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ site.favicon | default: '/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ site.favicon_png | default: '/favicon-32.png' | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ site.apple_touch_icon | default: '/apple-touch-icon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/mega65-guide.css' | relative_url }}">
+</head>
+<body class="ug-manual">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ '/mega65-users-guide' | relative_url }}">
+        <img src="{{ '/images/design/mega65.svg' | relative_url }}" width="44" height="44" alt="">
+        <span>
+          <strong>MEGA≡65 User's Guide</strong>
+          <small>retroCombs series</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="MEGA≡65 User's Guide">
+        <a href="{{ '/' | relative_url }}">retroCombs</a>
+        <a href="{{ '/mega65' | relative_url }}">MEGA≡65</a>
+        <a href="{{ '/mega65-users-guide' | relative_url }}"{% if page.permalink == 'mega65-users-guide' or page.url == '/mega65-users-guide' or page.url == '/mega65-users-guide/' %} aria-current="page"{% endif %}>Series</a>
+        {% for chapter in site.data.guide.chapters %}
+        <a href="{{ chapter.url | relative_url }}"{% if page.url contains chapter.url %} aria-current="page"{% endif %}>{{ chapter.n }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  {% assign ug_is_hub = false %}
+  {% if page.permalink == 'mega65-users-guide' or page.url == '/mega65-users-guide' or page.url == '/mega65-users-guide/' %}
+    {% assign ug_is_hub = true %}
+  {% endif %}
+  {% assign ug_index = 0 %}
+  {% for chapter in site.data.guide.chapters %}
+    {% if page.url contains chapter.url %}
+      {% assign ug_index = forloop.index %}
+      {% assign ug_chapter = chapter %}
+    {% endif %}
+  {% endfor %}
+
+  <div class="wrap manual-head">
+    <div class="plate">
+      <p class="who">Published by retroCombs{% if page.date %} · {{ page.date | date: '%-d %B %Y' }}{% endif %}</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+      {% unless ug_is_hub %}
+      <p class="series-back"><a href="{{ '/mega65-users-guide' | relative_url }}">MEGA≡65 User's Guide series</a>{% if ug_chapter %} · Chapter {{ ug_chapter.n }} · {{ ug_chapter.title }}{% endif %}</p>
+      {% endunless %}
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <div>
+      <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Table of Contents</button>
+      <nav class="toc" id="toc" aria-label="Table of Contents">
+        <h2>Contents</h2>
+        {% if ug_is_hub %}
+        <ol>
+          <li><a href="#chapters">Chapters</a></li>
+          <li><a href="#appendices">Appendices</a></li>
+        </ol>
+        {% else %}
+        {% include toc.html html=content h_min=2 h_max=3 %}
+        {% endif %}
+        <h2>Series</h2>
+        <ul class="series-toc">
+          <li><a href="{{ '/mega65-users-guide' | relative_url }}"{% if ug_is_hub %} aria-current="page"{% endif %}>Series hub</a></li>
+          {% for chapter in site.data.guide.chapters %}
+          <li><a href="{{ chapter.url | relative_url }}"{% if page.url contains chapter.url %} aria-current="page"{% endif %}>{{ chapter.n }} {{ chapter.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main">
+      {% capture body %}{% include affiliate-links.html html=content %}{% endcapture %}
+      {% capture body %}{% include lazy-images.html html=body %}{% endcapture %}
+      {% include affiliate-note.html %}
+      <div class="chapter ug-body">
+        {{ body }}
+      </div>
+
+      {% assign prev_url = '' %}
+      {% assign prev_title = '' %}
+      {% assign next_url = '' %}
+      {% assign next_title = '' %}
+      {% if ug_is_hub %}
+        {% assign next_url = site.data.guide.chapters[0].url %}
+        {% assign next_title = site.data.guide.chapters[0].title %}
+      {% elsif ug_index == 1 %}
+        {% assign prev_url = '/mega65-users-guide' %}
+        {% assign prev_title = "Series hub" %}
+        {% assign next_chapter = site.data.guide.chapters[1] %}
+        {% assign next_url = next_chapter.url %}
+        {% assign next_title = next_chapter.title %}
+      {% elsif ug_index > 1 %}
+        {% assign prev_i = ug_index | minus: 2 %}
+        {% assign next_i = ug_index %}
+        {% assign prev_chapter = site.data.guide.chapters[prev_i] %}
+        {% assign prev_url = prev_chapter.url %}
+        {% assign prev_title = prev_chapter.title %}
+        {% if ug_index < site.data.guide.chapters.size %}
+          {% assign next_chapter = site.data.guide.chapters[next_i] %}
+          {% assign next_url = next_chapter.url %}
+          {% assign next_title = next_chapter.title %}
+        {% else %}
+          {% assign next_url = '/mega65-users-guide' %}
+          {% assign next_title = "Series hub" %}
+        {% endif %}
+      {% endif %}
+      <nav class="prevnext" aria-label="Chapter navigation">
+        {% if prev_url != '' %}
+        <a class="prev" href="{{ prev_url | relative_url }}"><small>← Previous</small><b>{{ prev_title }}</b></a>
+        {% else %}
+        <div class="prev none"><small>← Previous</small><b>Start of the series</b></div>
+        {% endif %}
+        {% if next_url != '' %}
+        <a class="next" href="{{ next_url | relative_url }}"><small>Next →</small><b>{{ next_title }}</b></a>
+        {% else %}
+        <div class="next none"><small>Next →</small><b>End of the series</b></div>
+        {% endif %}
+      </nav>
+
+      {% include comments.html %}
+    </main>
+  </div>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="stripes" aria-hidden="true" style="margin-bottom:16px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="foot-links">
+        <a href="{{ '/mega65-users-guide' | relative_url }}">Series hub</a>
+        <a href="{{ '/mega65' | relative_url }}">MEGA≡65 resources</a>
+        <a href="{{ site.data.guide.playlist }}">Playlist</a>
+        <a href="{{ '/' | relative_url }}">retrocombs.com</a>
+        <a href="https://paypal.me/stevencombs">Tip on PayPal</a>
+      </div>
+      <p class="fine">If this series helped, you can tip me on PayPal: https://paypal.me/stevencombs</p>
+      <p class="fine">© {{ 'now' | date: '%Y' }} retroCombs</p>
+    </div>
+  </footer>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <script src="{{ '/assets/js/yt-lite.js' | relative_url }}" defer></script>
+  <script>
+    (function(){
+      var btn = document.querySelector('.toc-toggle');
+      var toc = document.getElementById('toc');
+      if(!btn || !toc) return;
+      btn.addEventListener('click', function(){
+        var open = toc.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      toc.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){
+          if(window.matchMedia('(max-width: 900px)').matches){
+            toc.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
