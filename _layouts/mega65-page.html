@@ -87,12 +87,14 @@
       {% assign next_post = nil %}
       {% assign seen_current = false %}
       {% for item in m65_posts %}
-        {% if item.url == page.url %}
-          {% assign seen_current = true %}
-        {% elsif seen_current and next_post == nil %}
-          {% assign next_post = item %}
-        {% elsif seen_current == false %}
-          {% assign prev_post = item %}
+        {% if item.layout == 'mega65-page' %}
+          {% if item.url == page.url %}
+            {% assign seen_current = true %}
+          {% elsif seen_current and next_post == nil %}
+            {% assign next_post = item %}
+          {% elsif seen_current == false %}
+            {% assign prev_post = item %}
+          {% endif %}
         {% endif %}
       {% endfor %}
       <nav class="prevnext" aria-label="More MEGA≡65 posts">
