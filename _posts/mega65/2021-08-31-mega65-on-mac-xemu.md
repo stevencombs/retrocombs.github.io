@@ -1,6 +1,6 @@
 ---
-layout: post
-title: 'Run a MEGA65 on your Mac using Xemu'
+layout: mega65-page
+title: 'Run a MEGA≡65 on your Mac using Xemu'
 date: '2021-08-31'
 author: 'Steven B. Combs, Ph.D.'
 permalink: xemu-on-mac
@@ -20,48 +20,37 @@ image:
 kind: how-to
 ---
 
-As a MEGA65 Dev Kit owner, I've created several posts to share what's coming when my favorite Commodore "what could have been" retro computer releases. I'm not going in depth about the MEGA65 in this post and companion video; instead, check out my new [MEGA65 page](/mega65). In this post, I will show you how to get started with the MEGA65, on your Apple Mac computer, while you wait for the hardware to arrive.
+As a MEGA≡65 Dev Kit owner, I've created several posts to share what's coming when my favorite Commodore "what could have been" retro computer releases. I'm not going in depth about the MEGA≡65 in this post and companion video; instead, check out my new [MEGA≡65 page](/mega65). In this post, I will show you how to get started with the MEGA≡65, on your Apple Mac computer, while you wait for the hardware to arrive.
 
-> **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
+<div class="callout callout-tip" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+<div class="copy" markdown="1">
+<p class="label">TIP</p>
+
+If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
+</div>
+</div>
 
 To do this, I share how to install the *Xemu* emulator, *xmega65*. What's *Xemu*? Let's go right to the source:
 
-> [Xemu](https://github.com/lgblgblgb/xemu) (full name: X-Emulators) is a collection of emulators running on Linux/Unix/Windows/Mac OS of various (mainly 8-Bit) machines, including - but not limited to - the Commodore LCD, Commodore 65 and MEGA65. And yes, that's an "X" in the name, not "Z" :)
+> [Xemu](https://github.com/lgblgblgb/xemu) (full name: X-Emulators) is a collection of emulators running on Linux/Unix/Windows/Mac OS of various (mainly 8-Bit) machines, including - but not limited to - the Commodore LCD, Commodore 65 and MEGA≡65. And yes, that's an "X" in the name, not "Z" :)
 
-The MEGA65 part of that description is where our interest lies today. Let's set up a complete MEGA65 emulation environment on a Mac. I'll use a Mac mini (M1); however, I developed this process on my MacBook Pro (M1). Although the *Xemu* is native to Intel Macs, it does work on the new Apple M1 processor using Apple's Rosetta. I've yet to find any issues. **Side note:** These new M1 Macs are amazing! I recommend if you are looking for a new computer or own an older Mac. These new models are affordable, powerful, and the perfect compliment to the MEGA65 as one of the few brands from the 1980s with us today.
+The MEGA≡65 part of that description is where our interest lies today. Let's set up a complete MEGA≡65 emulation environment on a Mac. I'll use a Mac mini (M1); however, I developed this process on my MacBook Pro (M1). Although the *Xemu* is native to Intel Macs, it does work on the new Apple M1 processor using Apple's Rosetta. I've yet to find any issues. **Side note:** These new M1 Macs are amazing! I recommend if you are looking for a new computer or own an older Mac. These new models are affordable, powerful, and the perfect compliment to the MEGA≡65 as one of the few brands from the 1980s with us today.
 
-> **NOTE:** I share the installation of Xemu on a Mac. I do not own a Windows computer and cannot help with that install process. If Linux users want these same instructions, drop be a comment below. I have a Manjaro Linux distribution installed and ready to go.
+<div class="callout callout-note" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+<div class="copy" markdown="1">
+<p class="label">NOTE</p>
 
-## Table of Contents
+I share the installation of Xemu on a Mac. I do not own a Windows computer and cannot help with that install process. If Linux users want these same instructions, drop be a comment below. I have a Manjaro Linux distribution installed and ready to go.
+</div>
+</div>
 
-<!-- TOC -->
+## YouTube Video: _Install and run the MEGA≡65 emulator, Xemu, on Mac OS X_
 
-- [Table of Contents](#table-of-contents)
-- [YouTube Video: _retroCombs:  Starter Guide_](#youtube-video-_retrocombs--starter-guide_)
-- [Video Errata](#video-errata)
-- [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
-- [Download and Install Xemu](#download-and-install-xemu)
-- [Start Xemu](#start-xemu)
-- [Configure *xmega65*](#configure-xmega65)
-- [Access Configuration Files](#access-configuration-files)
-- [Usage](#usage)
-  - [*xmega65* Menus](#xmega65-menus)
-  - [Commodore 64 Mode](#commodore-64-mode)
-  - [Function Keys](#function-keys)
-- [Load Software](#load-software)
-  - [Use the default `.d81` disk image](#use-the-default-d81-disk-image)
-  - [Mount a `.d81` disk image](#mount-a-d81-disk-image)
-  - [Drag and drop `.PRG` files](#drag-and-drop-prg-files)
-- [Final Thoughts](#final-thoughts)
-- [Join the Fun](#join-the-fun)
+In the video below, I show how to install and use Xemu/xmega65 to emulate a MEGA≡65 on a Mac computer.
 
-<!-- /TOC -->
-
-## YouTube Video: _Install and run the MEGA65 emulator, Xemu, on Mac OS X_
-
-In the video below, I show how to install and use Xemu/xmega65 to emulate a MEGA65 on a Mac computer.
-
-{% include youtube.html id="8PbSxkYVD8I" title="YouTube Video: _Install and run the MEGA65 emulator, Xemu, on Mac OS X" cta="false" %}
+{% include youtube.html id="8PbSxkYVD8I" title="YouTube Video: _Install and run the MEGA≡65 emulator, Xemu, on Mac OS X" cta="false" %}
 
 {% include member-cta.html channel="retrocombs" %}
 
@@ -77,12 +66,12 @@ Huge thanks, LGB and keep the comments coming.
 
 ## Links Mentioned in this Episode:
 
-Below are the links I mention in the video or helpful content. All Amazon links are affiliate links. Thank you my supports of the blog and the YouTube channel!
+Below are the links I mention in the video or helpful content.
 
-1. [MEGA65](https://mega65.org/)
+1. [MEGA≡65](https://mega65.org/)
 2. [Xemu](https://github.com/lgblgblgb/xemu)
 2. [Dev Kit](https://shop.trenz-electronic.de/en/Products/MEGA65/)
-3. [MEGA65 Discord Channel](https://discord.gg/8zVbk2hK)
+3. [MEGA≡65 Discord Channel](https://discord.gg/8zVbk2hK)
 3. [TheC64 Joystick](https://amzn.to/43lVHUh)
 4. [Hyperkin Trooper II USB Joystick](https://amzn.to/3l1CHXj)
 3. [Mac mini (M1)](https://amzn.to/3sE2qHp)
@@ -107,7 +96,14 @@ Let's begin by downloading Xemu using the steps below:
 
 7. Locate the `xmega65.app` file and drag it to the *Applications* folder.
 
-    > **NOTE:** You can drag other Xemu emulators to the *Applications* folder, but I won't discuss how to configure and use them in this post.
+    <div class="callout callout-note" markdown="1">
+    <div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+    <div class="copy" markdown="1">
+    <p class="label">NOTE</p>
+
+    You can drag other Xemu emulators to the *Applications* folder, but I won't discuss how to configure and use them in this post.
+    </div>
+    </div>
 
 8. Close the `Xemu-Install.dmg` disk image window and eject the disk image. Optionally, delete the file in the *Downloads* folder.
 
@@ -138,18 +134,25 @@ Starting Xemu is as simple as:
 
     ``` Cannot find Xemu's signature on the SD-card image. Please use UI menu: SD-card -> Update files ... UI can be accessed with right mouse click into the emulator window. ```
 
-7. Click the *OK* button and the MEGA65 emulator will try and boot; however, the boot cycle will not complete because no `MEGA65.ROM` file is available.
+7. Click the *OK* button and the MEGA≡65 emulator will try and boot; however, the boot cycle will not complete because no `MEGA65.ROM` file is available.
 
-We'll configure Xemu, now *xmega65*, to operate in the next section; however, congratulations! MEGA65 emulation is now running on your Mac.
+We'll configure Xemu, now *xmega65*, to operate in the next section; however, congratulations! MEGA≡65 emulation is now running on your Mac.
 
 ## Configure *xmega65*
 
-With *xmega65* running, configure the emulator with all the items we need to have an operational MEGA65 emulator running on our Mac. Read number 6 in the previous section and follow the steps below:
+With *xmega65* running, configure the emulator with all the items we need to have an operational MEGA≡65 emulator running on our Mac. Read number 6 in the previous section and follow the steps below:
 
 1. Right-click in the *xmega65* window and a menu will appear.
 2. From the menu, use the mouse/trackpad to select *SD-card* \| *Update files on SD image*. The *select your ROM image file* window will appear; however, we've not downloaded a `.ROM` file yet. Let's do this next.
 
-    > **NOTE:** There are two `.ROM` versions available for the MEGA65. The first is an closed `.ROM` that is available with a MEGA65 Dev Kit, or later a MEGA65, purchase. The second is an in development community open `.ROM`. I will demonstrate how to install the Dev Kit `.ROM`; however, the process for the open ROM is the same. Visit [Open ROMs for MEGA65](https://files.mega65.org?id=8aec2fba-3b0a-4677-80ae-7a7f5f4f0cb8) page on the [MEGA65 Files Host](https://files.mega65.org/html/main.php) to download the open ROM if you don't have access to the closed ROM. {**UPDATE: 2021-09-01**} There is no need to change the name of the .ROM file as I state in the video. `xmega65` can detect the contents of the file.
+    <div class="callout callout-note" markdown="1">
+    <div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+    <div class="copy" markdown="1">
+    <p class="label">NOTE</p>
+
+    There are two `.ROM` versions available for the MEGA≡65. The first is an closed `.ROM` that is available with a MEGA≡65 Dev Kit, or later a MEGA≡65, purchase. The second is an in development community open `.ROM`. I will demonstrate how to install the Dev Kit `.ROM`; however, the process for the open ROM is the same. Visit [Open ROMs for MEGA≡65](https://files.mega65.org?id=8aec2fba-3b0a-4677-80ae-7a7f5f4f0cb8) page on the [MEGA≡65 Files Host](https://files.mega65.org/html/main.php) to download the open ROM if you don't have access to the closed ROM. {**UPDATE: 2021-09-01**} There is no need to change the name of the .ROM file as I state in the video. `xmega65` can detect the contents of the file.
+    </div>
+    </div>
 
 3. Close the *xmega65* app.
 8. Start the *xmega65* application.
@@ -166,13 +169,20 @@ With *xmega65* running, configure the emulator with all the items we need to hav
 
 13. Click the *OK* button and *xmega65* will boot as shown in the image below:
 
-    ![*xmega65* with MEGA65 licensed ROM](/images/mega65/xemu-licensed-rom.png)
+    ![*xmega65* with MEGA≡65 licensed ROM](/images/mega65/xemu-licensed-rom.png)
 
-    > *NOTE:* If you use the Open ROM, the screen will look like the image below:
+    <div class="callout callout-note" markdown="1">
+    <div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+    <div class="copy" markdown="1">
+    <p class="label">NOTE</p>
 
-    ![Xemu with MEGA65 Open ROM](/images/mega65/xemu-open-rom.png)
+    If you use the Open ROM, the screen will look like the image below:
+    </div>
+    </div>
 
-    Congratulations! You now have a working version of *xmega65* running a MEGA `.ROM` file. You are ready to explore the wonders of the MEGA65—if only you knew what to do next! Let's cover that in the next section.
+    ![Xemu with MEGA≡65 Open ROM](/images/mega65/xemu-open-rom.png)
+
+    Congratulations! You now have a working version of *xmega65* running a MEGA `.ROM` file. You are ready to explore the wonders of the MEGA≡65—if only you knew what to do next! Let's cover that in the next section.
 
 ## Access Configuration Files
 
@@ -196,7 +206,7 @@ In the folder are the following items:
 
 The two folders, `default-files` and `screenshots` are empty. When you take a screenshot in *xmega65*, it appears here; which is why I recommend a symbolic link for quick access.
 
-The two `.cfg` files, `keymap-default.cfg` and `mega65-template.cfg` are user definable. I recommend no edits to the `mega65-template.cfg` until you have comfort with the settings and understand how a MEGA65 works.
+The two `.cfg` files, `keymap-default.cfg` and `mega65-template.cfg` are user definable. I recommend no edits to the `mega65-template.cfg` until you have comfort with the settings and understand how a MEGA≡65 works.
 
 I use a MacBook Pro and not all keys mapped to a 104 PC keyboard in the `keymap-default.cfg` file is available. I plan to create my own MacBook specific key configuration file. When/If I do, I'll share on this blog and include on GitHub.
 
@@ -309,7 +319,7 @@ XEMU-JOY-RIGHT Keypad 6
 
 ## Usage
 
-Once *xmega65* starts, you are ready to begin your journey into the world of the MEGA65. If you are familiar with 1980s 8-bit computers, and especially the Commodore varieties, you will feel at home with a simple program like the one below:
+Once *xmega65* starts, you are ready to begin your journey into the world of the MEGA≡65. If you are familiar with 1980s 8-bit computers, and especially the Commodore varieties, you will feel at home with a simple program like the one below:
 
 ```
 10 ? "RETROCOMBS ";
@@ -321,7 +331,7 @@ Go ahead, give it a try. I'll wait. Now that I have *xmega65* locked up in a con
 
 Another Commodore key not available on the MacBook Pro is `HOME`. Similar to `END`; use `FN` + `‌←`.
 
-These two keys are the most useful and confusing, unless you know the “secret sauce.” With those two keys, new and seasoned Commodore users can begin their journey into BASIC on the MEGA65 with *xmega65* on their Mac.
+These two keys are the most useful and confusing, unless you know the “secret sauce.” With those two keys, new and seasoned Commodore users can begin their journey into BASIC on the MEGA≡65 with *xmega65* on their Mac.
 
 If you want a more familiar Commodore 8-Bit experience, press `F1`  to switch between 40 and 80 columns (default) mode. Remember, on the Mac you need to hold down the `fn` key and then tap the corresponding top row key.
 
@@ -331,18 +341,18 @@ On the Mac, *xmega65* does not place options on the Apple menu bar. Instead, you
 
 ![xmega65 menus](/images/mega65/xemu-menus.png)
 
-[MEGA65 Quick Start for Xemu](https://github.com/lgblgblgb/xemu/wiki/MEGA65-quickstart)
+[MEGA≡65 Quick Start for Xemu](https://github.com/lgblgblgb/xemu/wiki/MEGA65-quickstart)
 
 [General Usage Page](https://github.com/lgblgblgb/xemu/wiki/General-usage)
 
 ### Commodore 64 Mode
 
-While MEGA65 mode may be what you see first, lurking in the code is a full function Commodore 64 emulator. Use the steps below to access C64 mode:
+While MEGA≡65 mode may be what you see first, lurking in the code is a full function Commodore 64 emulator. Use the steps below to access C64 mode:
 
 1. Type `GO64`. *xmega65* will display the prompt, `ARE YOU SURE?`
 2. Type `Y` and hit ⏎. *xmega65* will enter C64 mode.
 
-The C64 emulation for the MEGA65 and, subsequently, *xmega65* is not fully baked. This mode is good for BASIC; however, you will run into compatibility issues with games and software. This will get better with time.
+The C64 emulation for the MEGA≡65 and, subsequently, *xmega65* is not fully baked. This mode is good for BASIC; however, you will run into compatibility issues with games and software. This will get better with time.
 
 ### Function Keys
 
@@ -377,17 +387,17 @@ By default, a blank .d81 file is mounted to *xmega65*. You can mount others and 
 2. Type `HEADER "RETROCOMBS",I65" and `⏎` to reformat the default image with the name `RETROCOMBS` or change this to what you would like the name to be. The screen will blank as it formats the virtual disk image. The screen returns when the format is complete.
 3. Type `DIR` and `⏎`. The directory will display the disk image with the new name. You can now use the `DSAVE` and `DLOAD` commands to store BASIC programs.
 
-You may wonder where this `.d81` disk image is stored? This is helpful information if you decide to use this image for development and want to transfer the contents to the SD card of a physical MEGA65. You can mount another `.d81` for this same scenario and we will cover that next; however, identifying this `.d81` image location will help your understanding of how *xmega65* works.
+You may wonder where this `.d81` disk image is stored? This is helpful information if you decide to use this image for development and want to transfer the contents to the SD card of a physical MEGA≡65. You can mount another `.d81` for this same scenario and we will cover that next; however, identifying this `.d81` image location will help your understanding of how *xmega65* works.
 
 Remember the symbolic link we created earlier? Double-click it and you will see the directory listing again. In that listing is a file with the name `mega65.img`. Because the Mac can mount `.img` files, double-click it. It will mount and locate the image on the desktop. Double-click and you will see the files shown in the image below:
 
 ![Contents of `mega65.img`](/images/mega65/mega65-disk-image.png)
 
-The content of this disk image mirrors what you find on the SD card for a physical MEGA65. With the image mounted, you can change the contents. I do not recommend this until you know what you are doing. It is easier to manage `.d81` images external to the image file. So which `.d81` files is the default for *xmega65*?
+The content of this disk image mirrors what you find on the SD card for a physical MEGA≡65. With the image mounted, you can change the contents. I do not recommend this until you know what you are doing. It is easier to manage `.d81` images external to the image file. So which `.d81` files is the default for *xmega65*?
 
-In the image above, the default `.d81` file is named; `MEGA65.D81`. Were you expecting it to be named `RETROCOMBS`? Remember, the format name stored inside the emulated file. The Mac (or Linux/Windows) OS side is unique. Don't rename the OS side file name (`MEGA65.D81`) or *xmega65* will not find it. This is the required default name (and the same holds true for the physical MEGA65).
+In the image above, the default `.d81` file is named; `MEGA65.D81`. Were you expecting it to be named `RETROCOMBS`? Remember, the format name stored inside the emulated file. The Mac (or Linux/Windows) OS side is unique. Don't rename the OS side file name (`MEGA65.D81`) or *xmega65* will not find it. This is the required default name (and the same holds true for the physical MEGA≡65).
 
-After you've explored, and not changed, the disk image; eject it from the Mac. Until you have more familiarity with this disk image, I recommend you forget all about it. Noodling around with it will corrupt your installation, causing you to be MEGA65-less. And who wants that?
+After you've explored, and not changed, the disk image; eject it from the Mac. Until you have more familiarity with this disk image, I recommend you forget all about it. Noodling around with it will corrupt your installation, causing you to be MEGA≡65-less. And who wants that?
 
 ### Mount a `.d81` disk image
 
@@ -399,7 +409,14 @@ When you drag a disk image on the *xmega65* window, you will see the dialog box 
 
 After you make a selection, use the `DIR` command to view the contents of the image. If you want two disk images mounted in devices 8 and 9, use the menus to select both disk images using the *Finder*.
 
-> **NOTE:** The drag-and-drop function works for both MEGA65 and C64 modes. This is a feature of *xmega65* and not the emulated device ROMs.
+<div class="callout callout-note" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+<div class="copy" markdown="1">
+<p class="label">NOTE</p>
+
+The drag-and-drop function works for both MEGA≡65 and C64 modes. This is a feature of *xmega65* and not the emulated device ROMs.
+</div>
+</div>
 
 ### Drag and drop `.PRG` files
 
@@ -411,17 +428,17 @@ For a `.PRG` file, select the *RUN/inject as PRG* option. The program will load 
 
 ## Final Thoughts
 
-This is a great way to take the MEGA65 environment with you on the road. The keyboard mapping confuses things. After time, the muscle memory will kick in. There's not an easy way to sync disk images and move them back and forth between *xmega65* and a MEGA65. I hope that once the Ethernet port on the MEGA65 sees wide use, someone will develop a way to drop a disk image onto a cloud synced folder (such as Google Drive our Dropbox) for easy access.
+This is a great way to take the MEGA≡65 environment with you on the road. The keyboard mapping confuses things. After time, the muscle memory will kick in. There's not an easy way to sync disk images and move them back and forth between *xmega65* and a MEGA≡65. I hope that once the Ethernet port on the MEGA≡65 sees wide use, someone will develop a way to drop a disk image onto a cloud synced folder (such as Google Drive our Dropbox) for easy access.
 
 Now that I know how to use **xmega65**, I have this nagging feeling that I should try to install this on a Linux device or Raspberry Pi. Something similar to [my Combian pi/400](/combianpi400-1) would be of interest as a portable device. My ultimate dream would be a bare-metal version for the Raspberry Pi 400!
 
-The emulator is a work in progress and while you can use either an closed ROM or an open ROM, the open ROM needs much more work and the closed ROM is not yet available unless you own a Dev Kit. Please don't ask me to share it. I enjoy being a part of the [MEGA65 development community](https://discord.com/channels/719326990221574164/) and would hate to be thrown out!
+The emulator is a work in progress and while you can use either an closed ROM or an open ROM, the open ROM needs much more work and the closed ROM is not yet available unless you own a Dev Kit. Please don't ask me to share it. I enjoy being a part of the [MEGA≡65 development community](https://discord.com/channels/719326990221574164/) and would hate to be thrown out!
 
 ## Join the Fun
 You won't want to miss that fun, so make sure you <font color="red">SUBSCRIBE</font> to my [YouTube channel](https://www.youtube.com/stevencombs).
 
 Help make this series better! Post your feedback, questions, and ideas. Let's make this a community project. For now, leave your comments and thoughts in the comments below.
 
-Thanks for watching and please let other Commodore fans know about my MEGA65 series of posts by sharing on social media using #retroCombs.
+Thanks for watching and please let other Commodore fans know about my MEGA≡65 series of posts by sharing on social media using #retroCombs.
 
 🕹️ retroCombs, OUT!

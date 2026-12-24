@@ -1,6 +1,6 @@
 ---
-layout: post
-title: 'MEGA65 Christmas Eve Livestream with Box Art and Onboarding SD Card Preview'
+layout: mega65-page
+title: 'MEGA≡65 Christmas Eve Livestream with Box Art and Onboarding SD Card Preview'
 date: 2021-12-26
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
@@ -15,43 +15,36 @@ image:
   path: /images/posts/mega65-xmas-eve/mega65-xmas-eve.jpg
   width: 1280
   height: 720
-  alt: '‌MEGA65 Christmas Eve Demonstration | Onboarding SD Card and Box Art!'
+  alt: '‌MEGA≡65 Christmas Eve Demonstration | Onboarding SD Card and Box Art!'
 kind: livestream
 ---
 
-In this companion blog post to the edit of my Christmas Eve 2021 live stream, I celebrate the holiday and briefly lament about the MEGA65 delay; however, it becomes a great time as viewers share stories and I share previews of the recently released box art (suitable for cutting, which I do at the beginning of the video) and the onboarding SD card that will come with new MEGA65s. This edit includes new information and corrections.
+In this companion blog post to the edit of my Christmas Eve 2021 live stream, I celebrate the holiday and briefly lament about the MEGA≡65 delay; however, it becomes a great time as viewers share stories and I share previews of the recently released box art (suitable for cutting, which I do at the beginning of the video) and the onboarding SD card that will come with new MEGA≡65s. This edit includes new information and corrections.
 
-> **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
+<div class="callout callout-tip" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+<div class="copy" markdown="1">
+<p class="label">TIP</p>
+
+If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
+</div>
+</div>
 
 This post includes both the original live stream and the "director's cut" edit. Before you read the rest of this post, look at the companion videos below.
 
 ----
 
-**Table of Contents**
-
-<!-- TOC -->
-
-- [Companion YouTube Video](#companion-youtube-video)
-  - [Live Stream Edit](#live-stream-edit)
-  - [Full Live Stream](#full-live-stream)
-- [Video Errata](#video-errata)
-- [Links Mentioned in this Episode](#links-mentioned-in-this-episode)
-- [Additional Thoughts](#additional-thoughts)
-- [Join the Fun](#join-the-fun)
-
-<!-- /TOC -->
-
 ----
 
 ## Companion YouTube Video
 
-Title: _‌MEGA65 Christmas Eve Demonstration \| Onboarding SD Card and Box Art!_
+Title: _‌MEGA≡65 Christmas Eve Demonstration \| Onboarding SD Card and Box Art!_
 
 The video below is an edit of the full livestream (see second video) that includes corrections, updates, and new content:
 
 ### Live Stream Edit
 
-{% include youtube.html id="lFM3mJO1M30" title="‌MEGA65 Christmas Eve Demonstration | Onboarding SD Card and Box Art!" cta="false" %}
+{% include youtube.html id="lFM3mJO1M30" title="‌MEGA≡65 Christmas Eve Demonstration | Onboarding SD Card and Box Art!" cta="false" %}
 
 {% include member-cta.html channel="retrocombs" %}
 
@@ -59,7 +52,7 @@ The video below is an edit of the full livestream (see second video) that includ
 
 The raw full meal deal for those who want to experience the Christmas Eve stream in its entirety:
 
-{% include youtube.html id="-O0V4CBLKfM" title="‌MEGA65 Christmas Eve Demonstration | Onboarding SD Card and Box Art!" %}
+{% include youtube.html id="-O0V4CBLKfM" title="‌MEGA≡65 Christmas Eve Demonstration | Onboarding SD Card and Box Art!" %}
 
 ## Video Errata
 
@@ -67,25 +60,25 @@ None as of 2021-12-26. The edit includes errata from the stream. If there are co
 
 ## Links Mentioned in this Episode
 
-Below are the links I mention in this blog post and companion video. All Amazon links are affiliate links. I’d like to thank everyone for your support of the blog and the YouTube channel by starting your purchases here!
+Below are the links I mention in this blog post and companion video.
 
-1. [MEGA65](https://www.mega65.org)
-2. [MEGA65 Files Host](https://files.mega65.org)
-3. [MEGA65 Mini Box Art](https://files.mega65.org/html/filedetail.php?id=e1dfd237-cc9f-411f-be15-dbe7c2dfd40a)
+1. [MEGA≡65](https://www.mega65.org)
+2. [MEGA≡65 Files Host](https://files.mega65.org)
+3. [MEGA≡65 Mini Box Art](https://files.mega65.org/html/filedetail.php?id=e1dfd237-cc9f-411f-be15-dbe7c2dfd40a)
 4. [YoloBox Pro](https://amzn.to/3z7FTGj)
-5. GitHub - MEGA65/mega65-release-prep: Preparations for MEGA65 final release
+5. GitHub - MEGA≡65/mega65-release-prep: Preparations for MEGA≡65 final release
 6. [Hyperkin Trooper Joystick](https://amzn.to/3l1CHXj)
 7. [Competition Pro Joystick](https://ebay.us/ETPFaq)
-8. [Install the MEGA65 on a Nexys4 or A7 FPGA \| Build your own MEGA65!](/mega65-nexys4)
-9. [Patch the Original Commodore 65 ROM for the MEGA65, Xemu, Dev Kit, or Nexys4](/patch-c65-rom)
+8. [Install the MEGA≡65 on a Nexys4 or A7 FPGA \| Build your own MEGA≡65!](/mega65-nexys4)
+9. [Patch the Original Commodore 65 ROM for the MEGA≡65, Xemu, Dev Kit, or Nexys4](/patch-c65-rom)
 
 ## Additional Thoughts
 
-1. I’m sending a huge thank you to the MEGA65 for the box art and the onboarding SD card. I posted days earlier on the MEGA65 Discord I was going to live stream and they graciously made suggestions to make it even more fun and eventful. I'm pretty sure this is the first video to feature the onboarding SD card.
+1. I’m sending a huge thank you to the MEGA≡65 for the box art and the onboarding SD card. I posted days earlier on the MEGA≡65 Discord I was going to live stream and they graciously made suggestions to make it even more fun and eventful. I'm pretty sure this is the first video to feature the onboarding SD card.
 2. Huge Thanks to both Mark Dell and Mislav Krleža for the Super Chats during the live stream. I appreciate your continued support and you both deserve an extra special Merry Christmas and a Happy New Year!
 3. The unedited live stream has more "after watches" than any other live stream in my inventory. Not sure I need this edit, but hope viewers will dive in and look at the new content, corrections, updates, and faster flow. May not be worth the day of editing. Consider this an experiment to help me decide if live stream edits are a valuable use of time.
-4. During the live stream, there was a question about adding BBS software to the onboarding SD card. I told them I would make the request and recommended they include [Haustierbegriff3](https://github.com/MEGA65/mega65-weeip). I did and [here's their response](https://discord.com/channels/719326990221574164/897206779702824980/924826612669755412). Glad to see they plan to include this C64 software that takes advantage of the extra features of the MEGA65 including the Ethernet port.
-5. Thanks to Gurce (Goor-Che) for setting me straight on the pronunciation of his name and sharing additional information about his MEGA65 BASIC game, [Poopie](https://files.mega65.org?id=1ab7bc47-37ba-428a-8a6b-de1759a6e68c). I include this information as pop-ups in the video but you can read the full thread [here](https://discord.com/channels/719326990221574164/886188425143799818/924369504648167525).
+4. During the live stream, there was a question about adding BBS software to the onboarding SD card. I told them I would make the request and recommended they include [Haustierbegriff3](https://github.com/MEGA65/mega65-weeip). I did and [here's their response](https://discord.com/channels/719326990221574164/897206779702824980/924826612669755412). Glad to see they plan to include this C64 software that takes advantage of the extra features of the MEGA≡65 including the Ethernet port.
+5. Thanks to Gurce (Goor-Che) for setting me straight on the pronunciation of his name and sharing additional information about his MEGA≡65 BASIC game, [Poopie](https://files.mega65.org?id=1ab7bc47-37ba-428a-8a6b-de1759a6e68c). I include this information as pop-ups in the video but you can read the full thread [here](https://discord.com/channels/719326990221574164/886188425143799818/924369504648167525).
 6. I’m becoming more comfortable with the YoloBox Pro but I still forget things from time to time–such as turning off chats. I would like an option to turn off chat displays automatically after a certain amount of time.
 7. Be on the lookout for a blog post and video specific to using the YoloBox Pro for retro computing live streaming.
 8. Speaking of chats, I need to work on the configuration of the window. Currently, they are too large. Hoping there's an option to scale them.

@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: mega65-page
 title: 'Install the MEGA≡65 Emulator on the Clockwork uConsole'
 date: 2023-10-14
 author: 'Steven B. Combs, Ph.D.'
@@ -11,7 +11,7 @@ image:
   path: /images/posts/mega65-uconsole/mega65-uconsole.jpg
   width: 1280
   height: 720
-  alt: 'Create an Amazing Handheld MEGA65 with the Clockwork uConsole and XEMU'
+  alt: 'Create an Amazing Handheld MEGA≡65 with the Clockwork uConsole and XEMU'
 kind: how-to
 ---
 
@@ -23,20 +23,6 @@ You can follow every step in the process using the uConsole keyboard; however, I
 
 ----
 
- Table of Contents
-
-- [Support the Blog and Channel](#support-the-blog-and-channel)
-- [Companion YouTube Video](#companion-youtube-video)
-- [Video Errata](#video-errata)
-- [Links](#links)
-- [uConsole Preparation](#uconsole-preparation)
-- [Download XEMU Emulator](#download-xemu-emulator)
-- [Build XEMU on the uConsole](#build-xemu-on-the-uconsole)
-- [Run the MEGA≡65 emulator](#run-the-mega65-emulator)
-- [Install the MEGA≡65 ROM](#install-the-mega65-rom)
-- [Download my Script](#download-my-script)
-- [Join the Fun](#join-the-fun)
-
 ----
 
 ## Support the Blog and Channel
@@ -45,9 +31,9 @@ Check out the [supporters page](/supporters) to learn about my amazing supporter
 
 ## Companion YouTube Video
 
-Title: _Create an Amazing Handheld MEGA65 with the Clockwork uConsole and XEMU_
+Title: _Create an Amazing Handheld MEGA≡65 with the Clockwork uConsole and XEMU_
 
-{% include youtube.html id="Bm4YtKuqk9g" title="Create an Amazing Handheld MEGA65 with the Clockwork uConsole and XEMU" cta="false" %}
+{% include youtube.html id="Bm4YtKuqk9g" title="Create an Amazing Handheld MEGA≡65 with the Clockwork uConsole and XEMU" cta="false" %}
 
 {% include member-cta.html channel="retrocombs" %}
 
@@ -61,7 +47,7 @@ None as of 2023-10-14.
 
 1. [MEGA≡65 Files Host](https://files.mega65.org)
 2. [Clockwork uConsole](https://www.clockworkpi.com/uconsole)
-3. [Patch the Original Commodore 65 ROM for the MEGA65, Xemu, Dev Kit, or Nexys4](https://retrocombs.com/patch-c65-rom)
+3. [Patch the Original Commodore 65 ROM for the MEGA≡65, Xemu, Dev Kit, or Nexys4](https://retrocombs.com/patch-c65-rom)
 4. [10 Reasons The Clockwork uConsole CM4 Might Be My Favorite Cyberdeck! - YouTube](https://www.youtube.com/watch?v=pNG8KqZs_Fg)
 
 ## uConsole Preparation
@@ -100,17 +86,31 @@ We cannot use a *.deb* package and must compile the emulator software directly o
 ## Run the MEGA≡65 emulator
 It's now time to start the emulator.
 
-> **NOTE:** If connected to the uConsole via SSH, disconnect and move back to the uConsole.
+<div class="callout callout-note" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+<div class="copy" markdown="1">
+<p class="label">NOTE</p>
+
+If connected to the uConsole via SSH, disconnect and move back to the uConsole.
+</div>
+</div>
 
 1. The emulators are in the directory *build/bin*. Use the command `build/bin/xmega65.native` to load the xmega65 emulator.
 2. Follow the prompts to configure the emulator. Don't worry about the errors. These are normal. Select _Yes_ for every option.
 
-After you've moved through a bunch of dialog boxes, you will finally be at the "Your emulated MEGA65 seems to work screen." with an animated background.
+After you've moved through a bunch of dialog boxes, you will finally be at the "Your emulated MEGA≡65 seems to work screen." with an animated background.
 
 ## Install the MEGA≡65 ROM
 Use the instructions below to install the MEGA≡65 ROM into the emulator.
 
-> **NOTE:** I'm an owner of a Dev Kit and a MEGA≡65 and have legal access to the ROM. You don't have to purchase a MEGA≡65 to get the ROM. You can purchase the C64Forever package, which includes an original Commodore 65 ROM, and then use tools found on the MEGA≡65 FileHost to patch that ROM to the latest version. You can [find instructions here](https://retrocombs.com/patch-c65-rom).
+<div class="callout callout-note" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+<div class="copy" markdown="1">
+<p class="label">NOTE</p>
+
+I'm an owner of a Dev Kit and a MEGA≡65 and have legal access to the ROM. You don't have to purchase a MEGA≡65 to get the ROM. You can purchase the C64Forever package, which includes an original Commodore 65 ROM, and then use tools found on the MEGA≡65 FileHost to patch that ROM to the latest version. You can [find instructions here](https://retrocombs.com/patch-c65-rom).
+</div>
+</div>
 
 1. Download the [latest stable ROM](https://files.mega65.org?id=54e69439-f25e-4124-8c78-22ea7ddc0f1c) using the uConsole.
 2. Start the MEGA≡65 emulator.

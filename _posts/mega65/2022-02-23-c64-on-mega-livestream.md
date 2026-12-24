@@ -1,6 +1,6 @@
 ---
-layout: post
-title: 'Part I: Playing the C64 demos from the MEGA65 onboarding SD card'
+layout: mega65-page
+title: 'Part I: Playing the C64 demos from the MEGA≡65 onboarding SD card'
 date: 2022-02-23
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
@@ -15,30 +15,13 @@ image:
   path: /images/posts/c64-on-mega65-livestream/c64-on-mega65-livestream.jpg
   width: 1280
   height: 720
-  alt: 'Playing the C64 demos from the MEGA65 onboarding SD card'
+  alt: 'Playing the C64 demos from the MEGA≡65 onboarding SD card'
 kind: livestream
 ---
 
-This is the companion blog post for my 2022-02-23 live stream edit; _Part I: Playing the C64 demos from the MEGA65 onboarding SD card_. The 25 minute video is an edit of a longer one hour and fifteen minute live stream where I look at the "b-side" of the MEGA65 onboarding SD card that includes a C64 disk image full of games and demos to run on the MEGA65 in Commodore 64 mode. Before the demos, I discuss new books that adorn my retro-library, including one The Lovely Accountant gave me as a birthday gift.
+This is the companion blog post for my 2022-02-23 live stream edit; _Part I: Playing the C64 demos from the MEGA≡65 onboarding SD card_. The 25 minute video is an edit of a longer one hour and fifteen minute live stream where I look at the "b-side" of the MEGA≡65 onboarding SD card that includes a C64 disk image full of games and demos to run on the MEGA≡65 in Commodore 64 mode. Before the demos, I discuss new books that adorn my retro-library, including one The Lovely Accountant gave me as a birthday gift.
 
 ----
-
-**Table of Contents**
-
-<!-- TOC -->
-
-- [Support the Blog and Channel](#support-the-blog-and-channel)
-- [Companion YouTube Video](#companion-youtube-video)
-- [Watch the Entire Live Stream](#watch-the-entire-live-stream)
-- [Video Errata](#video-errata)
-- [Links Mentioned in this Episode](#links-mentioned-in-this-episode)
-- [retroCombs Library Updates](#retrocombs-library-updates)
-- [Device Unboxing](#device-unboxing)
-- [B-Side Commodore C64 Demos and Games](#b-side-commodore-c64-demos-and-games)
-- [Final Thoughts](#final-thoughts)
-- [Join the Fun](#join-the-fun)
-
-<!-- /TOC -->
 
 ----
 
@@ -54,11 +37,11 @@ Thank you to these members for supporting me at the C128 level; making them retr
 
 ## Companion YouTube Video
 
-Title: _Playing the C64 demos from the MEGA65 onboarding SD card_
+Title: _Playing the C64 demos from the MEGA≡65 onboarding SD card_
 
-In the video below, I work through half of the C64 disk image included with the MEGA65 onboarding SD card.
+In the video below, I work through half of the C64 disk image included with the MEGA≡65 onboarding SD card.
 
-{% include youtube.html id="eaYErOyKfww" title="Playing the C64 demos from the MEGA65 onboarding SD card" cta="false" %}
+{% include youtube.html id="eaYErOyKfww" title="Playing the C64 demos from the MEGA≡65 onboarding SD card" cta="false" %}
 
 {% include member-cta.html channel="retrocombs" %}
 
@@ -72,9 +55,9 @@ None as of 2022-02-23.
 
 ## Links Mentioned in this Episode
 
-Below are the links I mention in this blog post and companion video. All Amazon links are affiliate links. I’d like to thank everyone for your support of the blog and the YouTube channel by starting your purchases here!
+Below are the links I mention in this blog post and companion video.
 
-1. [MEGA65](https://www.mega65.org)
+1. [MEGA≡65](https://www.mega65.org)
 1. [Mastering the Commodore 64](https://amzn.to/3s4GKpe)
 2. [Back Into the Storm](https://amzn.to/4lq0RGR)
 3. [USB C Tester, 3 in 1 Type C DC5.5 USB Tester USB Load Color Screen IPS Digital Multimeter,Voltage,Current,Power,Resistance,Capacity Detector,with Clip Cable Support](https://amzn.to/35gQqnT)
@@ -92,11 +75,11 @@ Not shown in the edit of the live stream, during the full version I unbox a [USB
 
 ## B-Side Commodore C64 Demos and Games
 
-In the full version of the livestream, while loading the demos and games, I share tips and tricks to make the MEGA65 experience better. That longer cut isn't posted here. If you enjoyed the edit, [leave a tip](https://paypal.me/stevencombs). Below is a list of the demos and games I share along with thoughts and links.
+In the full version of the livestream, while loading the demos and games, I share tips and tricks to make the MEGA≡65 experience better. That longer cut isn't posted here. If you enjoyed the edit, [leave a tip](https://paypal.me/stevencombs). Below is a list of the demos and games I share along with thoughts and links.
 
 **Trap Demo** - As we learned during the live stream, the [Trap demo](https://csdb.dk/release/?id=18000) recreates music from the 1970s [Jeff Wayne's Musical Version of: The War of the Worlds](https://amzn.to/36qCtnH). Scroll to 3:30 on the soundtrack to hear the original music. Sci Fi fans who have not heard this music should take a listen. I found it interesting and oh so cool. It’s a true rock opera for the Sci Fi fan!
 
-**Sonar Demo** - A walk-on demo not included on the disk image, this is my attempt to convert a C128 program to the MEGA65. I’ll share more about my conversion in a future video and blog post.
+**Sonar Demo** - A walk-on demo not included on the disk image, this is my attempt to convert a C128 program to the MEGA≡65. I’ll share more about my conversion in a future video and blog post.
 
 **Pikku G force Demo** - [Pikku G Force](http://dekadence64.org/prods03.html) is a demo by the Dekadence64 team. One of many demos (check out their comprehensive page),  this one is a trippy scrolling mess of pixels and, like many of the demos, includes exceptional 8-bit SID music. You need to watch this one for a few minutes to get to the good parts; although the entire demo is an impressive feast for the eyes, the ears, you make that call.
 
@@ -118,7 +101,7 @@ In the full version of the livestream, while loading the demos and games, I shar
 
 ## Final Thoughts
 
-The C64 disk image is a nice addition to the MEGA65. It is my understanding that the SD Cards are prepared for the spring release of the MEGA65. It is unlikely any of the titles will change, but what's included is a nice way to highlight C64 mode. There are many more demos that I didn't have time to view and I am considering a part II. If you're interested, leave a comment below.
+The C64 disk image is a nice addition to the MEGA≡65. It is my understanding that the SD Cards are prepared for the spring release of the MEGA≡65. It is unlikely any of the titles will change, but what's included is a nice way to highlight C64 mode. There are many more demos that I didn't have time to view and I am considering a part II. If you're interested, leave a comment below.
 
 ## Join the Fun
 

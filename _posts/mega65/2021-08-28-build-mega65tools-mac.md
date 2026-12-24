@@ -1,6 +1,6 @@
 ---
-layout: post
-title: 'Build MEGA65 Tools on Mac OS X (Intel and M1) | And an intro to the MEGA65 community'
+layout: mega65-page
+title: 'Build MEGA≡65 Tools on Mac OS X (Intel and M1) | And an intro to the MEGA≡65 community'
 date: '2021-08-28'
 author: 'Steven B. Combs, Ph.D.'
 permalink: mega65-tools
@@ -19,51 +19,32 @@ image:
 kind: how-to
 ---
 
-Before I begin, I want to send out a huge thank you to [Gurce Isikyildiz](https://github.com/gurcei) for his assistance with these instructions. My first attempts to build these tools were unsuccessful. [I posted a comment](https://discord.com/channels/719326990221574164/805492126128930846/879839127154085959) on the MEGA65 Discord channel about my struggles. [Gurce responded](https://discord.com/channels/719326990221574164/805492126128930846/879853630746935327); however, after several Discord interactions, it became apparent, I needed help (on many levels but in this case; help with *Terminal* commands). The `mega65-tools` are meant to build on an Intel Mac, but not on a newer M1 Mac.
+Before I begin, I want to send out a huge thank you to [Gurce Isikyildiz](https://github.com/gurcei) for his assistance with these instructions. My first attempts to build these tools were unsuccessful. [I posted a comment](https://discord.com/channels/719326990221574164/805492126128930846/879839127154085959) on the MEGA≡65 Discord channel about my struggles. [Gurce responded](https://discord.com/channels/719326990221574164/805492126128930846/879853630746935327); however, after several Discord interactions, it became apparent, I needed help (on many levels but in this case; help with *Terminal* commands). The `mega65-tools` are meant to build on an Intel Mac, but not on a newer M1 Mac.
 
-> **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
+<div class="callout callout-tip" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+<div class="copy" markdown="1">
+<p class="label">TIP</p>
+
+If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
+</div>
+</div>
 
 Gurce sent me a Discord direct message with a Zoom link. I joined the Zoom meeting and was met by Gurce and his young daughter who was enjoying a tasty chocolate morsel! After a quick introduction, we began to troubleshoot. 10 minutes later, Gurce determined the `Makefile` changes necessary to build on the M1 Mac. I was off to the races. I'll share those M1 modifications in this post.
 
-Afterward, we chatted and I learned Gurce contributes his time to the project voluntarily in between his work and family life. His thoughts echoed my own, "How cool it was to be a part of the MEGA65 developer community"; although, Gurce's contributions are far more substantial to the project than my occasional blog post and video! With each minute of my chat with Gurce, I thought to myself, he has taken time to help me, someone on the other side of the globe, who has no idea what he is doing. And as I stated in the Discord channel, Gurce has the patience of a saint!
+Afterward, we chatted and I learned Gurce contributes his time to the project voluntarily in between his work and family life. His thoughts echoed my own, "How cool it was to be a part of the MEGA≡65 developer community"; although, Gurce's contributions are far more substantial to the project than my occasional blog post and video! With each minute of my chat with Gurce, I thought to myself, he has taken time to help me, someone on the other side of the globe, who has no idea what he is doing. And as I stated in the Discord channel, Gurce has the patience of a saint!
 
-I share this story to demonstrate the vibrant and welcoming MEGA65 community. Followers know, I was able to snag one of the 100 MEGA65 Dev Kits and I am not a developer. I felt a tad guilty snagging a Dev Kit knowing there was someone out there who could contribute more to the MEGA65 development; however, I've never felt like a second class citizen in the MEGA65 Discord channel.
+I share this story to demonstrate the vibrant and welcoming MEGA≡65 community. Followers know, I was able to snag one of the 100 MEGA≡65 Dev Kits and I am not a developer. I felt a tad guilty snagging a Dev Kit knowing there was someone out there who could contribute more to the MEGA≡65 development; however, I've never felt like a second class citizen in the MEGA≡65 Discord channel.
 
-While there may be slaps on the forehead when they read my questions, their responses are always kind, helpful, and understanding. The opportunity to watch this device unfold, try new things, and be a part of the community was worth my investment. I've not had this much fun with a computer since my first Commodore VIC-20 in 1982. This is the type of community you will want to be a part of once you own the, soon to be available, MEGA65. And you don't have to wait. Drop into [the Discord channel](https://discord.gg/RxeSkxmK) now. Someone is waiting to greet you and answer MEGA65 questions.
+While there may be slaps on the forehead when they read my questions, their responses are always kind, helpful, and understanding. The opportunity to watch this device unfold, try new things, and be a part of the community was worth my investment. I've not had this much fun with a computer since my first Commodore VIC-20 in 1982. This is the type of community you will want to be a part of once you own the, soon to be available, MEGA≡65. And you don't have to wait. Drop into [the Discord channel](https://discord.gg/RxeSkxmK) now. Someone is waiting to greet you and answer MEGA≡65 questions.
 
 Now, on to the `mega65-tools` build instructions…
 
-**Table of Contents**
-
 > {**UPDATES 2021-08-29**}: How to update the build files when changes are made and the addition of a `m65.osx` use example. Search for a date to find the changes.
-
-<!-- TOC -->
-
-- [Build Instructions](#build-instructions)
-  - [Create a GitHub account](#create-a-github-account)
-  - [Install Homebrew](#install-homebrew)
-  - [Install `git` and `gh` on the Mac](#install-git-and-gh-on-the-mac)
-  - [Clone the mega65-tools repository](#clone-the-mega65-tools-repository)
-  - [Mac M1 Instructions Modification (Skip is you have an Intel Mac)](#mac-m1-instructions-modification-skip-is-you-have-an-intel-mac)
-- [Update and build repository](#update-and-build-repository)
-- [Determine which USB serial device connection](#determine-which-usb-serial-device-connection)
-  - [Command line](#command-line)
-  - [M65 Connect](#m65-connect)
-- [Use `mega65_ftp.osx` and `m65.osx`](#use-mega65_ftposx-and-m65osx)
-  - [`mega65_ftp.osx` example](#mega65_ftposx-example)
-  - [`m65.osx` example](#m65osx-example)
-  - [MEGA65 File Transfer Program Command Reference:](#mega65-file-transfer-program-command-reference)
-- [Gurce recommends…](#gurce-recommends)
-  - [For `mega65_ftp.osx`:](#for-mega65_ftposx)
-  - [For `m65.osx`, common use-cases include:](#for-m65osx-common-use-cases-include)
-- [Final Thoughts](#final-thoughts)
-- [Join the Fun](#join-the-fun)
-
-<!-- /TOC -->
 
 ## Build Instructions
 
-This process requires several build steps. Along the way, you will learn more about your Mac, GitHub, and the MEGA65. The instructions are in sections. Skip steps if have experience in different sections. The first step is to create a GitHub account.
+This process requires several build steps. Along the way, you will learn more about your Mac, GitHub, and the MEGA≡65. The instructions are in sections. Skip steps if have experience in different sections. The first step is to create a GitHub account.
 
 ### Create a GitHub account
 
@@ -92,7 +73,7 @@ Mac OS X includes the *Terminal* application and a **nix* (short for Linux/Unix 
 
     `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 
-4. Paste it into the terminal and press `⏎`. The `curl` command will download, install, and configure several packages. This will take time. Grab a beverage or play a MEGA65 game while you wait.
+4. Paste it into the terminal and press `⏎`. The `curl` command will download, install, and configure several packages. This will take time. Grab a beverage or play a MEGA≡65 game while you wait.
 3. When complete, verify installation with the command, `brew -v`. Brew will display the current version. For example, `Homebrew 3.2.9`.
 
 ### Install `git` and `gh` on the Mac
@@ -176,13 +157,27 @@ Your GitHub account is now associated with your local Mac and the `gh` command. 
 3.  Type `ls`. You will find a new directory name `mega65-tools`.
 4.  Type `cd mega65-tools` to enter the directory. You can explore the contents with the `ls` command; however, you must always return to the root of the mega65-tools directory afterward.
 
-> **TIP:** If you want to explore the files in the repository, I recommend you use the *Finder*. Be careful not to move, delete, or copy files. Keep the repository intact.
+<div class="callout callout-tip" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+<div class="copy" markdown="1">
+<p class="label">TIP</p>
 
-5.  To use the tools, the `libusb` library is necessary. This library provides the Mac command line with the libraries necessary to connect to the MEGA65 via a USB connection. More on this later. DO NOT SKIP THIS STEP or the tools will not build. Install the `libusb` library with command below:
+If you want to explore the files in the repository, I recommend you use the *Finder*. Be careful not to move, delete, or copy files. Keep the repository intact.
+</div>
+</div>
+
+5.  To use the tools, the `libusb` library is necessary. This library provides the Mac command line with the libraries necessary to connect to the MEGA≡65 via a USB connection. More on this later. DO NOT SKIP THIS STEP or the tools will not build. Install the `libusb` library with command below:
 
     `brew install libusb-compat`
 
-    > **NOTE:** If you have a Mac with a M1 Processor, stop here, drop down to the [Mac M1 Instructions Modification section](/mega65-tools#mac-m1-instructions-modification-skip-is-you-have-an-intel-mac), complete the steps, and then return here.
+    <div class="callout callout-note" markdown="1">
+    <div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+    <div class="copy" markdown="1">
+    <p class="label">NOTE</p>
+
+    If you have a Mac with a M1 Processor, stop here, drop down to the [Mac M1 Instructions Modification section](/mega65-tools#mac-m1-instructions-modification-skip-is-you-have-an-intel-mac), complete the steps, and then return here.
+    </div>
+    </div>
 
 6. To build `m65.osx`, type `make bin/m65.osx`. You may receive warnings; however, ignore them.
 7. To build `mega65_ftp.osx`, type `make bin/mega65_ftp.osx`. This build will take more time than `m65.osx` and will generate warnings. Ignore them.
@@ -197,7 +192,7 @@ Your GitHub account is now associated with your local Mac and the `gh` command. 
     drwxr-xr-x  3 stevencombs  staff      96 Aug 25 20:50 mega65_ftp.osx.dSYM
     ```
 
-Two new commands, `m65.osx` and `mega65_ftp.osx` are now ready to use. We will use them from this directory for this tutorial; however, you can move and execute them from any folder. Seasoned *\*nix* and [Mac users will have a preference](https://apple.stackexchange.com/questions/98619/where-should-i-store-command-line-applications/98626). If you'd like to share your preference, place it in the comments below. Let's give one of these new commands a try but before we do, we need to determine which USB device the Mac uses to connect to the MEGA65.
+Two new commands, `m65.osx` and `mega65_ftp.osx` are now ready to use. We will use them from this directory for this tutorial; however, you can move and execute them from any folder. Seasoned *\*nix* and [Mac users will have a preference](https://apple.stackexchange.com/questions/98619/where-should-i-store-command-line-applications/98626). If you'd like to share your preference, place it in the comments below. Let's give one of these new commands a try but before we do, we need to determine which USB device the Mac uses to connect to the MEGA≡65.
 
 ### Mac M1 Instructions Modification (Skip if you have an Intel Mac)
 
@@ -229,12 +224,12 @@ Once complete, the most recent versions of the mega65-tools are ready to use.
 
 ## Determine which USB serial device connection
 
-There are two ways to determine the USB serial port that connects the MEGA65 to the Mac. The first way is to use the command line and the second way is to open the user friendly *M65 Connect* application.
+There are two ways to determine the USB serial port that connects the MEGA≡65 to the Mac. The first way is to use the command line and the second way is to open the user friendly *M65 Connect* application.
 
 ### Command line
 
-1. Connect the MEGA65 to the Mac.
-2. Ensure the MEGA65 is turned off.
+1. Connect the MEGA≡65 to the Mac.
+2. Ensure the MEGA≡65 is turned off.
 3. Use the terminal commands below:
 
     ```
@@ -242,23 +237,44 @@ There are two ways to determine the USB serial port that connects the MEGA65 to 
     ls -l *usb*
     ```
 
-    > **TIP:** If the `ls -l *usb*` search does not provide a list of devices, try `ls -l *tty*`.
+    <div class="callout callout-tip" markdown="1">
+    <div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+    <div class="copy" markdown="1">
+    <p class="label">TIP</p>
+
+    If the `ls -l *usb*` search does not provide a list of devices, try `ls -l *tty*`.
+    </div>
+    </div>
 
 4. This will be a small list. Note or copy the list of devices.
-5. Turn on the MEGA65 and wait for a complete boot.
+5. Turn on the MEGA≡65 and wait for a complete boot.
 5. In the *Terminal* app, type `ls -l *usb*` and compare the new listing to the listing from step #2. Capture the name of the new device in this list that was not found in the previous list. In my use case, the device was listed as `/dev/cu.usbserial-251633005A3B1`.
 
-    > **TIP:** The `/dev` folder, known as the device folder, provides \*nix OSs, and users, a list of connected devices identified by device files. This is a unique and valuable feature of \*nix OSs. Without a wildcard, `*usb*`, this list is long. [Read more](http://www.linux-databook.info/?page_id=5108).
+    <div class="callout callout-tip" markdown="1">
+    <div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+    <div class="copy" markdown="1">
+    <p class="label">TIP</p>
 
-6. Copy this device name and store it somewhere for later use. We will use it later to connect the Mac to the MEGA65 via the command line.
+    The `/dev` folder, known as the device folder, provides \*nix OSs, and users, a list of connected devices identified by device files. This is a unique and valuable feature of \*nix OSs. Without a wildcard, `*usb*`, this list is long. [Read more](http://www.linux-databook.info/?page_id=5108).
+    </div>
+    </div>
 
-    > **TIP:** Mac users will want to use [TextExpander](https://shareasale.com/r.cfm?b=1244105&u=1058092&m=81274&urllink=&afftrack=) to create a snippet for this long USB device file. Use this link for 20% off your first year!
+6. Copy this device name and store it somewhere for later use. We will use it later to connect the Mac to the MEGA≡65 via the command line.
+
+    <div class="callout callout-tip" markdown="1">
+    <div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+    <div class="copy" markdown="1">
+    <p class="label">TIP</p>
+
+    Mac users will want to use [TextExpander](https://shareasale.com/r.cfm?b=1244105&u=1058092&m=81274&urllink=&afftrack=) to create a snippet for this long USB device file. Use this link for 20% off your first year!
+    </div>
+    </div>
 
 ### M65 Connect
 
 If the command line version looks daunting, you can use *M65 Connect* (available for Mac, Linux, and Windows) to identify the device file using a more familiar application download, install, and user experience (thus the truncated instructions below).
 
-1. [Download *M65 Connect*](https://files.mega65.org?id=5919a8b8-c23c-4616-9a52-37e077076638) from the [MEGA65 Files Host](https://files.mega65.org/).
+1. [Download *M65 Connect*](https://files.mega65.org?id=5919a8b8-c23c-4616-9a52-37e077076638) from the [MEGA≡65 Files Host](https://files.mega65.org/).
 2. Install *M65 Connect*.
 3. Load the *M65 Connect* application.
 4. Press `⌘`+`O`. The *Connection Settings* dialog box will appear.
@@ -272,15 +288,22 @@ With the serial device file identified, you are ready to use the new command lin
 
 ### `mega65_ftp.osx` example
 
-In the example below, you will use `mega65_ftp.osx` to view the contents of the MEGA65 SD card:
+In the example below, you will use `mega65_ftp.osx` to view the contents of the MEGA≡65 SD card:
 
-1. Ensure the MEGA65 USB cable is connected to the Mac.
-2. Turn on the MEGA65.
-3. Use the terminal command below to connect the Mac to the MEGA65:
+1. Ensure the MEGA≡65 USB cable is connected to the Mac.
+2. Turn on the MEGA≡65.
+3. Use the terminal command below to connect the Mac to the MEGA≡65:
 
     `./mega65_ftp.osx -l /dev/cu.usbserial-251633005A3B1`
 
-    > **NOTE:** Replace my /dev device with the device file name you identified on your Mac.
+    <div class="callout callout-note" markdown="1">
+    <div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+    <div class="copy" markdown="1">
+    <p class="label">NOTE</p>
+
+    Replace my /dev device with the device file name you identified on your Mac.
+    </div>
+    </div>
 
 4. Several lines will appear and the prompt, `MEGA65 SD-Card:/` will appear as shown below:
 
@@ -319,17 +342,17 @@ In the example below, you will use `mega65_ftp.osx` to view the contents of the 
 
 {**UPDATE: 2021-08-29**} Use the steps below for an example of the use of `m65.osx` that's pretty cool:
 
-1. Ensure the MEGA65 USB cable is connected to the Mac.
-2. Turn on the MEGA65.
+1. Ensure the MEGA≡65 USB cable is connected to the Mac.
+2. Turn on the MEGA≡65.
 3. Use the terminal command below:
 
     `./m65.osx -l /dev/cu.usbserial-251633005A3B1 -T "10 print"`
 
-4. Press `⏎`. The text `10 PRINT` will transfer from the Mac to the MEGA65 on character at a time as if a ghost was using the MEGA65 keyboard.
+4. Press `⏎`. The text `10 PRINT` will transfer from the Mac to the MEGA≡65 on character at a time as if a ghost was using the MEGA≡65 keyboard.
 
-With a connection from the Mac to the MEGA65, explore the commands in the next section to find out what is possible with the `mega65_ftp.osx` command.
+With a connection from the Mac to the MEGA≡65, explore the commands in the next section to find out what is possible with the `mega65_ftp.osx` command.
 
-### MEGA65 File Transfer Program Command Reference:
+### MEGA≡65 File Transfer Program Command Reference:
 
 1. `dir` [directory\wildcardpattern] - show contents of current or specified sdcard directory. Can use a wildcard pattern on current directory.
 2. `ldir` [wildcardpattern] - shows the contents of current local directory.
@@ -374,7 +397,14 @@ I put a call out the Discord Channel for some cool things you can do with these 
 
 ### For `m65.osx`, common use-cases include:
 
-> NOTE: replace `comx` with the device file name identified.
+<div class="callout callout-note" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+<div class="copy" markdown="1">
+<p class="label">NOTE</p>
+
+replace `comx` with the device file name identified.
+</div>
+</div>
 
 1. Restart (-F), upload and run (-r) a C65 .PRJ file:
 
@@ -401,15 +431,15 @@ I put a call out the Discord Channel for some cool things you can do with these 
 While I've not spent a whole lot of time with these command line tools, here are a few things I'd like to see :
 
 1. Use the Ethernet port on a network instead of the USB cable.
-2. The mega65-tools needs a Mac universal binary installer. The process I document above is not for the faint of heart or new Mac users. To make the MEGA65 accessible to everyone, at least on a Mac, these tools must be packaged. **If you are a Mac developer and want to do this work, reach out to me and I'll connect you to the right folks.** I wish I had the knowledge, and time, to learn how to make the package myself.
+2. The mega65-tools needs a Mac universal binary installer. The process I document above is not for the faint of heart or new Mac users. To make the MEGA≡65 accessible to everyone, at least on a Mac, these tools must be packaged. **If you are a Mac developer and want to do this work, reach out to me and I'll connect you to the right folks.** I wish I had the knowledge, and time, to learn how to make the package myself.
 4. The `m65` tools need a GUI for mass use. As with #2, I wish I had the time for this and I'm sending out another call to a Mac developer for help.
 5. *M65 Connect* uses `mega65_ftp.osx` as its connection backend; however, it does not reveal all the tools. I'm sure updates to the application will include these in the future.
 
-Interacting with the community to write this post, and the writing itself, was a blast. Throughout this project, I not only learned how to connect the MEGA65 to my Mac but I learned more about my Mac, the MEGA65, and the development process. Every new interaction with the MEGA65 and the community makes me feel like a member of a thriving developer community dedicated to the release of something special. As I've said before, start saving those pennies Commodore and 8-bit computer fans.
+Interacting with the community to write this post, and the writing itself, was a blast. Throughout this project, I not only learned how to connect the MEGA≡65 to my Mac but I learned more about my Mac, the MEGA≡65, and the development process. Every new interaction with the MEGA≡65 and the community makes me feel like a member of a thriving developer community dedicated to the release of something special. As I've said before, start saving those pennies Commodore and 8-bit computer fans.
 
 ## Join the Fun
 
-Don't miss the MEGA fun, <font color="red">SUBSCRIBE</font> to my [YouTube channel](https://www.youtube.com/stevencombs) and check out [my other MEGA65 related posts](/mega65).
+Don't miss the MEGA fun, <font color="red">SUBSCRIBE</font> to my [YouTube channel](https://www.youtube.com/stevencombs) and check out [my other MEGA≡65 related posts](/mega65).
 
 Help make this content better! Leave your comments, corrections, additions, and thoughts in the comments below. You can also email me at [steven@retrocombs.com](mailto:steven@retrocombs.com). Thanks for reading and if you are inclined, please let others know about the blog using the hashtag #retroCombs.
 

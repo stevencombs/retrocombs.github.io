@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.seo_title %}{% include seo-head.html %}{% else %}{% seo %}{% endif %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ site.favicon | default: '/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ site.favicon_png | default: '/favicon-32.png' | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ site.apple_touch_icon | default: '/apple-touch-icon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/mega65-guide.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/mega65-pages.css' | relative_url }}">
+</head>
+<body class="ug-manual mega65-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ '/mega65' | relative_url }}">
+        <img src="{{ '/images/design/mega65.svg' | relative_url }}" width="44" height="44" alt="">
+        <span>
+          <strong>MEGA≡65</strong>
+          <small>retroCombs resources</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="MEGA≡65">
+        <a href="{{ '/' | relative_url }}">retroCombs</a>
+        <a href="{{ '/mega65' | relative_url }}"{% if page.url == '/mega65' or page.url == '/mega65/' %} aria-current="page"{% endif %}>MEGA≡65</a>
+        <a href="{{ '/mega65-blog' | relative_url }}"{% if page.url == '/mega65-blog' or page.url == '/mega65-blog/' %} aria-current="page"{% endif %}>Blog</a>
+        <a href="{{ '/mega65-users-guide' | relative_url }}">User's Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  {% assign m65_is_hub = false %}
+  {% if page.url == '/mega65' or page.url == '/mega65/' %}
+    {% assign m65_is_hub = true %}
+  {% endif %}
+  {% assign m65_is_blog = false %}
+  {% if page.url == '/mega65-blog' or page.url == '/mega65-blog/' %}
+    {% assign m65_is_blog = true %}
+  {% endif %}
+
+  <div class="wrap manual-head">
+    <div class="plate">
+      <p class="who">Published by retroCombs{% if page.date %} · {{ page.date | date: '%-d %B %Y' }}{% endif %}</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+      {% unless m65_is_hub %}
+      <p class="series-back"><a href="{{ '/mega65' | relative_url }}">MEGA≡65 resources</a>{% if page.date %} · Companion page{% endif %}</p>
+      {% endunless %}
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <div>
+      <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+      <nav class="toc" id="toc" aria-label="Contents">
+        <h2>Contents</h2>
+        {% if m65_is_blog %}
+        <ol>
+          <li><a href="#posts">Posts</a></li>
+        </ol>
+        {% else %}
+        {% include toc.html html=content h_min=2 h_max=3 %}
+        {% endif %}
+        <h2>MEGA≡65</h2>
+        <ul class="series-toc">
+          <li><a href="{{ '/mega65' | relative_url }}"{% if m65_is_hub %} aria-current="page"{% endif %}>Resources</a></li>
+          <li><a href="{{ '/mega65-blog' | relative_url }}"{% if m65_is_blog %} aria-current="page"{% endif %}>Blog posts</a></li>
+          <li><a href="{{ '/mega65-users-guide' | relative_url }}">User's Guide series</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main">
+      {% capture body %}{% include affiliate-links.html html=content %}{% endcapture %}
+      {% capture body %}{% include lazy-images.html html=body %}{% endcapture %}
+      {% include affiliate-note.html %}
+      <div class="chapter ug-body">
+        {{ body }}
+      </div>
+
+      {% if page.date %}
+      {% assign m65_posts = site.categories.mega65 | sort: 'date' %}
+      {% assign prev_post = nil %}
+      {% assign next_post = nil %}
+      {% assign seen_current = false %}
+      {% for item in m65_posts %}
+        {% if item.layout == 'mega65-page' %}
+          {% if item.url == page.url %}
+            {% assign seen_current = true %}
+          {% elsif seen_current and next_post == nil %}
+            {% assign next_post = item %}
+          {% elsif seen_current == false %}
+            {% assign prev_post = item %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      <nav class="prevnext" aria-label="More MEGA≡65 posts">
+        {% if prev_post %}
+        <a class="prev" href="{{ prev_post.url | relative_url }}"><small>← Previous</small><b>{{ prev_post.title }}</b></a>
+        {% else %}
+        <div class="prev none"><small>← Previous</small><b>Start of the MEGA≡65 posts</b></div>
+        {% endif %}
+        {% if next_post %}
+        <a class="next" href="{{ next_post.url | relative_url }}"><small>Next →</small><b>{{ next_post.title }}</b></a>
+        {% else %}
+        <div class="next none"><small>Next →</small><b>Latest MEGA≡65 post</b></div>
+        {% endif %}
+      </nav>
+      {% endif %}
+
+      {% include comments.html %}
+    </main>
+  </div>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="stripes" aria-hidden="true" style="margin-bottom:16px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="foot-links">
+        <a href="{{ '/mega65' | relative_url }}">MEGA≡65 resources</a>
+        <a href="{{ '/mega65-blog' | relative_url }}">MEGA≡65 blog</a>
+        <a href="{{ '/mega65-users-guide' | relative_url }}">User's Guide</a>
+        <a href="{{ '/' | relative_url }}">retrocombs.com</a>
+        <a href="https://paypal.me/stevencombs">Tip on PayPal</a>
+      </div>
+      <p class="fine">If this page helped, you can tip me on PayPal: https://paypal.me/stevencombs</p>
+      <p class="fine">© {{ 'now' | date: '%Y' }} retroCombs</p>
+    </div>
+  </footer>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <script src="{{ '/assets/js/yt-lite.js' | relative_url }}" defer></script>
+  <script>
+    (function(){
+      var btn = document.querySelector('.toc-toggle');
+      var toc = document.getElementById('toc');
+      if(!btn || !toc) return;
+      btn.addEventListener('click', function(){
+        var open = toc.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      toc.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){
+          if(window.matchMedia('(max-width: 900px)').matches){
+            toc.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ---
-layout: post
-title: 'Part II: Playing the C64 demos from the MEGA65 onboarding SD card'
+layout: mega65-page
+title: 'Part II: Playing the C64 demos from the MEGA≡65 onboarding SD card'
 date: 2022-03-19
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
@@ -15,33 +15,17 @@ image:
   path: /images/posts/c64-on-mega65-livestream2/c64-on-mega65-livestream2.jpg
   width: 1280
   height: 720
-  alt: 'Part II: Playing the C64 demos from the MEGA65 onboarding SD card'
+  alt: 'Part II: Playing the C64 demos from the MEGA≡65 onboarding SD card'
 kind: livestream
 ---
 
-This is the companion blog post for my 2022-03-13 live stream edit; _Part II: Playing the C64 demos from the MEGA65 onboarding SD card_. This 29 minute video is an edit of a longer one hour and thirty-five minute live stream where I continue my look at the "b-side" of the MEGA65 onboarding SD card that includes a C64 disk image full of games and demos to run on the MEGA65 in Commodore 64 mode. Before the demos, I share a couple of recent retro-related purchases, or RRRPs, or triple R P!
+This is the companion blog post for my 2022-03-13 live stream edit; _Part II: Playing the C64 demos from the MEGA≡65 onboarding SD card_. This 29 minute video is an edit of a longer one hour and thirty-five minute live stream where I continue my look at the "b-side" of the MEGA≡65 onboarding SD card that includes a C64 disk image full of games and demos to run on the MEGA≡65 in Commodore 64 mode. Before the demos, I share a couple of recent retro-related purchases, or RRRPs, or triple R P!
 
 If you need to get caught up, be sure and check out part one. Here are the details:
 
 - [Watch the 25 Minuted Edit](https://youtu.be/eaYErOyKfww) - Includes additional content not found in the original live stream
 
 ----
-
-**Table of Contents**
-
-<!-- TOC -->
-
-- [Support the Blog and Channel](#support-the-blog-and-channel)
-- [Companion YouTube Video](#companion-youtube-video)
-- [Watch the Entire Live Stream](#watch-the-entire-live-stream)
-- [Video Errata](#video-errata)
-- [Links Mentioned in this Episode](#links-mentioned-in-this-episode)
-- [RRRPs](#rrrps)
-- [B-Side Commodore C64 Demos and Games Continued](#b-side-commodore-c64-demos-and-games-continued)
-- [Final Thoughts](#final-thoughts)
-- [Join the Fun](#join-the-fun)
-
-<!-- /TOC -->
 
 ----
 
@@ -58,11 +42,11 @@ Thank you to these members for supporting me at the C128 level; making them retr
 
 ## Companion YouTube Video
 
-Title: _Part II: Playing the C64 demos from the MEGA65 onboarding SD card_
+Title: _Part II: Playing the C64 demos from the MEGA≡65 onboarding SD card_
 
-In the video below, I continue my exploration of the C64 disk image included with the MEGA65 onboarding SD card.
+In the video below, I continue my exploration of the C64 disk image included with the MEGA≡65 onboarding SD card.
 
-{% include youtube.html id="yLiZ7nmXcqE" title="Part II: Playing the C64 demos from the MEGA65 onboarding SD card" cta="false" %}
+{% include youtube.html id="yLiZ7nmXcqE" title="Part II: Playing the C64 demos from the MEGA≡65 onboarding SD card" cta="false" %}
 
 {% include member-cta.html channel="retrocombs" %}
 
@@ -76,18 +60,18 @@ None as of 2022-03-19.
 
 ## Links Mentioned in this Episode
 
-Below are the links I mention in this blog post and companion video. All Amazon links are affiliate links. I’d like to thank everyone for your support of the blog and the YouTube channel by starting your purchases here!
+Below are the links I mention in this blog post and companion video.
 
-1. [MEGA65](https://www.mega65.org)
+1. [MEGA≡65](https://www.mega65.org)
 2. [Hyperkin Ranger Controller](https://link.amazon/B0fysS6Ec)
 3. [Hyperkin Trooper Controller](https://amzn.to/3l1CHXj)
-4. [Hybernated I for MEGA65](https://www.polyplay.xyz/Hibernated-1-Directors-Cut-MEGA65_1)
+4. [Hybernated I for MEGA≡65](https://www.polyplay.xyz/Hibernated-1-Directors-Cut-MEGA65_1)
 
 ## RRRPs
 
 I unbox three items purchased from AliExpress and I'm likely never to purchase from them again. Long arrival times make me forget what I ordered! I'm using Amazon links below for faster shipping.
 
-1. $10 [HDMI Capture Device](https://amzn.to/3JsfmYL) - To use with OBS studio but these work to capture the MEGA65.
+1. $10 [HDMI Capture Device](https://amzn.to/3JsfmYL) - To use with OBS studio but these work to capture the MEGA≡65.
 2. $26 [Vacuum Solder Sucker](https://amzn.to/3qfbmDl) - I'm afraid to plug it in. I'll let you know how it goes.
 3. $8 Solder Fan - but looks like a PC fan with a USB-C connection.
 
@@ -95,7 +79,14 @@ I unbox three items purchased from AliExpress and I'm likely never to purchase f
 
 Below is a list of the demos and games I share along with thoughts and links. We'll start with the games (the programs on the disk image above the line).
 
-> **NOTE:** `LOAD` commands include blank space and I represent these with the `␣` character.
+<div class="callout callout-note" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+<div class="copy" markdown="1">
+<p class="label">NOTE</p>
+
+`LOAD` commands include blank space and I represent these with the `␣` character.
+</div>
+</div>
 
 **C64Anabalt** - An impressive side-scroller, [available on cartridge](https://www.rgcd.co.uk/2012/01/c64anabalt-cartridge-available-c64.html), is an official conversion of Adam Atomic & Danny B.'s award-winning single-button 2009 indie game C64Anabalt for the 8-Bit, 64KB RAM, 1Mhz Commodore 64 home computer developed by Paul Koller.
 
@@ -179,7 +170,7 @@ LOAD Command: `LOAD "AIRWOLF MUSIC"`
 
 We have another round of demos to go and I'll cover those during another live stream; or Part III. Subscribe to both the blog and the [YouTube channel](https://www.youtube.com/stevencombs) (and hit that alert button) to receive updates.
 
-The C64 disk image is a nice addition to the MEGA65. It is my understanding that they prepared the SD Cards for the spring release of the MEGA65. It is unlikely any of the titles will change, but what's included is a nice way to highlight C64 mode. There are many more demos that I didn't have time to view and there will be a part III. If you're interested, leave a comment below.
+The C64 disk image is a nice addition to the MEGA≡65. It is my understanding that they prepared the SD Cards for the spring release of the MEGA≡65. It is unlikely any of the titles will change, but what's included is a nice way to highlight C64 mode. There are many more demos that I didn't have time to view and there will be a part III. If you're interested, leave a comment below.
 
 ## Join the Fun
 

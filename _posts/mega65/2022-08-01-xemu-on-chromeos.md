@@ -1,6 +1,6 @@
 ---
-layout: post
-title: 'Run a MEGA65 on your Chromebook using Xemu'
+layout: mega65-page
+title: 'Run a MEGA≡65 on your Chromebook using Xemu'
 date: 2022-08-01
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
@@ -18,42 +18,17 @@ image:
   path: /images/posts/mega65-on-chromeos/xemu-chromeos.jpg
   width: 1280
   height: 720
-  alt: 'Title card for the video on installing the MEGA65 Xemu emulator on a Chromebook'
+  alt: 'Title card for the video on installing the MEGA≡65 Xemu emulator on a Chromebook'
 kind: how-to
 ---
 
-In the post [Run a MEGA65 on your Mac using Xemu](/xemu-on-mac), I show how to install the XEMU emulator for the MEGA65, _xmega65_, on a Mac. It's time to stretch my operating system’s legs and install it on another popular system. No, I'm not installing on Windows but on an operating system that may surprise many; ChromeOS!
+In the post [Run a MEGA≡65 on your Mac using Xemu](/xemu-on-mac), I show how to install the XEMU emulator for the MEGA≡65, _xmega65_, on a Mac. It's time to stretch my operating system’s legs and install it on another popular system. No, I'm not installing on Windows but on an operating system that may surprise many; ChromeOS!
 
-![Title card for the video on installing the MEGA65 Xemu emulator on a Chromebook](/images/posts/mega65-on-chromeos/xemu-chromeos.jpg)
+![Title card for the video on installing the MEGA≡65 Xemu emulator on a Chromebook](/images/posts/mega65-on-chromeos/xemu-chromeos.jpg)
 
-The process to install Xemu on ChromeOS is, unsurprisingly, similar to the Linux version since I'll use a Linux container on ChromeOS. But don't let that scare you. The Linux container feature is now out of beta and it has never been easier to install Linux apps on your Chromebook. Xemu is ready to download as an easy to install `.deb` file for Intel-based ChromeOS devices. If you have an ARM-based ChromeOS device, I have you covered. It is a more involved process, but if you follow my steps closely, you will have the MEGA65 emulator up and running in no time. Let's get started!
+The process to install Xemu on ChromeOS is, unsurprisingly, similar to the Linux version since I'll use a Linux container on ChromeOS. But don't let that scare you. The Linux container feature is now out of beta and it has never been easier to install Linux apps on your Chromebook. Xemu is ready to download as an easy to install `.deb` file for Intel-based ChromeOS devices. If you have an ARM-based ChromeOS device, I have you covered. It is a more involved process, but if you follow my steps closely, you will have the MEGA≡65 emulator up and running in no time. Let's get started!
 
 ----
-
-## Table of Contents
-
-- [Table of Contents](#table-of-contents)
-- [Support the Blog and Channel](#support-the-blog-and-channel)
-- [Companion YouTube Video](#companion-youtube-video)
-- [Video Errata](#video-errata)
-- [Links Mentioned in this Episode](#links-mentioned-in-this-episode)
-- [Identify ChomeOS Device Processor](#identify-chomeos-device-processor)
-- [Create a Linux Container](#create-a-linux-container)
-- [Share the Downloads Folder with Linux Container](#share-the-downloads-folder-with-linux-container)
-- [Install Xemu on ChromeOS Intel](#install-xemu-on-chromeos-intel)
-  - [Download and Install Xemu on Chrome OS Intel](#download-and-install-xemu-on-chrome-os-intel)
-  - [Start xmega65 on ChromeOS Intel](#start-xmega65-on-chromeos-intel)
-- [Install Xemu on ChromeOS ARM](#install-xemu-on-chromeos-arm)
-  - [Build and Install an XEMU `.deb` File for Chrome OS ARM](#build-and-install-an-xemu-deb-file-for-chrome-os-arm)
-  - [Build the xmega65 Emulator Only for ChromeOS ARM](#build-the-xmega65-emulator-only-for-chromeos-arm)
-    - [Start xmega65 on ChromeOS ARM](#start-xmega65-on-chromeos-arm)
-    - [Create a Launcher Entry](#create-a-launcher-entry)
-- [Download the MEGA65 ROM](#download-the-mega65-rom)
-- [Update Files on SD card Image](#update-files-on-sd-card-image)
-- [Using xmega65](#using-xmega65)
-- [Limitations](#limitations)
-- [What's Next?](#whats-next)
-- [Join the Fun](#join-the-fun)
 
 ----
 
@@ -63,9 +38,9 @@ Check out the [supporters page](/supporters) to learn about my amazing supporter
 
 ## Companion YouTube Video
 
-Title: _Run a MEGA65 on your Chromebook in a Linux Container_
+Title: _Run a MEGA≡65 on your Chromebook in a Linux Container_
 
-{% include youtube.html id="z65O6bxIkaY" title="Run a MEGA65 on your Chromebook in a Linux Container" cta="false" %}
+{% include youtube.html id="z65O6bxIkaY" title="Run a MEGA≡65 on your Chromebook in a Linux Container" cta="false" %}
 
 {% include member-cta.html channel="retrocombs" %}
 
@@ -78,14 +53,14 @@ Title: _Run a MEGA65 on your Chromebook in a Linux Container_
 
 ## Links Mentioned in this Episode
 
-Below are the links I mention in this blog post and companion video. All Amazon links are affiliate links. I’d like to thank everyone for your support of the blog and the YouTube channel when you start your purchases here!
+Below are the links I mention in this blog post and companion video.
 
 - [Lenovo Duet 5 - ARM](https://amzn.to/3vz3Yp9)
 - Google Pixelbook - Intel
 - Google Pixel Slate - ARM
 - [Xemu page](https://github.lgb.hu/xemu/)
-- [MEGA65 FilesHost](https://files.mega65.org)
-- [Patch the Original Commodore 65 ROM for the MEGA65, Xemu, Dev Kit, or Nexys4](/patch-c65-rom)
+- [MEGA≡65 FilesHost](https://files.mega65.org)
+- [Patch the Original Commodore 65 ROM for the MEGA≡65, Xemu, Dev Kit, or Nexys4](/patch-c65-rom)
 - [TheC64 Joystick](https://amzn.to/43lVHUh)
 - Hyperkin Tropper II Joystick
 
@@ -109,7 +84,7 @@ The process to create a Linux Container is the same for both Intel and ARM based
 
 6. Select the newly created Linux Group.
 
-7. Select the new _Terminal_ entry. A terminal window will load. We will use this window several times to install the MEGA65 emulator.
+7. Select the new _Terminal_ entry. A terminal window will load. We will use this window several times to install the MEGA≡65 emulator.
 
 The Linux container includes other options; however, they are beyond this post and we don't need to change the default.
 
@@ -153,7 +128,7 @@ Xemu installs several new entries in the Launcher. Other options include additio
 
 Double-click the _xmega65_ option. The application will start. The application window is tiny. Resize the window until it suits you. Prompts will ask you to make several decisions. I show these in the companion video but always use the default options _OK_ and _YES_ the first time you open the emulator.
 
-We are now ready to install a ROM. Skip down to the [Download the MEGA65 ROM](#download-the-mega65-rom) section.
+We are now ready to install a ROM. Skip down to the [Download the MEGA≡65 ROM](#download-the-mega65-rom) section.
 
 ## Install Xemu on ChromeOS ARM
 
@@ -167,7 +142,14 @@ Before we install using either option, we must first install required dependenci
 
 2. Follow the series of _Terminal_ commands below.
 
-> __NOTE:__ Xemu includes several emulators; however, this process will only compile the MEGA65 emulator _xmega65_.
+<div class="callout callout-note" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+<div class="copy" markdown="1">
+<p class="label">NOTE</p>
+
+Xemu includes several emulators; however, this process will only compile the MEGA≡65 emulator _xmega65_.
+</div>
+</div>
 
 ```
 sudo apt update
@@ -210,9 +192,9 @@ The installation file is now accessible using the ChromeOS _Files_ application. 
 
 5. Click the _Install_ button. The file will install all Xemu emulators and place icons in the ChromeOS _Launcher_.
 
-6. Select _xmega65_ from the _Launcher_ to load the MEGA65 emulator.
+6. Select _xmega65_ from the _Launcher_ to load the MEGA≡65 emulator.
 
-You are now ready to install a ROM. Skip down to the [Download the MEGA65 ROM](#download-the-mega65-rom) section.
+You are now ready to install a ROM. Skip down to the [Download the MEGA≡65 ROM](#download-the-mega65-rom) section.
 
 ### Build the xmega65 Emulator Only for ChromeOS ARM
 
@@ -225,7 +207,14 @@ make targets/mega65
 
 The _xmega65_ is compiled and ready to run on the ARM ChromeOS device.
 
-> **NOTE:** You can make a `.deb` from this directory. Use the command `make targets/mega65 deb`.
+<div class="callout callout-note" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+<div class="copy" markdown="1">
+<p class="label">NOTE</p>
+
+You can make a `.deb` from this directory. Use the command `make targets/mega65 deb`.
+</div>
+</div>
 
 #### Start xmega65 on ChromeOS ARM
 
@@ -258,7 +247,6 @@ Developer and retroCombs supporter, Gurcé, made an excellent recommendation on 
 
 <hr></hr>
 
-
 You can now launch the emulator anywhere within the _Terminal_ using the simple command, `xmega65`.
 
 Running _xmega65_ from the _Terminal_ may not be everyone's cup of tea. Installation on an Intel device using a `.deb` file automatically creates a _Launcher_ entry. On ARM systems, this is not the case (for now). We can create a _Launcher_ entry using the steps below:
@@ -281,15 +269,15 @@ Running _xmega65_ from the _Terminal_ may not be everyone's cup of tea. Installa
 
 5. Click it to load _xmega65_.
 
-With the MEGA65 emulator installed and a _Launcher_ entry created, it is time to install a ROM and start using the MEGA65 emulator.
+With the MEGA≡65 emulator installed and a _Launcher_ entry created, it is time to install a ROM and start using the MEGA≡65 emulator.
 
-## Download the MEGA65 ROM
+## Download the MEGA≡65 ROM
 
 With _xmega65_ installed on both Intel and ARM processor ChromeOS devices, I can now merge the instructions.
 
-Don't let the glowing and text-filled _xmega65_ screen scare you. We don't need to do anything other than install a ROM file from the [MEGA65 FilesHost](https://files.mega65.org). 
+Don't let the glowing and text-filled _xmega65_ screen scare you. We don't need to do anything other than install a ROM file from the [MEGA≡65 FilesHost](https://files.mega65.org). 
 
-I've covered this in other posts and videos, but there is a closed ROM and an open ROM. The closed ROM is for those who own a MEGA65 Dev Kit or MEGA65. I'll show that one in my example since I own both. If you don't own either, you can legally download an original C65 ROM from the free version of the [C64Forever Cloanto](https://www.c64forever.com/) package. You can then patch it using the tools on the FileHost. I document this process in my [Patch the Original Commodore 65 ROM for the MEGA65, Xemu, Dev Kit, or Nexys4](/patch-c65-rom) post and video.
+I've covered this in other posts and videos, but there is a closed ROM and an open ROM. The closed ROM is for those who own a MEGA≡65 Dev Kit or MEGA≡65. I'll show that one in my example since I own both. If you don't own either, you can legally download an original C65 ROM from the free version of the [C64Forever Cloanto](https://www.c64forever.com/) package. You can then patch it using the tools on the FileHost. I document this process in my [Patch the Original Commodore 65 ROM for the MEGA≡65, Xemu, Dev Kit, or Nexys4](/patch-c65-rom) post and video.
 
 If you have access, you can [download the closed ROM here](https://files.mega65.org?id=54e69439-f25e-4124-8c78-22ea7ddc0f1c). On ChromeOS, the file will download directly to your _Downloads_ folder.
 
@@ -309,7 +297,7 @@ To load the ROM, follow the steps below:
 
 5. Click the _OK_ button. The emulator will reset with the new ROM.
 
-When the MEGA65 team releases new ROMs, use this same technique to update the emulator.
+When the MEGA≡65 team releases new ROMs, use this same technique to update the emulator.
 
 ## Using xmega65
 
@@ -324,11 +312,11 @@ I won't go into all the features of the emulator; however, below are a three thi
     20 GOTO 10
     ```
  
-3. Download my [MEGA65 Colors BASIC Demo .D81 image file](https://files.mega65.org?id=1813f548-7280-4b73-9112-abc24b90892b) from the FileHost to the _Downloads_ folder. Mount the image using the _xmega65_ menu. List the contents using the `DIR` command and then use the `/` followed by ⏎ to run the program on the disk. No need to clean up the listing after the `/` character. The MEGA65 ROM takes care of that for you.
+3. Download my [MEGA≡65 Colors BASIC Demo .D81 image file](https://files.mega65.org?id=1813f548-7280-4b73-9112-abc24b90892b) from the FileHost to the _Downloads_ folder. Mount the image using the _xmega65_ menu. List the contents using the `DIR` command and then use the `/` followed by ⏎ to run the program on the disk. No need to clean up the listing after the `/` character. The MEGA≡65 ROM takes care of that for you.
 
 <!-- RECORD NUMBER 3 ↑ -->
 
-Want more? Time to begin your MEGA65 journey and you can start with my [MEGA65 resource page](/mega65).
+Want more? Time to begin your MEGA≡65 journey and you can start with my [MEGA≡65 resource page](/mega65).
 
 ## Limitations
 
@@ -346,13 +334,13 @@ I'll continue to research all these important quirks to make using the Xemu emul
 
 ## What's Next?
 
-Chromebook devices are more popular than ever and now you can wow your friends and family by running the MEGA65 emulator, a modern retro computer recreation, on the device you use every day. Along this journey, you learned much more about using Linux containers to expand the capabilities of your ChromeOS device.
+Chromebook devices are more popular than ever and now you can wow your friends and family by running the MEGA≡65 emulator, a modern retro computer recreation, on the device you use every day. Along this journey, you learned much more about using Linux containers to expand the capabilities of your ChromeOS device.
 
 Earlier, I list three ways you can get started with the emulator; however, below are two additional recommendations from my blog and channel:
 
-1. [Converting a Commodore 128 Submarine Tracking System BASIC Program to the MEGA65](/sub-track-sys)
+1. [Converting a Commodore 128 Submarine Tracking System BASIC Program to the MEGA≡65](/sub-track-sys)
 
-2. [Master the MEGA65 Keyboard](/master-mega65-keyboard)
+2. [Master the MEGA≡65 Keyboard](/master-mega65-keyboard)
 
 ## Join the Fun
 
