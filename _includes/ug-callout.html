@@ -1,0 +1,39 @@
+{%- comment -%}
+  retroBot callout for the MEGA≡65 User's Guide series.
+  kind: tip | note | trick | feature | warning | try
+  label: optional visible label
+  body: HTML or markdown already rendered
+{%- endcomment -%}
+{%- assign ug_kind = include.kind | default: "note" | downcase -%}
+{%- if ug_kind == "warning" or ug_kind == "important" or ug_kind == "remember" or ug_kind == "license warning" -%}
+  {%- assign ug_art = "retrobot-trick.png" -%}
+  {%- assign ug_class = "callout-trick" -%}
+  {%- assign ug_label = include.label | default: "WARNING" -%}
+{%- elsif ug_kind == "tip" -%}
+  {%- assign ug_art = "retrobot-tip.png" -%}
+  {%- assign ug_class = "callout-tip" -%}
+  {%- assign ug_label = include.label | default: "TIP" -%}
+{%- elsif ug_kind == "try" -%}
+  {%- assign ug_art = "retrobot-tip.png" -%}
+  {%- assign ug_class = "callout-try" -%}
+  {%- assign ug_label = include.label | default: "TRY THIS NOW!" -%}
+{%- elsif ug_kind == "trick" -%}
+  {%- assign ug_art = "retrobot-trick.png" -%}
+  {%- assign ug_class = "callout-trick" -%}
+  {%- assign ug_label = include.label | default: "TRICK" -%}
+{%- elsif ug_kind == "feature" -%}
+  {%- assign ug_art = "retrobot-feature.png" -%}
+  {%- assign ug_class = "callout-feature" -%}
+  {%- assign ug_label = include.label | default: "FEATURE" -%}
+{%- else -%}
+  {%- assign ug_art = "retrobot-note.png" -%}
+  {%- assign ug_class = "callout-note" -%}
+  {%- assign ug_label = include.label | default: "NOTE" -%}
+{%- endif -%}
+<div class="callout {{ ug_class }}">
+  <div class="art"><img src="{{ '/mega-markdown/assets/' | append: ug_art | relative_url }}" width="512" height="512" alt="retroBot {{ ug_label }}"></div>
+  <div class="copy">
+    <p class="label">{{ ug_label }}</p>
+    {{ include.body }}
+  </div>
+</div>

@@ -1,0 +1,8 @@
+{%- comment -%}
+  Keycap for the MEGA≡65 User's Guide series.
+  k: key label, or a chord such as MEGA+SHIFT or SHIFT+£.
+  MEGA renders as the 7×7 app-menu glyph.
+{%- endcomment -%}
+{%- assign ug_chord = include.k | default: include.key | strip -%}
+{%- assign ug_parts = ug_chord | split: "+" -%}
+<span class="key">{%- for ug_part in ug_parts -%}{%- assign ug_label = ug_part | strip -%}{%- unless forloop.first -%}+{%- endunless -%}{%- if ug_label == "MEGA" or ug_label == "mega" -%}{% include mega-glyph.html %}{%- else -%}{{ ug_label }}{%- endif -%}{%- endfor -%}</span>
