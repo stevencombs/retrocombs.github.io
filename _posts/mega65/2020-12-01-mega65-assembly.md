@@ -1,6 +1,6 @@
 ---
-layout: post
-title: 'MEGA65 DevKit Open the box, assembly, and first use'
+layout: mega65-page
+title: 'MEGA≡65 DevKit Open the box, assembly, and first use'
 date: '2020-12-01'
 author: 'Steven B. Combs, Ph.D.'
 permalink: mega65-1
@@ -24,10 +24,17 @@ I'm really excited! I mean, 15 year-old boy excited. That's how I felt while ope
 {% include review-box.html
    type="bench"
    status="Working"
-   summary="I open, put together and power on the MEGA65 DevKit. Even in its acrylic case, it feels like a real Commodore. Note: the RTC clock battery isn't included."
+   summary="I open, put together and power on the MEGA≡65 DevKit. Even in its acrylic case, it feels like a real Commodore. Note: the RTC clock battery isn't included."
    channel="retrocombs" %}
 
-> **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
+<div class="callout callout-tip" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+<div class="copy" markdown="1">
+<p class="label">TIP</p>
+
+If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
+</div>
+</div>
 
 With all their performance, memory, state-of-the-art ARM processor, and design, they just don't have that nostalgic feel of the  that takes me back to a time when computers were exciting and more than just a tool to be used every day. Don't believe I was excited? Check out my video below and then read on for some additional thoughts on the  DevKit.
 
@@ -51,7 +58,7 @@ There are always errors and I'm not ashamed to admit it. That's how we learn. He
 
 ## Links Mentioned in this Episode
 
-Below are the links I mention in the video. Any Amazon links are affiliate links. Thanks for supporting the blog and the YouTube channel!
+Below are the links I mention in the video.
 
 1. [](https://mega65.org/)
 2. [Museum of Electronic Games & Art (MEGA)](https://www.m-e-g-a.org/)

@@ -1,6 +1,6 @@
 ---
-layout: post
-title: 'Use the Retrohax.net mouSTer on the MEGA65'
+layout: mega65-page
+title: 'Use the Retrohax.net mouSTer on the MEGA≡65'
 date: '2021-03-20'
 author: 'Steven B. Combs, Ph.D.'
 permalink: 'mouster'
@@ -15,26 +15,33 @@ image:
   path: /images/posts/mouster/mouster.jpg
   width: 1280
   height: 720
-  alt: 'FAST LOAD: Use the Retrohax.net mouSTer on the MEGA65'
+  alt: 'FAST LOAD: Use the Retrohax.net mouSTer on the MEGA≡65'
 kind: bench
 ---
 
-In this FAST LOAD, I try to get the new mouSTer from Retrohax.net working with my MEGA65 Developer Kit. Watch the video below and then come back to this blog post to see if I was successful. Spoiler alert; at first the device did not work; however, I get this wonderful USB HID to DB9 connection device working, and it's not as hard as I imagined.
+In this FAST LOAD, I try to get the new mouSTer from Retrohax.net working with my MEGA≡65 Developer Kit. Watch the video below and then come back to this blog post to see if I was successful. Spoiler alert; at first the device did not work; however, I get this wonderful USB HID to DB9 connection device working, and it's not as hard as I imagined.
 
 {% include review-box.html
    type="bench"
    status="Working"
-   summary="At first the mouSTer didn't work with my MEGA65. Once set up, this USB-to-DB9 adapter runs my USB mouse, and it wasn't as hard as I imagined."
+   summary="At first the mouSTer didn't work with my MEGA≡65. Once set up, this USB-to-DB9 adapter runs my USB mouse, and it wasn't as hard as I imagined."
    parts="Config file is in the post"
    channel="retrocombs" %}
 
-> **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
+<div class="callout callout-tip" markdown="1">
+<div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+<div class="copy" markdown="1">
+<p class="label">TIP</p>
 
-## YouTube Video: _FAST LOAD: Use the Retrohax.net mouSTer on the MEGA65_
+If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
+</div>
+</div>
 
-In the video below, I connect a mouSTer to a MEGA65 and see if it works.
+## YouTube Video: _FAST LOAD: Use the Retrohax.net mouSTer on the MEGA≡65_
 
-{% include youtube.html id="OdPSfqBS5S8" title="YouTube Video: _FAST LOAD: Use the Retrohax.net mouSTer on the MEGA65" cta="false" %}
+In the video below, I connect a mouSTer to a MEGA≡65 and see if it works.
+
+{% include youtube.html id="OdPSfqBS5S8" title="YouTube Video: _FAST LOAD: Use the Retrohax.net mouSTer on the MEGA≡65" cta="false" %}
 
 {% include member-cta.html channel="retrocombs" %}
 
@@ -42,7 +49,7 @@ In the video below, I connect a mouSTer to a MEGA65 and see if it works.
 
 I embed the video markers below in the video so you can jump around to specific content. Of course, I hope you watch the entire video!
 
-* [00:00] MEGA65 Update
+* [00:00] MEGA≡65 Update
 * [00:05] CR 1220 Battery
 * [00:12] Disk Drive Mounting Spacers
 * [00:23] No 1351
@@ -52,7 +59,7 @@ I embed the video markers below in the video so you can jump around to specific 
 * [01:15] Package Contents
 * [01:25] mouSTer overview
 * [01:37] plug in the mouSTer
-* [01:48] MEGA65 Starter Guide
+* [01:48] MEGA≡65 Starter Guide
 * [01:55] Connect and out of box test
 * [02:52] Upgrade mouSTer firmware
 * [03:50] New firmware test
@@ -68,13 +75,13 @@ None as of 2021-03-20
 
 ## Links Mentioned in this Episode:
 
-Below are the links to the entire Retro Games Commodore series. All Amazon links are affiliate links (#ad). Thanks for supporting the blog and the YouTube channel!
+Below are the links to the entire Retro Games Commodore series.
 
-1. [MEGA65](https://mega65.org/)
+1. [MEGA≡65](https://mega65.org/)
 1. [Retrohax.net](https://www.retrohax.net)
 2. [mouSTer](https://retrohax.net/shop/modulesandparts/mouster/)
 3. [mouSTer Firmware](http://jil.guru/mouSTer/)
-4. [MEGA65 Build](/mega65-1)
+4. [MEGA≡65 Build](/mega65-1)
 5. [Victsing USB/BT Mouse Review and Video](/victsing-wireless-mouse)
 6. [Victsing at Amazon](https://amzn.to/3mDnPNt)
 
@@ -84,7 +91,7 @@ Below are additional mouSTer thoughts and information I did not include or elabo
 
 1. Unfortunately, as of 2021-03-20, the mouSTer is out of stock. They were limited when I snagged one; however, I hoped they would be back in stock by the time I shared my video. Keep checking. I'm sure they'll return.
 2. The mouSTer is encased in what appears to be a silicone sleeve. I like it; however, if you want to print your own case, check out [The mouSTer project – another UPDATE - retrohax.net](https://retrohax.net/the-mouster-project-another-update/). On this page are links to a case you can print. It looks bulky to me; however, it does give me an idea for my own case. Hmm...
-3. I originally conceived this video as a longer demonstration of the MEGA65. I decided against this longer video in lieu of a FAST LOAD. I have some other content to create for the MEGA65, so stay tuned.
+3. I originally conceived this video as a longer demonstration of the MEGA≡65. I decided against this longer video in lieu of a FAST LOAD. I have some other content to create for the MEGA≡65, so stay tuned.
 4. The VictSing mouse I use in the video is my daily driver on my new M1 Mac mini. It's a great mouse, at a great cost ([around $35](https://amzn.to/3vJWmyd)). What I love about it is that not only does it include additional buttons, it can be used in either Bluetooth or USB dongle mode - very versatile!
 5. I did not take any time to discuss the options available in the `.ini` file that the mouSTer creates on the USB drive. I include the file contents at the bottom of this post. The comment statements serve as a manual for the device. That's pretty slick when you think about it. When you upgrade the firmware, you get the updated instruction manual!
 
@@ -296,7 +303,6 @@ cbutton13=00
 cbutton14=00
 cbutton15=00
 cbutton16=00
-
 
 [gamepad]
 ; gamepad emulation settings.

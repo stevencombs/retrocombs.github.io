@@ -1,0 +1,124 @@
+/* Sibling styles for MEGA≡65 resource, blog, and companion pages.
+   Loaded after mega65-guide.css. Does not change User's Guide chapter rules. */
+
+.mega65-page .m65-banner,
+.mega65-page .ug-banner{margin:0 0 16px}
+.mega65-page .m65-banner img,
+.mega65-page .ug-banner img{display:block;width:100%;height:auto;border:2px solid var(--ink);background:var(--paper-2)}
+
+.mega65-page .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 20px}
+.mega65-page .topic-card{border:2px solid var(--ink);background:var(--paper-2);padding:14px 16px;min-width:0}
+.mega65-page .topic-card-name{display:block;font-weight:800;font-size:17px;line-height:1.25}
+.mega65-page .topic-card-blurb{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--muted)}
+.mega65-page .topic-card-blurb a{color:var(--ink)}
+.mega65-page .topic-card ul{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:2px solid var(--ink)}
+.mega65-page .topic-card li{margin:0}
+.mega65-page .topic-card li a{display:block;padding:4px 0;font-size:14px;line-height:1.35;text-decoration:none}
+.mega65-page .topic-card .sub-h{margin:14px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+
+.mega65-page .video-container.video-wide{width:100%;margin:12px 0;background:#111;border:2px solid var(--ink);aspect-ratio:16/9;line-height:0}
+.mega65-page .video-container.video-wide video,
+.mega65-page .video-container.video-wide img{width:100%;max-width:none;height:100%;aspect-ratio:16/9;object-fit:contain;background:#111;border:0;margin:0}
+.mega65-page .video-container:not(.video-wide){margin:12px 0}
+.mega65-page .video-container iframe,
+.mega65-page iframe{max-width:100%;border:2px solid var(--ink);background:#111}
+
+.mega65-page .btn.ghost{background:transparent;color:var(--ink)}
+.mega65-page .btn.ghost:hover{color:var(--red)}
+.mega65-page .guide-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+
+.mega65-page .post-cards-block{margin:12px 0 20px}
+.mega65-page .post-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:0}
+.mega65-page .post-card{display:block;min-width:0;color:var(--ink);text-decoration:none;border:2px solid var(--ink);background:var(--paper-2)}
+.mega65-page .post-card[hidden]{display:none !important}
+.mega65-page a.post-card:hover{color:var(--ink)}
+.mega65-page .window-titlebar{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;background:var(--ink);color:var(--paper)}
+.mega65-page .window-close{width:12px;height:12px;border:2px solid var(--paper);background:var(--st-red)}
+.mega65-page .window-title{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.mega65-page .window-body{display:block}
+.mega65-page .post-card-media{display:block;aspect-ratio:16/9;background:#111;overflow:hidden;position:relative;border-bottom:2px solid var(--ink)}
+.mega65-page .post-card-media img{width:100%;height:100%;max-width:none;object-fit:cover;border:0;margin:0}
+.mega65-page .post-card-media img[hidden]{display:none !important}
+.mega65-page .post-card-fallback-tile{position:absolute;inset:0}
+.mega65-page .post-card-fallback-tile[hidden]{display:none !important}
+.mega65-page .post-card-fallback{position:relative}
+.mega65-page .post-card-mark{position:absolute;left:10px;top:10px;font-family:var(--font-display);font-size:18px;line-height:1;color:var(--paper)}
+.mega65-page .post-card-bars{position:absolute;left:0;right:0;bottom:0;display:flex;height:10px}
+.mega65-page .post-card-bars i{flex:1;display:block}
+.mega65-page .post-card-bars i:nth-child(1){background:var(--st-red)}
+.mega65-page .post-card-bars i:nth-child(2){background:var(--st-orange)}
+.mega65-page .post-card-bars i:nth-child(3){background:var(--st-yellow)}
+.mega65-page .post-card-bars i:nth-child(4){background:var(--st-green)}
+.mega65-page .post-card-bars i:nth-child(5){background:var(--st-blue)}
+.mega65-page .post-card-body{display:block;padding:10px 12px 14px}
+.mega65-page .post-card-title{display:block;font-size:16px;font-weight:700;line-height:1.35}
+.mega65-page .post-card:hover .window-titlebar,
+.mega65-page .post-card:focus-visible .window-titlebar{background:var(--st-orange);color:var(--ink)}
+.mega65-page .post-card:focus-visible{outline:3px solid var(--st-blue);outline-offset:4px}
+.mega65-page .post-cards-empty{margin:0 0 16px}
+
+.mega65-page .rc-review{
+  --rv-cream:var(--paper); --rv-beige:var(--paper-2); --rv-ink:var(--ink);
+  --rv-slate:var(--muted); --rv-red:var(--red);
+  position:relative;margin:16px 0;padding:22px 24px 20px;background:var(--paper-2);
+  border:2px solid var(--ink);color:var(--ink);max-width:none;overflow:hidden;
+}
+.mega65-page .rc-review::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;
+  background:linear-gradient(90deg,#ED230D 0 20%,#FF9400 20% 40%,#F8E131 40% 60%,#60D838 60% 80%,#00A5FF 80%)}
+.mega65-page .rc-review__rating{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:4px 0 14px}
+.mega65-page .rc-review .rc-review__stars{display:block;width:211px;height:40px;max-width:none;margin:0;border:0}
+.mega65-page .rc-review__name{font-family:"Press Start 2P",monospace;font-size:14px;line-height:1.4;letter-spacing:.5px;text-transform:uppercase}
+.mega65-page .rc-review__score{font-family:var(--font-basic);font-size:26px;line-height:1;color:var(--muted);white-space:nowrap}
+.mega65-page .rc-review__price{margin:0 0 8px;padding-top:12px;border-top:2px solid var(--ink);font-size:16px;line-height:1.5}
+.mega65-page .rc-review__price b{font-weight:700;margin-right:6px}
+.mega65-page .rc-review__summary{margin:0;font-size:15.5px;line-height:1.6}
+.mega65-page .rc-review .rc-review__label{margin:0 0 5px;font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.4;letter-spacing:.05em}
+.mega65-page .rc-review .rc-review__rewind,
+.mega65-page .rc-review .rc-review__mark{display:inline-block;width:auto;height:.9em;margin:0 .45em 0 0;vertical-align:-.08em;border:0}
+.mega65-page .rc-review p{margin-bottom:0}
+.mega65-page .rc-review__top{display:flex;flex-direction:column;gap:12px;margin:4px 0 16px}
+.mega65-page .rc-review__scoreblock{display:flex;flex-direction:row;align-items:center;gap:16px}
+.mega65-page .rc-review__scoreblock .rc-review__score{font-size:34px;color:var(--ink)}
+.mega65-page .rc-review .rc-ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:row-reverse;justify-content:flex-end;flex-wrap:wrap-reverse;align-items:center;gap:4px 6px}
+.mega65-page .rc-review .rc-ladder li{margin:0;display:flex;align-items:center;gap:10px;padding:4px 6px;font-family:"Press Start 2P",monospace;font-size:9px;line-height:1.6;color:var(--muted)}
+.mega65-page .rc-ladder .lv{display:none;font-family:var(--font-basic);line-height:1;min-width:1ch}
+.mega65-page .rc-ladder .ptr{display:none}
+.mega65-page .rc-review .rc-ladder li.is-current{font-size:14px;color:var(--paper);background:var(--ink);margin:0 4px;padding:8px 12px 8px 8px;box-shadow:inset 4px 0 0 var(--red)}
+.mega65-page .rc-review .rc-ladder li.is-current .ptr{display:block;width:26px;height:26px;max-width:none;margin:0;border:0}
+.mega65-page .rc-review__price .where{color:var(--muted);font-size:14.5px;margin-left:4px;display:inline-block}
+.mega65-page .rc-review-note{margin:0 0 16px;font-size:14px;line-height:1.5;color:var(--muted)}
+.mega65-page .rc-review .rc-sr,
+.mega65-page .rc-channel .rc-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mega65-page .rc-channel{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;line-height:1.3}
+.mega65-page .rc-channel img.rc-channel__logo{display:block;width:48px;height:48px;max-width:none;margin:0;flex:none;border:0}
+.mega65-page .rc-channel__text{font-size:14px}
+.mega65-page .rc-channel__handle{display:block;font-size:12px;color:var(--muted)}
+.mega65-page .rc-channel--row{display:flex;padding:0 0 12px;margin:0 0 14px;border-bottom:2px solid var(--ink)}
+.mega65-page .rc-review .rc-review__chiprow{margin:4px 0 14px}
+.mega65-page .rc-review .rc-review__chip{display:inline-block;padding:8px 12px;background:var(--ink);color:var(--paper);font-family:"Press Start 2P",monospace;font-size:12px;line-height:1.5}
+.mega65-page .rc-review .rc-review__facts{display:flex;flex-wrap:wrap;gap:12px 22px;margin:4px 0 16px;padding:0}
+.mega65-page .rc-review .rc-review__fact{margin:0}
+.mega65-page .rc-review .rc-review__fact dt{margin:0 0 3px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mega65-page .rc-review .rc-review__fact dd{margin:0;font-family:var(--font-code);font-size:15px;font-weight:600}
+.mega65-page .rc-review .rc-review__parts{margin:12px 0 0;padding-top:10px;border-top:2px solid var(--ink);font-size:14.5px;color:var(--muted)}
+.mega65-page .rc-review .rc-review__more{margin:12px 0 0}
+
+.mega65-page .chapter .rc-review img,
+.mega65-page .chapter .post-card img,
+.mega65-page .chapter .rc-channel img{border:0;background:transparent}
+
+@media (min-width: 901px){
+  /* Stretch the sidebar column so the sticky CONTENTS box can stay in view. */
+  .mega65-page .layout > div:first-child{align-self:stretch}
+}
+@media (max-width: 900px){
+  .mega65-page .cols{grid-template-columns:1fr}
+}
+@media (max-width: 560px){
+  .mega65-page .post-cards{grid-template-columns:1fr}
+  .mega65-page .rc-review{padding:20px 16px 16px}
+  .mega65-page .rc-review .rc-ladder{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:3px}
+  .mega65-page .rc-review .rc-ladder .lv{display:inline;font-size:18px}
+  .mega65-page .rc-review .rc-ladder li.is-current{font-size:17px;margin:4px 0;padding:8px 14px 8px 10px}
+  .mega65-page .rc-review__facts{flex-direction:column;align-items:stretch;gap:10px}
+}

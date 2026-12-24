@@ -1,7 +1,7 @@
 ---
-layout: pages
-title: 'MEGA65 Resource Page (v3.0)'
-description: "My MEGA65 start page: the User's Guide series, the downloads I use, and community links, all in one place."
+layout: mega65-page
+title: 'MEGA≡65 Resource Page (v3.0)'
+description: "My MEGA≡65 start page: the User's Guide series, the downloads I use, and community links, all in one place."
 permalink: /mega65
 ads: light
 wide: true
@@ -9,7 +9,7 @@ wide: true
 
 {%- assign m65_banner = "/images/banners/retroCombs_topic-banner_mega65_final_phone.png?v=" | append: site.github.build_revision | relative_url -%}
 {%- assign m65_banner_2x = "/images/banners/retroCombs_topic-banner_mega65_final_phone@2x.png?v=" | append: site.github.build_revision | relative_url -%}
-<p class="m65-banner"><img src="{{ m65_banner }}" srcset="{{ m65_banner }} 1x, {{ m65_banner_2x }} 2x" alt="MEGA65" width="1200" height="250"></p>
+<p class="m65-banner"><img src="{{ m65_banner }}" srcset="{{ m65_banner }} 1x, {{ m65_banner_2x }} 2x" alt="MEGA≡65" width="1200" height="250"></p>
 
 This is my start page for the MEGA≡65. I keep the User's Guide series, the downloads I actually use, and the community links in one place. Bookmark it. If something here is wrong or missing, [send me an email](mailto:steven@retrocombs.com).
 
@@ -21,8 +21,8 @@ The latest update (2026-11-08) includes:
 - Current hardware, ROM, core, Xemu, and M65Connect notes, checked against the official pages
 - A link pass, including Bluesky. The Amazon and PayPal links are unchanged
 - Commodore computer cores, in place of Other cores and disks. Statuses checked on 8 November 2026 against cores.mega65.org and each core's GitHub repository
-- The BASIC programs card is now My MEGA65 Coding
-- A note that the Xemu package holds many emulators, and that xmega65 is the MEGA65 one, plus two install videos
+- The BASIC programs card is now My MEGA≡65 Coding
+- A note that the Xemu package holds many emulators, and that xmega65 is the MEGA≡65 one, plus two install videos
 - The museum sentence under Community is gone
 - Commodore computer cores as its own card, after Manuals and tools. The freezer note is in that Manuals and tools card
 - Tiles use a short description, then a plain link list. Commodore computer cores follows that format, and the freezer note is a list link under Manuals and tools
@@ -33,27 +33,13 @@ The earlier update (2026-11-07) includes:
 - Link repairs where a target had moved or gone (Discord, the style guide, file host files, the keychain, mouSTer, and the Trenz shop)
 - Typo and wording fixes
 
-<div class="toc-box toc-jump">
-<p><strong>Jump to</strong></p>
-<ul>
-<li><a href="#get-a-mega65">Get a MEGA65</a></li>
-<li><a href="#learn">Learn</a></li>
-<li><a href="#my-mega65-coding">My MEGA65 Coding</a></li>
-<li><a href="#software">Software and downloads</a></li>
-<li><a href="#commodore-cores">Commodore computer cores</a></li>
-<li><a href="#emulation">Emulation</a></li>
-<li><a href="#community">Community</a></li>
-<li><a href="#support">Support the channel</a></li>
-</ul>
-</div>
-
 <div class="video-container video-wide">
 <video id="video-bg" autoplay muted loop playsinline poster="/images/mega65/mega65-rotating-poster.jpg" width="1920" height="1080"><source src="/images/mega65/mega65-rotating.mp4" type="video/mp4">
 </video>
 </div>
 <sup>Video courtesy of [MEGA≡65](https://mega65.org)</sup>
 
-## GET A MEGA65 {#get-a-mega65}
+## GET A MEGA≡65 {#get-a-mega65}
 
 Trenz Electronic builds the MEGA≡65 in Germany. I checked the English shop on 8 November 2026.
 
@@ -66,8 +52,8 @@ The mainboard without the case is article TE0765-07-B. The same shop listed it a
 <span class="topic-card-name">Buy the computer</span>
 <span class="topic-card-blurb">The complete machine, the parts shop, and the bare mainboard.</span>
 <ul>
-<li><a href="https://www.trenz-electronic.de/en/MEGA65-highly-advanced-C64-and-C65-compatible-8-bit-computer/TE0765-07-AK">Complete MEGA65 at Trenz (TE0765-07-AK)</a></li>
-<li><a href="https://www.trenz-electronic.de/en/Products/MEGA65/">MEGA65 parts shop</a></li>
+<li><a href="https://www.trenz-electronic.de/en/MEGA65-highly-advanced-C64-and-C65-compatible-8-bit-computer/TE0765-07-AK">Complete MEGA≡65 at Trenz (TE0765-07-AK)</a></li>
+<li><a href="https://www.trenz-electronic.de/en/Products/MEGA65/">MEGA≡65 parts shop</a></li>
 <li><a href="https://www.trenz-electronic.de/en/MEGA65-Mainboard-without-housing/TE0765-07-B">Mainboard without the case (TE0765-07-B)</a></li>
 </ul>
 </article>
@@ -76,7 +62,7 @@ The mainboard without the case is article TE0765-07-B. The same shop listed it a
 <span class="topic-card-blurb">Shirts, a keychain, and the sticks and mice I use with the machine.</span>
 <ul>
 <li><a href="https://commandshop.eu/">COMMAND webshop</a></li>
-<li><a href="https://commandshop.eu/mega65-keychain">MINI MEGA65 keychain</a></li>
+<li><a href="https://commandshop.eu/mega65-keychain">MINI MEGA≡65 keychain</a></li>
 <li><a href="https://amzn.to/3l1CHXj">Hyperkin Trooper controller</a></li>
 <li><a href="https://sordan.ie/search/?q=tank+mouse">Tank Mouse</a></li>
 <li><a href="https://retrohax.net/shop/modulesandparts/mouster/">mouSTer USB mouse adapter</a></li>
@@ -108,16 +94,16 @@ Work through the MEGA≡65 User's Guide, chapter by chapter. Each chapter has a 
 <span class="topic-card-name">Read and watch</span>
 <span class="topic-card-blurb">My posts, the full MEGA≡65 playlist, and the Intro Disk V4 write-up.</span>
 <ul>
-<li><a href="/mega65-blog">MEGA65 blog posts</a></li>
-<li><a href="https://www.youtube.com/playlist?list=PLRVBh2hjFTomsrJnQdqFmoZUdT6qHocpo">MEGA65 YouTube playlist</a></li>
+<li><a href="/mega65-blog">MEGA≡65 blog posts</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLRVBh2hjFTomsrJnQdqFmoZUdT6qHocpo">MEGA≡65 YouTube playlist</a></li>
 <li><a href="/mega65-intro-disk-v4">Intro Disk V4</a></li>
 </ul>
 </article>
 <article class="topic-card" id="my-mega65-coding">
-<span class="topic-card-name">My MEGA65 Coding</span>
+<span class="topic-card-name">My MEGA≡65 Coding</span>
 <span class="topic-card-blurb">Two small programs of mine on the file host. The colors demo has sound effects. The submarine demo recreates a program from the Commodore 128 Programmer's Reference Guide.</span>
 <ul>
-<li><a href="https://files.mega65.org?id=1813f548-7280-4b73-9112-abc24b90892b">MEGA65 Colors BASIC demo</a></li>
+<li><a href="https://files.mega65.org?id=1813f548-7280-4b73-9112-abc24b90892b">MEGA≡65 Colors BASIC demo</a></li>
 <li><a href="https://files.mega65.org?id=b3301095-87cf-4c9e-b954-b2922b7ee270">Submarine Tracking System demo</a></li>
 <li><a href="/basic65-sub-track-update">Submarine tracking write-up</a></li>
 </ul>
@@ -160,9 +146,9 @@ The [MEGA≡65 File Host](https://files.mega65.org/) is where the current files 
 <li><a href="https://mega65.org/basic65-ref">BASIC 65 Reference</a></li>
 <li><a href="https://mega65.org/chipset-ref">Chipset Reference</a></li>
 <li><a href="https://mega65.org/mega65-book">Complete compendium</a></li>
-<li><a href="https://mega65.org/wiki">MEGA65 Wiki</a></li>
+<li><a href="https://mega65.org/wiki">MEGA≡65 Wiki</a></li>
 <li><a href="https://github.com/MEGA65/mega65-user-guide/blob/master/styleguide.tex">Style guide for writers</a></li>
-<li><a href="https://github.com/MEGA65">MEGA65 on GitHub</a></li>
+<li><a href="https://github.com/MEGA65">MEGA≡65 on GitHub</a></li>
 <li><a href="https://github.com/M3wP/MEGA65-Freezer">Freezer rework (M3wP, GitHub)</a></li>
 <li><a href="https://files.mega65.org?id=57f855b9-a758-49df-ba7c-d120c4d1241d">Tools release, Mac</a></li>
 <li><a href="https://files.mega65.org?id=06c55815-7826-4ad6-be0e-b8dc5e721b6d">Tools release, Windows</a></li>
@@ -174,7 +160,7 @@ The [MEGA≡65 File Host](https://files.mega65.org/) is where the current files 
 </article>
 <article class="topic-card" id="commodore-cores">
 <span class="topic-card-name">Commodore computer cores</span>
-<span class="topic-card-blurb">Community Commodore cores for the MEGA65. The shared list is at <a href="https://cores.mega65.org">cores.mega65.org</a>.</span>
+<span class="topic-card-blurb">Community Commodore cores for the MEGA≡65. The shared list is at <a href="https://cores.mega65.org">cores.mega65.org</a>.</span>
 <h3 class="sub-h">8-Bit Computers</h3>
 <ul>
 <li><a href="https://github.com/MJoergen/C64MEGA65">Commodore 64</a></li>
@@ -200,7 +186,7 @@ No MEGA≡65 yet? Xemu is how I tell people to start. It is free, and it runs on
 <div class="cols">
 <article class="topic-card">
 <span class="topic-card-name">Xemu</span>
-<span class="topic-card-blurb">The Xemu package contains many emulators. xmega65 is the one used for MEGA65 emulation. The stable downloads on the Xemu page were stamped 29 January 2026 for Linux, Mac, and Windows. Use the stable (master) branch unless you are testing. The next branch is newer and less settled.</span>
+<span class="topic-card-blurb">The Xemu package contains many emulators. xmega65 is the one used for MEGA≡65 emulation. The stable downloads on the Xemu page were stamped 29 January 2026 for Linux, Mac, and Windows. Use the stable (master) branch unless you are testing. The next branch is newer and less settled.</span>
 <ul>
 <li><a href="https://github.lgb.hu/xemu/">Xemu download page</a></li>
 <li><a href="https://github.com/lgblgblgb/xemu/">Xemu source on GitHub</a></li>
@@ -229,23 +215,23 @@ No MEGA≡65 yet? Xemu is how I tell people to start. It is free, and it runs on
 <span class="topic-card-name">Talk to people</span>
 <span class="topic-card-blurb">The Discord is the friendliest place I know for MEGA≡65 questions. It feels like an 8-bit BBS, without the wait.</span>
 <ul>
-<li><a href="https://discord.gg/tVpG4yx9Yu">MEGA65 Discord</a></li>
-<li><a href="https://www.forum64.de/index.php?board/457-mega65/&amp;l=2">MEGA65 on Forum64</a></li>
-<li><a href="https://m65digest.substack.com/p/keeping-up-with-the-mega65?showWelcome=true">Dan's MEGA65 newsletter</a></li>
-<li><a href="https://www.reddit.com/r/mega65/">MEGA65 on Reddit</a></li>
+<li><a href="https://discord.gg/tVpG4yx9Yu">MEGA≡65 Discord</a></li>
+<li><a href="https://www.forum64.de/index.php?board/457-mega65/&amp;l=2">MEGA≡65 on Forum64</a></li>
+<li><a href="https://m65digest.substack.com/p/keeping-up-with-the-mega65?showWelcome=true">Dan's MEGA≡65 newsletter</a></li>
+<li><a href="https://www.reddit.com/r/mega65/">MEGA≡65 on Reddit</a></li>
 </ul>
 </article>
 <article class="topic-card">
 <span class="topic-card-name">Official pages</span>
 <span class="topic-card-blurb">The project site, the handbook PDF, and the places the team posts.</span>
 <ul>
-<li><a href="https://mega65.org">MEGA65 homepage</a></li>
-<li><a href="https://mega65.org/assets/pdf/What_is_the_MEGA65.pdf">What is the MEGA65 (PDF)</a></li>
-<li><a href="https://www.youtube.com/channel/UCEz3CQ343r4ssvIdmhDauMQ">MEGA65 YouTube channel</a></li>
-<li><a href="https://bsky.app/profile/mega65.bsky.social">MEGA65 on Bluesky</a></li>
-<li><a href="https://x.com/MEGA65Retro">MEGA65 on X</a></li>
-<li><a href="https://www.facebook.com/MEGA65RetroComputer">MEGA65 on Facebook</a></li>
-<li><a href="https://c65gs.blogspot.com/">Paul Gardner-Stephen's MEGA65 blog</a></li>
+<li><a href="https://mega65.org">MEGA≡65 homepage</a></li>
+<li><a href="https://mega65.org/assets/pdf/What_is_the_MEGA65.pdf">What is the MEGA≡65 (PDF)</a></li>
+<li><a href="https://www.youtube.com/channel/UCEz3CQ343r4ssvIdmhDauMQ">MEGA≡65 YouTube channel</a></li>
+<li><a href="https://bsky.app/profile/mega65.bsky.social">MEGA≡65 on Bluesky</a></li>
+<li><a href="https://x.com/MEGA65Retro">MEGA≡65 on X</a></li>
+<li><a href="https://www.facebook.com/MEGA65RetroComputer">MEGA≡65 on Facebook</a></li>
+<li><a href="https://c65gs.blogspot.com/">Paul Gardner-Stephen's MEGA≡65 blog</a></li>
 <li><a href="https://www.m-e-g-a.org/">Museum of Electronic Games &amp; Art</a></li>
 </ul>
 </article>
