@@ -1,0 +1,708 @@
+---
+layout: null
+permalink: /mega-markdown/guide/
+---
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEGA#Markdown v0.7 Beta User's Guide · retroCombs</title>
+  <meta name="description" content="The online User's Guide for MEGA#Markdown, a Markdown editor for the MEGA≡65.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://retrocombs.com/mega-markdown/guide/">
+  <style>
+    @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/inter/inter-400.woff2") format("woff2")}
+    @font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("/assets/fonts/inter/inter-600.woff2") format("woff2")}
+    @font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/inter/inter-700.woff2") format("woff2")}
+    @font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url("/assets/fonts/inter/inter-800.woff2") format("woff2")}
+    @font-face{font-family:"VT323";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/vt323/VT323-Regular.woff2") format("woff2")}
+
+    :root{
+      --paper:#F5ECDD;
+      --paper-2:#EFE3CF;
+      --ink:#1A1816;
+      --muted:#3F3A34;
+      --red:#9E1812;
+      --st-red:#ED230D;
+      --st-orange:#FF9400;
+      --st-yellow:#F8E131;
+      --st-green:#60D838;
+      --st-blue:#00A5FF;
+      --st-purple:#B44CFF;
+      --page:1180px;
+      --toc:260px;
+      --font-sans:"Inter",system-ui,"Helvetica Neue",sans-serif;
+      --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+      --font-basic:"VT323",ui-monospace,monospace;
+      --font-code:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-sans);background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden;overflow-wrap:break-word}
+    img{max-width:100%;height:auto;display:block}
+    a{color:var(--ink)}
+    a:hover{color:var(--red)}
+
+    .stripes{display:grid;grid-template-columns:repeat(6,1fr);height:10px}
+    .stripes i:nth-child(1){background:var(--st-red)}
+    .stripes i:nth-child(2){background:var(--st-orange)}
+    .stripes i:nth-child(3){background:var(--st-yellow)}
+    .stripes i:nth-child(4){background:var(--st-green)}
+    .stripes i:nth-child(5){background:var(--st-blue)}
+    .stripes i:nth-child(6){background:var(--st-purple)}
+
+    .wrap{width:min(100% - 32px, var(--page));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:30;background:rgba(245,236,221,.96);border-bottom:2px solid var(--ink)}
+    .topbar-inner{display:flex;align-items:center;gap:16px;min-height:68px;padding:8px 0}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+    .brand img{width:44px;height:44px;border:2px solid var(--ink);background:#636054}
+    .brand strong{display:block;font-family:var(--font-display);font-size:17px;line-height:1.1}
+    .brand small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 14px;margin-left:auto}
+    .nav a{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid transparent;padding:4px 0}
+    .nav a:hover,.nav a[aria-current="page"]{border-bottom-color:var(--red)}
+
+    .manual-head{padding:28px 0 20px;border-bottom:3px solid var(--ink)}
+    .manual-head .plate{border:3px solid var(--ink);padding:20px 24px;background:var(--paper-2)}
+    .manual-head .who{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .manual-head h1{margin:0 0 8px;font-family:var(--font-display);font-size:clamp(30px,5vw,48px);line-height:.95}
+    .manual-head p{margin:0;max-width:50em}
+    .ready{margin:16px 0 0;padding:12px 14px;background:#1A1816;color:var(--st-yellow);font-family:var(--font-basic);font-size:22px;line-height:1.2;white-space:pre-wrap}
+
+    .layout{display:grid;grid-template-columns:var(--toc) minmax(0,1fr);gap:24px;padding:24px 0 40px;align-items:start}
+    .layout > *, main, .chapter, .callout, .keys-grid, .key-row, .steps{min-width:0}
+    pre, table{max-width:100%}
+    .table-wrap,.screen-wrap{overflow-x:auto;max-width:100%}
+    .scroll-hint{display:none;margin:8px 0 0;font-size:13px;font-weight:700}
+    .toc{position:sticky;top:84px;border:2px solid var(--ink);background:var(--paper-2);max-height:calc(100vh - 100px);overflow:auto}
+    .toc h2{margin:0;padding:12px 14px;border-bottom:2px solid var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    .toc ol{margin:0;padding:10px 14px 14px 32px}
+    .toc li{margin:0 0 6px;font-size:13px}
+    .toc a{text-decoration:none}
+    .toc-toggle{display:none;width:100%;min-height:44px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+
+    .chapter{margin:0 0 36px;padding:0 0 8px;border-bottom:1px solid rgba(26,24,22,.25)}
+    .chapter h2{margin:0 0 12px;font-family:var(--font-display);font-size:clamp(26px,3.4vw,36px);line-height:1.05;border-bottom:3px solid var(--ink);padding-bottom:8px}
+    .chapter h3{margin:20px 0 8px;font-size:18px}
+    .chapter p, .chapter li{font-size:16px}
+    .chapter ul, .chapter ol{padding-left:22px}
+    code{font-family:var(--font-code);font-size:.92em;background:#E7D8BE;padding:0 4px}
+    pre{margin:12px 0;padding:12px 14px;background:#1A1816;color:#F8E131;font-family:var(--font-basic);font-size:22px;line-height:1.25;overflow:auto}
+    table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:14px}
+    th, td{border:1px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
+    th{background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+    .key{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:2px 8px;margin:0 2px 2px 0;border:2px solid var(--ink);border-bottom-width:4px;border-radius:4px;background:#FFF8EA;font-family:var(--font-code);font-size:13px;line-height:1;white-space:nowrap}
+
+    .callout{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:stretch;margin:16px 0;border:2px solid var(--ink);background:#F5ECDD}
+    .callout .art{display:grid;place-items:center;border-right:2px solid var(--ink);background:#F5ECDD;min-height:128px;padding:8px}
+    .callout .art img{width:112px;height:112px;object-fit:contain;background:transparent}
+    .callout .copy{padding:12px 14px 12px 0}
+    .callout .label{display:inline-block;margin:0 0 6px;font-family:var(--font-sans);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border:2px solid var(--ink);color:var(--ink)}
+    .callout p{margin:0}
+    .callout-tip .label{background:var(--st-yellow);color:var(--ink)}
+    .callout-trick .label{background:var(--st-orange);color:var(--ink)}
+    .callout-feature .label{background:var(--st-blue);color:var(--ink)}
+    .callout-note .label{background:var(--st-green);color:var(--ink)}
+    .callout-try .label{background:var(--st-yellow);color:var(--ink)}
+    .try-label{margin:16px 0 6px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .github-note{margin:16px 0 0;padding:14px 16px;border:2px solid var(--ink);background:var(--paper)}
+    .github-note p{margin:0}
+    .github-note a{font-weight:700}
+    .beta-note{margin:16px 0 0;padding:14px 16px;border:3px solid var(--ink);background:#FFF4C8}
+    .beta-note strong{display:block;margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    .beta-note p{margin:0}
+    .beta-note a{font-weight:700}
+
+    .keys-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .key-row{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,1.1fr);gap:12px;align-items:center;border:2px solid var(--ink);padding:10px 12px;background:var(--paper);min-height:64px}
+    .key-row .what{font-size:14px}
+
+    .steps{display:grid;gap:16px}
+    .step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;border:2px solid var(--ink);background:var(--paper);padding:16px;align-items:start}
+    .step .n{width:64px;height:64px;display:grid;place-items:center;background:var(--ink);color:var(--st-yellow);font-family:var(--font-display);font-size:32px;font-weight:700}
+    .step h3{margin:0 0 8px;font-size:18px}
+    .step ul{margin:8px 0 0;padding-left:18px}
+    .step li+li{margin-top:6px}
+
+    footer.site{border-top:3px solid var(--ink);padding:24px 0 40px}
+    .foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px}
+    .foot-links a{font-weight:700;font-size:13px}
+    .fine{margin:0 0 8px;font-size:14px;color:var(--ink)}
+
+    @media (max-width: 900px){
+      .layout{grid-template-columns:minmax(0,1fr)}
+      .toc-toggle{display:block;margin-bottom:12px}
+      .toc{position:static;max-height:none;display:none}
+      .toc.open{display:block}
+      .keys-grid, .key-row{grid-template-columns:1fr}
+      .topbar-inner{flex-direction:column;align-items:flex-start}
+      .nav{margin-left:0}
+      .scroll-hint{display:block}
+    }
+    @media (max-width: 560px){
+      .wrap{width:min(100% - 24px, var(--page))}
+      .callout{grid-template-columns:1fr}
+      .callout .art{border-right:0;border-bottom:2px solid var(--ink);min-height:128px}
+      .callout .copy{padding:12px 14px}
+      .step{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/mega-markdown/">
+        <img src="/mega-markdown/assets/logo-v3.svg" width="44" height="44" alt="MEGA#Markdown logo">
+        <span>
+          <strong>MEGA#Markdown User's Guide</strong>
+          <small>v0.7 Beta · retroCombs Media, LLC</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="MEGA#Markdown">
+        <a href="/mega-markdown/">Landing</a>
+        <a href="/mega-markdown/guide/" aria-current="page">User's Guide</a>
+        <a href="/mega-markdown/guide/#tutorial">Tutorial</a>
+        <a href="/mega-markdown/roadmap/">Roadmap</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap manual-head">
+    <div class="plate">
+      <p class="who">Published by retroCombs Media, LLC</p>
+      <h1>MEGA#Markdown v0.7 Beta User's Guide</h1>
+      <p>Thanks for downloading MEGA#Markdown, a Markdown editor for the MEGA≡65. Your text stays as plain characters (# for a heading, * for a list), so it opens anywhere: on a Mac, on GitHub or in a blog. This guide walks you through every key, menu and setting in v0.7 Beta.</p>
+      <div class="beta-note">
+        <strong>Beta warning</strong>
+        <p>MEGA#Markdown is currently in Beta (v0.7) and not at stable 1.0 yet. Beta testers are invited to try it out and help isolate and report issues at <a href="https://github.com/stevencombs/mega-markdown">https://github.com/stevencombs/mega-markdown</a>.</p>
+      </div>
+      <div class="github-note">
+        <p>The program lives at <a href="https://github.com/stevencombs/mega-markdown">https://github.com/stevencombs/mega-markdown</a>. If you spot a problem, want to suggest a fix, or would like to contribute a change, open an issue or send a pull request there.</p>
+      </div>
+      <pre class="ready">    **** MEGA#MARKDOWN V0.7 BETA ****
+ PUBLISHED BY RETROCOMBS MEDIA, LLC
+  64K WORDS OF IDEAS FREE. READY.</pre>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <div>
+      <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Table of Contents</button>
+      <nav class="toc" id="toc" aria-label="Table of Contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#ch1">Getting started</a></li>
+          <li><a href="#tutorial">Tutorial: your first note</a></li>
+          <li><a href="#ch2">Typing and editing</a></li>
+          <li><a href="#ch3">Menus and the mouse</a></li>
+          <li><a href="#ch4">Preview</a></li>
+          <li><a href="#ch5">Preferences</a></li>
+          <li><a href="#ch6">Files: floppy and SD card</a></li>
+          <li><a href="#ch7">Autosave and crash recovery</a></li>
+          <li><a href="#ch8">Freezer slots</a></li>
+          <li><a href="#ch9">Exiting</a></li>
+          <li><a href="#ch10">Troubleshooting</a></li>
+          <li><a href="#ch11">Writing to a real 3.5" floppy</a></li>
+          <li><a href="#ch12">Complete keyboard reference</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <main>
+      <section class="chapter" id="ch1">
+        <h2>Chapter 1: Getting started</h2>
+        <h3>1.1 What you need</h3>
+        <ul>
+          <li>A MEGA≡65 (ROM 920413 or newer), or Xemu on your computer with a MEGA≡65 ROM.</li>
+          <li><code>mega-markdown.d81</code> on the SD card (or <code>mega-markdown.prg</code> alone). The v0.7 Beta build is posting shortly on the <a href="https://github.com/stevencombs/mega-markdown/releases">GitHub releases</a> page, once real-hardware verification wraps up.</li>
+          <li>For SD saves: a file such as <code>NOTES.MD</code> already on the SD card (see Chapter 6).</li>
+        </ul>
+        <div class="callout callout-note">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+          <div class="copy">
+            <p class="label">NOTE</p>
+            <p>Xemu doesn't pass CAPS LOCK through, so use <code>CTRL+W</code> there to switch 40/80 columns. Mount a D81 as drive 8 with <code>-8 file.d81</code>.</p>
+          </div>
+        </div>
+        <h3>1.2 Loading</h3>
+        <p>Mount <code>mega-markdown.d81</code> and reset. The disk includes <code>AUTOBOOT.C65</code>, so it auto-boots MEGA#Markdown on the MEGA≡65. You can also load it by hand:</p>
+        <pre>DLOAD "MEGA-MARKDOWN"
+RUN</pre>
+        <p>The loading screen appears: the MEGA≡65 rainbow stripes in red, orange, yellow, green, light blue and purple frame the title on both sides. Press any key (or wait a few seconds) and you're in the editor.</p>
+        <h3>1.3 The screen</h3>
+        <p class="scroll-hint">Scroll sideways →</p>
+        <div class="screen-wrap">
+          <pre> File Edit Format View Prefs Help     ######  MEGA#Markdown     &lt;- menu bar
+ # My first note                                                &lt;- your text
+ * shopping                                                       (rows 1-23)
+ * more shopping_
+ MEGA#Markdown 0.7 NOTES.MD* Ln 3 Col 16 5 words 40 chars AS 26-NOV-2026 09:15</pre>
+        </div>
+        <p>The last line is the status bar: the file name (a <code>*</code> means unsaved changes), line and column, word and character counts, the autosave indicator (<code>AS</code>, with the time of the last autosave), and the date and clock from the MEGA≡65's real-time clock. You can switch each item off in Preferences.</p>
+        <h3>1.4 40 or 80 columns</h3>
+        <p>Like the C128 core, CAPS LOCK picks the width: key down is 80 columns, key up is 40. You can also press <code>CTRL+W</code>, <code>MEGA+4</code> or <code>F7</code> at any time.</p>
+        <p>When the editor is on the screen, try the <a href="#tutorial">hands-on Tutorial</a>. It walks you through a first note, a few edits, copy and paste, Preview, and File &gt; Save.</p>
+      </section>
+
+      <section class="chapter" id="tutorial">
+        <h2>Tutorial: Your first Markdown note</h2>
+        <p>Pull up a chair. If you have used a VIC-20 or Commodore 64 manual, this chapter will feel familiar: short steps, a screen to copy, and a friendly "Try this now!" when it is your turn at the keyboard.</p>
+        <p>MEGA#Markdown starts with an empty <code>UNTITLED.MD</code>. We will type a small note, tidy it up, copy a line, look at the Preview, and save the file. Every key below is one this guide already lists.</p>
+
+        <h3>1. Create a simple Markdown document</h3>
+        <p>A Markdown note is ordinary typing with a few marks. A line that starts with <code># </code> is a heading. Two asterisks make <strong>bold</strong>. One asterisk makes <em>italic</em>. A line that starts with <code>* </code> is a bullet.</p>
+        <p class="try-label">Try this now!</p>
+        <p>Type the note below. Press <code>RETURN</code> at the end of each line. Leave the blank lines where you see them.</p>
+        <div class="screen-wrap">
+          <pre># Saturday notes
+
+The MEGA≡65 is ready for a quiet afternoon of writing.
+Markdown keeps the words **plain** and *easy* to read.
+
+* coffee
+* floppy labels
+* a new note_</pre>
+        </div>
+        <div class="callout callout-try">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+          <div class="copy">
+            <p class="label">TRY THIS NOW!</p>
+            <p>After you type <code>* coffee</code> and press <code>RETURN</code>, the next <code>* </code> appears by itself. Type the next two bullets, then press <code>RETURN</code> on an empty marker to end the list.</p>
+          </div>
+        </div>
+        <p>Your screen should look much like the block above. The marks stay visible while you edit. That is the point: the file is still plain text.</p>
+
+        <h3>2. Make a few edits</h3>
+        <p>The cursor keys move one character or one row at a time. <code>HOME</code> goes to the start of the line. <code>DEL</code> deletes the character to the left. <code>INST</code> deletes the character to the right. <code>MEGA+←</code> and <code>MEGA+→</code> jump to the start of a word.</p>
+        <p class="try-label">Try this now!</p>
+        <ol>
+          <li>Move to the word <code>quiet</code> in the first paragraph.</li>
+          <li>Use <code>DEL</code> or <code>INST</code> to remove <code>quiet</code>, then type <code>calm</code>.</li>
+          <li>Suppose you typed <code>afternon</code> by mistake. Put the cursor after the bad letter, press <code>DEL</code>, and type the missing <code>o</code>.</li>
+          <li>Move to the end of the bullet list and add one more line: <code>* a cup of tea</code>.</li>
+        </ol>
+        <div class="callout callout-note">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+          <div class="copy">
+            <p class="label">NOTE</p>
+            <p>If a change goes too far, press <code>CTRL+Z</code> to undo it. <code>CTRL+Y</code> redoes the step. You can undo up to 20 steps.</p>
+          </div>
+        </div>
+
+        <h3>3. Select, copy, and paste</h3>
+        <p>Hold <code>SHIFT</code> and press the cursor keys to select text. The selection shows in reverse yellow, and the status bar shows <code>SEL</code>. Use the left <code>SHIFT</code> key with LEFT and UP.</p>
+        <p>With text selected, <code>CTRL+C</code> copies, <code>CTRL+X</code> cuts, and <code>CTRL+V</code> pastes. You can also open the menus with <code>CTRL+P</code> or <code>MEGA+P</code> and choose Edit &gt; Copy or Edit &gt; Paste. The Edit menu also lists Undo, Redo, Mark selection, Cut, Find, Find next, Replace, and Go to line.</p>
+        <p class="try-label">Try this now!</p>
+        <ol>
+          <li>Put the cursor at the start of <code>* coffee</code>.</li>
+          <li>Hold <code>SHIFT</code> and press <code>→</code> until the whole line is selected. <code>SHIFT+↓</code> selects a row at a time if that is easier.</li>
+          <li>Press <code>CTRL+C</code>, or choose Edit &gt; Copy.</li>
+          <li>Move to a new blank line under the list and press <code>CTRL+V</code>, or choose Edit &gt; Paste.</li>
+        </ol>
+        <div class="screen-wrap">
+          <pre>* coffee
+* floppy labels
+* a new note
+* a cup of tea
+* coffee_</pre>
+        </div>
+        <div class="callout callout-trick">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-trick.png" width="512" height="512" alt="retroBot TRICK"></div>
+          <div class="copy">
+            <p class="label">TRICK</p>
+            <p>You can also mark a stretch of text with <code>CTRL+K</code>. Put the cursor at one end, press <code>CTRL+K</code>, move to the other end with the plain cursor keys, then copy or paste. Press <code>CTRL+K</code> again to drop the mark. <code>ESC</code> clears a selection.</p>
+          </div>
+        </div>
+        <p>With nothing selected, copy and cut take the whole line. Press a cursor key without <code>SHIFT</code> and the selection goes away.</p>
+
+        <h3>4. Preview the note, then save it</h3>
+        <p>Press <code>CTRL+U</code> to open Preview. The heading turns rainbow-coloured, the <code>#</code> marks hide, and bold, italic, and bullets show the way the finished note will look.</p>
+        <p class="try-label">Try this now!</p>
+        <ol>
+          <li>Press <code>CTRL+U</code> and look over the formatted note. UP and DOWN scroll a row.</li>
+          <li>Press <code>ESC</code> to return cleanly to the editor. Your text is still there, marks and all.</li>
+          <li>Press <code>CTRL+P</code> or <code>MEGA+P</code>, open the File menu, and choose Save. The File menu is New, Open..., Save, Save as..., and Quit.</li>
+        </ol>
+        <div class="callout callout-feature">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-feature.png" width="512" height="512" alt="retroBot FEATURE"></div>
+          <div class="copy">
+            <p class="label">FEATURE</p>
+            <p>This is a new <code>UNTITLED.MD</code> note, so File &gt; Save as... is the friendly choice the first time. Pick the floppy or the SD card. On the floppy, press <code>N</code> and type a name such as <code>NOTES.MD</code>. After that, File &gt; Save writes back to the same file and drive.</p>
+          </div>
+        </div>
+        <p>Well done. You have written a heading, a short paragraph, bold and italic words, and a bullet list. You have edited a line, copied it, previewed the note, and saved it. Chapters 2 through 6 cover the same keys in more detail whenever you want them.</p>
+        <div class="github-note">
+          <p>If a step in this Tutorial does not match what you see on the MEGA≡65, tell us at <a href="https://github.com/stevencombs/mega-markdown">https://github.com/stevencombs/mega-markdown</a>. File an issue, suggest a fix, or contribute a change.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="ch2">
+        <h2>Chapter 2: Typing and editing</h2>
+        <ul>
+          <li>Type away. Lines wrap at whole words; only a word wider than the screen is split.</li>
+          <li><code>RETURN</code> starts a new line. <code>DEL</code> deletes to the left, <code>INST</code> deletes to the right, and <code>TAB</code> inserts 4 spaces.</li>
+          <li>Cursor keys move, <code>HOME</code> goes to the start of the line, and <code>CLR</code> (<code>SHIFT+HOME</code>) jumps to the top.</li>
+          <li><code>MEGA+→</code> jumps to the start of the next word and <code>MEGA+←</code> back to the start of the word. Spaces, punctuation and line ends are skipped. <code>MEGA+↓</code> jumps to the end of the document and <code>MEGA+↑</code> to the top. (Earlier builds used CTRL with the cursor keys. This Beta uses MEGA.)</li>
+          <li><strong>Line numbers.</strong> Turn on Prefs &gt; Preferences..., then Line numbers.</li>
+          <li>You'll see a 5-column gutter on the left. Each line shows its number on its first row, and wrapped rows of the same line have a blank gutter.</li>
+          <li>With line numbers on, text wraps at 75 columns (35 in 40 columns). That's handy with <code>CTRL+G</code> (go to line).</li>
+          <li>Lists continue by themselves. Start a line with <code>* </code>, <code>- </code>, <code>+ </code> or <code>1. </code> and press RETURN: the next marker appears (<code>2. </code> follows <code>1. </code>). Press RETURN on an empty marker to end the list.</li>
+        </ul>
+
+        <h3>2.1 Selecting, copying and pasting</h3>
+        <p><strong>The quick way: hold SHIFT and press the cursor keys.</strong> The selection starts where the cursor is and grows or shrinks as you move. It shows in reverse, in yellow, and the status bar shows <code>SEL</code>.</p>
+        <ul>
+          <li><code>SHIFT+→</code> / <code>SHIFT+←</code> select a character at a time.</li>
+          <li><code>SHIFT+↓</code> / <code>SHIFT+↑</code> select a row at a time.</li>
+        </ul>
+        <p>Press a cursor key without SHIFT and the selection goes away. The cursor moves as usual.</p>
+        <div class="callout callout-tip">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+          <div class="copy">
+            <p class="label">TIP</p>
+            <p>Use the left SHIFT key with LEFT and UP. The MEGA≡65 sends those two keys as "right SHIFT + RIGHT / DOWN", so right SHIFT + LEFT looks just like LEFT on its own and moves without selecting. Right SHIFT works with RIGHT and DOWN.</p>
+          </div>
+        </div>
+        <p>With text selected:</p>
+        <ul>
+          <li><code>CTRL+C</code> copies, <code>CTRL+X</code> cuts, and <code>CTRL+V</code> pastes at the cursor (over the selection, if there is one).</li>
+          <li><code>DEL</code> (or INST) deletes it, and typing replaces it. Each is one undo step.</li>
+          <li>Any Format item or shortcut (Chapter 3) wraps it. For example, <code>MEGA+B</code> makes it <code>**bold**</code>.</li>
+        </ul>
+        <p><strong>The Mark way:</strong> put the cursor at one end and press <code>CTRL+K</code> (mark), then move to the other end with the cursor keys. No SHIFT is needed; a Mark selection keeps growing with the plain cursor keys. Press <code>CTRL+K</code> again to drop it.</p>
+        <p>With nothing selected, copy and cut take the whole line. ESC clears a selection.</p>
+        <h3>2.2 Undo and redo</h3>
+        <p><code>CTRL+Z</code> undoes and <code>CTRL+Y</code> redoes, up to 20 steps. Typing a word counts as one step.</p>
+        <h3>2.3 Find, replace, go to</h3>
+        <ul>
+          <li><code>CTRL+F</code> finds text (any case). <code>CTRL+N</code> finds the next one.</li>
+          <li><code>CTRL+E</code> replaces: for each match, press Y (replace), N (skip), A (replace all) or ESC (stop).</li>
+          <li><code>CTRL+G</code> goes to a line number (<code>$</code> goes to the end).</li>
+          <li><code>CTRL+O</code> shows the heading outline. Pick a heading with UP/DOWN and press RETURN to jump there.</li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="ch3">
+        <h2>Chapter 3: Menus and the mouse</h2>
+        <p>Press <code>CTRL+P</code> or <code>MEGA+P</code>, or click the menu bar with a 1351 mouse.</p>
+        <p>LEFT/RIGHT switch menus, UP/DOWN move the yellow highlight bar, RETURN runs an item, and ESC closes. Items with a shortcut show it on the right. The little single-colour MEGA logo means "hold the MEGA key", and <code>^</code> means CTRL.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Menu</th><th>Items</th></tr></thead>
+          <tbody>
+            <tr><td><strong>File</strong></td><td>New, Open..., Save, Save as..., Quit</td></tr>
+            <tr><td><strong>Edit</strong></td><td>Undo, Redo, Mark selection, Cut, Copy, Paste, Find, Find next, Replace, Go to line</td></tr>
+            <tr><td><strong>Format</strong></td><td>Heading 1-3, Bold, Italic, Inline code, Code block, Bullet list, Numbered list, Blockquote, Link, Image, Horizontal rule, Task item</td></tr>
+            <tr><td><strong>View</strong></td><td>Preview, 80/40 columns, Heading outline</td></tr>
+            <tr><td><strong>Prefs</strong></td><td>Preferences..., Next theme</td></tr>
+            <tr><td><strong>Help</strong></td><td>Keys (a window with 3 pages; page 3 lists SHIFT selection and the Format shortcuts), About</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Help</strong> opens with <code>CTRL+A</code>, <code>MEGA+A</code>, <code>F1</code>, or Help &gt; Keys.</p>
+        <p>It opens as a framed window over your text, like Preferences and the file selector: 44 columns wide and centred in 80-column mode, so your text stays visible on both sides, and the full width in 40-column mode.</p>
+        <p>The window title shows the page (<code>HELP 1/3</code>, <code>HELP 2/3</code>, <code>HELP 3/3</code>). Any key turns the page. After page 3 the window closes and your text is drawn again as it was.</p>
+        <p>Format is handy: with a selection it wraps the text (<code>**bold**</code>) or adds a marker to each selected line. With no selection it inserts a template with the placeholder already selected, so just type over it.</p>
+
+        <h3>3.1 Format shortcuts</h3>
+        <p>Every Format item has a MEGA shortcut, shown on the right of the Format menu. Hold MEGA and press the key:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Format item</th><th>Shortcut</th><th>What you get</th></tr></thead>
+          <tbody>
+            <tr><td>Heading 1 / 2 / 3</td><td><span class="key">MEGA+1</span> / <span class="key">MEGA+2</span> / <span class="key">MEGA+3</span></td><td><code># </code>, <code>## </code>, <code>### </code> at the start of the line (each selected line)</td></tr>
+            <tr><td>Bold</td><td><span class="key">MEGA+B</span></td><td><code>**bold**</code></td></tr>
+            <tr><td>Italic</td><td><span class="key">MEGA+I</span></td><td><code>*italic*</code></td></tr>
+            <tr><td>Inline code</td><td><span class="key">MEGA+T</span></td><td><code>`code`</code> (T for typewriter text)</td></tr>
+            <tr><td>Code block</td><td><span class="key">MEGA+M</span></td><td>a fenced block: <code>```</code> lines around the code (M for multi-line)</td></tr>
+            <tr><td>Bullet list</td><td><span class="key">MEGA+*</span></td><td><code>* </code> at the start of each line</td></tr>
+            <tr><td>Numbered list</td><td><span class="key">MEGA++</span></td><td><code>1. </code>, <code>2. </code>, ... on each line</td></tr>
+            <tr><td>Blockquote</td><td><span class="key">MEGA+@</span></td><td><code>&gt; </code> at the start of each line</td></tr>
+            <tr><td>Link</td><td><span class="key">MEGA+J</span></td><td><code>[text](url)</code></td></tr>
+            <tr><td>Image</td><td><span class="key">MEGA+S</span></td><td><code>![alt](image)</code> (S for snapshot)</td></tr>
+            <tr><td>Horizontal rule</td><td><span class="key">MEGA+-</span></td><td><code>---</code> on a line of its own, after a blank line</td></tr>
+            <tr><td>Task item</td><td><span class="key">MEGA+5</span></td><td><code>- [ ] </code> at the start of the line; on a task line it ticks <code>[x]</code> or unticks <code>[ ]</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>They do exactly what the menu item does, as one undo step, and wrap or prefix the selection if you have one. The other MEGA keys keep their jobs: <code>MEGA+.</code> still types <code>|</code> for tables, and the plain <code>*</code>, <code>+</code>, <code>@</code> and <code>-</code> keys still type those characters. (<code>MEGA+0</code> gives the same key code as <code>MEGA+1</code> on the MEGA≡65, so it also makes a Heading 1.)</p>
+
+        <h3>3.2 Task lists</h3>
+        <p>GitHub-style task lists are bullet lines with a box: <code>- [ ] to do</code> and <code>- [x] done</code>. <code>[X]</code> and the <code>*</code> and <code>+</code> bullets work too, and you can indent them under other list items. Press <code>MEGA+5</code> (or Format &gt; Task item) on a line:</p>
+        <ul>
+          <li>a plain line gets <code>- [ ] </code> in front of it;</li>
+          <li>a bullet line (<code>- </code>, <code>* </code>, <code>+ </code>) gets <code>[ ] </code> after its bullet;</li>
+          <li>a task line ticks (<code>[ ]</code> becomes <code>[x]</code>) or unticks (<code>[x]</code> or <code>[X]</code> becomes <code>[ ]</code>).</li>
+        </ul>
+        <div class="callout callout-trick">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-trick.png" width="512" height="512" alt="retroBot TRICK"></div>
+          <div class="copy">
+            <p class="label">TRICK</p>
+            <p>Park the cursor on a task line and press <code>MEGA+5</code> again. The same shortcut that created <code>- [ ]</code> now ticks the box to <code>- [x]</code>, or unticks it. Each press is one undo step.</p>
+          </div>
+        </div>
+        <p>With a selection, every selected line gets the same treatment. In the editor a task is plain text, like every other Markdown mark; the Preview shows the boxes (Chapter 4).</p>
+        <p>With the mouse, click a menu title, then an item. Click in the text to move the cursor there.</p>
+      </section>
+
+      <section class="chapter" id="ch4">
+        <h2>Chapter 4: Preview</h2>
+        <p><code>CTRL+U</code> shows your document the way it will look:</p>
+        <ul>
+          <li>headings in rainbow colours, with the <code>#</code> marks hidden and rules under them</li>
+          <li><strong>bold</strong>, <em>italic</em>, and <code>code</code></li>
+          <li>links, underlined, with the URL hidden</li>
+          <li>bullets and nested lists</li>
+          <li>quotes with purple bars</li>
+          <li>fenced code blocks and <code>[IMG: ...]</code> placeholders</li>
+          <li>horizontal rules</li>
+          <li>task lists: an open task shows a yellow box with a hole in place of <code>- [ ]</code>, and a done task shows a green box with an x in place of <code>- [x]</code></li>
+        </ul>
+        <div class="callout callout-feature">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-feature.png" width="512" height="512" alt="retroBot FEATURE"></div>
+          <div class="copy">
+            <p class="label">FEATURE</p>
+            <p>Preview has its own theme. Change the preview theme over the preview and the colours behind the Preferences window change at once. Press <code>P</code> in Preview to open Preferences without leaving the styled page.</p>
+          </div>
+        </div>
+        <p>While you're in Preview:</p>
+        <ul>
+          <li>UP/DOWN scroll a row, and LEFT/RIGHT scroll a page.</li>
+          <li><code>HOME</code> or <code>MEGA+↑</code> goes to the top. <code>CLR</code> or <code>MEGA+↓</code> goes to the end.</li>
+          <li><code>MEGA+←</code> / <code>MEGA+→</code> page up or down.</li>
+          <li><code>CTRL+W</code> switches 40/80 columns.</li>
+          <li><code>P</code> or <code>CTRL+P</code> opens Preferences over the preview.</li>
+          <li>ESC goes back to editing.</li>
+        </ul>
+        <p>Preview has its own theme (see Chapter 5).</p>
+      </section>
+
+      <section class="chapter" id="ch5">
+        <h2>Chapter 5: Preferences</h2>
+        <p>Choose Prefs &gt; Preferences... (or press <code>P</code> in the preview). Preferences opens as a framed window on top of your text or the preview, so you can still see it around the window. UP/DOWN pick a setting, LEFT/RIGHT (or RETURN or SPACE) change it, and ESC closes the window and puts your screen back. Change the editor theme over the editor (or the preview theme over the preview) and the colours behind the window change at once; the status bar items change live too.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Setting</th><th>Choices</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td>Editor theme</td><td>Classic MEGA≡65 Blue, Dark Charcoal, Retro Amber, Retro Green</td><td>Classic MEGA≡65 Blue</td></tr>
+            <tr><td>Preview theme</td><td>the same four</td><td>Classic MEGA≡65 Blue</td></tr>
+            <tr><td>Line endings</td><td>LF, CRLF</td><td>LF</td></tr>
+            <tr><td>Autosave</td><td>On, Off</td><td>On</td></tr>
+            <tr><td>Autosave every</td><td>1-30 minutes</td><td>5 min</td></tr>
+            <tr><td>SID sounds</td><td>On, Off (menu click, typing tick, save chime)</td><td>On</td></tr>
+            <tr><td>Loading screen</td><td>On, Off</td><td>On</td></tr>
+            <tr><td>Status: date / clock / counts / line/col / filename / autosave</td><td>On, Off each</td><td>all On</td></tr>
+            <tr><td>Line numbers</td><td>On, Off (5-column gutter on the left, live behind the window)</td><td>Off</td></tr>
+            <tr><td>Save preferences (MM.CFG, floppy)</td><td>press RETURN</td><td>-</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Themes.</strong> Classic MEGA≡65 Blue is the MEGA≡65 start screen: blue background, white text and the rainbow stripes. Dark Charcoal is easy on the eyes late at night. Retro Amber and Retro Green bring back the glow of a 1980s monochrome monitor. Prefs &gt; Next theme cycles through them without opening the dialog.</p>
+        <p><strong>Line endings.</strong> LF is the Mac, Linux and web standard. Pick CRLF if your text goes to Windows tools. MEGA#Markdown always removes CR characters when it loads a file, so both kinds open cleanly.</p>
+        <p><strong>Saving your settings.</strong> Choose Save preferences to write <code>MM.CFG</code> to the floppy in drive 8. MEGA#Markdown reads it every time it starts. With no <code>MM.CFG</code>, it uses the defaults.</p>
+      </section>
+
+      <section class="chapter" id="ch6">
+        <h2>Chapter 6: Files: floppy and SD card</h2>
+        <h3>6.1 Open, Save, Save as, New</h3>
+        <p>File &gt; Open..., Save, and Save as... handle the floppy and the SD card. The floppy can be a physical 3.5" disk in drive 8 or a mounted <code>.d81</code> disk image.</p>
+        <ul>
+          <li><strong>File &gt; Open...</strong> Press <code>F</code> for the floppy or <code>S</code> for the SD card.</li>
+          <li>The file list opens in a framed window. The drive and the <code>[.md only: On/Off]</code> setting sit at the top, <code>.md</code> files are highlighted, and <code>[OPEN]</code> / <code>[CANCEL]</code> sit at the bottom.</li>
+          <li>Choose a file with UP/DOWN and RETURN. ESC puts your text back as it was.</li>
+          <li>With a 1351 mouse, move onto a row to highlight it, click once to select it, and click the selected row again to open it. Click <code>[OPEN]</code> or <code>[CANCEL]</code>, or <code>&lt;</code> / <code>&gt;</code> to change page when the list is longer than the window.</li>
+          <li>Press <code>M</code> to show only <code>.md</code> files. The header then shows <code>[.md only: On]</code>. Press <code>M</code> again for all files. The setting stays until you quit.</li>
+        </ul>
+        <p><strong>File &gt; Save</strong> saves to the file and drive you last used. <strong>File &gt; Save as...</strong> lets you pick a drive, then a file to overwrite. On the floppy, press <code>N</code> to type a new name. <strong>File &gt; New</strong> starts an empty <code>UNTITLED.MD</code>.</p>
+        <p>Shortcuts that skip the file window: <code>CTRL+D</code> / <code>CTRL+L</code> (floppy save/load) and <code>CTRL+B</code> / <code>CTRL+R</code> (SD save/load).</p>
+        <h3>6.2 Unsaved changes</h3>
+        <p>If your text has unsaved changes, New, Open and Quit ask first:</p>
+        <pre>UNSAVED CHANGES: [S]AVE  [D]ISCARD  [C]ANCEL</pre>
+        <p>S saves, then goes on. D throws away the changes. C (or ESC) takes you back to your text.</p>
+        <h3>6.3 The SD card rule</h3>
+        <p>The MEGA≡65 SD card DOS can overwrite a file but can't create one or make it longer yet. So, before you save to the SD card, put a big enough file there, for example a 64 KB <code>NOTES.MD</code> made on a Mac:</p>
+        <pre>printf '%65536s' '' &gt; NOTES.MD</pre>
+        <p>MEGA#Markdown fills the unused end with spaces and trims them again on load. The floppy (or a D81 image) has no such rule.</p>
+        <div class="callout callout-note">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
+          <div class="copy">
+            <p class="label">NOTE</p>
+            <p>If Open says a file is missing, the <code>.md only</code> filter may be on. Press <code>M</code> in the file list to show every file again.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="ch7">
+        <h2>Chapter 7: Autosave and crash recovery</h2>
+        <p>When autosave is on and your text has unsaved changes, MEGA#Markdown copies it to Attic RAM at the interval you chose. The status bar shows <code>AS 09:20</code> with the time of the last copy. If the computer locks up and you have to reset, load MEGA#Markdown again. It asks:</p>
+        <pre>RECOVER 1234 BYTES FROM LAST TIME? Y/N</pre>
+        <p>Press Y and your text is back (still marked unsaved, so save it soon). Saving, loading, New and Quit tell the recovery copy it isn't needed any more.</p>
+        <p>Attic RAM survives a reset but not switching the power off. The Freezer doesn't save it either.</p>
+      </section>
+
+      <section class="chapter" id="ch8">
+        <h2>Chapter 8: Freezer slots</h2>
+        <p>MEGA#Markdown is one <code>.prg</code>, so it fits in a Freezer slot:</p>
+        <ol>
+          <li>Load and RUN it.</li>
+          <li>Hold RESTORE to open the Freezer, pick a slot and save the state.</li>
+          <li>Next time, resume that slot from the Freezer and start writing straight away.</li>
+        </ol>
+      </section>
+
+      <section class="chapter" id="ch9">
+        <h2>Chapter 9: Exiting</h2>
+        <p><code>ESC</code>, <code>CTRL+Q</code>, or <code>RUN/STOP</code> can leave the editor. <code>MEGA+Q</code> and File &gt; Quit always ask for confirmation before exiting cleanly back to the BASIC <code>READY.</code> prompt.</p>
+        <p>If you have unsaved changes, you'll get the Save / Discard / Cancel prompt first. ESC first clears a selection.</p>
+      </section>
+
+      <section class="chapter" id="ch10">
+        <h2>Chapter 10: Troubleshooting</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>You see</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td><code>DISK: NO DRIVE 8 (MOUNT A D81)</code></td><td>Mount a D81 as drive 8 (Xemu: <code>-8 file.d81</code>, or the Freezer's disk menu on a MEGA≡65).</td></tr>
+            <tr><td><code>SD: FILE MISSING</code></td><td>Put the file on the SD card first (Chapter 6.3).</td></tr>
+            <tr><td><code>SD: FILE IS 0 BYTES, MAKE IT 64KB</code> or <code>SD: FILE ... B, TEXT ... B</code></td><td>The SD file is too small. Make it bigger (64 KB works for most notes).</td></tr>
+            <tr><td><code>SD WRITE ERR $xx</code></td><td>The SD DOS refused the write. Note the code and check the card.</td></tr>
+            <tr><td>Function keys do nothing on a Mac</td><td>macOS uses F1-F12 for brightness and media. Hold fn, or use the CTRL shortcuts.</td></tr>
+            <tr><td>CAPS LOCK doesn't switch 40/80 in Xemu</td><td>Use CTRL+W.</td></tr>
+            <tr><td>Status bar shows an odd date</td><td>Set the MEGA≡65 clock in the Configure utility.</td></tr>
+            <tr><td>The typing tick is too much</td><td>Prefs &gt; Preferences..., SID sounds: Off, then Save preferences.</td></tr>
+            <tr><td>A file is missing from Open</td><td>The <code>.md only</code> filter may be on: press M in the file list.</td></tr>
+            <tr><td>SHIFT+LEFT or SHIFT+UP moves without selecting</td><td>Use the left SHIFT key (Chapter 2.1).</td></tr>
+          </tbody>
+        </table></div>
+        <p>Happy writing from retroCombs!</p>
+        <div class="github-note">
+          <p>Still stuck, or ready to help? Visit <a href="https://github.com/stevencombs/mega-markdown">https://github.com/stevencombs/mega-markdown</a> to file an issue, suggest a fix, or contribute a pull request.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="ch11">
+        <h2>Chapter 11: Writing to a Real 3.5" Floppy Disk</h2>
+        <p>Here's how to put MEGA#Markdown on a real 3.5" floppy in four steps. <code>mega-markdown.d81</code> includes <code>AUTOBOOT.C65</code>, so a mounted disk image auto-boots MEGA#Markdown on the MEGA≡65. You can still load <code>MEGA-MARKDOWN</code> with <code>DLOAD "MEGA-MARKDOWN"</code> and <code>RUN</code>.</p>
+        <div class="steps">
+          <article class="step">
+            <div class="n">1</div>
+            <div>
+              <h3>Put the disk image on the SD card</h3>
+              <p>Put <code>MEGA-MARKDOWN.D81</code> in the root of the MEGA≡65 SD card. Using M65Connect or <code>mega65_ftp</code> avoids macOS fragmentation.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="n">2</div>
+            <div>
+              <h3>Mount the real floppy and the D81</h3>
+              <ul>
+                <li>Mount the internal 3.5" floppy on Unit 8 with <code>MOUNT</code>, or Freezer <code>0</code> → <code>- INTERNAL 3.5" -</code>, and make sure the unit is <code>8</code>.</li>
+                <li>Mount <code>MEGA-MARKDOWN.D81</code> on Unit 9 with <code>MOUNT "MEGA-MARKDOWN.D81",U9</code>, or Freezer <code>1</code> → select the image, and make sure the unit is <code>9</code>.</li>
+                <li>Check the image with <code>DIR U9</code>.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="step">
+            <div class="n">3</div>
+            <div>
+              <h3>Copy the files, or clone the disk</h3>
+              <ul>
+                <li>If the floppy is unformatted, format it with <code>HEADER "MEGA#MARKDOWN",IRC</code>.</li>
+                <li>Copy both files: <code>COPY "MEGA-MARKDOWN",U9 TO U8</code> and <code>COPY "DEMO.MD",U9 TO U8</code>. To keep auto-boot on the real floppy, also copy <code>AUTOBOOT.C65</code>.</li>
+                <li>Or clone the whole disk with <code>BACKUP U9 TO U8</code>. No formatting is needed. It takes a few minutes and shows no progress bar, and the clone keeps <code>AUTOBOOT.C65</code>.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="step">
+            <div class="n">4</div>
+            <div>
+              <h3>Verify, then load from the floppy</h3>
+              <p>Verify with <code>DIR</code>. If the floppy includes <code>AUTOBOOT.C65</code>, reset the MEGA≡65 and the disk auto-boots MEGA#Markdown. You can still load it by hand:</p>
+              <pre>DLOAD "MEGA-MARKDOWN"
+RUN</pre>
+            </div>
+          </article>
+        </div>
+        <div class="callout callout-tip">
+          <div class="art"><img src="/mega-markdown/assets/retrobot-tip.png" width="512" height="512" alt="retroBot TIP"></div>
+          <div class="copy">
+            <p class="label">TIP</p>
+            <p>Print the floppy labels at 100% / Actual Size. Then the paper matches a real 3.5" disk. Grab the sheet from the <a href="/mega-markdown/#floppy">landing page label pack</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="ch12">
+        <h2>Chapter 12: Complete Keyboard Reference</h2>
+        <p>Here's every MEGA#Markdown v0.7 Beta shortcut in one place.</p>
+        <div class="keys-grid">
+          <div class="key-row"><div><span class="key">CTRL+P</span> <span class="key">MEGA+P</span></div><div class="what">Open the menus</div></div>
+          <div class="key-row"><div><span class="key">CTRL+A</span> <span class="key">MEGA+A</span> <span class="key">F1</span></div><div class="what">Help / Keys window</div></div>
+          <div class="key-row"><div><span class="key">CAPS LOCK</span></div><div class="what">Down = 80 columns, up = 40</div></div>
+          <div class="key-row"><div><span class="key">CTRL+W</span> <span class="key">MEGA+4</span> <span class="key">F7</span></div><div class="what">Switch 80/40 columns</div></div>
+          <div class="key-row"><div><span class="key">CTRL+U</span></div><div class="what">Preview</div></div>
+          <div class="key-row"><div><span class="key">P</span></div><div class="what">Preferences from Preview</div></div>
+          <div class="key-row"><div><span class="key">CTRL+Z</span> <span class="key">CTRL+Y</span></div><div class="what">Undo / redo, up to 20 steps</div></div>
+          <div class="key-row"><div><span class="key">SHIFT+→</span> <span class="key">SHIFT+←</span></div><div class="what">Select a character at a time</div></div>
+          <div class="key-row"><div><span class="key">SHIFT+↓</span> <span class="key">SHIFT+↑</span></div><div class="what">Select a row at a time</div></div>
+          <div class="key-row"><div><span class="key">CTRL+K</span></div><div class="what">Mark selection</div></div>
+          <div class="key-row"><div><span class="key">CTRL+C</span> <span class="key">CTRL+X</span> <span class="key">CTRL+V</span></div><div class="what">Copy, cut, paste</div></div>
+          <div class="key-row"><div><span class="key">CTRL+F</span> <span class="key">CTRL+N</span> <span class="key">CTRL+E</span></div><div class="what">Find, find next, replace</div></div>
+          <div class="key-row"><div><span class="key">CTRL+G</span> <span class="key">CTRL+O</span></div><div class="what">Go to line, heading outline</div></div>
+          <div class="key-row"><div><span class="key">MEGA+←</span> <span class="key">MEGA+→</span></div><div class="what">Word back / forward</div></div>
+          <div class="key-row"><div><span class="key">MEGA+↑</span> <span class="key">MEGA+↓</span></div><div class="what">Top / end of the document</div></div>
+          <div class="key-row"><div><span class="key">HOME</span> <span class="key">CLR</span></div><div class="what">Start of line / top of document</div></div>
+          <div class="key-row"><div><span class="key">CTRL+D</span> <span class="key">CTRL+L</span></div><div class="what">Floppy save / load</div></div>
+          <div class="key-row"><div><span class="key">CTRL+B</span> <span class="key">CTRL+R</span></div><div class="what">SD save / load</div></div>
+          <div class="key-row"><div><span class="key">MEGA+1</span> <span class="key">MEGA+2</span> <span class="key">MEGA+3</span></div><div class="what">Heading 1 / 2 / 3</div></div>
+          <div class="key-row"><div><span class="key">MEGA+B</span> <span class="key">MEGA+I</span></div><div class="what">Bold / italic</div></div>
+          <div class="key-row"><div><span class="key">MEGA+T</span> <span class="key">MEGA+M</span></div><div class="what">Inline code / code block</div></div>
+          <div class="key-row"><div><span class="key">MEGA+*</span> <span class="key">MEGA++</span></div><div class="what">Bullet / numbered list</div></div>
+          <div class="key-row"><div><span class="key">MEGA+@</span> <span class="key">MEGA+J</span> <span class="key">MEGA+S</span></div><div class="what">Blockquote / link / image</div></div>
+          <div class="key-row"><div><span class="key">MEGA+-</span></div><div class="what">Horizontal rule</div></div>
+          <div class="key-row"><div><span class="key">MEGA+5</span></div><div class="what">Task item; tick or untick</div></div>
+          <div class="key-row"><div><span class="key">MEGA+.</span></div><div class="what">Types <code>|</code> for tables</div></div>
+          <div class="key-row"><div><span class="key">TAB</span></div><div class="what">Insert 4 spaces</div></div>
+          <div class="key-row"><div><span class="key">ESC</span> <span class="key">CTRL+Q</span> <span class="key">MEGA+Q</span> <span class="key">RUN/STOP</span></div><div class="what">Exit to BASIC READY.</div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="stripes" aria-hidden="true" style="margin-bottom:16px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="foot-links">
+        <a href="/mega-markdown/">Landing</a>
+        <a href="/mega-markdown/guide/">User's Guide</a>
+        <a href="/mega-markdown/roadmap/">Roadmap</a>
+        <a href="https://github.com/stevencombs/mega-markdown">GitHub</a>
+        <a href="https://retrocombs.com/">retrocombs.com</a>
+        <a href="https://paypal.me/stevencombs">Tip on PayPal</a>
+      </div>
+      <p class="fine">If you enjoy MEGA#Markdown, you can tip me on PayPal: https://paypal.me/stevencombs</p>
+      <p class="fine">© 2026 retroCombs Media, LLC. MIT License.</p>
+    </div>
+  </footer>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <script>
+    (function(){
+      var btn = document.querySelector('.toc-toggle');
+      var toc = document.getElementById('toc');
+      if(!btn || !toc) return;
+      btn.addEventListener('click', function(){
+        var open = toc.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      toc.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){
+          if(window.matchMedia('(max-width: 900px)').matches){
+            toc.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
