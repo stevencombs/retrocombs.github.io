@@ -97,7 +97,8 @@ permalink: /mega-markdown/guide/
     th, td{border:1px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
     th{background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
-    .key{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:2px 8px;margin:0 2px 2px 0;border:2px solid var(--ink);border-bottom-width:4px;border-radius:4px;background:#FFF8EA;font-family:var(--font-code);font-size:13px;line-height:1;white-space:nowrap}
+    .key{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-height:28px;padding:2px 8px;margin:0 2px 2px 0;border:2px solid var(--ink);border-bottom-width:4px;border-radius:4px;background:#FFF8EA;font-family:var(--font-code);font-size:13px;line-height:1;white-space:nowrap}
+    .mega-glyph{display:inline-block;width:1em;height:1em;vertical-align:-0.12em;flex-shrink:0}
 
     .callout{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:stretch;margin:16px 0;border:2px solid var(--ink);background:#F5ECDD}
     .callout .art{display:grid;place-items:center;border-right:2px solid var(--ink);background:#F5ECDD;min-height:128px;padding:8px}
@@ -239,16 +240,16 @@ RUN</pre>
         <h3>1.3 The screen</h3>
         <p class="scroll-hint">Scroll sideways →</p>
         <div class="screen-wrap">
-          <pre> File Edit Format View Prefs Help     ######  MEGA#Markdown     &lt;- menu bar
- # My first note                                                &lt;- your text
+          <pre> File Edit Format View Prefs Help     ######  MEGA#Markdown     <- menu bar
+ # My first note                                                <- your text
  * shopping                                                       (rows 1-23)
  * more shopping_
  MEGA#Markdown 0.7 NOTES.MD* Ln 3 Col 16 5 words 40 chars AS 26-NOV-2026 09:15</pre>
         </div>
         <p>The last line is the status bar: the file name (a <code>*</code> means unsaved changes), line and column, word and character counts, the autosave indicator (<code>AS</code>, with the time of the last autosave), and the date and clock from the MEGA≡65's real-time clock. You can switch each item off in Preferences.</p>
         <h3>1.4 40 or 80 columns</h3>
-        <p>Like the C128 core, CAPS LOCK picks the width: key down is 80 columns, key up is 40. You can also press <code>CTRL+W</code>, <code>MEGA+4</code> or <code>F7</code> at any time.</p>
-        <p>When the editor is on the screen, try the <a href="#tutorial">hands-on Tutorial</a>. It walks you through a first note, a few edits, copy and paste, Preview, and File &gt; Save.</p>
+        <p>Like the C128 core, CAPS LOCK picks the width: key down is 80 columns, key up is 40. You can also press <code>CTRL+W</code>, <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+4</code> or <code>F7</code> at any time.</p>
+        <p>When the editor is on the screen, try the <a href="#tutorial">hands-on Tutorial</a>. It walks you through a first note, a few edits, copy and paste, Preview, and File > Save.</p>
       </section>
 
       <section class="chapter" id="tutorial">
@@ -280,7 +281,7 @@ Markdown keeps the words **plain** and *easy* to read.
         <p>Your screen should look much like the block above. The marks stay visible while you edit. That is the point: the file is still plain text.</p>
 
         <h3>2. Make a few edits</h3>
-        <p>The cursor keys move one character or one row at a time. <code>HOME</code> goes to the start of the line. <code>DEL</code> deletes the character to the left. <code>INST</code> deletes the character to the right. <code>MEGA+←</code> and <code>MEGA+→</code> jump to the start of a word.</p>
+        <p>The cursor keys move one character or one row at a time. <code>HOME</code> goes to the start of the line. <code>DEL</code> deletes the character to the left. <code>INST</code> deletes the character to the right. <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+←</code> and <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+→</code> jump to the start of a word.</p>
         <p class="try-label">Try this now!</p>
         <ol>
           <li>Move to the word <code>quiet</code> in the first paragraph.</li>
@@ -298,13 +299,13 @@ Markdown keeps the words **plain** and *easy* to read.
 
         <h3>3. Select, copy, and paste</h3>
         <p>Hold <code>SHIFT</code> and press the cursor keys to select text. The selection shows in reverse yellow, and the status bar shows <code>SEL</code>. Use the left <code>SHIFT</code> key with LEFT and UP.</p>
-        <p>With text selected, <code>CTRL+C</code> copies, <code>CTRL+X</code> cuts, and <code>CTRL+V</code> pastes. You can also open the menus with <code>CTRL+P</code> or <code>MEGA+P</code> and choose Edit &gt; Copy or Edit &gt; Paste. The Edit menu also lists Undo, Redo, Mark selection, Cut, Find, Find next, Replace, and Go to line.</p>
+        <p>With text selected, <code>CTRL+C</code> copies, <code>CTRL+X</code> cuts, and <code>CTRL+V</code> pastes. You can also open the menus with <code>CTRL+P</code> or <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+P</code> and choose Edit > Copy or Edit > Paste. The Edit menu also lists Undo, Redo, Mark selection, Cut, Find, Find next, Replace, and Go to line.</p>
         <p class="try-label">Try this now!</p>
         <ol>
           <li>Put the cursor at the start of <code>* coffee</code>.</li>
           <li>Hold <code>SHIFT</code> and press <code>→</code> until the whole line is selected. <code>SHIFT+↓</code> selects a row at a time if that is easier.</li>
-          <li>Press <code>CTRL+C</code>, or choose Edit &gt; Copy.</li>
-          <li>Move to a new blank line under the list and press <code>CTRL+V</code>, or choose Edit &gt; Paste.</li>
+          <li>Press <code>CTRL+C</code>, or choose Edit > Copy.</li>
+          <li>Move to a new blank line under the list and press <code>CTRL+V</code>, or choose Edit > Paste.</li>
         </ol>
         <div class="screen-wrap">
           <pre>* coffee
@@ -328,13 +329,13 @@ Markdown keeps the words **plain** and *easy* to read.
         <ol>
           <li>Press <code>CTRL+U</code> and look over the formatted note. UP and DOWN scroll a row.</li>
           <li>Press <code>ESC</code> to return cleanly to the editor. Your text is still there, marks and all.</li>
-          <li>Press <code>CTRL+P</code> or <code>MEGA+P</code>, open the File menu, and choose Save. The File menu is New, Open..., Save, Save as..., and Quit.</li>
+          <li>Press <code>CTRL+P</code> or <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+P</code>, open the File menu, and choose Save. The File menu is New, Open..., Save, Save as..., and Quit.</li>
         </ol>
         <div class="callout callout-feature">
           <div class="art"><img src="/mega-markdown/assets/retrobot-feature.png" width="512" height="512" alt="retroBot FEATURE"></div>
           <div class="copy">
             <p class="label">FEATURE</p>
-            <p>This is a new <code>UNTITLED.MD</code> note, so File &gt; Save as... is the friendly choice the first time. Pick the floppy or the SD card. On the floppy, press <code>N</code> and type a name such as <code>NOTES.MD</code>. After that, File &gt; Save writes back to the same file and drive.</p>
+            <p>This is a new <code>UNTITLED.MD</code> note, so File > Save as... is the friendly choice the first time. Pick the floppy or the SD card. On the floppy, press <code>N</code> and type a name such as <code>NOTES.MD</code>. After that, File > Save writes back to the same file and drive.</p>
           </div>
         </div>
         <p>Well done. You have written a heading, a short paragraph, bold and italic words, and a bullet list. You have edited a line, copied it, previewed the note, and saved it. Chapters 2 through 6 cover the same keys in more detail whenever you want them.</p>
@@ -349,8 +350,8 @@ Markdown keeps the words **plain** and *easy* to read.
           <li>Type away. Lines wrap at whole words; only a word wider than the screen is split.</li>
           <li><code>RETURN</code> starts a new line. <code>DEL</code> deletes to the left, <code>INST</code> deletes to the right, and <code>TAB</code> inserts 4 spaces.</li>
           <li>Cursor keys move, <code>HOME</code> goes to the start of the line, and <code>CLR</code> (<code>SHIFT+HOME</code>) jumps to the top.</li>
-          <li><code>MEGA+→</code> jumps to the start of the next word and <code>MEGA+←</code> back to the start of the word. Spaces, punctuation and line ends are skipped. <code>MEGA+↓</code> jumps to the end of the document and <code>MEGA+↑</code> to the top. (Earlier builds used CTRL with the cursor keys. This Beta uses MEGA.)</li>
-          <li><strong>Line numbers.</strong> Turn on Prefs &gt; Preferences..., then Line numbers.</li>
+          <li><code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+→</code> jumps to the start of the next word and <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+←</code> back to the start of the word. Spaces, punctuation and line ends are skipped. <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+↓</code> jumps to the end of the document and <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+↑</code> to the top. (Earlier builds used CTRL with the cursor keys. This Beta uses MEGA.)</li>
+          <li><strong>Line numbers.</strong> Turn on Prefs > Preferences..., then Line numbers.</li>
           <li>You'll see a 5-column gutter on the left. Each line shows its number on its first row, and wrapped rows of the same line have a blank gutter.</li>
           <li>With line numbers on, text wraps at 75 columns (35 in 40 columns). That's handy with <code>CTRL+G</code> (go to line).</li>
           <li>Lists continue by themselves. Start a line with <code>* </code>, <code>- </code>, <code>+ </code> or <code>1. </code> and press RETURN: the next marker appears (<code>2. </code> follows <code>1. </code>). Press RETURN on an empty marker to end the list.</li>
@@ -374,7 +375,7 @@ Markdown keeps the words **plain** and *easy* to read.
         <ul>
           <li><code>CTRL+C</code> copies, <code>CTRL+X</code> cuts, and <code>CTRL+V</code> pastes at the cursor (over the selection, if there is one).</li>
           <li><code>DEL</code> (or INST) deletes it, and typing replaces it. Each is one undo step.</li>
-          <li>Any Format item or shortcut (Chapter 3) wraps it. For example, <code>MEGA+B</code> makes it <code>**bold**</code>.</li>
+          <li>Any Format item or shortcut (Chapter 3) wraps it. For example, <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+B</code> makes it <code>**bold**</code>.</li>
         </ul>
         <p><strong>The Mark way:</strong> put the cursor at one end and press <code>CTRL+K</code> (mark), then move to the other end with the cursor keys. No SHIFT is needed; a Mark selection keeps growing with the plain cursor keys. Press <code>CTRL+K</code> again to drop it.</p>
         <p>With nothing selected, copy and cut take the whole line. ESC clears a selection.</p>
@@ -391,7 +392,7 @@ Markdown keeps the words **plain** and *easy* to read.
 
       <section class="chapter" id="ch3">
         <h2>Chapter 3: Menus and the mouse</h2>
-        <p>Press <code>CTRL+P</code> or <code>MEGA+P</code>, or click the menu bar with a 1351 mouse.</p>
+        <p>Press <code>CTRL+P</code> or <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+P</code>, or click the menu bar with a 1351 mouse.</p>
         <p>LEFT/RIGHT switch menus, UP/DOWN move the yellow highlight bar, RETURN runs an item, and ESC closes. Items with a shortcut show it on the right. The little single-colour MEGA logo means "hold the MEGA key", and <code>^</code> means CTRL.</p>
         <div class="table-wrap"><table>
           <thead><tr><th>Menu</th><th>Items</th></tr></thead>
@@ -404,7 +405,7 @@ Markdown keeps the words **plain** and *easy* to read.
             <tr><td><strong>Help</strong></td><td>Keys (a window with 3 pages; page 3 lists SHIFT selection and the Format shortcuts), About</td></tr>
           </tbody>
         </table></div>
-        <p><strong>Help</strong> opens with <code>CTRL+A</code>, <code>MEGA+A</code>, <code>F1</code>, or Help &gt; Keys.</p>
+        <p><strong>Help</strong> opens with <code>CTRL+A</code>, <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+A</code>, <code>F1</code>, or Help > Keys.</p>
         <p>It opens as a framed window over your text, like Preferences and the file selector: 44 columns wide and centred in 80-column mode, so your text stays visible on both sides, and the full width in 40-column mode.</p>
         <p>The window title shows the page (<code>HELP 1/3</code>, <code>HELP 2/3</code>, <code>HELP 3/3</code>). Any key turns the page. After page 3 the window closes and your text is drawn again as it was.</p>
         <p>Format is handy: with a selection it wraps the text (<code>**bold**</code>) or adds a marker to each selected line. With no selection it inserts a template with the placeholder already selected, so just type over it.</p>
@@ -414,24 +415,24 @@ Markdown keeps the words **plain** and *easy* to read.
         <div class="table-wrap"><table>
           <thead><tr><th>Format item</th><th>Shortcut</th><th>What you get</th></tr></thead>
           <tbody>
-            <tr><td>Heading 1 / 2 / 3</td><td><span class="key">MEGA+1</span> / <span class="key">MEGA+2</span> / <span class="key">MEGA+3</span></td><td><code># </code>, <code>## </code>, <code>### </code> at the start of the line (each selected line)</td></tr>
-            <tr><td>Bold</td><td><span class="key">MEGA+B</span></td><td><code>**bold**</code></td></tr>
-            <tr><td>Italic</td><td><span class="key">MEGA+I</span></td><td><code>*italic*</code></td></tr>
-            <tr><td>Inline code</td><td><span class="key">MEGA+T</span></td><td><code>`code`</code> (T for typewriter text)</td></tr>
-            <tr><td>Code block</td><td><span class="key">MEGA+M</span></td><td>a fenced block: <code>```</code> lines around the code (M for multi-line)</td></tr>
-            <tr><td>Bullet list</td><td><span class="key">MEGA+*</span></td><td><code>* </code> at the start of each line</td></tr>
-            <tr><td>Numbered list</td><td><span class="key">MEGA++</span></td><td><code>1. </code>, <code>2. </code>, ... on each line</td></tr>
-            <tr><td>Blockquote</td><td><span class="key">MEGA+@</span></td><td><code>&gt; </code> at the start of each line</td></tr>
-            <tr><td>Link</td><td><span class="key">MEGA+J</span></td><td><code>[text](url)</code></td></tr>
-            <tr><td>Image</td><td><span class="key">MEGA+S</span></td><td><code>![alt](image)</code> (S for snapshot)</td></tr>
-            <tr><td>Horizontal rule</td><td><span class="key">MEGA+-</span></td><td><code>---</code> on a line of its own, after a blank line</td></tr>
-            <tr><td>Task item</td><td><span class="key">MEGA+5</span></td><td><code>- [ ] </code> at the start of the line; on a task line it ticks <code>[x]</code> or unticks <code>[ ]</code></td></tr>
+            <tr><td>Heading 1 / 2 / 3</td><td><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+1</span> / <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+2</span> / <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+3</span></td><td><code># </code>, <code>## </code>, <code>### </code> at the start of the line (each selected line)</td></tr>
+            <tr><td>Bold</td><td><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+B</span></td><td><code>**bold**</code></td></tr>
+            <tr><td>Italic</td><td><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+I</span></td><td><code>*italic*</code></td></tr>
+            <tr><td>Inline code</td><td><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+T</span></td><td><code>`code`</code> (T for typewriter text)</td></tr>
+            <tr><td>Code block</td><td><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+M</span></td><td>a fenced block: <code>```</code> lines around the code (M for multi-line)</td></tr>
+            <tr><td>Bullet list</td><td><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+*</span></td><td><code>* </code> at the start of each line</td></tr>
+            <tr><td>Numbered list</td><td><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>++</span></td><td><code>1. </code>, <code>2. </code>, ... on each line</td></tr>
+            <tr><td>Blockquote</td><td><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+@</span></td><td><code>> </code> at the start of each line</td></tr>
+            <tr><td>Link</td><td><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+J</span></td><td><code>[text](url)</code></td></tr>
+            <tr><td>Image</td><td><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+S</span></td><td><code>![alt](image)</code> (S for snapshot)</td></tr>
+            <tr><td>Horizontal rule</td><td><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+-</span></td><td><code>---</code> on a line of its own, after a blank line</td></tr>
+            <tr><td>Task item</td><td><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+5</span></td><td><code>- [ ] </code> at the start of the line; on a task line it ticks <code>[x]</code> or unticks <code>[ ]</code></td></tr>
           </tbody>
         </table></div>
-        <p>They do exactly what the menu item does, as one undo step, and wrap or prefix the selection if you have one. The other MEGA keys keep their jobs: <code>MEGA+.</code> still types <code>|</code> for tables, and the plain <code>*</code>, <code>+</code>, <code>@</code> and <code>-</code> keys still type those characters. (<code>MEGA+0</code> gives the same key code as <code>MEGA+1</code> on the MEGA≡65, so it also makes a Heading 1.)</p>
+        <p>They do exactly what the menu item does, as one undo step, and wrap or prefix the selection if you have one. The other MEGA keys keep their jobs: <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+.</code> still types <code>|</code> for tables, and the plain <code>*</code>, <code>+</code>, <code>@</code> and <code>-</code> keys still type those characters. (<code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+0</code> gives the same key code as <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+1</code> on the MEGA≡65, so it also makes a Heading 1.)</p>
 
         <h3>3.2 Task lists</h3>
-        <p>GitHub-style task lists are bullet lines with a box: <code>- [ ] to do</code> and <code>- [x] done</code>. <code>[X]</code> and the <code>*</code> and <code>+</code> bullets work too, and you can indent them under other list items. Press <code>MEGA+5</code> (or Format &gt; Task item) on a line:</p>
+        <p>GitHub-style task lists are bullet lines with a box: <code>- [ ] to do</code> and <code>- [x] done</code>. <code>[X]</code> and the <code>*</code> and <code>+</code> bullets work too, and you can indent them under other list items. Press <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+5</code> (or Format > Task item) on a line:</p>
         <ul>
           <li>a plain line gets <code>- [ ] </code> in front of it;</li>
           <li>a bullet line (<code>- </code>, <code>* </code>, <code>+ </code>) gets <code>[ ] </code> after its bullet;</li>
@@ -441,7 +442,7 @@ Markdown keeps the words **plain** and *easy* to read.
           <div class="art"><img src="/mega-markdown/assets/retrobot-trick.png" width="512" height="512" alt="retroBot TRICK"></div>
           <div class="copy">
             <p class="label">TRICK</p>
-            <p>Park the cursor on a task line and press <code>MEGA+5</code> again. The same shortcut that created <code>- [ ]</code> now ticks the box to <code>- [x]</code>, or unticks it. Each press is one undo step.</p>
+            <p>Park the cursor on a task line and press <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+5</code> again. The same shortcut that created <code>- [ ]</code> now ticks the box to <code>- [x]</code>, or unticks it. Each press is one undo step.</p>
           </div>
         </div>
         <p>With a selection, every selected line gets the same treatment. In the editor a task is plain text, like every other Markdown mark; the Preview shows the boxes (Chapter 4).</p>
@@ -471,8 +472,8 @@ Markdown keeps the words **plain** and *easy* to read.
         <p>While you're in Preview:</p>
         <ul>
           <li>UP/DOWN scroll a row, and LEFT/RIGHT scroll a page.</li>
-          <li><code>HOME</code> or <code>MEGA+↑</code> goes to the top. <code>CLR</code> or <code>MEGA+↓</code> goes to the end.</li>
-          <li><code>MEGA+←</code> / <code>MEGA+→</code> page up or down.</li>
+          <li><code>HOME</code> or <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+↑</code> goes to the top. <code>CLR</code> or <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+↓</code> goes to the end.</li>
+          <li><code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+←</code> / <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+→</code> page up or down.</li>
           <li><code>CTRL+W</code> switches 40/80 columns.</li>
           <li><code>P</code> or <code>CTRL+P</code> opens Preferences over the preview.</li>
           <li>ESC goes back to editing.</li>
@@ -482,7 +483,7 @@ Markdown keeps the words **plain** and *easy* to read.
 
       <section class="chapter" id="ch5">
         <h2>Chapter 5: Preferences</h2>
-        <p>Choose Prefs &gt; Preferences... (or press <code>P</code> in the preview). Preferences opens as a framed window on top of your text or the preview, so you can still see it around the window. UP/DOWN pick a setting, LEFT/RIGHT (or RETURN or SPACE) change it, and ESC closes the window and puts your screen back. Change the editor theme over the editor (or the preview theme over the preview) and the colours behind the window change at once; the status bar items change live too.</p>
+        <p>Choose Prefs > Preferences... (or press <code>P</code> in the preview). Preferences opens as a framed window on top of your text or the preview, so you can still see it around the window. UP/DOWN pick a setting, LEFT/RIGHT (or RETURN or SPACE) change it, and ESC closes the window and puts your screen back. Change the editor theme over the editor (or the preview theme over the preview) and the colours behind the window change at once; the status bar items change live too.</p>
         <div class="table-wrap"><table>
           <thead><tr><th>Setting</th><th>Choices</th><th>Default</th></tr></thead>
           <tbody>
@@ -498,7 +499,7 @@ Markdown keeps the words **plain** and *easy* to read.
             <tr><td>Save preferences (MM.CFG, floppy)</td><td>press RETURN</td><td>-</td></tr>
           </tbody>
         </table></div>
-        <p><strong>Themes.</strong> Classic MEGA≡65 Blue is the MEGA≡65 start screen: blue background, white text and the rainbow stripes. Dark Charcoal is easy on the eyes late at night. Retro Amber and Retro Green bring back the glow of a 1980s monochrome monitor. Prefs &gt; Next theme cycles through them without opening the dialog.</p>
+        <p><strong>Themes.</strong> Classic MEGA≡65 Blue is the MEGA≡65 start screen: blue background, white text and the rainbow stripes. Dark Charcoal is easy on the eyes late at night. Retro Amber and Retro Green bring back the glow of a 1980s monochrome monitor. Prefs > Next theme cycles through them without opening the dialog.</p>
         <p><strong>Line endings.</strong> LF is the Mac, Linux and web standard. Pick CRLF if your text goes to Windows tools. MEGA#Markdown always removes CR characters when it loads a file, so both kinds open cleanly.</p>
         <p><strong>Saving your settings.</strong> Choose Save preferences to write <code>MM.CFG</code> to the floppy in drive 8. MEGA#Markdown reads it every time it starts. With no <code>MM.CFG</code>, it uses the defaults.</p>
       </section>
@@ -506,15 +507,15 @@ Markdown keeps the words **plain** and *easy* to read.
       <section class="chapter" id="ch6">
         <h2>Chapter 6: Files: floppy and SD card</h2>
         <h3>6.1 Open, Save, Save as, New</h3>
-        <p>File &gt; Open..., Save, and Save as... handle the floppy and the SD card. The floppy can be a physical 3.5" disk in drive 8 or a mounted <code>.d81</code> disk image.</p>
+        <p>File > Open..., Save, and Save as... handle the floppy and the SD card. The floppy can be a physical 3.5" disk in drive 8 or a mounted <code>.d81</code> disk image.</p>
         <ul>
-          <li><strong>File &gt; Open...</strong> Press <code>F</code> for the floppy or <code>S</code> for the SD card.</li>
+          <li><strong>File > Open...</strong> Press <code>F</code> for the floppy or <code>S</code> for the SD card.</li>
           <li>The file list opens in a framed window. The drive and the <code>[.md only: On/Off]</code> setting sit at the top, <code>.md</code> files are highlighted, and <code>[OPEN]</code> / <code>[CANCEL]</code> sit at the bottom.</li>
           <li>Choose a file with UP/DOWN and RETURN. ESC puts your text back as it was.</li>
-          <li>With a 1351 mouse, move onto a row to highlight it, click once to select it, and click the selected row again to open it. Click <code>[OPEN]</code> or <code>[CANCEL]</code>, or <code>&lt;</code> / <code>&gt;</code> to change page when the list is longer than the window.</li>
+          <li>With a 1351 mouse, move onto a row to highlight it, click once to select it, and click the selected row again to open it. Click <code>[OPEN]</code> or <code>[CANCEL]</code>, or <code><</code> / <code>></code> to change page when the list is longer than the window.</li>
           <li>Press <code>M</code> to show only <code>.md</code> files. The header then shows <code>[.md only: On]</code>. Press <code>M</code> again for all files. The setting stays until you quit.</li>
         </ul>
-        <p><strong>File &gt; Save</strong> saves to the file and drive you last used. <strong>File &gt; Save as...</strong> lets you pick a drive, then a file to overwrite. On the floppy, press <code>N</code> to type a new name. <strong>File &gt; New</strong> starts an empty <code>UNTITLED.MD</code>.</p>
+        <p><strong>File > Save</strong> saves to the file and drive you last used. <strong>File > Save as...</strong> lets you pick a drive, then a file to overwrite. On the floppy, press <code>N</code> to type a new name. <strong>File > New</strong> starts an empty <code>UNTITLED.MD</code>.</p>
         <p>Shortcuts that skip the file window: <code>CTRL+D</code> / <code>CTRL+L</code> (floppy save/load) and <code>CTRL+B</code> / <code>CTRL+R</code> (SD save/load).</p>
         <h3>6.2 Unsaved changes</h3>
         <p>If your text has unsaved changes, New, Open and Quit ask first:</p>
@@ -522,7 +523,7 @@ Markdown keeps the words **plain** and *easy* to read.
         <p>S saves, then goes on. D throws away the changes. C (or ESC) takes you back to your text.</p>
         <h3>6.3 The SD card rule</h3>
         <p>The MEGA≡65 SD card DOS can overwrite a file but can't create one or make it longer yet. So, before you save to the SD card, put a big enough file there, for example a 64 KB <code>NOTES.MD</code> made on a Mac:</p>
-        <pre>printf '%65536s' '' &gt; NOTES.MD</pre>
+        <pre>printf '%65536s' '' > NOTES.MD</pre>
         <p>MEGA#Markdown fills the unused end with spaces and trims them again on load. The floppy (or a D81 image) has no such rule.</p>
         <div class="callout callout-note">
           <div class="art"><img src="/mega-markdown/assets/retrobot-note.png" width="512" height="512" alt="retroBot NOTE"></div>
@@ -553,7 +554,7 @@ Markdown keeps the words **plain** and *easy* to read.
 
       <section class="chapter" id="ch9">
         <h2>Chapter 9: Exiting</h2>
-        <p><code>ESC</code>, <code>CTRL+Q</code>, or <code>RUN/STOP</code> can leave the editor. <code>MEGA+Q</code> and File &gt; Quit always ask for confirmation before exiting cleanly back to the BASIC <code>READY.</code> prompt.</p>
+        <p><code>ESC</code>, <code>CTRL+Q</code>, or <code>RUN/STOP</code> can leave the editor. <code><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+Q</code> and File > Quit always ask for confirmation before exiting cleanly back to the BASIC <code>READY.</code> prompt.</p>
         <p>If you have unsaved changes, you'll get the Save / Discard / Cancel prompt first. ESC first clears a selection.</p>
       </section>
 
@@ -569,7 +570,7 @@ Markdown keeps the words **plain** and *easy* to read.
             <tr><td>Function keys do nothing on a Mac</td><td>macOS uses F1-F12 for brightness and media. Hold fn, or use the CTRL shortcuts.</td></tr>
             <tr><td>CAPS LOCK doesn't switch 40/80 in Xemu</td><td>Use CTRL+W.</td></tr>
             <tr><td>Status bar shows an odd date</td><td>Set the MEGA≡65 clock in the Configure utility.</td></tr>
-            <tr><td>The typing tick is too much</td><td>Prefs &gt; Preferences..., SID sounds: Off, then Save preferences.</td></tr>
+            <tr><td>The typing tick is too much</td><td>Prefs > Preferences..., SID sounds: Off, then Save preferences.</td></tr>
             <tr><td>A file is missing from Open</td><td>The <code>.md only</code> filter may be on: press M in the file list.</td></tr>
             <tr><td>SHIFT+LEFT or SHIFT+UP moves without selecting</td><td>Use the left SHIFT key (Chapter 2.1).</td></tr>
           </tbody>
@@ -636,10 +637,10 @@ RUN</pre>
         <h2>Chapter 12: Complete Keyboard Reference</h2>
         <p>Here's every MEGA#Markdown v0.7 Beta shortcut in one place.</p>
         <div class="keys-grid">
-          <div class="key-row"><div><span class="key">CTRL+P</span> <span class="key">MEGA+P</span></div><div class="what">Open the menus</div></div>
-          <div class="key-row"><div><span class="key">CTRL+A</span> <span class="key">MEGA+A</span> <span class="key">F1</span></div><div class="what">Help / Keys window</div></div>
+          <div class="key-row"><div><span class="key">CTRL+P</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+P</span></div><div class="what">Open the menus</div></div>
+          <div class="key-row"><div><span class="key">CTRL+A</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+A</span> <span class="key">F1</span></div><div class="what">Help / Keys window</div></div>
           <div class="key-row"><div><span class="key">CAPS LOCK</span></div><div class="what">Down = 80 columns, up = 40</div></div>
-          <div class="key-row"><div><span class="key">CTRL+W</span> <span class="key">MEGA+4</span> <span class="key">F7</span></div><div class="what">Switch 80/40 columns</div></div>
+          <div class="key-row"><div><span class="key">CTRL+W</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+4</span> <span class="key">F7</span></div><div class="what">Switch 80/40 columns</div></div>
           <div class="key-row"><div><span class="key">CTRL+U</span></div><div class="what">Preview</div></div>
           <div class="key-row"><div><span class="key">P</span></div><div class="what">Preferences from Preview</div></div>
           <div class="key-row"><div><span class="key">CTRL+Z</span> <span class="key">CTRL+Y</span></div><div class="what">Undo / redo, up to 20 steps</div></div>
@@ -649,21 +650,21 @@ RUN</pre>
           <div class="key-row"><div><span class="key">CTRL+C</span> <span class="key">CTRL+X</span> <span class="key">CTRL+V</span></div><div class="what">Copy, cut, paste</div></div>
           <div class="key-row"><div><span class="key">CTRL+F</span> <span class="key">CTRL+N</span> <span class="key">CTRL+E</span></div><div class="what">Find, find next, replace</div></div>
           <div class="key-row"><div><span class="key">CTRL+G</span> <span class="key">CTRL+O</span></div><div class="what">Go to line, heading outline</div></div>
-          <div class="key-row"><div><span class="key">MEGA+←</span> <span class="key">MEGA+→</span></div><div class="what">Word back / forward</div></div>
-          <div class="key-row"><div><span class="key">MEGA+↑</span> <span class="key">MEGA+↓</span></div><div class="what">Top / end of the document</div></div>
+          <div class="key-row"><div><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+←</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+→</span></div><div class="what">Word back / forward</div></div>
+          <div class="key-row"><div><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+↑</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+↓</span></div><div class="what">Top / end of the document</div></div>
           <div class="key-row"><div><span class="key">HOME</span> <span class="key">CLR</span></div><div class="what">Start of line / top of document</div></div>
           <div class="key-row"><div><span class="key">CTRL+D</span> <span class="key">CTRL+L</span></div><div class="what">Floppy save / load</div></div>
           <div class="key-row"><div><span class="key">CTRL+B</span> <span class="key">CTRL+R</span></div><div class="what">SD save / load</div></div>
-          <div class="key-row"><div><span class="key">MEGA+1</span> <span class="key">MEGA+2</span> <span class="key">MEGA+3</span></div><div class="what">Heading 1 / 2 / 3</div></div>
-          <div class="key-row"><div><span class="key">MEGA+B</span> <span class="key">MEGA+I</span></div><div class="what">Bold / italic</div></div>
-          <div class="key-row"><div><span class="key">MEGA+T</span> <span class="key">MEGA+M</span></div><div class="what">Inline code / code block</div></div>
-          <div class="key-row"><div><span class="key">MEGA+*</span> <span class="key">MEGA++</span></div><div class="what">Bullet / numbered list</div></div>
-          <div class="key-row"><div><span class="key">MEGA+@</span> <span class="key">MEGA+J</span> <span class="key">MEGA+S</span></div><div class="what">Blockquote / link / image</div></div>
-          <div class="key-row"><div><span class="key">MEGA+-</span></div><div class="what">Horizontal rule</div></div>
-          <div class="key-row"><div><span class="key">MEGA+5</span></div><div class="what">Task item; tick or untick</div></div>
-          <div class="key-row"><div><span class="key">MEGA+.</span></div><div class="what">Types <code>|</code> for tables</div></div>
+          <div class="key-row"><div><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+1</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+2</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+3</span></div><div class="what">Heading 1 / 2 / 3</div></div>
+          <div class="key-row"><div><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+B</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+I</span></div><div class="what">Bold / italic</div></div>
+          <div class="key-row"><div><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+T</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+M</span></div><div class="what">Inline code / code block</div></div>
+          <div class="key-row"><div><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+*</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>++</span></div><div class="what">Bullet / numbered list</div></div>
+          <div class="key-row"><div><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+@</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+J</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+S</span></div><div class="what">Blockquote / link / image</div></div>
+          <div class="key-row"><div><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+-</span></div><div class="what">Horizontal rule</div></div>
+          <div class="key-row"><div><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+5</span></div><div class="what">Task item; tick or untick</div></div>
+          <div class="key-row"><div><span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+.</span></div><div class="what">Types <code>|</code> for tables</div></div>
           <div class="key-row"><div><span class="key">TAB</span></div><div class="what">Insert 4 spaces</div></div>
-          <div class="key-row"><div><span class="key">ESC</span> <span class="key">CTRL+Q</span> <span class="key">MEGA+Q</span> <span class="key">RUN/STOP</span></div><div class="what">Exit to BASIC READY.</div></div>
+          <div class="key-row"><div><span class="key">ESC</span> <span class="key">CTRL+Q</span> <span class="key"><svg class="mega-glyph" viewBox="0 0 7 7" role="img" aria-label="MEGA" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v7H0zM1 1h1v6H1zM2 2h1v5H2zM4 2h1v5H4zM5 1h1v6H5zM6 0h1v7H6z"/></svg>+Q</span> <span class="key">RUN/STOP</span></div><div class="what">Exit to BASIC READY.</div></div>
         </div>
       </section>
     </main>
