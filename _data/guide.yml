@@ -37,20 +37,13 @@ appendices:
       - title: BASIC Command Reference
   - n: B
     title: PETSCII Codes
-    items:
-      - title: PETSCII Codes
   - n: C
     title: Screen Editor Keys
     items:
-      - title: Screen Editor Keys
       - title: Control codes
       - title: Shifted codes
       - title: Escape Sequences
   - n: D
     title: Screen Codes
-    items:
-      - title: Screen Codes
   - n: E
     title: System Palette
-    items:
-      - title: System Palette
