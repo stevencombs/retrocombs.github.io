@@ -24,7 +24,10 @@
   var santaSrc = (script && script.getAttribute("data-santa-src")) || "/assets/images/holiday/steven-8bit-santa.png";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var busy = false;
+  var sceneActive = false;
   var colors = ["red", "gold", "green", "cyan"];
+  var blinkStates = [];
+  var scene = null;
 
   document.documentElement.classList.add("rc-holiday");
 
@@ -33,17 +36,85 @@
     return Math.max(14, Math.round(width / 34));
   }
 
+  function rand(min, max) {
+    return min + Math.random() * (max - min);
+  }
+
+  function randInt(min, max) {
+    return Math.floor(rand(min, max + 1));
+  }
+
+  function stopBulbBlinks() {
+    for (var i = 0; i < blinkStates.length; i++) {
+      window.clearTimeout(blinkStates[i].timer);
+    }
+    blinkStates = [];
+  }
+
+  function paintBulb(bulb, mode) {
+    bulb.classList.remove("is-dim", "is-bright");
+    bulb.style.opacity = "";
+    bulb.style.filter = "";
+    if (mode === "dim") {
+      bulb.classList.add("is-dim");
+      bulb.style.opacity = String(0.34 + Math.random() * 0.28);
+      bulb.style.filter = "brightness(" + (0.42 + Math.random() * 0.28).toFixed(2) + ")";
+    } else if (mode === "bright") {
+      bulb.classList.add("is-bright");
+      bulb.style.filter = "brightness(" + (1.28 + Math.random() * 0.35).toFixed(2) + ")";
+    }
+  }
+
+  function startBulbBlinks() {
+    stopBulbBlinks();
+    if (reduceMotion) return;
+    var bulbs = lights.querySelectorAll(".rc-holiday-bulb");
+    for (var i = 0; i < bulbs.length; i++) {
+      (function (bulb) {
+        var state = { bulb: bulb, timer: 0 };
+        blinkStates.push(state);
+
+        function later(fn, ms) {
+          state.timer = window.setTimeout(fn, ms);
+        }
+
+        function tick() {
+          var roll = Math.random();
+          if (roll < 0.46) {
+            paintBulb(bulb, "dim");
+            later(function () {
+              paintBulb(bulb, Math.random() < 0.28 ? "bright" : "on");
+              later(tick, randInt(260, 1700));
+            }, randInt(90, 520));
+          } else if (roll < 0.68) {
+            paintBulb(bulb, "bright");
+            later(function () {
+              paintBulb(bulb, "on");
+              later(tick, randInt(180, 1100));
+            }, randInt(70, 240));
+          } else {
+            paintBulb(bulb, "on");
+            later(tick, randInt(220, 1500));
+          }
+        }
+
+        paintBulb(bulb, Math.random() < 0.22 ? "dim" : "on");
+        later(tick, randInt(40, 1600));
+      })(bulbs[i]);
+    }
+  }
+
   function buildLights() {
-    var lights = document.createElement("div");
-    lights.className = "rc-holiday-lights";
-    lights.setAttribute("aria-hidden", "true");
+    var next = document.createElement("div");
+    next.className = "rc-holiday-lights";
+    next.setAttribute("aria-hidden", "true");
     var n = bulbCount();
     for (var i = 0; i < n; i++) {
       var bulb = document.createElement("span");
       bulb.className = "rc-holiday-bulb rc-holiday-bulb--" + colors[i % colors.length];
-      lights.appendChild(bulb);
+      next.appendChild(bulb);
     }
-    return lights;
+    return next;
   }
 
   function buildSanta() {
@@ -66,6 +137,7 @@
   var santa = buildSanta();
   header.appendChild(lights);
   header.appendChild(santa);
+  startBulbBlinks();
 
   function isShown(el) {
     if (!el) return false;
@@ -218,6 +290,7 @@
     var next = buildLights();
     header.replaceChild(next, lights);
     lights = next;
+    startBulbBlinks();
   }
 
   function layout() {
@@ -235,70 +308,384 @@
     if (node && node.parentNode) node.parentNode.removeChild(node);
   }
 
-  function sparkleGreeting() {
-    var greet = document.createElement("div");
-    greet.className = "rc-holiday-greet";
-    greet.setAttribute("role", "status");
-    greet.textContent = "Ho ho ho!";
-    header.appendChild(greet);
-    var santaRect = santa.getBoundingClientRect();
-    var headerRect = header.getBoundingClientRect();
-    greet.style.left = Math.round(santaRect.left - headerRect.left + santaRect.width / 2) + "px";
-    window.setTimeout(function () {
-      clearNode(greet);
-      busy = false;
-      santa.classList.remove("is-busy");
-    }, 1400);
+  function moundProfile(cols, minH, maxH) {
+    var heights = [];
+    var value = rand(minH + 1, maxH - 1);
+    var i;
+    for (i = 0; i < cols; i++) {
+      value += rand(-1.35, 1.2);
+      if (value < minH) value = minH + rand(0, 0.8);
+      if (value > maxH) value = maxH - rand(0, 0.8);
+      heights.push(value);
+    }
+    for (i = 1; i < cols - 1; i++) {
+      heights[i] = (heights[i - 1] + heights[i] * 2 + heights[i + 1]) / 4;
+    }
+    return heights;
   }
 
-  function burstSnow(layer) {
+  function fitCanvas(canvas) {
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+  }
+
+  function drawDrift(ctx, heights, pixel, fill, cap) {
+    var h = ctx.canvas.height;
+    for (var i = 0; i < heights.length; i++) {
+      var col = Math.max(0, Math.round(heights[i]));
+      if (!col) continue;
+      var x = i * pixel;
+      var top = h - col * pixel;
+      ctx.fillStyle = fill;
+      ctx.fillRect(x, top, pixel, col * pixel);
+      ctx.fillStyle = cap;
+      ctx.fillRect(x, top, pixel, pixel);
+      if (col > 2 && i % 3 === 0) {
+        ctx.fillStyle = "rgba(186, 220, 236, 0.55)";
+        ctx.fillRect(x, top + pixel, pixel, pixel);
+      }
+    }
+  }
+
+  function sampleSpriteTops(img, width, height) {
+    var probe = document.createElement("canvas");
+    probe.width = width;
+    probe.height = height;
+    var ctx = probe.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, 0, 0, width, height);
+    var data = ctx.getImageData(0, 0, width, height).data;
+    var tops = [];
+    for (var x = 0; x < width; x++) {
+      var found = -1;
+      for (var y = 0; y < height; y++) {
+        if (data[(y * width + x) * 4 + 3] > 70) {
+          found = y;
+          break;
+        }
+      }
+      tops.push(found);
+    }
+    return tops;
+  }
+
+  function createScene() {
+    var root = document.createElement("div");
+    root.className = "rc-holiday-scene";
+    root.setAttribute("aria-hidden", "true");
+
+    var back = document.createElement("canvas");
+    back.className = "rc-holiday-snow-back";
+    var front = document.createElement("canvas");
+    front.className = "rc-holiday-snow-front";
+
+    var riser = document.createElement("div");
+    riser.className = "rc-holiday-riser";
+    var img = document.createElement("img");
+    img.src = santaSrc;
+    img.alt = "";
+    img.width = 160;
+    img.height = 176;
+    img.decoding = "async";
+    var cap = document.createElement("canvas");
+    cap.className = "rc-holiday-santa-cap";
+    riser.appendChild(img);
+    riser.appendChild(cap);
+
+    root.appendChild(back);
+    root.appendChild(riser);
+    root.appendChild(front);
+    document.body.appendChild(root);
+
+    return {
+      root: root,
+      back: back,
+      front: front,
+      riser: riser,
+      img: img,
+      cap: cap,
+      raf: 0,
+      timers: [],
+      flakes: [],
+      pixel: 4,
+      backTarget: [],
+      backNow: [],
+      frontTarget: [],
+      frontNow: [],
+      capTops: [],
+      capSnow: [],
+      started: 0,
+      leaving: false
+    };
+  }
+
+  function sceneTimeout(fn, ms) {
+    if (!scene) return 0;
+    var id = window.setTimeout(fn, ms);
+    scene.timers.push(id);
+    return id;
+  }
+
+  function clearSceneTimers() {
+    if (!scene) return;
+    if (scene.raf) {
+      window.cancelAnimationFrame(scene.raf);
+      scene.raf = 0;
+    }
+    for (var i = 0; i < scene.timers.length; i++) window.clearTimeout(scene.timers[i]);
+    scene.timers = [];
+  }
+
+  function santaMetrics() {
+    var mobile = window.innerWidth <= 760;
+    var height = mobile ? 132 : 176;
+    var width = spriteWidth(height);
+    var right = mobile ? 10 : Math.max(18, Math.round(window.innerWidth * 0.07));
+    var left = window.innerWidth - right - width;
+    return { width: width, height: height, left: left, right: right };
+  }
+
+  function seedFlakes(count) {
     var flakes = [];
-    for (var i = 0; i < 22; i++) {
-      var flake = document.createElement("span");
-      flake.className = "rc-holiday-flake";
-      flake.style.left = 8 + Math.random() * 84 + "%";
-      flake.style.top = 10 + Math.random() * 50 + "%";
-      flake.style.setProperty("--dx", Math.round((Math.random() - 0.5) * 70) + "px");
-      flake.style.setProperty("--dy", Math.round(18 + Math.random() * 36) + "px");
-      flake.style.animationDelay = Math.round(Math.random() * 180) + "ms";
-      layer.appendChild(flake);
-      flakes.push(flake);
+    var sizes = [2, 3, 4];
+    for (var i = 0; i < count; i++) {
+      flakes.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        size: sizes[i % sizes.length],
+        vy: rand(0.55, 1.55),
+        vx: rand(-0.28, 0.28),
+        wobble: rand(0, Math.PI * 2)
+      });
     }
     return flakes;
   }
 
-  function flyBy() {
-    var layer = document.createElement("div");
-    layer.className = "rc-holiday-flyby";
-    layer.setAttribute("aria-hidden", "true");
-    var flyer = document.createElement("img");
-    flyer.src = santaSrc;
-    flyer.alt = "";
-    flyer.className = "rc-holiday-flyer";
-    layer.appendChild(flyer);
-    burstSnow(layer);
-    header.appendChild(layer);
-    santa.classList.add("is-flying");
+  function resetDrifts() {
+    var pixel = scene.pixel;
+    var cols = Math.ceil(window.innerWidth / pixel);
+    var metrics = santaMetrics();
+    scene.backTarget = moundProfile(cols, 8, window.innerWidth <= 760 ? 17 : 22);
+    scene.backNow = [];
+    scene.frontTarget = [];
+    scene.frontNow = [];
+    var i;
+    for (i = 0; i < cols; i++) {
+      scene.backNow.push(0);
+      var x = i * pixel + pixel / 2;
+      var inFront = x >= metrics.left - 10 && x <= metrics.left + metrics.width + 10;
+      if (inFront) {
+        var center = metrics.left + metrics.width * 0.52;
+        var dist = Math.abs(x - center) / (metrics.width * 0.72);
+        var peak = (window.innerWidth <= 760 ? 13 : 17) * Math.max(0.22, 1 - dist * dist);
+        scene.frontTarget.push(peak + rand(-0.8, 1.1));
+      } else {
+        scene.frontTarget.push(0);
+      }
+      scene.frontNow.push(0);
+    }
+  }
 
-    var done = false;
-    function finish() {
-      if (done) return;
-      done = true;
-      clearNode(layer);
-      santa.classList.remove("is-flying");
-      santa.classList.remove("is-busy");
-      busy = false;
+  function resetCapSnow() {
+    var metrics = santaMetrics();
+    scene.cap.width = metrics.width;
+    scene.cap.height = metrics.height;
+    scene.capTops = sampleSpriteTops(scene.img, metrics.width, metrics.height);
+    scene.capSnow = [];
+    for (var i = 0; i < metrics.width; i++) scene.capSnow.push(0);
+  }
+
+  function drawScene(progress) {
+    var backCtx = scene.back.getContext("2d");
+    var frontCtx = scene.front.getContext("2d");
+    var capCtx = scene.cap.getContext("2d");
+    backCtx.imageSmoothingEnabled = false;
+    frontCtx.imageSmoothingEnabled = false;
+    capCtx.imageSmoothingEnabled = false;
+    backCtx.clearRect(0, 0, scene.back.width, scene.back.height);
+    frontCtx.clearRect(0, 0, scene.front.width, scene.front.height);
+    capCtx.clearRect(0, 0, scene.cap.width, scene.cap.height);
+
+    var i;
+    for (i = 0; i < scene.flakes.length; i++) {
+      var flake = scene.flakes[i];
+      backCtx.fillStyle = flake.size === 4 ? "#ffffff" : "#eef8ff";
+      backCtx.fillRect(Math.round(flake.x), Math.round(flake.y), flake.size, flake.size);
     }
 
-    flyer.addEventListener("animationend", finish);
-    window.setTimeout(finish, 1800);
+    drawDrift(backCtx, scene.backNow, scene.pixel, "#f4fbff", "#ffffff");
+    drawDrift(frontCtx, scene.frontNow, scene.pixel, "#ffffff", "#f7fdff");
+
+    var metrics = santaMetrics();
+    for (i = 0; i < scene.capSnow.length; i++) {
+      var pile = Math.round(scene.capSnow[i]);
+      var top = scene.capTops[i];
+      if (top < 0 || pile <= 0) continue;
+      var hatBand = top < metrics.height * 0.42;
+      var shoulderBand = top >= metrics.height * 0.34 && top < metrics.height * 0.62;
+      if (!hatBand && !shoulderBand) continue;
+      var snowH = hatBand ? pile + 1 : pile;
+      capCtx.fillStyle = "#ffffff";
+      capCtx.fillRect(i, Math.max(0, top - snowH), 2, snowH + 1);
+      capCtx.fillStyle = "#e7f5ff";
+      capCtx.fillRect(i, Math.max(0, top - snowH), 2, 1);
+    }
+
+  }
+
+  function hatCap(i) {
+    var metrics = santaMetrics();
+    var top = scene.capTops[i];
+    if (top < 0) return 0;
+    return top < metrics.height * 0.42 ? 8 : 5;
+  }
+
+  function growToward(now, target, amount) {
+    for (var i = 0; i < now.length; i++) {
+      if (now[i] < target[i]) now[i] = Math.min(target[i], now[i] + amount * (0.55 + Math.random() * 0.7));
+    }
+  }
+
+  function landFlake(flake) {
+    var col = Math.max(0, Math.min(scene.backNow.length - 1, Math.floor(flake.x / scene.pixel)));
+    if (scene.backNow[col] < scene.backTarget[col] + 1.4) {
+      scene.backNow[col] += 0.18;
+      if (col > 0) scene.backNow[col - 1] += 0.06;
+      if (col < scene.backNow.length - 1) scene.backNow[col + 1] += 0.06;
+    }
+    var metrics = santaMetrics();
+    if (flake.x >= metrics.left && flake.x <= metrics.left + metrics.width) {
+      var sx = Math.max(0, Math.min(scene.capSnow.length - 1, Math.round(flake.x - metrics.left)));
+      if (scene.capTops[sx] >= 0) scene.capSnow[sx] = Math.min(8, scene.capSnow[sx] + 0.55);
+      if (scene.frontNow[col] < scene.frontTarget[col] + 1.2) scene.frontNow[col] += 0.16;
+    }
+  }
+
+  function stepSnow() {
+    if (!scene || scene.leaving) return;
+    var h = window.innerHeight;
+    var w = window.innerWidth;
+    for (var i = 0; i < scene.flakes.length; i++) {
+      var flake = scene.flakes[i];
+      flake.wobble += 0.035;
+      flake.x += flake.vx + Math.sin(flake.wobble) * 0.18;
+      flake.y += flake.vy;
+      if (flake.x < -4) flake.x = w + 2;
+      if (flake.x > w + 4) flake.x = -2;
+      if (flake.y >= h - 6) {
+        landFlake(flake);
+        flake.y = -rand(4, 40);
+        flake.x = Math.random() * w;
+        flake.vx = rand(-0.28, 0.28);
+      }
+    }
+    var elapsed = (Date.now() - scene.started) / 1000;
+    var grow = elapsed < 1.1 ? 0.035 : 0.055;
+    growToward(scene.backNow, scene.backTarget, grow);
+    growToward(scene.frontNow, scene.frontTarget, grow * 0.9);
+    for (i = 0; i < scene.capSnow.length; i++) {
+      if (scene.capTops[i] < 0) continue;
+      var metrics = santaMetrics();
+      var top = scene.capTops[i];
+      if (top < metrics.height * 0.42 || (top >= metrics.height * 0.34 && top < metrics.height * 0.62)) {
+        scene.capSnow[i] = Math.min(hatCap(i), scene.capSnow[i] + 0.028);
+      }
+    }
+    drawScene(Math.min(1, elapsed / 7));
+    scene.raf = window.requestAnimationFrame(stepSnow);
+  }
+
+  function finishSceneCleanup() {
+    clearSceneTimers();
+    if (scene) {
+      window.removeEventListener("resize", onSceneResize);
+      clearNode(scene.root);
+    }
+    scene = null;
+    sceneActive = false;
+    busy = false;
+    santa.classList.remove("is-busy");
+    santa.setAttribute("aria-label", "Santa Steven: click for a holiday surprise");
+    santa.setAttribute("title", "Holiday surprise");
+  }
+
+  function dismissScene() {
+    if (!scene || scene.leaving) return;
+    scene.leaving = true;
+    sceneActive = false;
+    clearSceneTimers();
+    scene.root.classList.add("is-leaving");
+    scene.root.classList.remove("is-up");
+    sceneTimeout(finishSceneCleanup, reduceMotion ? 420 : 900);
+  }
+
+  function onSceneResize() {
+    if (!scene || scene.leaving) return;
+    fitCanvas(scene.back);
+    fitCanvas(scene.front);
+    resetDrifts();
+    if (scene.img.complete) resetCapSnow();
+    if (reduceMotion) drawStaticCameo();
+  }
+
+  function drawStaticCameo() {
+    var i;
+    for (i = 0; i < scene.backNow.length; i++) {
+      scene.backNow[i] = scene.backTarget[i];
+      scene.frontNow[i] = scene.frontTarget[i];
+    }
+    for (i = 0; i < scene.capSnow.length; i++) {
+      if (scene.capTops[i] >= 0) scene.capSnow[i] = hatCap(i);
+    }
+    scene.flakes = seedFlakes(Math.max(18, Math.round(window.innerWidth / 28)));
+    for (i = 0; i < scene.flakes.length; i++) {
+      scene.flakes[i].y = rand(20, window.innerHeight - 80);
+    }
+    drawScene(1);
+  }
+
+  function startScene() {
+    scene = createScene();
+    sceneActive = true;
+    santa.classList.add("is-busy");
+    santa.setAttribute("aria-label", "Santa Steven: click to end the holiday surprise");
+    santa.setAttribute("title", "End holiday surprise");
+    fitCanvas(scene.back);
+    fitCanvas(scene.front);
+    resetDrifts();
+    scene.flakes = seedFlakes(Math.max(36, Math.round(window.innerWidth / 16)));
+    window.addEventListener("resize", onSceneResize);
+
+    function afterSprite() {
+      if (!scene) return;
+      resetCapSnow();
+      if (reduceMotion) {
+        scene.root.classList.add("is-up", "is-static");
+        drawStaticCameo();
+        sceneTimeout(dismissScene, 2800);
+        return;
+      }
+      scene.started = Date.now();
+      window.requestAnimationFrame(function () {
+        if (scene) scene.root.classList.add("is-up");
+      });
+      scene.raf = window.requestAnimationFrame(stepSnow);
+      sceneTimeout(dismissScene, 9000);
+    }
+
+    if (scene.img.complete && scene.img.naturalWidth) afterSprite();
+    else scene.img.addEventListener("load", afterSprite);
   }
 
   santa.addEventListener("click", function () {
+    if (sceneActive) {
+      dismissScene();
+      return;
+    }
     if (busy) return;
     busy = true;
-    santa.classList.add("is-busy");
-    if (reduceMotion) sparkleGreeting();
-    else flyBy();
+    startScene();
   });
 })();
