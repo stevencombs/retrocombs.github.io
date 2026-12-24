@@ -266,7 +266,7 @@ search: false
     .btn.unwrap{background:var(--crimson);border-color:var(--crimson);color:#fff;font-size:16px}
     .btn:hover,.btn:focus-visible{filter:brightness(1.06)}
     .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-    .btn[hidden],.panel[hidden]{display:none !important}
+    .btn[hidden],.panel[hidden],#from-wrapped[hidden],#from-open[hidden]{display:none !important}
 
     .greeting{
       margin:0 0 var(--gap);
@@ -277,6 +277,8 @@ search: false
       text-align:center;
       color:var(--pine);
     }
+    .greeting:focus{outline:none}
+    .greeting:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
     .thanks,
     .gift-note{
       margin:0 0 var(--gap);
@@ -369,7 +371,10 @@ search: false
         <div class="card-body">
           <p class="kicker">retroCombs holiday post</p>
           <h1>Santa Combs &amp; The Lovely Accountant</h1>
-          <p class="from">A wrapped gift from <strong>Santa Combs</strong> and <strong>The Lovely Accountant</strong></p>
+          <p class="from" id="from-line">
+            <span id="from-wrapped">A wrapped gift from <strong>Santa Combs</strong> and <strong>The Lovely Accountant</strong></span>
+            <span id="from-open" hidden>A holiday thank-you from <strong>Santa Combs</strong> and <strong>The Lovely Accountant</strong></span>
+          </p>
 
           <section class="panel" id="wrapped-panel">
             <button class="gift-hit" id="gift-hit" type="button" aria-label="Unwrap your holiday gift">
@@ -396,7 +401,7 @@ search: false
           <section class="panel" id="open-panel" hidden>
             <p class="greeting">Ho ho ho, Executive Producers!</p>
             <p class="thanks">Santa Combs and The Lovely Accountant send you a warm holiday thank-you. Your kindness, encouragement, and Executive Producer support keep retroCombs cheerful all year long. We wrapped this extra bit of holiday cheer just for you.</p>
-            <p class="gift-note">The <strong>PDF attached to your email</strong> is your <strong>Heartbeat Soundtracker Gold</strong> gift card and license. Open the PDF attached right to your email to claim your gift.</p>
+            <p class="gift-note">The <strong>PDF attached to your email</strong> is your <strong>Heartbeat Soundtracker Gold</strong> gift card and license. Open the PDF attached to your email to claim your gift.</p>
             <button class="replay" id="replay-btn" type="button">Replay Chime</button>
             <p class="signoff">Warmest holiday wishes from Santa Combs &amp; The Lovely Accountant<br>retroCombs</p>
           </section>
@@ -413,6 +418,9 @@ search: false
       var giftHit = document.getElementById("gift-hit");
       var unwrapBtn = document.getElementById("unwrap-btn");
       var replayBtn = document.getElementById("replay-btn");
+      var fromWrapped = document.getElementById("from-wrapped");
+      var fromOpen = document.getElementById("from-open");
+      var greeting = document.querySelector(".greeting");
       var unwrapTimer = null;
       var audioCtx = null;
       var unwrapping = false;
@@ -421,11 +429,14 @@ search: false
       function showOpened() {
         wrappedPanel.hidden = true;
         openPanel.hidden = false;
+        fromWrapped.hidden = true;
+        fromOpen.hidden = false;
         card.classList.remove("is-unwrapping");
         unwrapping = false;
         unwrapBtn.disabled = false;
         giftHit.disabled = false;
-        replayBtn.focus();
+        greeting.setAttribute("tabindex", "-1");
+        greeting.focus();
       }
 
       function playHolidayChime() {
