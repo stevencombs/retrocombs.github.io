@@ -2056,3 +2056,93 @@ input,select,button,textarea,.rcs-page input,.rcs-bar,
   .adblock-notice .window-body .copy-phone{display:block}
   .adblock-notice .tip-line{margin:8px 0 0;font-size:13px}
 }
+
+/* ---- Annual holiday header (Dec 1 – Jan 6). Injected only while active. ---- */
+html.rc-holiday header.site{position:relative;overflow:visible;z-index:5}
+.rc-holiday-lights{
+  position:absolute;left:0;right:0;bottom:-1px;height:14px;
+  display:flex;align-items:flex-start;justify-content:space-evenly;
+  pointer-events:none;z-index:3;
+}
+.rc-holiday-lights::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:#2a2a2a;box-shadow:0 1px 0 rgba(0,0,0,.35);
+}
+.rc-holiday-bulb{
+  position:relative;z-index:1;width:8px;height:11px;margin-top:1px;
+  border-radius:0 0 5px 5px;pointer-events:none;
+  box-shadow:0 0 6px 1px currentColor;
+}
+.rc-holiday-bulb::before{
+  content:"";position:absolute;left:2px;right:2px;top:-3px;height:3px;
+  background:#3a3a3a;border-radius:1px;
+}
+.rc-holiday-bulb--red{background:#ff3b30;color:#ff3b30}
+.rc-holiday-bulb--gold{background:#ffbf3c;color:#ffbf3c}
+.rc-holiday-bulb--green{background:#2ecc71;color:#2ecc71}
+.rc-holiday-bulb--cyan{background:#3cc8ff;color:#3cc8ff}
+.rc-holiday-bulb:nth-child(odd){animation:rc-holiday-twinkle 1.7s ease-in-out infinite}
+.rc-holiday-bulb:nth-child(even){animation:rc-holiday-twinkle 1.7s ease-in-out .85s infinite}
+@keyframes rc-holiday-twinkle{
+  0%,100%{filter:brightness(1);opacity:1}
+  50%{filter:brightness(1.45);opacity:.78}
+}
+.rc-holiday-santa{
+  position:absolute;bottom:0;left:0;z-index:4;
+  display:flex;align-items:flex-end;justify-content:center;
+  margin:0;padding:0;border:0;background:transparent;cursor:pointer;
+  line-height:0;min-width:0;min-height:0;
+}
+.rc-holiday-santa:focus-visible{outline:2px solid var(--st-yellow);outline-offset:2px}
+header.site .rc-holiday-santa img,
+header.site .rc-holiday-flyer{
+  width:auto;height:100%;max-width:none;border:0;border-radius:0;
+  image-rendering:pixelated;image-rendering:crisp-edges;
+  pointer-events:none;display:block;
+}
+.rc-holiday-santa.is-flying img{visibility:hidden}
+.rc-holiday-flyby{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:18;
+}
+.rc-holiday-flyer{
+  position:absolute;bottom:0;left:0;height:72px;width:auto;
+  animation:rc-holiday-fly 1.35s linear forwards;
+}
+@keyframes rc-holiday-fly{
+  0%{transform:translateX(-80px)}
+  100%{transform:translateX(calc(100vw + 20px))}
+}
+.rc-holiday-flake{
+  position:absolute;width:4px;height:4px;background:#fff;
+  box-shadow:4px 0 0 #fff,0 4px 0 #d9f3ff,4px 4px 0 #fff;
+  image-rendering:pixelated;opacity:0;
+  animation:rc-holiday-snow .95s steps(4,end) forwards;
+}
+@keyframes rc-holiday-snow{
+  0%{opacity:0;transform:translate(0,0)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx,12px),var(--dy,28px))}
+}
+.rc-holiday-greet{
+  position:absolute;bottom:46px;z-index:19;transform:translateX(-50%);
+  padding:4px 8px;background:#1f1f1f;color:#ffe58a;
+  font:700 12px var(--font-accent);letter-spacing:0;white-space:nowrap;
+  pointer-events:none;box-shadow:0 0 10px rgba(255,214,90,.55);
+  animation:rc-holiday-sparkle 1.3s ease-out forwards;
+}
+@keyframes rc-holiday-sparkle{
+  0%{opacity:0;filter:brightness(1.6)}
+  20%{opacity:1}
+  100%{opacity:0;filter:brightness(1)}
+}
+@media (max-width:760px){
+  .rc-holiday-lights{height:12px}
+  .rc-holiday-bulb{width:7px;height:9px}
+  .rc-holiday-flyer{height:52px}
+  .rc-holiday-greet{bottom:40px;font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rc-holiday-bulb:nth-child(odd),
+  .rc-holiday-bulb:nth-child(even){animation:none;filter:none;opacity:1}
+  .rc-holiday-flyer,.rc-holiday-flake,.rc-holiday-greet{animation:none}
+}
