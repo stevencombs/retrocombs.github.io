@@ -7,6 +7,20 @@
   url: https://www.youtube.com/@retroCombs
   channel_id: UCjdKGdIl5leQfhJZiHUYFbQ
   videos:
+    - id: IPA_PDsDCK4
+      title: "🔴️ 🎹 Jingle Bells on C64 Ultimate: Learn Heartbeat Live!"
+      url: https://www.youtube.com/watch?v=IPA_PDsDCK4
+      published: "2026-12-24"
+      thumbnail: https://i.ytimg.com/vi/IPA_PDsDCK4/hqdefault.jpg
+      width: 480
+      height: 360
+    - id: DcxnBDNOIyc
+      title: "🔴️ Commodore 64C Ultimate Founders Edition: First Look & Power On"
+      url: https://www.youtube.com/watch?v=DcxnBDNOIyc
+      published: "2026-12-23"
+      thumbnail: https://i.ytimg.com/vi/DcxnBDNOIyc/hqdefault.jpg
+      width: 480
+      height: 360
     - id: jtyReU0G55U
       title: "🧰️ The ZX Spectrum Next KS3 Swap | Everything You Need to Know"
       url: https://www.youtube.com/watch?v=jtyReU0G55U
@@ -14,25 +28,11 @@
       thumbnail: https://i.ytimg.com/vi/jtyReU0G55U/hqdefault.jpg
       width: 480
       height: 360
-    - id: kGvEQ8Gsaa4
-      title: "Ⓜ️ Turning My MEGA≡65 Into a Commodore 128"
-      url: https://www.youtube.com/watch?v=kGvEQ8Gsaa4
-      published: "2026-12-06"
-      thumbnail: https://i.ytimg.com/vi/kGvEQ8Gsaa4/hqdefault.jpg
-      width: 480
-      height: 360
-    - id: hUIA8Qu-788
-      title: "⁉️️ I Didn't Expect To Find THIS in a Hawaiʻi Retro Store!"
-      url: https://www.youtube.com/watch?v=hUIA8Qu-788
-      published: "2026-11-29"
-      thumbnail: https://i.ytimg.com/vi/hUIA8Qu-788/hqdefault.jpg
-      width: 480
-      height: 360
-    - id: RkOF3pAsjNU
-      title: "🌺 I Spent $6 at a Honolulu Vintage Show: Here’s What I Found!"
-      url: https://www.youtube.com/watch?v=RkOF3pAsjNU
-      published: "2026-10-19"
-      thumbnail: https://i.ytimg.com/vi/RkOF3pAsjNU/hqdefault.jpg
+    - id: dOTBrtZd_50
+      title: "🔴️ LIVE: ZX Spectrum Next KS2 to KS3 Board Swap: Did it Work?"
+      url: https://www.youtube.com/watch?v=dOTBrtZd_50
+      published: "2026-12-20"
+      thumbnail: https://i.ytimg.com/vi/dOTBrtZd_50/hqdefault.jpg
       width: 480
       height: 360
 - name: "@retroCombs-tech"
@@ -44,7 +44,7 @@
     - id: SQq-92A9o0c
       title: "Two Cameras, One Desk: Link 2 Pro vs Link 2C"
       url: https://www.youtube.com/watch?v=SQq-92A9o0c
-      published: "2026-12-21"
+      published: "2026-12-22"
       thumbnail: https://i.ytimg.com/vi/SQq-92A9o0c/hqdefault.jpg
       width: 480
       height: 360
