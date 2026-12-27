@@ -665,7 +665,7 @@
     }
 
     drawDrift(backCtx, scene.backNow, scene.pixel, "#f4fbff", "#ffffff");
-    drawDrift(frontCtx, scene.frontNow, scene.pixel, "#ffffff", "#f7fdff");
+    drawDrift(frontCtx, scene.frontNow, scene.pixel, "#f4fbff", "#ffffff");
 
     var metrics = santaMetrics();
     for (i = 0; i < scene.capSnow.length; i++) {
