@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: guide
+guide: plus4
 title: 'Commodore Plus/4 User’s Manual, Chapter 3 - Using Software'
 date: '2020-08-02'
 author: 'Steven B. Combs, Ph.D.'
@@ -32,34 +33,6 @@ kind: companion
 In this Commodore Plus/4 retroCombs episode, I cover chapter 3 of the Commodore Plus/4 user's manual. This chapter is dedicated to _Using Software_ and there are several ways to load and save software using; cartridges, datasettes, and diskettes. In this post and the accompanying video, I cover each auxiliary storage device in detail; however, I add a modern spin and instead of the original devices; I use a new [264 diagnostic cartridge](https://www.thefuturewas8bit.com/diag-264.html), a [Tapuino](/tapuino-1), and a [Pi1541](/pi1541-1).
 
 > **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
-
-**Table of Contents**
-<!-- TOC -->
-
-- [Series Information](#series-information)
-- [Companion Disk Image (In Progress)](#companion-disk-image)
-- [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4 User's Manual, Chapter 3 - Using Software_](#youtube-video-retrocombs-commodore-plus4-users-manual-chapter-3---using-software)
-- [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
-- [Key to Keys](#key-to-keys)
-- [Episode Errata](#episode-errata)
-- [Introduction](#introduction)
-- [Built-In Software](#built-in-software)
-- [Cartridges](#cartridges)
-- [Cassettes](#cassettes)
-  - [Load a program on cassette (or Tapuino)](#load-a-program-on-cassette-or-tapuino)
-  - [Save a program on cassette (or Tapuino)](#save-a-program-on-cassette-or-tapuino)
-- [Diskette](#diskette)
-  - [Load a program on diskette:](#load-a-program-on-diskette)
-  - [Headering a diskette](#headering-a-diskette)
-  - [Save a programs on diskette](#save-a-programs-on-diskette)
-- [The DIRECTORY command](#the-directory-command)
-- [BONUS: SCRATCH command](#bonus-scratch-command)
-- [Modern additions to Chapter 3](#modern-additions-to-chapter-3)
-- [Random Thoughts](#random-thoughts)
-- [Join the Fun](#join-the-fun)
-
-<!-- /TOC -->
 
 ## Series Information
 

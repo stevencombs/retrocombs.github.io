@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: guide
+guide: plus4
 title: 'Commodore Plus/4 User’s Manual, Chapter 1 - Unpacking and Setting Up'
 date: '2020-06-04'
 author: 'Steven B. Combs, Ph.D.'
@@ -27,22 +28,6 @@ kind: companion
 In the next Commodore Plus/4 retroCombs episode, I open the Commodore Plus/4 manual for the first time to look at _Chapter 1: Unpacking and Setting Up_. Since [the previous episode](https://youtu.be/_faxuAlFHII) was an Open the Box, unpacking is already complete so this episode focuses on setting up the computer. Watch the video below and then come back to this post to read some additional thoughts, find links to everything mentioned, and learn a few more additional tips.
 
 > **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
-
-**Table of Contents**
-
-<!-- TOC -->
-
-- [Series Information](#series-information)
-- [Companion Disk Image (In Progress)](#companion-disk-image)
-- [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4 User's Manual, Chapter 1 - Unpacking and Setting Up_](#youtube-video-retrocombs-commodore-plus4-users-manual-chapter-1---unpacking-and-setting-up)
-- [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
-- [Key to Keys](#key-to-keys)
-- [Episode Errata](#episode-errata)
-- [Random Thoughts](#random-thoughts)
-- [Join the Fun](#join-the-fun)
-
-<!-- /TOC -->
 
 ## Series Information
 

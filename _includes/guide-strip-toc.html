@@ -1,0 +1,28 @@
+{%- comment -%}
+  Drop an in-body Table of Contents so the sidebar Contents box is the only TOC.
+  Handles kramdown output for:
+    **Table of Contents** + <!-- TOC --> lists
+    **Table of Contents** + a bare markdown list (Plus/4 Chapter 8)
+    leftover horizontal rules that wrapped the old TOC
+    unclosed <p> when the heading sat on the same block as the TOC list
+{%- endcomment -%}
+{%- assign gst_html = include.html -%}
+{%- if gst_html contains "<!-- TOC -->" and gst_html contains "<!-- /TOC -->" -%}
+  {%- assign gst_before = gst_html | split: "<!-- TOC -->" | first -%}
+  {%- assign gst_after = gst_html | split: "<!-- /TOC -->" | last -%}
+  {%- assign gst_html = gst_before | append: gst_after -%}
+{%- endif -%}
+{%- assign gst_html = gst_html | replace: "<p><strong>Table of Contents</strong></p>", "" -%}
+{%- assign gst_html = gst_html | replace: "<p><strong>Table of Contents</strong>", "" -%}
+{%- if gst_html contains "<h2" -%}
+  {%- assign gst_head = gst_html | split: "<h2" | first -%}
+  {%- assign gst_tail = gst_html | remove_first: gst_head -%}
+  {%- if gst_head contains "<ul>" and gst_head contains 'href="#' -%}
+    {%- assign gst_pre_ul = gst_head | split: "<ul>" | first -%}
+    {%- assign gst_post_ul = gst_head | split: "</ul>" | last -%}
+    {%- assign gst_head = gst_pre_ul | append: gst_post_ul -%}
+  {%- endif -%}
+  {%- assign gst_head = gst_head | replace: "<hr />", "" | replace: "<hr>", "" -%}
+  {%- assign gst_html = gst_head | append: gst_tail -%}
+{%- endif -%}
+{{- gst_html -}}

@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: guide
+guide: plus4
 title: 'Commodore Plus/4 User’s Manual Chapter 7 - Using Graphics and Color'
 date: '2021-04-30'
 author: 'Steven B. Combs, Ph.D.'
@@ -32,49 +33,6 @@ In this Commodore Plus/4 retroCombs episode and companion blog post, I cover Cha
 
 > **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
 
-
-**Table of Contents**
-<!-- TOC -->
-
-- [Series Information](#series-information)
-- [Companion Disk Image](#companion-disk-image)
-- [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4, Chapter 7 - Using Graphics and Color_](#youtube-video-retrocombs-commodore-plus4-chapter-7---using-graphics-and-color)
-- [Video Errata](#video-errata)
-- [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
-- [Key to Keys](#key-to-keys)
-- [Introduction](#introduction)
-- [Graphics Characters](#graphics-characters)
-- [Character Animation](#character-animation)
-  - [PULSE BALL PROGRAM](#pulse-ball-program)
-  - [JUMPING JACK PROGRAM](#jumping-jack-program)
-  - [INCH WORM PROGRAM](#inch-worm-program)
-  - [MOVE BALL PROGRAM](#move-ball-program)
-- [Controlling Colors](#controlling-colors)
-  - [COLOR PALETTE PROGRAM](#color-palette-program)
-- [High Resolution Graphics](#high-resolution-graphics)
-  - [GRAPHICS PROGRAM](#graphics-program)
-- [Points, Lines, and Labels](#points-lines-and-labels)
-  - [SINE CURVE PROGRAM](#sine-curve-program)
-- [The `CHAR` Command](#the-char-command)
-  - [CHARACTERS ON GRAPH PROGRAM](#characters-on-graph-program)
-- [Squares, Circles, Polygons, and Painting](#squares-circles-polygons-and-painting)
-  - [Drawing Rectangles](#drawing-rectangles)
-  - [SQUARE PROGRAM](#square-program)
-  - [ROTATE SQUARE PROGRAM](#rotate-square-program)
-  - [FILL RECTANG PROGRAM](#fill-rectang-program)
-  - [SPIROGRAPH^® PROGRAM](#spirograph-program)
-  - [MODERN ART PROGRAM](#modern-art-program)
-  - [Drawing Circles](#drawing-circles)
-  - [SHAPES PROGRAM](#shapes-program)
-- [The `PAINT` Command](#the-paint-command)
-- [Multi-Color Graphics](#multi-color-graphics)
-  - [MULTI-COLOR PROGRAM](#multi-color-program)
-  - [NEON SIGN PROGRAM](#neon-sign-program)
-- [Final Thoughts](#final-thoughts)
-- [Join the Fun](#join-the-fun)
-
-<!-- /TOC -->
 
 ## Series Information
 

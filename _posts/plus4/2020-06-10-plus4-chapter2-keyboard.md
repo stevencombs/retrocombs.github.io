@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: guide
+guide: plus4
 title: 'Commodore Plus/4 User’s Manual, Chapter 2 - Using the Keyboard and the Screen'
 date: '2020-06-10'
 author: 'Steven B. Combs, Ph.D.'
@@ -31,23 +32,6 @@ In this Commodore Plus/4 retroCombs episode, I cover chapter 2 in the user's man
 In this blog post and the companions video, I run through each concept and present ways to uses these features. I even discover some "weirdness" with Commodore Basic. It's a packed episode that may take a couple of viewings to get through, but be sure you watch the entire episode if you want to see all the tips and quirks discovered.
 
 > **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
-
-**Table of Contents**
-
-<!-- TOC -->
-
-- [Series Information](#series-information)
-- [Companion Disk Image (In Progress)](#companion-disk-image)
-- [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4 User's Manual, Chapter 2 - Using the Keyboard and the Screen_](#youtube-video-retrocombs-commodore-plus4-users-manual-chapter-2---using-the-keyboard-and-the-screen)
-- [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
-- [Key to Keys](#key-to-keys)
-- [Episode Errata](#episode-errata)
-- [Episode Contents](#episode-contents)
-- [Random Thoughts](#random-thoughts)
-- [Join the Fun](#join-the-fun)
-
-<!-- /TOC -->
 
 ## Series Information
 
