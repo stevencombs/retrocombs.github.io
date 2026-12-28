@@ -113,10 +113,11 @@ layout: default
         </div>
       </section>
       {% comment %}
-        site.posts is newest-first, so page.previous is the newer post and page.next is the older one.
+        page.previous is the older post and page.next is the newer one.
+        Left: Previous (older). Right: Next (newer).
       {% endcomment %}
-      {% assign newer = page.previous %}
-      {% assign older = page.next %}
+      {% assign older = page.previous %}
+      {% assign newer = page.next %}
       <nav class="prevnext" aria-label="More posts">
         {% if older %}
         <a class="prev" href="{{ older.url | relative_url }}"><small>← Previous post</small><b>{{ older.title }}</b></a>
