@@ -2058,7 +2058,7 @@ input,select,button,textarea,.rcs-page input,.rcs-bar,
 }
 
 /* ---- Annual holiday header (Dec 1 – Jan 6). Injected only while active. ---- */
-html.rc-holiday header.site{position:relative;overflow:visible;z-index:5}
+html.rc-holiday header.site{position:relative;overflow:visible;z-index:7}
 .rc-holiday-lights{
   position:absolute;left:0;right:0;bottom:-1px;height:14px;
   display:flex;align-items:flex-start;justify-content:space-evenly;

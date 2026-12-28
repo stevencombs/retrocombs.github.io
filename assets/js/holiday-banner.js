@@ -11,6 +11,10 @@
     return "";
   }
 
+  function snowSimEnabled() {
+    return /(?:^|[?&])snowsim=1(?:&|$)/.test(window.location.search || "");
+  }
+
   function inHolidayWindow(now) {
     var month = now.getMonth();
     var day = now.getDate();
@@ -310,12 +314,13 @@
 
   function moundProfile(cols, minH, maxH) {
     var heights = [];
-    var value = rand(minH + 1, maxH - 1);
+    var span = Math.max(0.2, maxH - minH);
+    var value = minH + span * 0.5;
     var i;
     for (i = 0; i < cols; i++) {
-      value += rand(-1.35, 1.2);
-      if (value < minH) value = minH + rand(0, 0.8);
-      if (value > maxH) value = maxH - rand(0, 0.8);
+      value += rand(-span * 0.18, span * 0.16);
+      if (value < minH) value = minH + span * rand(0, 0.18);
+      if (value > maxH) value = maxH - span * rand(0, 0.18);
       heights.push(value);
     }
     for (i = 1; i < cols - 1; i++) {
@@ -338,6 +343,12 @@
       if (!col) continue;
       var x = i * pixel;
       var top = h - col * pixel;
+      var ceiling = scene && scene.ceilingY ? scene.ceilingY : 0;
+      if (top < ceiling) {
+        col = Math.max(0, Math.round((h - ceiling) / pixel));
+        top = h - col * pixel;
+        if (!col) continue;
+      }
       ctx.fillStyle = fill;
       ctx.fillRect(x, top, pixel, col * pixel);
       ctx.fillStyle = cap;
@@ -410,13 +421,21 @@
       timers: [],
       flakes: [],
       pixel: 4,
-      backTarget: [],
       backNow: [],
-      frontTarget: [],
       frontNow: [],
+      capJitter: [],
+      riseRate: [],
+      dune: [],
+      bumps: [],
+      level: 0,
+      duneAmp: 10,
       capTops: [],
       capSnow: [],
+      ceilingY: 0,
+      maxUnits: 0,
+      santaRide: 0,
       started: 0,
+      frame: 0,
       leaving: false
     };
   }
@@ -447,45 +466,175 @@
     return { width: width, height: height, left: left, right: right };
   }
 
+  function lightsCeilingY() {
+    var bar = lights || document.querySelector(".rc-holiday-lights");
+    if (bar) {
+      var rect = bar.getBoundingClientRect();
+      if (rect.height || rect.bottom) return rect.bottom;
+    }
+    var headerRect = header.getBoundingClientRect();
+    return headerRect.bottom;
+  }
+
+  function measureCeiling() {
+    if (!scene) return;
+    scene.ceilingY = lightsCeilingY();
+    var avail = Math.max(0, window.innerHeight - scene.ceilingY - 2);
+    scene.maxUnits = avail / scene.pixel;
+  }
+
+  function columnCap(i) {
+    var valley = scene.capJitter[i] || 0;
+    return Math.max(0, scene.maxUnits - valley);
+  }
+
+  function duneHeight(i) {
+    var dune = scene.dune[i] || 0;
+    var amp = scene.duneAmp || 0;
+    return scene.level + dune * amp;
+  }
+
+  function flakeCount() {
+    return Math.max(26, Math.round(window.innerWidth / 24));
+  }
+
+  function spawnFlakeY() {
+    var top = Math.max(0, (scene && scene.ceilingY) || lightsCeilingY());
+    return top + rand(2, 28);
+  }
+
   function seedFlakes(count) {
     var flakes = [];
     var sizes = [2, 3, 4];
+    var top = Math.max(8, lightsCeilingY());
+    var floor = window.innerHeight - 10;
     for (var i = 0; i < count; i++) {
       flakes.push({
         x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
+        y: rand(top + 4, Math.max(top + 12, floor)),
         size: sizes[i % sizes.length],
-        vy: rand(0.55, 1.55),
-        vx: rand(-0.28, 0.28),
+        vy: rand(0.16, 0.38),
+        vx: rand(-0.12, 0.12),
         wobble: rand(0, Math.PI * 2)
       });
     }
     return flakes;
   }
 
-  function resetDrifts() {
+  function resampleHeights(prev, cols) {
+    var next = [];
+    var i;
+    if (!prev || !prev.length) {
+      for (i = 0; i < cols; i++) next.push(0);
+      return next;
+    }
+    if (prev.length === cols) return prev.slice();
+    for (i = 0; i < cols; i++) {
+      var src = (i + 0.5) * prev.length / cols - 0.5;
+      var left = Math.max(0, Math.min(prev.length - 1, Math.floor(src)));
+      var right = Math.max(0, Math.min(prev.length - 1, left + 1));
+      var t = src - left;
+      next.push(prev[left] * (1 - t) + prev[right] * t);
+    }
+    return next;
+  }
+
+  function resetDrifts(preserve) {
     var pixel = scene.pixel;
     var cols = Math.ceil(window.innerWidth / pixel);
-    var metrics = santaMetrics();
-    scene.backTarget = moundProfile(cols, 8, window.innerWidth <= 760 ? 17 : 22);
-    scene.backNow = [];
-    scene.frontTarget = [];
-    scene.frontNow = [];
+    var prevBack = preserve ? scene.backNow : null;
+    var prevFront = preserve ? scene.frontNow : null;
+    var prevDune = preserve ? scene.dune : null;
+    var prevBumps = preserve ? scene.bumps : null;
     var i;
-    for (i = 0; i < cols; i++) {
-      scene.backNow.push(0);
-      var x = i * pixel + pixel / 2;
-      var inFront = x >= metrics.left - 10 && x <= metrics.left + metrics.width + 10;
-      if (inFront) {
-        var center = metrics.left + metrics.width * 0.52;
-        var dist = Math.abs(x - center) / (metrics.width * 0.72);
-        var peak = (window.innerWidth <= 760 ? 13 : 17) * Math.max(0.22, 1 - dist * dist);
-        scene.frontTarget.push(peak + rand(-0.8, 1.1));
-      } else {
-        scene.frontTarget.push(0);
+    measureCeiling();
+    scene.backNow = resampleHeights(prevBack, cols);
+    scene.frontNow = resampleHeights(prevFront, cols);
+    scene.dune = resampleHeights(prevDune, cols);
+    scene.bumps = resampleHeights(prevBumps, cols);
+    scene.capJitter = [];
+    scene.riseRate = [];
+    if (!preserve) {
+      scene.level = 1.6;
+      scene.duneAmp = window.innerWidth <= 760 ? 8 : 11;
+      scene.dune = moundProfile(cols, 0.08, 1);
+      var peak = 0.08;
+      for (i = 0; i < cols; i++) peak = Math.max(peak, scene.dune[i]);
+      for (i = 0; i < cols; i++) {
+        scene.dune[i] = scene.dune[i] / peak;
+        scene.bumps[i] = 0;
+        scene.backNow[i] = duneHeight(i);
       }
-      scene.frontNow.push(0);
+    } else if (!scene.dune.length) {
+      scene.dune = moundProfile(cols, 0.08, 1);
     }
+    var maxValley = window.innerWidth <= 760 ? 14 : 18;
+    for (i = 0; i < cols; i++) {
+      var dune = scene.dune[i] || 0;
+      scene.capJitter.push((1 - dune) * maxValley);
+      scene.riseRate.push(rand(0.0032, 0.0074));
+      if (!preserve) scene.backNow[i] = Math.min(columnCap(i), duneHeight(i) + (scene.bumps[i] || 0));
+      else scene.backNow[i] = Math.min(scene.backNow[i], columnCap(i));
+      scene.frontNow[i] = Math.min(scene.frontNow[i] || 0, columnCap(i));
+    }
+    syncFrontDrift();
+  }
+
+  function santaColumnRange() {
+    var metrics = santaMetrics();
+    var pixel = scene.pixel;
+    return {
+      metrics: metrics,
+      start: Math.max(0, Math.floor((metrics.left - 10) / pixel)),
+      end: Math.min(scene.backNow.length - 1, Math.ceil((metrics.left + metrics.width + 10) / pixel))
+    };
+  }
+
+  function syncFrontDrift() {
+    if (!scene) return;
+    var range = santaColumnRange();
+    var metrics = range.metrics;
+    var pixel = scene.pixel;
+    var i;
+    for (i = 0; i < scene.frontNow.length; i++) {
+      if (i < range.start || i > range.end) {
+        scene.frontNow[i] = 0;
+        continue;
+      }
+      var x = i * pixel + pixel / 2;
+      var center = metrics.left + metrics.width * 0.52;
+      var dist = Math.abs(x - center) / (metrics.width * 0.72);
+      var peak = (window.innerWidth <= 760 ? 8 : 11) * Math.max(0.18, 1 - dist * dist);
+      var rideUnits = (scene.santaRide || 0) / pixel;
+      var cover = 5.5 + peak * 0.42;
+      scene.frontNow[i] = Math.min(columnCap(i), rideUnits + cover);
+    }
+  }
+
+  function rideSanta() {
+    if (!scene || !scene.riser) return;
+    var range = santaColumnRange();
+    var mid = Math.max(0, Math.min(scene.backNow.length - 1, Math.round((range.metrics.left + range.metrics.width * 0.5) / scene.pixel)));
+    var driftPx = (scene.backNow[mid] || 0) * scene.pixel;
+    var maxBottom = Math.max(0, window.innerHeight - scene.ceilingY - range.metrics.height - 16);
+    var bottom = Math.min(Math.max(0, driftPx - 10), maxBottom);
+    scene.santaRide = bottom;
+    scene.riser.style.bottom = Math.round(bottom) + "px";
+    syncFrontDrift();
+  }
+
+  function fillTallDrift() {
+    if (!scene) return;
+    measureCeiling();
+    scene.duneAmp = window.innerWidth <= 760 ? 16 : 22;
+    scene.level = Math.max(0, scene.maxUnits - scene.duneAmp);
+    var i;
+    for (i = 0; i < scene.backNow.length; i++) {
+      scene.bumps[i] = rand(0, 1.6);
+      scene.backNow[i] = Math.min(columnCap(i), duneHeight(i) + scene.bumps[i]);
+    }
+    syncFrontDrift();
+    rideSanta();
   }
 
   function resetCapSnow() {
@@ -516,7 +665,7 @@
     }
 
     drawDrift(backCtx, scene.backNow, scene.pixel, "#f4fbff", "#ffffff");
-    drawDrift(frontCtx, scene.frontNow, scene.pixel, "#ffffff", "#f7fdff");
+    drawDrift(frontCtx, scene.frontNow, scene.pixel, "#f4fbff", "#ffffff");
 
     var metrics = santaMetrics();
     for (i = 0; i < scene.capSnow.length; i++) {
@@ -542,65 +691,110 @@
     return top < metrics.height * 0.42 ? 8 : 5;
   }
 
-  function growToward(now, target, amount) {
-    for (var i = 0; i < now.length; i++) {
-      if (now[i] < target[i]) now[i] = Math.min(target[i], now[i] + amount * (0.55 + Math.random() * 0.7));
-    }
+  function addSnow(col, amount) {
+    if (col < 0 || col >= scene.backNow.length) return;
+    scene.bumps[col] = Math.min(4.5, (scene.bumps[col] || 0) + amount);
   }
 
   function landFlake(flake) {
     var col = Math.max(0, Math.min(scene.backNow.length - 1, Math.floor(flake.x / scene.pixel)));
-    if (scene.backNow[col] < scene.backTarget[col] + 1.4) {
-      scene.backNow[col] += 0.18;
-      if (col > 0) scene.backNow[col - 1] += 0.06;
-      if (col < scene.backNow.length - 1) scene.backNow[col + 1] += 0.06;
-    }
+    addSnow(col, 0.07);
+    addSnow(col - 1, 0.028);
+    addSnow(col + 1, 0.028);
+    addSnow(col - 2, 0.01);
+    addSnow(col + 2, 0.01);
     var metrics = santaMetrics();
     if (flake.x >= metrics.left && flake.x <= metrics.left + metrics.width) {
       var sx = Math.max(0, Math.min(scene.capSnow.length - 1, Math.round(flake.x - metrics.left)));
-      if (scene.capTops[sx] >= 0) scene.capSnow[sx] = Math.min(8, scene.capSnow[sx] + 0.55);
-      if (scene.frontNow[col] < scene.frontTarget[col] + 1.2) scene.frontNow[col] += 0.16;
+      if (scene.capTops[sx] >= 0) scene.capSnow[sx] = Math.min(8, scene.capSnow[sx] + 0.22);
     }
+  }
+
+  function surfaceY(flake) {
+    var col = Math.max(0, Math.min(scene.backNow.length - 1, Math.floor(flake.x / scene.pixel)));
+    return window.innerHeight - scene.backNow[col] * scene.pixel;
+  }
+
+  function settleDrifts() {
+    var i;
+    var cols = scene.backNow.length;
+    var peakCap = scene.maxUnits;
+    if (scene.level < peakCap) {
+      scene.level = Math.min(peakCap, scene.level + 0.0046);
+      scene.duneAmp = Math.min(window.innerWidth <= 760 ? 16 : 22, scene.duneAmp + 0.0038);
+    }
+    for (i = 0; i < cols; i++) {
+      scene.bumps[i] = Math.max(0, (scene.bumps[i] || 0) - 0.004);
+      var target = Math.min(columnCap(i), duneHeight(i) + scene.bumps[i]);
+      if (scene.backNow[i] < target) scene.backNow[i] = Math.min(target, scene.backNow[i] + 0.045);
+      else scene.backNow[i] = Math.max(target, scene.backNow[i] - 0.01);
+      scene.backNow[i] = Math.min(columnCap(i), scene.backNow[i]);
+    }
+    syncFrontDrift();
+  }
+
+  function recycleFlake(flake, w) {
+    flake.y = spawnFlakeY();
+    flake.x = Math.random() * w;
+    flake.vx = rand(-0.12, 0.12);
+    flake.vy = rand(0.16, 0.38);
   }
 
   function stepSnow() {
     if (!scene || scene.leaving) return;
+    if (document.hidden) {
+      scene.raf = 0;
+      return;
+    }
     var h = window.innerHeight;
     var w = window.innerWidth;
-    for (var i = 0; i < scene.flakes.length; i++) {
+    var i;
+    scene.frame += 1;
+    if (scene.frame % 30 === 1) measureCeiling();
+    for (i = 0; i < scene.flakes.length; i++) {
       var flake = scene.flakes[i];
-      flake.wobble += 0.035;
-      flake.x += flake.vx + Math.sin(flake.wobble) * 0.18;
+      flake.wobble += 0.016;
+      flake.x += flake.vx + Math.sin(flake.wobble) * 0.09;
       flake.y += flake.vy;
       if (flake.x < -4) flake.x = w + 2;
       if (flake.x > w + 4) flake.x = -2;
-      if (flake.y >= h - 6) {
+      if (flake.y < scene.ceilingY) flake.y = scene.ceilingY + 1;
+      if (flake.y + flake.size >= surfaceY(flake) || flake.y >= h - 2) {
         landFlake(flake);
-        flake.y = -rand(4, 40);
-        flake.x = Math.random() * w;
-        flake.vx = rand(-0.28, 0.28);
+        recycleFlake(flake, w);
       }
     }
-    var elapsed = (Date.now() - scene.started) / 1000;
-    var grow = elapsed < 1.1 ? 0.035 : 0.055;
-    growToward(scene.backNow, scene.backTarget, grow);
-    growToward(scene.frontNow, scene.frontTarget, grow * 0.9);
+    settleDrifts();
+    rideSanta();
     for (i = 0; i < scene.capSnow.length; i++) {
       if (scene.capTops[i] < 0) continue;
       var metrics = santaMetrics();
       var top = scene.capTops[i];
       if (top < metrics.height * 0.42 || (top >= metrics.height * 0.34 && top < metrics.height * 0.62)) {
-        scene.capSnow[i] = Math.min(hatCap(i), scene.capSnow[i] + 0.028);
+        scene.capSnow[i] = Math.min(hatCap(i), scene.capSnow[i] + 0.008);
       }
     }
-    drawScene(Math.min(1, elapsed / 7));
+    drawScene(1);
     scene.raf = window.requestAnimationFrame(stepSnow);
+  }
+
+  function onSceneVisibility() {
+    if (!scene || scene.leaving || reduceMotion) return;
+    if (document.hidden) {
+      if (scene.raf) {
+        window.cancelAnimationFrame(scene.raf);
+        scene.raf = 0;
+      }
+      return;
+    }
+    if (!scene.raf) scene.raf = window.requestAnimationFrame(stepSnow);
   }
 
   function finishSceneCleanup() {
     clearSceneTimers();
     if (scene) {
       window.removeEventListener("resize", onSceneResize);
+      document.removeEventListener("visibilitychange", onSceneVisibility);
       clearNode(scene.root);
     }
     scene = null;
@@ -616,6 +810,7 @@
     scene.leaving = true;
     sceneActive = false;
     clearSceneTimers();
+    if (scene.riser) scene.riser.style.bottom = "0px";
     scene.root.classList.add("is-leaving");
     scene.root.classList.remove("is-up");
     sceneTimeout(finishSceneCleanup, reduceMotion ? 420 : 900);
@@ -625,24 +820,30 @@
     if (!scene || scene.leaving) return;
     fitCanvas(scene.back);
     fitCanvas(scene.front);
-    resetDrifts();
+    resetDrifts(true);
     if (scene.img.complete) resetCapSnow();
+    rideSanta();
     if (reduceMotion) drawStaticCameo();
+    else drawScene(1);
   }
 
   function drawStaticCameo() {
     var i;
+    measureCeiling();
+    scene.level = 7;
+    scene.duneAmp = window.innerWidth <= 760 ? 8 : 11;
     for (i = 0; i < scene.backNow.length; i++) {
-      scene.backNow[i] = scene.backTarget[i];
-      scene.frontNow[i] = scene.frontTarget[i];
+      scene.backNow[i] = Math.min(columnCap(i), duneHeight(i));
     }
+    syncFrontDrift();
     for (i = 0; i < scene.capSnow.length; i++) {
       if (scene.capTops[i] >= 0) scene.capSnow[i] = hatCap(i);
     }
-    scene.flakes = seedFlakes(Math.max(18, Math.round(window.innerWidth / 28)));
+    scene.flakes = seedFlakes(Math.max(16, Math.round(window.innerWidth / 32)));
     for (i = 0; i < scene.flakes.length; i++) {
-      scene.flakes[i].y = rand(20, window.innerHeight - 80);
+      scene.flakes[i].y = rand(scene.ceilingY + 12, window.innerHeight - 80);
     }
+    rideSanta();
     drawScene(1);
   }
 
@@ -654,9 +855,10 @@
     santa.setAttribute("title", "End holiday surprise");
     fitCanvas(scene.back);
     fitCanvas(scene.front);
-    resetDrifts();
-    scene.flakes = seedFlakes(Math.max(36, Math.round(window.innerWidth / 16)));
+    resetDrifts(false);
+    scene.flakes = seedFlakes(flakeCount());
     window.addEventListener("resize", onSceneResize);
+    document.addEventListener("visibilitychange", onSceneVisibility);
 
     function afterSprite() {
       if (!scene) return;
@@ -671,8 +873,9 @@
       window.requestAnimationFrame(function () {
         if (scene) scene.root.classList.add("is-up");
       });
+      if (snowSimEnabled()) fillTallDrift();
+      rideSanta();
       scene.raf = window.requestAnimationFrame(stepSnow);
-      sceneTimeout(dismissScene, 9000);
     }
 
     if (scene.img.complete && scene.img.naturalWidth) afterSprite();
