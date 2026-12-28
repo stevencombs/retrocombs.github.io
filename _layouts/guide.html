@@ -1,0 +1,238 @@
+{% assign guide_series = "mega65" %}
+{% if page.guide == "plus4" or page.permalink == "plus4" or page.url == "/plus4" or page.url == "/plus4/" or page.url contains "/plus4-" %}
+  {% assign guide_series = "plus4" %}
+{% endif %}
+
+{% if guide_series == "plus4" %}
+  {% assign guide_chapters = site.data.plus4_guide.chapters %}
+  {% assign guide_hub = "/plus4" %}
+  {% assign guide_hub_label = "Commodore Plus/4" %}
+  {% assign guide_brand_title = "Commodore Plus/4 User's Guide" %}
+  {% assign guide_brand_small = "retroCombs series" %}
+  {% assign guide_brand_img = "/plus4/images/retrocombs-plus4.png" %}
+  {% assign guide_nav_label = "PLUS/4" %}
+  {% assign guide_nav_url = "/plus4" %}
+  {% assign guide_series_label = "Commodore Plus/4 User's Guide" %}
+  {% assign guide_playlist = site.data.plus4_guide.playlist %}
+  {% assign guide_resources_url = "/plus4" %}
+  {% assign guide_resources_label = "Plus/4 resources" %}
+{% else %}
+  {% assign guide_chapters = site.data.guide.chapters %}
+  {% assign guide_hub = "/mega65-users-guide" %}
+  {% assign guide_hub_label = "MEGA≡65 User's Guide" %}
+  {% assign guide_brand_title = "MEGA≡65 User's Guide" %}
+  {% assign guide_brand_small = "retroCombs series" %}
+  {% assign guide_brand_img = "/images/design/mega65.svg" %}
+  {% assign guide_nav_label = "MEGA≡65" %}
+  {% assign guide_nav_url = "/mega65" %}
+  {% assign guide_series_label = "MEGA≡65 User's Guide series" %}
+  {% assign guide_playlist = site.data.guide.playlist %}
+  {% assign guide_resources_url = "/mega65" %}
+  {% assign guide_resources_label = "MEGA≡65 resources" %}
+{% endif %}
+
+{% assign ug_is_hub = false %}
+{% if page.permalink == "mega65-users-guide" or page.url == "/mega65-users-guide" or page.url == "/mega65-users-guide/" or page.permalink == "plus4" or page.url == "/plus4" or page.url == "/plus4/" %}
+  {% assign ug_is_hub = true %}
+{% endif %}
+{% assign ug_index = 0 %}
+{% for chapter in guide_chapters %}
+  {% if page.url contains chapter.url %}
+    {% assign ug_index = forloop.index %}
+    {% assign ug_chapter = chapter %}
+  {% endif %}
+{% endfor %}
+
+{% capture guide_raw %}{% include affiliate-links.html html=content %}{% endcapture %}
+{% capture guide_raw %}{% include lazy-images.html html=guide_raw %}{% endcapture %}
+{% capture guide_raw %}{% include guide-strip-toc.html html=guide_raw %}{% endcapture %}
+{% include guide-extract-links.html html=guide_raw %}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.seo_title %}{% include seo-head.html %}{% else %}{% seo %}{% endif %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ site.favicon | default: '/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ site.favicon_png | default: '/favicon-32.png' | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ site.apple_touch_icon | default: '/apple-touch-icon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/mega65-guide.css' | relative_url }}">
+  <script>
+    function cardThumbError(img) {
+      var src = img.getAttribute("src") || "";
+      if (src.indexOf("maxresdefault") !== -1 && img.getAttribute("data-thumb-step") !== "hq") {
+        img.setAttribute("data-thumb-step", "hq");
+        img.src = src.replace("maxresdefault", "hqdefault");
+        return;
+      }
+      img.onerror = null;
+      img.onload = null;
+      img.hidden = true;
+      var tile = img.parentNode && img.parentNode.querySelector(".post-card-fallback-tile");
+      if (tile) tile.hidden = false;
+    }
+    function cardThumbLoad(img) {
+      var src = img.currentSrc || img.src || "";
+      if (src.indexOf("i.ytimg.com") !== -1 && img.naturalWidth && img.naturalWidth <= 120) {
+        cardThumbError(img);
+      }
+    }
+  </script>
+</head>
+<body class="ug-manual series-{{ guide_series }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ guide_hub | relative_url }}">
+        <img src="{{ guide_brand_img | relative_url }}" width="44" height="44" alt="">
+        <span>
+          <strong>{{ guide_brand_title }}</strong>
+          <small>{{ guide_brand_small }}</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="{{ guide_series_label }}">
+        <a href="{{ '/' | relative_url }}">retroCombs</a>
+        <a href="{{ guide_nav_url | relative_url }}">{{ guide_nav_label }}</a>
+        <a href="{{ guide_hub | relative_url }}"{% if ug_is_hub %} aria-current="page"{% endif %}>Series</a>
+        {% for chapter in guide_chapters %}
+        <a href="{{ chapter.url | relative_url }}"{% if page.url contains chapter.url %} aria-current="page"{% endif %}>{{ chapter.n }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap manual-head">
+    <div class="plate">
+      <p class="who">Published by retroCombs{% if page.date %} · {{ page.date | date: '%-d %B %Y' }}{% endif %}</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+      {% unless ug_is_hub %}
+      <p class="series-back"><a href="{{ guide_hub | relative_url }}">{{ guide_series_label }}</a>{% if ug_chapter %} · Chapter {{ ug_chapter.n }} · {{ ug_chapter.title }}{% endif %}</p>
+      {% endunless %}
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <aside class="guide-rail">
+      <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Table of Contents</button>
+      <nav class="toc" id="toc" aria-label="Table of Contents">
+        <h2>Contents</h2>
+        {% if ug_is_hub and guide_series == "mega65" %}
+        <ol>
+          <li><a href="#chapters">Chapters</a></li>
+          <li><a href="#appendices">Appendices</a></li>
+        </ol>
+        {% else %}
+        {% include toc.html html=guide_body_html h_min=2 h_max=3 %}
+        {% endif %}
+        <h2>Series</h2>
+        <ul class="series-toc">
+          <li><a href="{{ guide_hub | relative_url }}"{% if ug_is_hub %} aria-current="page"{% endif %}>Series hub</a></li>
+          {% for chapter in guide_chapters %}
+          <li><a href="{{ chapter.url | relative_url }}"{% if page.url contains chapter.url %} aria-current="page"{% endif %}>{{ chapter.n }} {{ chapter.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      {% if guide_links_html != "" %}
+      <button class="links-toggle" type="button" aria-expanded="false" aria-controls="guide-links">Links</button>
+      <nav class="guide-links" id="guide-links" aria-label="Links">
+        {{ guide_links_html }}
+      </nav>
+      {% endif %}
+    </aside>
+
+    <main id="main">
+      {% include affiliate-note.html %}
+      <div class="chapter ug-body">
+        {{ guide_body_html }}
+      </div>
+
+      {% assign prev_url = '' %}
+      {% assign prev_title = '' %}
+      {% assign next_url = '' %}
+      {% assign next_title = '' %}
+      {% if ug_is_hub %}
+        {% assign next_url = guide_chapters[0].url %}
+        {% assign next_title = guide_chapters[0].title %}
+      {% elsif ug_index == 1 %}
+        {% assign prev_url = guide_hub %}
+        {% assign prev_title = "Series hub" %}
+        {% assign next_chapter = guide_chapters[1] %}
+        {% assign next_url = next_chapter.url %}
+        {% assign next_title = next_chapter.title %}
+      {% elsif ug_index > 1 %}
+        {% assign prev_i = ug_index | minus: 2 %}
+        {% assign next_i = ug_index %}
+        {% assign prev_chapter = guide_chapters[prev_i] %}
+        {% assign prev_url = prev_chapter.url %}
+        {% assign prev_title = prev_chapter.title %}
+        {% if ug_index < guide_chapters.size %}
+          {% assign next_chapter = guide_chapters[next_i] %}
+          {% assign next_url = next_chapter.url %}
+          {% assign next_title = next_chapter.title %}
+        {% else %}
+          {% assign next_url = guide_hub %}
+          {% assign next_title = "Series hub" %}
+        {% endif %}
+      {% endif %}
+      <nav class="prevnext" aria-label="Chapter navigation">
+        {% if prev_url != '' %}
+        <a class="prev" href="{{ prev_url | relative_url }}"><small>← Previous</small><b>{{ prev_title }}</b></a>
+        {% else %}
+        <div class="prev none"><small>← Previous</small><b>Start of the series</b></div>
+        {% endif %}
+        {% if next_url != '' %}
+        <a class="next" href="{{ next_url | relative_url }}"><small>Next →</small><b>{{ next_title }}</b></a>
+        {% else %}
+        <div class="next none"><small>Next →</small><b>End of the series</b></div>
+        {% endif %}
+      </nav>
+
+      {% include comments.html %}
+    </main>
+  </div>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="stripes" aria-hidden="true" style="margin-bottom:16px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="foot-links">
+        <a href="{{ guide_hub | relative_url }}">Series hub</a>
+        <a href="{{ guide_resources_url | relative_url }}">{{ guide_resources_label }}</a>
+        <a href="{{ guide_playlist }}">Playlist</a>
+        <a href="{{ '/' | relative_url }}">retrocombs.com</a>
+        <a href="https://paypal.me/stevencombs">Tip on PayPal</a>
+      </div>
+      <p class="fine">If this series helped, you can tip me on PayPal: https://paypal.me/stevencombs</p>
+      <p class="fine">© {{ 'now' | date: '%Y' }} retroCombs</p>
+    </div>
+  </footer>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <script src="{{ '/assets/js/yt-lite.js' | relative_url }}" defer></script>
+  <script>
+    (function(){
+      var mobile = window.matchMedia('(max-width: 900px)');
+      function bindToggle(btnSel, panelSel){
+        var btn = document.querySelector(btnSel);
+        var panel = document.querySelector(panelSel);
+        if(!btn || !panel) return;
+        btn.addEventListener('click', function(){
+          var open = panel.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        panel.querySelectorAll('a').forEach(function(a){
+          a.addEventListener('click', function(){
+            if(mobile.matches){
+              panel.classList.remove('open');
+              btn.setAttribute('aria-expanded', 'false');
+            }
+          });
+        });
+      }
+      bindToggle('.toc-toggle', '#toc');
+      bindToggle('.links-toggle', '#guide-links');
+    })();
+  </script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: guide
+guide: plus4
 title: "Commodore Plus/4 User’s Manual, Chapter 5 - Numbers and Calculations"
 date: '2020-10-18'
 author: 'Steven B. Combs, Ph.D.'
@@ -29,34 +30,6 @@ kind: companion
 In this Commodore Plus/4 retroCombs episode, I cover chapter 5 of the Commodore Plus/4 user's manual. In this chapter, _Numbers and Calculations_, I learn how to use the Plus/4 as a calculator in immediate mode, create a function, and learn more about working with numbers in Commodore BASIC 3.5. I even combine some things we learned in previous chapters to amp up our programs. It is a packed chapter and even though I'm no math teacher, I hope I do the concepts justice. This is one chapter where I find the User's Manual a bit lacking but adequate.
 
 > **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
-
-**Table of Contents**
-
-<!-- TOC -->
-
-- [Series Information](#series-information)
-- [Companion Disk Image](#companion-disk-image)
-- [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4, Chapter 5 - Numbers and Calculations_](#youtube-video-retrocombs-commodore-plus4-chapter-5---numbers-and-calculations)
-- [Video Errata](#video-errata)
-- [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
-- [Key to Keys](#key-to-keys)
-- [Episode Errata](#episode-errata)
-- [Introduction](#introduction)
-- [Numbers and Basic Operations](#numbers-and-basic-operations)
-- [Fractions and Decimals](#fractions-and-decimals)
-- [Scientific Notation](#scientific-notation)
-- [Performing Calculations](#performing-calculations)
-- [Immediate (Direct) Mode](#immediate-direct-mode)
-- [Order of Calculation](#order-of-calculation)
-- [Using Variables](#using-variables)
-- [Mid Video Retro Break](#mid-video-retro-break)
-- [Numeric Functions](#numeric-functions)
-- [Numbers and Other Functions](#numbers-and-other-functions)
-- [Final Thoughts](#final-thoughts)
-- [Join the Fun](#join-the-fun)
-
-<!-- /TOC -->
 
 ## Series Information
 

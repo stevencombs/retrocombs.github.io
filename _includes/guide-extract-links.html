@@ -1,0 +1,27 @@
+{%- comment -%}
+  Split a rendered guide body into main HTML and a Links panel.
+  Matches h2 ids "links" and "links-mentioned-in-this-episode".
+  Sets guide_body_html and guide_links_html for the parent layout.
+  Original heading ids stay on the extracted markup so old permalinks still land.
+{%- endcomment -%}
+{%- assign gel_src = include.html | default: "" -%}
+{%- assign guide_links_html = "" -%}
+{%- assign guide_body_html = gel_src -%}
+{%- if gel_src contains "<h2" -%}
+  {%- assign gel_chunks = gel_src | split: "<h2" -%}
+  {%- assign guide_body_html = gel_chunks[0] -%}
+  {%- for gel_chunk in gel_chunks offset: 1 -%}
+    {%- assign gel_head = gel_chunk | split: "</h2>" | first | downcase -%}
+    {%- assign gel_is_links = false -%}
+    {%- if gel_head contains 'id="links"' or gel_head contains "id='links'" -%}
+      {%- assign gel_is_links = true -%}
+    {%- elsif gel_head contains "links mentioned" -%}
+      {%- assign gel_is_links = true -%}
+    {%- endif -%}
+    {%- if gel_is_links -%}
+      {%- assign guide_links_html = guide_links_html | append: "<h2" | append: gel_chunk -%}
+    {%- else -%}
+      {%- assign guide_body_html = guide_body_html | append: "<h2" | append: gel_chunk -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

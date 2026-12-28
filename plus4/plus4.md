@@ -1,5 +1,6 @@
 ---
-layout: pages
+layout: guide
+guide: plus4
 title: Commodore Plus/4 Resource Page
 description: "My Commodore Plus/4 start page: the User's Guide series, the disk image, manual scans, and the links I actually use."
 permalink: plus4
@@ -35,18 +36,6 @@ The latest update (2026-11-08) includes:
 - Wording fixes in the disk image section, including the broken file-name example
 - The Key to Keys list, with a key cap for each Plus/4 key
 - The small Plus/4 banner across the top of the page
-
-<div class="toc-box toc-jump">
-<p><strong>Jump to</strong></p>
-<ul>
-<li><a href="#key-to-keys">Key to Keys</a></li>
-<li><a href="#users-guide">User's Guide</a></li>
-<li><a href="#companion-disk">Companion disk</a></li>
-<li><a href="#users-manual">User's manual</a></li>
-<li><a href="#plus4-resources">Plus/4 resources</a></li>
-<li><a href="#support">Support the channel</a></li>
-</ul>
-</div>
 
 ## KEY TO KEYS {#key-to-keys}
 

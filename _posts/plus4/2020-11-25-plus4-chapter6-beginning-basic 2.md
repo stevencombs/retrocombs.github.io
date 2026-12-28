@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: guide
+guide: plus4
 title: 'Commodore Plus/4 User’s Manual Chapter 6 - Beginning BASIC Programming'
 date: '2020-11-25'
 author: 'Steven B. Combs, Ph.D.'
@@ -29,34 +30,6 @@ kind: companion
 In this Commodore Plus/4 retroCombs episode and companion blog post, I cover Chapter 6, *Beginning BASIC Programming*, of the Commodore Plus/4 user's manual. In this chapter, we begin where everyone should with their Commodore computer; learning the BASIC programming language. In previous chapters we have dabbled with BASIC; however, in this chapter, we dive in and learn the "basic" concepts you need to begin your BASIC programming journey.
 
 > **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
-
-**Table of Contents**
-
-<!-- TOC -->
-
-- [Series Information](#series-information)
-- [Companion Disk Image](#companion-disk-image)
-- [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4, Chapter 6 - Beginning BASIC Programming_](#youtube-video-retrocombs-commodore-plus4-chapter-6---beginning-basic-programming)
-- [Video Errata](#video-errata)
-- [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
-- [Key to Keys](#key-to-keys)
-- [Introduction](#introduction)
-- [Programming Modes](#programming-modes)
-  - [DIRECT (IMMEDIATE) Mode](#direct-immediate-mode)
-  - [INDIRECT (PROGRAM) Mode](#indirect-program-mode)
-- [Input/Output Statements](#inputoutput-statements)
-  - [Output Statements](#output-statements)
-  - [Input Statements](#input-statements)
-- [Control Statements and Loops](#control-statements-and-loops)
-- [Conditional or Decisions Making Statements](#conditional-or-decisions-making-statements)
-- [Subroutines](#subroutines)
-- [REM Statements](#rem-statements)
-- [Final Thoughts](#final-thoughts)
-- [Join the Fun](#join-the-fun)
-
-<!-- /TOC -->
-
 
 This is not an all-inclusive chapter and you will not become a master programmer after learning these concepts; however, you will have the knowledge you need to create simple programs. This is what made all Commodore computers special; the creation of your own programs. After you work through chapter 6, I recommend you review the Plus/4 Encyclopedia located on page 101 of the user's manual.
 

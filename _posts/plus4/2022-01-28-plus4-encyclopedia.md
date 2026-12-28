@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: guide
+guide: plus4
 title: 'Commodore Plus/4 User’s Manual - Plus/4 Encyclopedia'
 date: '2022-01-28'
 author: 'Steven B. Combs, Ph.D.'
@@ -24,58 +25,6 @@ With the last regular Commodore Plus/4 User's Guide chapters complete, we now fo
 > **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
 
 Before the blog post, I must add a HUGE thanks to [Robin](https://twitter.com/8BitShowAndTell) over at [8-Bit Show and Tell](https://www.youtube.com/8BitShowAndTell). He was extremely gracious to collaborate with me. He's a rock star in the retro computing YouTube community and for someone like him to share screen time with me reinforces what a great guy he is. If you are coming over from his channel. WELCOME! I know my content won't live up to Robin's but I hope you will introduce yourself in the comments below and let me know if you find something you like.
-
-**Table of Contents**
-
-----
-
-<!-- TOC -->
-
-- [Series Information](#series-information)
-- [Companion Disk Image](#companion-disk-image)
-- [User's Manual](#users-manual)
-- [Companion Video:](#companion-video)
-- [Video Errata](#video-errata)
-- [Key to Keys](#key-to-keys)
-- [Introduction](#introduction)
-- [Encyclopedia Introduction](#encyclopedia-introduction)
-- [Section 1: BASIC 3.5 Encyclopedia](#section-1-basic-35-encyclopedia)
-  - [COMMAND AND STATEMENT FORMAT](#command-and-statement-format)
-  - [BASIC COMMANDS AND STATEMENTS](#basic-commands-and-statements)
-  - [MORE ON GRAPHICS STATEMENTS](#more-on-graphics-statements)
-  - [FUNCTIONS](#functions)
-  - [VARIABLES \& OPERATORS](#variables--operators)
-  - [BASIC OPERATORS](#basic-operators)
-- [Section 2: BASIC 3.5 Abbreviations](#section-2-basic-35-abbreviations)
-- [Section 3: Conversion Programs](#section-3-conversion-programs)
-- [Section 4: Error Messages](#section-4-error-messages)
-- [Section 5: TEDMON Commands](#section-5-tedmon-commands)
-- [Section 6: Screen Display Codes](#section-6-screen-display-codes)
-- [Section 7: ASCII and CHR$ Codes](#section-7-ascii-and-chr-codes)
-- [Section 8: Screen and Color Memory Maps](#section-8-screen-and-color-memory-maps)
-- [Section 9: Plus/4 Memory Register Map](#section-9-plus4-memory-register-map)
-- [Section 10: Deriving Mathematical Functions](#section-10-deriving-mathematical-functions)
-- [Section 11: Musical Note Table](#section-11-musical-note-table)
-- [Section 12: Programs to Try](#section-12-programs-to-try)
-  - [Line Draw](#line-draw)
-  - [Wolf Whistle](#wolf-whistle)
-  - [Computer Maniac](#computer-maniac)
-  - [Telephone](#telephone)
-  - [Busy Signal](#busy-signal)
-  - [Bubbles](#bubbles)
-  - [Zap Beam](#zap-beam)
-  - [Music Lines](#music-lines)
-- [Section 13: RS-232 Interface](#section-13-rs-232-interface)
-- [Section 14: Books for Commodore Products](#section-14-books-for-commodore-products)
-  - [Commodore Books](#commodore-books)
-  - [BASIC Programming](#basic-programming)
-  - [Machine Language Programming](#machine-language-programming)
-- [Final Thoughts](#final-thoughts)
-- [Join the Fun](#join-the-fun)
-
-<!-- /TOC -->
-
-----
 
 ## Series Information
 

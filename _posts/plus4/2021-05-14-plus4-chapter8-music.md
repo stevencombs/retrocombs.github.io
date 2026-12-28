@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: guide
+guide: plus4
 title: 'Commodore Plus/4 User’s Manual Chapter 8 - Making Sound and Music on the Plus/4'
 date: '2021-05-14'
 author: 'Steven B. Combs, Ph.D.'
@@ -26,34 +27,6 @@ This last chapter in the user's manual takes us on a musical and noise infused j
 > **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
 
 Despite these limits, you can still have some fun as it appropriately demonstrated in the last BASIC program in the chapter. Beware! The original printed manual had many errors. I correct these; however, imagine the frustration of a user in the 1980s trying to debug these programs.
-
-**Table of Contents**
-
-- [Series Information](#series-information)
-- [Companion Disk Image](#companion-disk-image)
-- [User's Manual](#users-manual)
-- [YouTube Video: _‌Commodore Plus/4 User's Manual \| Chapter 8 - Making Sound and Music \| Beeps, boops and bops!_](#youtube-video-commodore-plus4-users-manual--chapter-8---making-sound-and-music--beeps-boops-and-bops)
-- [Video Errata](#video-errata)
-- [Links Mentioned in this Episode:](#links-mentioned-in-this-episode)
-- [Key to Keys](#key-to-keys)
-- [Video Introduction](#video-introduction)
-- [Introduction](#introduction)
-    - [Make Tone Program](#make-tone-program)
-- [The Volume Command](#the-volume-command)
-- [The Sound Command](#the-sound-command)
-    - [Musical Range Program](#musical-range-program)
-- [A Musical Sound Effect](#a-musical-sound-effect)
-    - [Sound Effect Program](#sound-effect-program)
-- [Creating a Noise Sound Effect](#creating-a-noise-sound-effect)
-    - [Windstorm Program](#windstorm-program)
-- [Making Some Music](#making-some-music)
-    - [Piano Program](#piano-program)
-    - [Row Boat Program](#row-boat-program)
-    - [Bar Scales Program](#bar-scales-program)
-- [The Great Plus/4 Music Machine](#the-great-plus4-music-machine)
-    - [Music Machine Program](#music-machine-program)
-- [Final Thoughts](#final-thoughts)
-- [Join the Fun](#join-the-fun)
 
 ## Series Information
 

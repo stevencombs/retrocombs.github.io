@@ -1,0 +1,35 @@
+# Commodore Plus/4 User's Guide series.
+# Numbered parts follow the published permalinks: plus4-1 is 01, plus4-9 is 09.
+playlist: https://www.youtube.com/playlist?list=PLRVBh2hjFTokz1IAmxM4ERr5ZJ-zTjFgn
+hub: /plus4
+chapters:
+  - n: "01"
+    title: Open the Box
+    url: /plus4-1
+  - n: "02"
+    title: Unpacking and Setting Up
+    url: /plus4-2
+  - n: "03"
+    title: Using the Keyboard and the Screen
+    url: /plus4-3
+  - n: "04"
+    title: Using Software
+    url: /plus4-4
+  - n: "05"
+    title: Getting Started
+    url: /plus4-5
+  - n: "06"
+    title: Numbers and Calculations
+    url: /plus4-6
+  - n: "07"
+    title: Beginning BASIC Programming
+    url: /plus4-7
+  - n: "08"
+    title: Using Graphics and Color
+    url: /plus4-8
+  - n: "09"
+    title: Making Sound and Music
+    url: /plus4-9
+  - n: "10"
+    title: Plus/4 Encyclopedia
+    url: /plus4-encyclopedia

@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: guide
+guide: plus4
 title: 'Commodore Plus/4 User’s Manual, Chapter 0 - Open the Box'
 date: '2020-05-23'
 author: 'Steven B. Combs, Ph.D.'
@@ -29,20 +30,6 @@ kind: companion
 Today I unveil the first in a new theme of posts, **retroCombs**. This theme is devoted to my love of retro computing and gaming. I have a [couple of retro posts](/commodore) on the blog, but now I have a [brand theme](https://youtu.be/iVw_ZBVBk7g) to tie them together. The first post to receive the brand is part one of a new series on the [Commodore Plus/4 computer](https://en.wikipedia.org/wiki/Commodore_Plus/4).
 
 > **TIP:** If you enjoy this series, [leave a tip](https://paypal.me/stevencombs).
-
-**Table of Contents**
-
-<!-- TOC -->
-
-- [Series Information](#series-information)
-- [Companion Disk Image (In Progress)](#companion-disk-image)
-- [User's Manual](#users-manual)
-- [YouTube Video: _retroCombs: Commodore Plus/4 User's Manual, Chapter 0 - Open the Box_](#youtube-video-retrocombs-commodore-plus4-users-manual-chapter-0---open-the-box)
-- [Key to Keys](#key-to-keys)
-- [Episode Errata](#episode-errata)
-- [Random Thoughts](#random-thoughts)
-
-<!-- /TOC -->
 
 ## Series Information
 

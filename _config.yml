@@ -113,3 +113,5 @@ exclude:
   - .gitignore
   - .DS*
   - _archive
+  - vendor
+  - .bundle
