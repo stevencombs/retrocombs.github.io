@@ -76,10 +76,10 @@ I finally got my hands on [THEA1200](https://retrogames.biz/products/thea1200/),
 
 ### Affiliate Links {#affiliate-links}
 
-<!-- AFFILIATE PLACEHOLDER (Revenue bot): THEA1200 store link. The video description uses https://link.amazon/B0gOIZ92F. Left out on purpose; affiliate links come only from the Revenue bot. -->
-<!-- AFFILIATE PLACEHOLDER (Revenue bot): THEA500 Mini store link. The video description uses https://amzn.to/3OVxJuD. -->
-<!-- AFFILIATE PLACEHOLDER (Revenue bot): THEGAMEPAD store link. The video description uses https://amzn.to/43H7iNu. -->
-<!-- AFFILIATE PLACEHOLDER (Revenue bot): THEMOUSE store link. The video description uses https://amzn.to/3PiJ1JM. -->
+- [THEA1200](https://link.amazon/B0gOIZ92F)
+- [THEA500 Mini](https://amzn.to/3OVxJuD)
+- [THEGAMEPAD](https://amzn.to/43H7iNu)
+- [THEMOUSE](https://amzn.to/3PiJ1JM)
 
 ### Related retroCombs Posts {#related-posts}
 
