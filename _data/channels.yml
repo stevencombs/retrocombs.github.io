@@ -7,6 +7,20 @@
   url: https://www.youtube.com/@retroCombs
   channel_id: UCjdKGdIl5leQfhJZiHUYFbQ
   videos:
+    - id: G6oLeL-3BDI
+      title: "🆒️ I Bought The C64C Ultimate Founders Edition And It’s Stunning!"
+      url: https://www.youtube.com/watch?v=G6oLeL-3BDI
+      published: "2026-12-29"
+      thumbnail: https://i.ytimg.com/vi/G6oLeL-3BDI/hqdefault.jpg
+      width: 480
+      height: 360
+    - id: thLzZqFary0
+      title: "🎼️ Compose SID Music on the C64 Ultimate: Heartbeat Soundtracker!"
+      url: https://www.youtube.com/watch?v=thLzZqFary0
+      published: "2026-12-29"
+      thumbnail: https://i.ytimg.com/vi/thLzZqFary0/hqdefault.jpg
+      width: 480
+      height: 360
     - id: IA-JDCPk25Y
       title: "💾️ I Finally Got the THEA1200: Unboxing & First Impressions"
       url: https://www.youtube.com/watch?v=IA-JDCPk25Y
@@ -19,20 +33,6 @@
       url: https://www.youtube.com/watch?v=IPA_PDsDCK4
       published: "2026-12-24"
       thumbnail: https://i.ytimg.com/vi/IPA_PDsDCK4/hqdefault.jpg
-      width: 480
-      height: 360
-    - id: DcxnBDNOIyc
-      title: "🔴️ Commodore 64C Ultimate Founders Edition: First Look & Power On"
-      url: https://www.youtube.com/watch?v=DcxnBDNOIyc
-      published: "2026-12-23"
-      thumbnail: https://i.ytimg.com/vi/DcxnBDNOIyc/hqdefault.jpg
-      width: 480
-      height: 360
-    - id: jtyReU0G55U
-      title: "🧰️ The ZX Spectrum Next KS3 Swap | Everything You Need to Know"
-      url: https://www.youtube.com/watch?v=jtyReU0G55U
-      published: "2026-12-20"
-      thumbnail: https://i.ytimg.com/vi/jtyReU0G55U/hqdefault.jpg
       width: 480
       height: 360
 - name: "@retroCombs-tech"
