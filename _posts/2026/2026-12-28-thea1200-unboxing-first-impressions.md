@@ -1,7 +1,7 @@
 ---
 layout: post
-title: 'THEA1200 Unboxing: First Impressions and Setup Tips for the Full-Size Amiga 1200'
-seo_title: 'THEA1200 Unboxing and First Impressions: Setup Tips for Retro Games Ltd''s Full-Size Amiga 1200'
+title: 'THEA1200 Unboxing: First Impressions and Setup Tips'
+seo_title: 'THEA1200 Unboxing: Retro Games Ltd''s Full-Size Amiga 1200'
 date: '2026-12-28'
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
@@ -32,9 +32,11 @@ product: "THEA1200"
 brand: "Retro Games Ltd"
 ---
 
-I finally got my hands on [THEA1200](https://retrogames.biz/products/thea1200/), Retro Games Ltd's full-size reimagining of the Amiga 1200. I unboxed it live on Friday, December 18, 2026, and the video below is the unboxing cut from that livestream. This post is the companion to that video. Instead of repeating the unboxing, I've added the background, the official specs, and the setup tips I wish I'd had before I plugged it in, so you can get from the box to Workbench with fewer surprises.
+I finally got my hands on [THEA1200](https://retrogames.biz/products/thea1200/), Retro Games Ltd's full-size reimagining of the Amiga 1200. I unboxed it live on Friday, December 18, 2026, and the video below is the unboxing cut from that livestream. The box is long, and the full-size working keyboard is the big thing. This post is the companion to that video. Instead of repeating the unboxing, I've added the background, the official specs, and the setup tips I wish I'd had before I plugged it in, so you can get from the box to Workbench with fewer surprises.
 
 ![Steven pointing at a THEA1200 keyboard, with the text AMIGA AT LAST!](/images/posts/2026-12-28-thea1200-unboxing-first-impressions.jpg)
+
+<!-- DISCLOSURE PLACEHOLDER: Fill once Steven confirms whether THEA1200 was a purchase or a review unit. The finished note must use the exact prefix "Disclosure Statement:" and include the line "As an Amazon Associate I earn from qualifying purchases." -->
 
 {% comment %} PROPOSED joystick rating: 4 of 5, pending Steven's confirmation. Update score, rating front matter, and remove this comment once Steven confirms. {% endcomment %}
 {% include review-box.html
@@ -66,11 +68,13 @@ I finally got my hands on [THEA1200](https://retrogames.biz/products/thea1200/),
 
 ### Video Mention Links {#video-mention-links}
 
-- THEA1200 (Retro Games Ltd., official page): [retrogames.biz](https://retrogames.biz/products/thea1200/)
-- THEA1200 support (Retro Games Ltd.): [retrogames.biz/support/thea1200](https://retrogames.biz/support/thea1200/)
+- THEA1200 (Retro Games Ltd, official page): [retrogames.biz](https://retrogames.biz/products/thea1200/)
+- THEA1200 support (Retro Games Ltd): [retrogames.biz/support/thea1200](https://retrogames.biz/support/thea1200/)
 - Full livestream replay (December 18, 2026): [YouTube](https://www.youtube.com/watch?v=OAqIOpXupQk)
 - 6 Retro Games Ltd Consoles to Buy While You Wait for THEA1200: [YouTube](https://youtu.be/k7u5mfTzY_k)
 - My modern tech channel: [@retrocombs-tech](https://www.youtube.com/@retrocombs-tech)
+
+### Affiliate Links {#affiliate-links}
 
 <!-- AFFILIATE PLACEHOLDER (Revenue bot): THEA1200 store link. The video description uses https://link.amazon/B0gOIZ92F. Left out on purpose; affiliate links come only from the Revenue bot. -->
 <!-- AFFILIATE PLACEHOLDER (Revenue bot): THEA500 Mini store link. The video description uses https://amzn.to/3OVxJuD. -->
@@ -108,12 +112,12 @@ Title: _💾️ I Finally Got the THEA1200: Unboxing & First Impressions_
 
 ## VIDEO ERRATA {#video-errata}
 
-As of 2026-12-28, I checked what I said in the video against Retro Games Ltd's official pages and manual. I didn't find anything wrong, but a few moments deserve a clarification:
+As of December 28, 2026, I checked what I said in the video against Retro Games Ltd's official pages and manual. One claim needs a correction, and a few moments need a clarification:
 
-- **The missing ZZAP! Amiga magazine (about 3:42).** In the video I wondered where the "Zap Amiga special edition" was. According to the [Games Press announcement](https://www.gamespress.com/THEA1200-ZZAP-Magazine-New-Launch-Edition-Bonus), the printed collector's edition of *ZZAP! Amiga* was included with UK launch edition machines from the first production run only. Retro Games Ltd also offers a [digital download of the ZZAP Amiga THEA1200 Edition](https://retrogames.biz/support/thea1200/zzap-magazine/). Whether US units were ever meant to include the printed magazine isn't stated on those pages. VERIFY
+- **The missing ZZAP! Amiga magazine (about 3:42).** In the video I wondered where the "Zap Amiga special edition" was. According to the [Games Press announcement](https://www.gamespress.com/THEA1200-ZZAP-Magazine-New-Launch-Edition-Bonus), the printed collector's edition of *ZZAP! Amiga* was included with UK launch edition machines from the first production run only. Retro Games Ltd also offers a [digital download of the ZZAP Amiga THEA1200 Edition](https://retrogames.biz/support/thea1200/zzap-magazine/). Whether US units were ever meant to include the printed magazine isn't stated on those pages.
 - **The floppy drive plate (about 4:42).** I said a 3.5-inch floppy "will fit and it will work," based on Dan Wood's video. [Amigatronics' write-up of that review](https://en.amigatronics.com/2026/12/12/dan-wood-thea1200-review-greaseweazle-floppy/) describes a PC floppy drive connected through a Greaseweazle, which fit snugly but needed case modding to hold it in place. It isn't a plug-in floppy drive out of the box.
 - **"The same CPU" as THEA500 Mini (about 0:50).** I said this was my understanding. Retro Games Ltd doesn't publish the processor in THEA1200. In his teardown, Dan Wood found the motherboard is basically the A500 Mini board, a bit longer, with the same chip and a heatsink added ([Amigatronics](https://en.amigatronics.com/2026/12/12/dan-wood-thea1200-review-greaseweazle-floppy/)). Treat "same CPU" as a reviewer observation, not an official spec.
-- **Ports and the extra USB (about 0:39).** This matches the official information. [THEA500 Mini has three USB ports](https://retrogames.biz/products/thea500-mini/), and THEA1200 has four, as shown on the back of the machine in the video.
+- **Confirmed: Ports and the extra USB (about 0:39).** This matches the official information. [THEA500 Mini has three USB ports](https://retrogames.biz/products/thea500-mini/), and THEA1200 has four, as shown on the back of the machine in the video.
 
 ## BACKGROUND: THE AMIGA 1200 AND RETRO GAMES LTD {#background}
 
@@ -144,7 +148,7 @@ In the video I put THEA1200 next to my A500 Mini, and the comparison holds up we
 - **USB ports:** [THEA500 Mini has three USB ports](https://retrogames.biz/products/thea500-mini/). THEA1200 has four, so with the mouse and gamepad plugged in you still have two free for USB sticks.
 - **Workbench:** THEA1200 includes Workbench 3.1. On THEA500 Mini, a Workbench desktop meant community projects. See my [A500 Mini unboxing post](/unbox-thea500mini).
 - **Games:** Both include 25 games, but the lists are different. THEA500 Mini includes Another World, Worms: The Director's Cut, and The Chaos Engine. THEA1200 leans on the Turrican trilogy, Cinemaware titles, and newer games like Reshoot Proxima 3.
-- **Size:** THEA500 Mini is a compact replica. THEA1200 is full size, and it is heavier than it looks.
+- **Size:** THEA500 Mini is a compact replica. THEA1200 is full size.
 
 ## THE 25 BUILT-IN GAMES {#built-in-games}
 
@@ -162,7 +166,7 @@ There's one more: Retro Games Ltd offers a [bonus USB game pack](https://retroga
 - **Use the port next to HDMI for updates.** For a firmware update, the USB stick goes in the socket next to the HDMI socket, with only the gamepad and that one stick connected. The machine reboots twice, and you can't install an older firmware than the one installed ([firmware page](https://retrogames.biz/support/thea1200/upgrade/)). The latest firmware listed there is v1.0.5.
 - **Format USB sticks as exFAT.** exFAT is preferred. FAT32 also works with a Master Boot Record (MBR), but only the first partition is read, and a FAT32 partition must be 32 GB or smaller ([USB stick FAQ](https://retrogames.biz/support/thea1200/faq/using-usb-sticks/)).
 - **Use a powered hub if you need one.** A powered USB hub is supported, but don't plug a USB stick into the hub; use a socket on THEA1200 itself ([support FAQ](https://retrogames.biz/support/thea1200/faq/)).
-- **Turn on Game Mode on your TV** if you notice lag, and remember the output is HDMI at 720p. Most built-in games are PAL, so 50 Hz output is the better choice if your TV supports it ([manual](https://dl.retrogames.biz/manuals/thea1200/THEA1200%20User%20Manual%201.0.3.pdf)).
+- **Turn on Game Mode on your TV** if you notice lag. The output is HDMI at 720p. Most built-in games are PAL, so 50 Hz output is the better choice if your TV supports it ([manual](https://dl.retrogames.biz/manuals/thea1200/THEA1200%20User%20Manual%201.0.3.pdf)).
 - **Stuck on a factory test screen?** Some units shipped that way, and Retro Games Ltd has a [fix page](https://retrogames.biz/support/thea1200/faq/factory-test-fix/).
 
 ## LOADING YOUR OWN GAMES FROM USB {#usb-loading}
@@ -197,7 +201,7 @@ This is the part I'm most excited about. According to [Retro Games Ltd's Workben
 - With two sticks, the first holds the Workbench files and must stay plugged in. The second shows up as USB Removable, and you eject it with System Manager before unplugging it.
 - If your TV cuts off the edges of the Workbench screen, Retro Games Ltd provides [THEA1200 tools](https://retrogames.biz/support/thea1200/thea1200-tools/) to fix the cropping.
 
-One small inconsistency: the Workbench page says to insert a FAT32 formatted USB stick, while the USB FAQ says exFAT is preferred. Either format is listed as supported elsewhere, so if one doesn't work, try the other. VERIFY on your own unit.
+One small inconsistency: the Workbench page says to insert a FAT32 formatted USB stick, while the USB FAQ says exFAT is preferred. Either format is listed as supported elsewhere, so if one format doesn't work on your unit, try the other.
 
 ![The THEA1200 game carousel with Alien Breed: Tower Assault selected, showing Wings, Antheads, and Beneath a Steel Sky cover art](/images/posts/2026-12-28-thea1200-unboxing-first-impressions/game-carousel.jpg)
 
@@ -217,7 +221,7 @@ Chat asked about the magazine during the livestream, and I couldn't find it in m
 
 - Retro Games Ltd: [THEA1200 product page](https://retrogames.biz/products/thea1200/), [THEA1200 support](https://retrogames.biz/support/thea1200/), [user manual (PDF)](https://dl.retrogames.biz/manuals/thea1200/THEA1200%20User%20Manual%201.0.3.pdf), [firmware](https://retrogames.biz/support/thea1200/upgrade/), [WHDLoad package](https://retrogames.biz/support/thea1200/whdload/), [Workbench](https://retrogames.biz/support/thea1200/workbench/), [USB sticks](https://retrogames.biz/support/thea1200/faq/using-usb-sticks/), [bonus game pack](https://retrogames.biz/support/thea1200/bonus-games/), [ZZAP Amiga download](https://retrogames.biz/support/thea1200/zzap-magazine/), [THEA500 Mini](https://retrogames.biz/products/thea500-mini/)
 - [Wikipedia: Amiga 1200](https://en.wikipedia.org/wiki/Amiga_1200)
-- [GenerationAmiga: Inside Retro Games Ltd.](https://www.generationamiga.com/2026/04/01/inside-retro-games-ltd-the-company-bringing-back-classic-computers-like-the-c64-and-amiga/)
+- [GenerationAmiga: Inside Retro Games Ltd](https://www.generationamiga.com/2026/04/01/inside-retro-games-ltd-the-company-bringing-back-classic-computers-like-the-c64-and-amiga/)
 - [Retro-Gamers.it: THEA1200 out now](https://www.retro-gamers.it/en/hardware/thea1200-modern-amiga-1200-price-release-features/)
 - [TechSpot: The reimagined Amiga 1200 finally launches for $190](https://www.techspot.com/news/114978-reimagined-amiga-1200-finally-launches-190-time-christmas.html)
 - [Games Press: THEA1200 ZZAP! Magazine New Launch Edition Bonus](https://www.gamespress.com/THEA1200-ZZAP-Magazine-New-Launch-Edition-Bonus)
