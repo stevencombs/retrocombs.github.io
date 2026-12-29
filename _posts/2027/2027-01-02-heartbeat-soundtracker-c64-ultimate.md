@@ -2,9 +2,8 @@
 layout: post
 title: 'Heartbeat Soundtracker: Compose SID Music on the C64 Ultimate'
 seo_title: 'Heartbeat Soundtracker on the C64 Ultimate: Tips and Setup'
-date: '2026-12-29'
+date: 2027-01-02 06:00:00 -0500
 author: 'Steven B. Combs, Ph.D.'
-email: 'steven@retrocombs.com'
 permalink: heartbeat-soundtracker-c64-ultimate
 comments: yes
 categories: [commodore]
@@ -30,8 +29,7 @@ kind: companion
 On Christmas Eve I sat down with my Commodore 64 Ultimate to write "Jingle Bells" in [Heartbeat Soundtracker](https://sites.google.com/view/heartbeatsoundtracker). A tracker looks a little intimidating the first time you open one, and I put notes on the wrong track more than once, but I got to the end with a melody, a bass line, percussion, and a very loud bell. This post is the companion to that video. Instead of going through the whole song again, I've gathered the background on the software and the SID chip, plus the shortcuts and setup tips from the documentation that I would have liked to know before I started.
 
 <div class="disclosure" style="display: block; width: 100%; box-sizing: border-box; padding: 1rem 1.25rem; border-left: 4px solid #B51E18; background: rgba(128,128,128,0.12); margin: 0 0 1.5rem 0;">
-<p style="margin: 0;"><strong>Disclosure:</strong> Aleksi Eeben, the creator of Heartbeat Soundtracker, sent me a Composer's license so I could try every feature. He also provided Heartbeat Soundtracker Gold licenses, which my channel's Executive Producer members received as a Christmas gift.</p>
-<!-- VERIFY -->
+<p style="margin: 0;"><strong>Disclosure Statement:</strong> Aleksi Eeben sent me a Heartbeat Soundtracker Composer's license. He also gave Heartbeat Soundtracker Gold licenses to my channel's Executive Producer members. The Collectors Edition Extras on the USB drive came from Aleksi as well. Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network. As an Amazon Associate I earn from qualifying purchases.</p>
 </div>
 
 ![Steven wearing headphones and pointing at a Commodore 64 Ultimate, with the text SID TUNES!](/images/posts/2026-12-29-heartbeat-soundtracker-c64-ultimate.jpg)
@@ -39,6 +37,7 @@ On Christmas Eve I sat down with my Commodore 64 Ultimate to write "Jingle Bells
 ## TABLE OF CONTENTS {#table-of-contents}
 
 - [Links](#links)
+- [Affiliate Links](#affiliate-links)
 - [Support the Blog and Channel](#support-the-blog-and-channel)
 - [Companion YouTube Video](#companion-youtube-video)
 - [Video Errata](#video-errata)
@@ -59,16 +58,17 @@ On Christmas Eve I sat down with my Commodore 64 Ultimate to write "Jingle Bells
 - Heartbeat Soundtracker licenses and sound packs: [Heartbeat Soundtracker on Ko-fi](https://ko-fi.com/heartbeatsoundtracker)
 - Heartbeat Soundtracker V1.01: [CSDb](https://csdb.dk/release/?id=264667)
 - Commodore 64 Ultimate (official page): [commodore.net/computer](https://commodore.net/computer/)
-- Full Christmas Eve livestream replay (December 24, 2026): [YouTube](https://www.youtube.com/live/IPA_PDsDCK4)
-- My first look at Heartbeat on the C64 Ultimate (August 30, 2026): [YouTube](https://www.youtube.com/live/Oycc6ryrn84)
-- Commodore 64C Ultimate Founders Edition first look: [YouTube](https://www.youtube.com/live/DcxnBDNOIyc)
+- Commodore's store: [Commodore's store](https://commodore.net/referral/?code=cvfDrS1fTQue&utm_source=referral_program)
 - My modern tech channel: [@retrocombs-tech](https://www.youtube.com/@retrocombs-tech)
 
-<!-- AFFILIATE PLACEHOLDER (Revenue bot): Commodore 64 Ultimate store or referral link. Leave out of the public post unless Revenue supplies an approved link. -->
-<!-- AFFILIATE PLACEHOLDER (Revenue bot): M-VAVE FM-1 FM synthesizer, the mini keyboard shown in the video. -->
-<!-- AFFILIATE PLACEHOLDER (Revenue bot): microSD card for C64 Ultimate internal storage. -->
-<!-- AFFILIATE PLACEHOLDER (Revenue bot): USB flash drive used to load Heartbeat in the video. -->
-<!-- AFFILIATE PLACEHOLDER (Revenue bot): optional audio gear mentioned as related tips: speakers or headphone amplifier, mini-TOSLINK optical cable or adapter. -->
+### Affiliate Links {#affiliate-links}
+
+- Commodore 64 Ultimate: [Commodore's store](https://commodore.net/referral/?code=cvfDrS1fTQue&utm_source=referral_program)
+- M-VAVE FM-1: [Amazon](https://link.amazon/A00TGkj58)
+- microSD card: [Amazon Basics 128GB](https://link.amazon/B0iiPJJDr)
+- USB flash drive: [Amazon Basics 128GB](https://link.amazon/B0gCG6a06)
+- Speakers: [Edifier R1280DBs](https://link.amazon/B01Cfibzl)
+- Headphone amplifier and mini-TOSLINK cable or adapter
 
 ### Related retroCombs Posts {#related-posts}
 
@@ -142,7 +142,7 @@ Commodore announced the Commodore 64 Ultimate in July 2025 and released it in De
 
 Heartbeat relies on several of those additions: Ultimate DOS, Ultimate Audio, turbo modes, the Command Interface, and a 16 MB RAM expansion unit (REU). The supplied **Heartbeat.cfg** turns these on. That's why Heartbeat can't simply be loaded on an original C64, and why the [official FAQ](https://drive.google.com/file/d/1YBu9qd2Q__1n2cSwlkbra7PkD_kR5Z9i/view?usp=share_link) says a MEGA≡65 version would need a fundamentally different implementation.
 
-In the video I loaded Heartbeat from a USB drive. With current firmware, keep **Heartbeat.cfg** in the same folder as **Heartbeat.prg**, because the C64 Ultimate automatically applies a settings file with the same name when you run a program ([Commodore firmware changelog](https://downloads.commodore-international.com/documentation/changelog-1.2.1.txt)). As of December 29, 2026, the [Commodore Download Center](https://commodore.net/downloads) lists firmware 1.2.1 for the C64 Ultimate.
+In the video I loaded Heartbeat from a [USB flash drive](https://link.amazon/B0gCG6a06). On firmware 1.1, Heartbeat warned that USB drives could randomly disconnect while Ultimate Audio was in use, so the internal microSD card was the safer choice. Heartbeat's FAQ still describes that firmware 1.1 bug. The 1.01 release notes said the related USB conflict should be fixed in Ultimate 64 firmware 3.15, and presumably also in C64 Ultimate firmware 1.2, but Commodore's firmware 1.2.0 and 1.2.1 changelogs do not list a USB-drive disconnect fix. I'm on firmware 1.2.1, and USB storage works for me. With current firmware, keep **Heartbeat.cfg** in the same folder as **Heartbeat.prg**, because the C64 Ultimate automatically applies a settings file with the same name when you run a program ([Commodore firmware changelog](https://downloads.commodore-international.com/documentation/changelog-1.2.1.txt)). As of December 29, 2026, the [Commodore Download Center](https://commodore.net/downloads) lists firmware 1.2.1 for the C64 Ultimate. You can order a Commodore 64 Ultimate from [Commodore's store](https://commodore.net/referral/?code=cvfDrS1fTQue&utm_source=referral_program).
 
 ## TRACKER BASICS {#tracker-basics}
 
@@ -172,7 +172,7 @@ These come from the [Heartbeat FAQ](https://drive.google.com/file/d/1YBu9qd2Q__1
 
 - **Save your existing C64 Ultimate settings** before loading Heartbeat.cfg if you've customized your machine.
 - **Extract the whole ZIP on your computer first**, then copy the extracted folder over. Dragging files straight out of a ZIP archive onto removable media has caused Heartbeat to miss files that the C64 Ultimate's own file browser could still see. Use FAT32 for removable media.
-- **Consider the internal microSD card.** The Heartbeat docs recommend it for songs and samples because a firmware 1.1 bug could randomly disconnect USB drives while Ultimate Audio was in use. The 1.01 release notes said the fix was expected in C64 Ultimate firmware 1.2. Use only C64 Ultimate firmware on a C64 Ultimate, not the separate Ultimate 64 firmware.
+- **USB storage and the internal microSD card.** On firmware 1.1, Heartbeat warned that USB drives could randomly disconnect while Ultimate Audio was in use, so the internal [microSD card](https://link.amazon/B0iiPJJDr) was the safer choice for songs and samples. Heartbeat's FAQ still describes that firmware 1.1 bug and says the USB problem may be fixed in a future C64 Ultimate firmware update. The 1.01 release notes said the related Ultimate Audio and USB conflict should be fixed in Ultimate 64/Elite II firmware 3.15, and presumably also in C64 Ultimate firmware 1.2, but Commodore's firmware 1.2.0 and 1.2.1 changelogs do not list a USB-drive disconnect fix. I'm on firmware 1.2.1, and [USB storage](https://link.amazon/B0gCG6a06) works for me, so on that firmware you don't need to prefer microSD. Use only C64 Ultimate firmware on a C64 Ultimate, not the separate Ultimate 64 firmware.
 - **Keep folders under 256 files.** Heartbeat's file selector supports up to 256 files per folder. Use subfolders for larger collections.
 - **Save often, and keep a blank starting file.** Heartbeat has no normal multi-level undo. Pressing Run/Stop + Restore reloads the stored pattern and discards edits since the pattern was last written back, so treat that as an emergency option only.
 
@@ -205,7 +205,7 @@ These come from the [Heartbeat FAQ](https://drive.google.com/file/d/1YBu9qd2Q__1
 - **Change the tempo.** In the Sequencer, adjust the starting tempo, or use a **Bt** tempo command within a pattern to change it during the song. **C= + E** enters a command in the Pattern Editor.
 - **Mute parts to check the arrangement.** During Song Play, the Sequencer's keys **1–7** mute or unmute sample channels, and **Q–I** mute or unmute SIDs. These mutes don't work in Pattern Play.
 - **Queue a different section live.** During Song Play, put the cursor on a Sequencer step and press **C= + Q** to play that step next.
-- **Listen through proper speakers.** The FAQ says the C64 Ultimate's internal speaker isn't suitable for judging Heartbeat's audio, and the 3.5 mm analog output is line-level, so use an amplifier, powered speakers, or a headphone amplifier.
+- **Listen through proper speakers.** The FAQ says the C64 Ultimate's internal speaker isn't suitable for judging Heartbeat's audio, and the 3.5 mm analog output is line-level, so use an amplifier, powered speakers such as the [Edifier R1280DBs](https://link.amazon/B01Cfibzl), or a headphone amplifier.
 - **Troubleshooting buzz or noise.** A regular buzz can mean overlapping SID addresses. Restore the supplied Heartbeat configuration and check that UltiSID 1 is at $D400 and UltiSID 2 is at $D420.
 
 ## WORKING WITH SAMPLES AND RECORDING YOUR MUSIC {#samples-and-recording}
@@ -214,7 +214,7 @@ Heartbeat loads **16-bit mono WAV** files, so convert other audio before you loa
 
 Heartbeat also reads markers stored in WAV files as loop points: the first marker becomes the loop start and the second becomes the loop end. If you want to use the same sample twice with different loop settings, copy and paste the sample into another slot. That copy doesn't use additional sample memory, while loading the same WAV a second time does.
 
-Heartbeat doesn't export audio files itself. To make a recording, the FAQ describes two digital options: stream the C64 Ultimate's audio over your network, or use a mini-TOSLINK cable or adapter with the combined analog and optical 3.5 mm output. Commodore's [Download Center](https://commodore.net/downloads) also lists **C64U Stream**, a third-party plugin by Christian Gleissner that receives the C64 Ultimate's stream in OBS Studio.
+Heartbeat doesn't export audio files itself. To make a recording, the FAQ describes two digital options: stream the C64 Ultimate's audio over your network, or use a mini-TOSLINK cable or adapter with the combined analog and optical 3.5 mm output. The [Edifier R1280DBs](https://link.amazon/B01Cfibzl) have an optical input for that connection. Commodore's [Download Center](https://commodore.net/downloads) also lists **C64U Stream**, a third-party plugin by Christian Gleissner that receives the C64 Ultimate's stream in OBS Studio.
 
 And one fun fact about the song I chose: James Lord Pierpont's tune was first published in 1857 as **"The One Horse Open Sleigh,"** and it only became associated with Christmas later ([Wikipedia: Jingle Bells](https://en.wikipedia.org/wiki/Jingle_Bells)).
 
@@ -237,6 +237,6 @@ And one fun fact about the song I chose: James Lord Pierpont's tune was first pu
 
 Heartbeat Soundtracker gives the C64 Ultimate far more sound channels than the original C64 ever had, but you don't need all 31 to start. A melody, a bass line, and a repeating rhythm were enough to turn my first attempt into a full song. Save yourself a blank song file, keep the C= menu handy, and try making something of your own.
 
-What's the first song you'd write in a tracker, SID music or otherwise? And if you've already tried Heartbeat Soundtracker, which shortcut or preset do you use the most? Let me know in the comments below this post. You can also reach me at [steven@retrocombs.com](mailto:steven@retrocombs.com).
+What's the first song you'd write in a tracker, SID music or otherwise? And if you've already tried Heartbeat Soundtracker, which shortcut or preset do you use the most? Let me know in the comments below this post.
 
 That's it for me. retroCombs, OUT!
