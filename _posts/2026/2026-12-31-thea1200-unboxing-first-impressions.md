@@ -2,7 +2,7 @@
 layout: post
 title: 'THEA1200 Unboxing: First Impressions and Setup Tips'
 seo_title: 'THEA1200 Unboxing: Retro Games Ltd''s Full-Size Amiga 1200'
-date: '2026-12-28'
+date: 2026-12-31 07:00:00 -0500
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
 permalink: thea1200-unboxing-first-impressions
@@ -36,13 +36,12 @@ I finally got my hands on [THEA1200](https://retrogames.biz/products/thea1200/),
 
 ![Steven pointing at a THEA1200 keyboard, with the text AMIGA AT LAST!](/images/posts/2026-12-28-thea1200-unboxing-first-impressions.jpg)
 
-<!-- DISCLOSURE PLACEHOLDER: Fill once Steven confirms whether THEA1200 was a purchase or a review unit. The finished note must use the exact prefix "Disclosure Statement:" and include the line "As an Amazon Associate I earn from qualifying purchases." -->
+Disclosure Statement: I bought this THEA1200 myself on pre-order with my own money. It was not a review unit or a gift, and nobody reviewed or paid for this post. When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network. As an Amazon Associate I earn from qualifying purchases.
 
-{% comment %} PROPOSED joystick rating: 4 of 5, pending Steven's confirmation. Update score, rating front matter, and remove this comment once Steven confirms. {% endcomment %}
 {% include review-box.html
    score="4"
    summary="A full-size Amiga 1200 recreation with a working keyboard, 25 built-in games, Workbench 3.1, and USB loading with WHDLoad support. Remember that the power adapter is not in the box."
-   note="Proposed first-look rating: 4 of 5 joysticks, pending Steven's confirmation."
+   note="I bought this THEA1200 myself on pre-order. Not a review unit or a gift."
    product="THEA1200"
    channel="retrocombs" %}
 
@@ -114,7 +113,7 @@ Title: _💾️ I Finally Got the THEA1200: Unboxing & First Impressions_
 
 As of December 28, 2026, I checked what I said in the video against Retro Games Ltd's official pages and manual. One claim needs a correction, and a few moments need a clarification:
 
-- **The missing ZZAP! Amiga magazine (about 3:42).** In the video I wondered where the "Zap Amiga special edition" was. According to the [Games Press announcement](https://www.gamespress.com/THEA1200-ZZAP-Magazine-New-Launch-Edition-Bonus), the printed collector's edition of *ZZAP! Amiga* was included with UK launch edition machines from the first production run only. Retro Games Ltd also offers a [digital download of the ZZAP Amiga THEA1200 Edition](https://retrogames.biz/support/thea1200/zzap-magazine/). Whether US units were ever meant to include the printed magazine isn't stated on those pages.
+- **The missing ZZAP! Amiga magazine (about 3:42).** I expected the printed *ZZAP! Amiga* magazine with my US unit. I learned that US customers only got a PDF download. Retro Games Ltd offers that [digital download of the ZZAP Amiga THEA1200 Edition](https://retrogames.biz/support/thea1200/zzap-magazine/).
 - **The floppy drive plate (about 4:42).** I said a 3.5-inch floppy "will fit and it will work," based on Dan Wood's video. [Amigatronics' write-up of that review](https://en.amigatronics.com/2026/12/12/dan-wood-thea1200-review-greaseweazle-floppy/) describes a PC floppy drive connected through a Greaseweazle, which fit snugly but needed case modding to hold it in place. It isn't a plug-in floppy drive out of the box.
 - **"The same CPU" as THEA500 Mini (about 0:50).** I said this was my understanding. Retro Games Ltd doesn't publish the processor in THEA1200. In his teardown, Dan Wood found the motherboard is basically the A500 Mini board, a bit longer, with the same chip and a heatsink added ([Amigatronics](https://en.amigatronics.com/2026/12/12/dan-wood-thea1200-review-greaseweazle-floppy/)). Treat "same CPU" as a reviewer observation, not an official spec.
 - **Confirmed: Ports and the extra USB (about 0:39).** This matches the official information. [THEA500 Mini has three USB ports](https://retrogames.biz/products/thea500-mini/), and THEA1200 has four, as shown on the back of the machine in the video.
