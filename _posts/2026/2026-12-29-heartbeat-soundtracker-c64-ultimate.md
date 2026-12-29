@@ -1,7 +1,7 @@
 ---
 layout: post
-title: 'Compose SID Music on the C64 Ultimate: Heartbeat Soundtracker Tips and Background'
-seo_title: 'Heartbeat Soundtracker on the C64 Ultimate: SID Music Tips, Setup and History'
+title: 'Heartbeat Soundtracker: Compose SID Music on the C64 Ultimate'
+seo_title: 'Heartbeat Soundtracker on the C64 Ultimate: Tips and Setup'
 date: '2026-12-29'
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
@@ -30,7 +30,8 @@ kind: companion
 On Christmas Eve I sat down with my Commodore 64 Ultimate to write "Jingle Bells" in [Heartbeat Soundtracker](https://sites.google.com/view/heartbeatsoundtracker). A tracker looks a little intimidating the first time you open one, and I put notes on the wrong track more than once, but I got to the end with a melody, a bass line, percussion, and a very loud bell. This post is the companion to that video. Instead of going through the whole song again, I've gathered the background on the software and the SID chip, plus the shortcuts and setup tips from the documentation that I would have liked to know before I started.
 
 <div class="disclosure" style="display: block; width: 100%; box-sizing: border-box; padding: 1rem 1.25rem; border-left: 4px solid #B51E18; background: rgba(128,128,128,0.12); margin: 0 0 1.5rem 0;">
-<p style="margin: 0;"><strong>Disclosure:</strong> Aleksi Eeben, the creator of Heartbeat Soundtracker, sent me a Composer's license so I could try every feature. He also provided Heartbeat Soundtracker Gold licenses, which my channel's Executive Producer members received as a Christmas gift. VERIFY</p>
+<p style="margin: 0;"><strong>Disclosure:</strong> Aleksi Eeben, the creator of Heartbeat Soundtracker, sent me a Composer's license so I could try every feature. He also provided Heartbeat Soundtracker Gold licenses, which my channel's Executive Producer members received as a Christmas gift.</p>
+<!-- VERIFY -->
 </div>
 
 ![Steven wearing headphones and pointing at a Commodore 64 Ultimate, with the text SID TUNES!](/images/posts/2026-12-29-heartbeat-soundtracker-c64-ultimate.jpg)
@@ -45,7 +46,7 @@ On Christmas Eve I sat down with my Commodore 64 Ultimate to write "Jingle Bells
 - [The SID Chip, Then and Now](#sid-chip)
 - [The Commodore 64 Ultimate](#c64-ultimate)
 - [Tracker Basics](#tracker-basics)
-- [Tips & Tricks](#tips-and-tricks)
+- [Tips and Tricks](#tips-and-tricks)
 - [Working with Samples and Recording Your Music](#samples-and-recording)
 - [Sources](#sources)
 - [Conclusion](#conclusion)
@@ -97,22 +98,20 @@ If you'd like to see more of this kind of experimenting, you can [become a chann
 
 ## VIDEO ERRATA {#video-errata}
 
-As of 2026-12-29, I checked what I said in the video against the [official Heartbeat Soundtracker site](https://sites.google.com/view/heartbeatsoundtracker), its [FAQ](https://drive.google.com/file/d/1YBu9qd2Q__1n2cSwlkbra7PkD_kR5Z9i/view?usp=share_link), and its [Quick Guide](https://drive.google.com/file/d/1F2IexflRLp9gIelZvqOT1PDPc09ge1MX/view?usp=share_link). This video uses Heartbeat 1.01. In the shortcuts below, C= is the Commodore key.
+As of December 29, 2026, I checked what I said in the video against the [official Heartbeat Soundtracker site](https://sites.google.com/view/heartbeatsoundtracker), its [FAQ](https://drive.google.com/file/d/1YBu9qd2Q__1n2cSwlkbra7PkD_kR5Z9i/view?usp=share_link), and its [Quick Guide](https://drive.google.com/file/d/1F2IexflRLp9gIelZvqOT1PDPc09ge1MX/view?usp=share_link). This video uses Heartbeat 1.01. In the shortcuts below, C= is the Commodore key.
 
 - **Compatibility (0:29).** I said Heartbeat only works on the Commodore 64 Ultimate. It was designed for that machine, but the developer has also confirmed that it runs on the earlier Ultimate 64 Elite and Ultimate 64 Elite-II from Gideon's Logic, possibly with some manual configuration. It doesn't run on an original C64 or on the MEGA≡65.
 - **The free download (1:12).** I said at first that you can do pretty much everything in the video with the free download. The FAQ is more specific: the free evaluation version loads and plays songs, and registration enables Save Song and Load Sample. You'll need a registered copy to save your own song or load the bell sample.
-- **The version on screen (2:46).** I said "version 1.0," but the screen shows Heartbeat Soundtracker v1.01, which is what I said later in the video.
-- **The demo song.** The included demo is **Knight Rider Theme**, spelled "Knight," whatever the captions made of what I said.
-- **Following the notes (5:35).** I mentioned Shift + Space for following the notes. The FAQ says that in the Pattern Editor, **C= + Space** starts Follow/Record mode. Shift + Space in the F3 Sound Editor starts Song Play. Remember that Follow/Record can also write keyboard notes into the pattern during playback.
-- **Starting a new song (8:11).** This one is correct. Heartbeat 1.01 has no dedicated New Song command, and the FAQ recommends saving a copy of the empty state and reusing it.
-- **Sample size (8:56).** Samples on an original C64 do have to be tiny. In Heartbeat, the separate Ultimate Audio channels have about 15.6 MB of sample memory per song, and there's no separate limit on the length of one sample.
-- **The preset shortcut (12:07).** The captions show this as "command pound." The documented shortcut for Select Preset is **C= + £**. If you're not sure which key that is on your keyboard, press C= by itself to open the menu for the current screen.
-- **Is there a bell preset? (14:52).** I thought there wasn't one, but the download includes a SID instrument named **Temple Bells** in its **Instruments** folder. The Pattern Editor uses **C= + O** to load an instrument, according to the Quick Guide. The Samples folder also has **Big Bell**, which is what I used at the end.
-- **Attack and delay (16:24).** I said "attack and delay." The SID envelope is **ADSR**: attack, decay, sustain, and release.
 - **F5 is the Sequencer (20:15 and 35:35).** I called the F5 screen the sampler more than once. F1 is the Pattern Editor, F3 is the Sound Editor, F5 is the Sequencer, and F7 is Visualization. The tempo, song name, and save controls are in the F5 Sequencer.
 - **Sample channels (38:28).** I couldn't decide between eight and six sample channels. Heartbeat has **seven** Ultimate Audio sample channels, plus eight SIDs with three voices each, for 31 channels in total.
-- **Loading a sample (38:35).** I said "Control" for these keys. The documented shortcuts use the Commodore key: **C= + 1** switches to the sample tab, and **C= + A** loads a sample.
-- **Stereo and MIDI (18:46 and 3:26).** Both of these hold up. The supplied configuration pans UltiSID 1 to the left and UltiSID 2 to the right, and it splits them into alternating pairs. Heartbeat 1.01 doesn't support MIDI note input; the FAQ says MIDI is planned for future investigation.
+- **Attack and delay (16:24).** I said "attack and delay." The SID envelope is **ADSR**: attack, decay, sustain, and release.
+- **Shortcut corrections: C= + Space, C= + £, C= + 1, and C= + A.** I mentioned Shift + Space for following the notes. The FAQ says that in the Pattern Editor, **C= + Space** starts Follow/Record mode. Shift + Space in the F3 Sound Editor starts Song Play. Remember that Follow/Record can also write keyboard notes into the pattern during playback. The captions show the preset shortcut as "command pound." The documented shortcut for Select Preset is **C= + £**. If you're not sure which key that is on your keyboard, press C= by itself to open the menu for the current screen. I said "Control" for loading a sample. The documented shortcuts use the Commodore key: **C= + 1** switches to the sample tab, and **C= + A** loads a sample.
+- **The version on screen (2:46).** I said "version 1.0," but the screen shows Heartbeat Soundtracker v1.01, which is what I said later in the video.
+- **The demo song.** The included demo is **Knight Rider Theme**. The auto-captions spelled it differently.
+- **Confirmed: Starting a new song (8:11).** This one is correct. Heartbeat 1.01 has no dedicated New Song command, and the FAQ recommends saving a copy of the empty state and reusing it.
+- **Sample size (8:56).** Samples on an original C64 do have to be tiny. In Heartbeat, the separate Ultimate Audio channels have about 15.6 MB of sample memory per song, and there's no separate limit on the length of one sample.
+- **Is there a bell preset? (14:52).** I thought there wasn't one, but the download includes a SID instrument named **Temple Bells** in its **Instruments** folder. The Pattern Editor uses **C= + O** to load an instrument, according to the Quick Guide. The Samples folder also has **Big Bell**, which is what I used at the end.
+- **Confirmed: Stereo and MIDI (18:46 and 3:26).** Both of these hold up. The supplied configuration pans UltiSID 1 to the left and UltiSID 2 to the right, and it splits them into alternating pairs. Heartbeat 1.01 doesn't support MIDI note input; the FAQ says MIDI is planned for future investigation.
 
 ## BACKGROUND: WHO MADE HEARTBEAT SOUNDTRACKER {#background}
 
@@ -165,7 +164,7 @@ Tabs 2 through 5 also have a shared **Cmd** channel, which holds commands rather
 
 Rows are numbered in hexadecimal. A full pattern of 64 rows runs from **00** to **3F**, and its length is **40** in hexadecimal. If each row is a sixteenth note, one beat in 4/4 time is four rows, one bar is 16 rows, and the whole pattern is four bars. The bars start at rows **00**, **10**, **20**, and **30**. If you're writing in another time signature, you can change the default pattern length in Song Parameters with **C= + M** ([Quick Guide](https://drive.google.com/file/d/1F2IexflRLp9gIelZvqOT1PDPc09ge1MX/view?usp=share_link)).
 
-## TIPS & TRICKS {#tips-and-tricks}
+## TIPS AND TRICKS {#tips-and-tricks}
 
 These come from the [Heartbeat FAQ](https://drive.google.com/file/d/1YBu9qd2Q__1n2cSwlkbra7PkD_kR5Z9i/view?usp=share_link) and [Quick Guide](https://drive.google.com/file/d/1F2IexflRLp9gIelZvqOT1PDPc09ge1MX/view?usp=share_link) for version 1.01.
 
