@@ -4,6 +4,7 @@ title: 'Heartbeat Soundtracker: Compose SID Music on the C64 Ultimate'
 seo_title: 'Heartbeat Soundtracker on the C64 Ultimate: Tips and Setup'
 date: 2027-01-02 06:00:00 -0500
 author: 'Steven B. Combs, Ph.D.'
+email: 'steven@retrocombs.com'
 permalink: heartbeat-soundtracker-c64-ultimate
 comments: yes
 categories: [commodore]
@@ -29,7 +30,7 @@ kind: companion
 On Christmas Eve I sat down with my Commodore 64 Ultimate to write "Jingle Bells" in [Heartbeat Soundtracker](https://sites.google.com/view/heartbeatsoundtracker). A tracker looks a little intimidating the first time you open one, and I put notes on the wrong track more than once, but I got to the end with a melody, a bass line, percussion, and a very loud bell. This post is the companion to that video. Instead of going through the whole song again, I've gathered the background on the software and the SID chip, plus the shortcuts and setup tips from the documentation that I would have liked to know before I started.
 
 <div class="disclosure" style="display: block; width: 100%; box-sizing: border-box; padding: 1rem 1.25rem; border-left: 4px solid #B51E18; background: rgba(128,128,128,0.12); margin: 0 0 1.5rem 0;">
-<p style="margin: 0;"><strong>Disclosure Statement:</strong> Aleksi Eeben sent me a Heartbeat Soundtracker Composer's license. He also gave Heartbeat Soundtracker Gold licenses to my channel's Executive Producer members. The Collectors Edition Extras on the USB drive came from Aleksi as well. Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network. As an Amazon Associate I earn from qualifying purchases.</p>
+<p style="margin: 0;"><strong>Disclosure Statement:</strong> Aleksi sent me a Composer's license. He also gave Heartbeat Soundtracker Gold licenses to my channel's Executive Producer members. The Collectors Edition Extras on the USB drive came from Aleksi as well. Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network. As an Amazon Associate I earn from qualifying purchases.</p>
 </div>
 
 ![Steven wearing headphones and pointing at a Commodore 64 Ultimate, with the text SID TUNES!](/images/posts/2026-12-29-heartbeat-soundtracker-c64-ultimate.jpg)
@@ -111,7 +112,7 @@ As of December 29, 2026, I checked what I said in the video against the [officia
 - **Confirmed: Starting a new song (8:11).** This one is correct. Heartbeat 1.01 has no dedicated New Song command, and the FAQ recommends saving a copy of the empty state and reusing it.
 - **Sample size (8:56).** Samples on an original C64 do have to be tiny. In Heartbeat, the separate Ultimate Audio channels have about 15.6 MB of sample memory per song, and there's no separate limit on the length of one sample.
 - **Is there a bell preset? (14:52).** I thought there wasn't one, but the download includes a SID instrument named **Temple Bells** in its **Instruments** folder. The Pattern Editor uses **C= + O** to load an instrument, according to the Quick Guide. The Samples folder also has **Big Bell**, which is what I used at the end.
-- **Confirmed: Stereo and MIDI (18:46 and 3:26).** Both of these hold up. The supplied configuration pans UltiSID 1 to the left and UltiSID 2 to the right, and it splits them into alternating pairs. Heartbeat 1.01 doesn't support MIDI note input; the FAQ says MIDI is planned for future investigation.
+- **Confirmed: Stereo and MIDI (18:46 and 3:26).** Both of these hold up. The supplied configuration pans the odd-numbered SIDs, starting with UltiSID 1, to the left and the even-numbered SIDs to the right. Heartbeat 1.01 doesn't support MIDI note input; the FAQ says MIDI is planned for future investigation.
 
 ## BACKGROUND: WHO MADE HEARTBEAT SOUNDTRACKER {#background}
 
@@ -173,7 +174,7 @@ These come from the [Heartbeat FAQ](https://drive.google.com/file/d/1YBu9qd2Q__1
 - **Save your existing C64 Ultimate settings** before loading Heartbeat.cfg if you've customized your machine.
 - **Extract the whole ZIP on your computer first**, then copy the extracted folder over. Dragging files straight out of a ZIP archive onto removable media has caused Heartbeat to miss files that the C64 Ultimate's own file browser could still see. Use FAT32 for removable media.
 - **USB storage and the internal microSD card.** On firmware 1.1, Heartbeat warned that USB drives could randomly disconnect while Ultimate Audio was in use, so the internal [microSD card](https://link.amazon/B0iiPJJDr) was the safer choice for songs and samples. Heartbeat's FAQ still describes that firmware 1.1 bug and says the USB problem may be fixed in a future C64 Ultimate firmware update. The 1.01 release notes said the related Ultimate Audio and USB conflict should be fixed in Ultimate 64/Elite II firmware 3.15, and presumably also in C64 Ultimate firmware 1.2, but Commodore's firmware 1.2.0 and 1.2.1 changelogs do not list a USB-drive disconnect fix. I'm on firmware 1.2.1, and [USB storage](https://link.amazon/B0gCG6a06) works for me, so on that firmware you don't need to prefer microSD. Use only C64 Ultimate firmware on a C64 Ultimate, not the separate Ultimate 64 firmware.
-- **Keep folders under 256 files.** Heartbeat's file selector supports up to 256 files per folder. Use subfolders for larger collections.
+- **Keep folders to 256 files or fewer.** Heartbeat's file selector supports up to 256 files per folder. Use subfolders for larger collections.
 - **Save often, and keep a blank starting file.** Heartbeat has no normal multi-level undo. Pressing Run/Stop + Restore reloads the stored pattern and discards edits since the pattern was last written back, so treat that as an emergency option only.
 
 ### Choosing and Editing Sounds
@@ -237,6 +238,6 @@ And one fun fact about the song I chose: James Lord Pierpont's tune was first pu
 
 Heartbeat Soundtracker gives the C64 Ultimate far more sound channels than the original C64 ever had, but you don't need all 31 to start. A melody, a bass line, and a repeating rhythm were enough to turn my first attempt into a full song. Save yourself a blank song file, keep the C= menu handy, and try making something of your own.
 
-What's the first song you'd write in a tracker, SID music or otherwise? And if you've already tried Heartbeat Soundtracker, which shortcut or preset do you use the most? Let me know in the comments below this post.
+What's the first song you'd write in a tracker, SID music or otherwise? And if you've already tried Heartbeat Soundtracker, which shortcut or preset do you use the most? Let me know in the comments below this post. You can also reach me at [steven@retrocombs.com](mailto:steven@retrocombs.com).
 
 That's it for me. retroCombs, OUT!
