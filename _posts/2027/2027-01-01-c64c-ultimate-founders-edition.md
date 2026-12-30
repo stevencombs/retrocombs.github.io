@@ -37,7 +37,7 @@ I bought the [Commodore 64C Ultimate Founders Edition](https://checkout.commodor
 ![Overhead view of the white Commodore 64C Ultimate Founders Edition with gold keycaps, next to the gold TAC-2 Founders Edition joystick](/images/posts/2026-12-30-c64c-ultimate-founders-edition.jpg)
 
 <div class="disclosure" style="display: block; width: 100%; box-sizing: border-box; padding: 1rem 1.25rem; border-left: 4px solid #B51E18; background: rgba(128,128,128,0.12); margin: 0 0 1.5rem 0;">
-<p style="margin: 0;"><strong>Disclosure Statement:</strong> I bought this Commodore 64C Ultimate Founders Edition myself. Some links in this post are affiliate links, including a Commodore store referral link, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
+<p style="margin: 0;"><strong>Disclosure Statement:</strong> I bought this Commodore 64C Ultimate Founders Edition myself. Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. The Commodore store link is a referral link.</p>
 </div>
 
 {% include review-box.html
