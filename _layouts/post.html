@@ -171,7 +171,12 @@ layout: default
         </div>
         </div>
       </div>
+      <div class="box post-links-card" id="post-links-card" hidden>
+        <div class="window-titlebar"><span class="window-close" aria-hidden="true"></span><h2 class="window-title">Links</h2></div>
+        <div class="window-body" id="post-links-card-body"></div>
+      </div>
       {% include ad.html slot="sidebar" %}
     </aside>
   </div>
 </div>
+<script src="{{ "/assets/js/post-links-card.js" | relative_url }}"></script>
