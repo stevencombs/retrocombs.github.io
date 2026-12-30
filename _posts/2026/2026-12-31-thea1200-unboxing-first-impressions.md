@@ -36,7 +36,7 @@ I finally got my hands on [THEA1200](https://retrogames.biz/products/thea1200/),
 
 ![Steven pointing at a THEA1200 keyboard, with the text AMIGA AT LAST!](/images/posts/2026-12-28-thea1200-unboxing-first-impressions.jpg)
 
-Disclosure Statement: I bought this THEA1200 myself on pre-order with my own money. It was not a review unit or a gift, and nobody reviewed or paid for this post. When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network. As an Amazon Associate I earn from qualifying purchases.
+Disclosure Statement: I bought this THEA1200 myself on pre-order with my own money. It was not a review unit or a gift, and nobody reviewed or paid for this post. Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.
 
 {% include review-box.html
    score="4"
