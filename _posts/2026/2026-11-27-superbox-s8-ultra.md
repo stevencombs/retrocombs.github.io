@@ -39,7 +39,7 @@ On the carton I read 1000 Mbps Ethernet, Wi-Fi 6, 4 GB of RAM, 128 GB of storage
 
 ![SuperBOX S8 Ultra on the bench, front display reading 04:18, with the backlit remote in the foreground](/images/posts/2026-11-27-superbox-s8-ultra.jpg)
 
-*Disclosure Statement: SuperBOX provided this S8 Ultra free in exchange for an honest review. SuperBOX did not see this post before publication. Links in this post are affiliate links, so I may earn a commission if you buy through them. Code retrocombs is 10% off S6, S7, and S8 models at the SuperBOX shop; confirm the discount at checkout. As an Amazon Associate I earn from qualifying purchases.*
+*Disclosure Statement: SuperBOX provided this S8 Ultra free in exchange for an honest review. SuperBOX did not see this post before publication. Links in this post are affiliate links, so I may earn a commission if you buy through them. Code retrocombs is 10% off S6, S7, and S8 models at the SuperBOX shop; confirm the discount at checkout.*
 
 {% include review-box.html
    score="4"

@@ -37,7 +37,7 @@ I spend long days at a desk with thin, single-speaker audio, and I finally wante
 
 ![WiiM Ultra centered between a pair of white Edifier R1280DB speakers on a shelf by my desk, with the voice remote nearby](/images/posts/2026-11-06-wiim-ultra.jpg)
 
-*Full disclosure: I bought this WiiM Ultra with my own hard-earned cash. I picked it up during an Amazon sale and paid less than $450. Nobody sent it over to me for free. Links in this post are affiliate links, so I may earn a commission if you buy through them. As an Amazon Associate I earn from qualifying purchases.*
+*Full disclosure: I bought this WiiM Ultra with my own hard-earned cash. I picked it up during an Amazon sale and paid less than $450. Nobody sent it over to me for free. Links in this post are affiliate links, so I may earn a commission if you buy through them.*
 
 {% include review-box.html
    score="4.5"

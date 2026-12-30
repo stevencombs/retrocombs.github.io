@@ -42,7 +42,7 @@ quick_picks:
     url: "https://www.amazon.com/dp/B0G636CXQM?tag=stevenccom-20"
 ---
 
-*Disclosure Statement: This is a paid partnership with OBSBOT. OBSBOT sponsored the video and sent me the Meet 2. I kept final cut, and the opinions are mine. Links in this post are affiliate links, so I may earn a commission if you buy through them. As an Amazon Associate I earn from qualifying purchases.*
+*Disclosure Statement: This is a paid partnership with OBSBOT. OBSBOT sponsored the video and sent me the Meet 2. I kept final cut, and the opinions are mine. Links in this post are affiliate links, so I may earn a commission if you buy through them.*
 
 {% include quick-picks.html items=page.quick_picks %}
 

@@ -53,7 +53,7 @@ It's the VCR my Android TV boxes never had. The ClonerAlliance UHD Pro records a
 
 ![ClonerAlliance UHD Pro recorder with its blue H.264 status ring lit](/images/posts/2026-08-24-cloneralliance-uhd-pro.jpg)
 
-*Full disclosure: ClonerAlliance sent me the UHD Pro free for review. It was a product exchange with no payment, and ClonerAlliance did not see this post before it was published. Links in this post are affiliate links, so I may earn a commission if you buy through them. As an Amazon Associate I earn from qualifying purchases.*
+*Full disclosure: ClonerAlliance sent me the UHD Pro free for review. It was a product exchange with no payment, and ClonerAlliance did not see this post before it was published. Links in this post are affiliate links, so I may earn a commission if you buy through them.*
 
 {% include quick-picks.html items=page.quick_picks %}
 
