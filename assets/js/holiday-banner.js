@@ -57,8 +57,9 @@
 
   var isNewYear = mode === "newyear";
   var santaSrc = isNewYear
-    ? ((script && script.getAttribute("data-newyear-src")) || "/assets/images/holiday/steven-8bit-newyear.png")
+    ? ((script && script.getAttribute("data-newyear-src")) || "/assets/images/holiday/new-year-steven-f1.png")
     : ((script && script.getAttribute("data-santa-src")) || "/assets/images/holiday/steven-8bit-santa.png");
+  var greetSrc = (script && script.getAttribute("data-newyear-greet-src")) || "/assets/images/holiday/happy-new-year-greeting.png";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var busy = false;
   var sceneActive = false;
@@ -68,6 +69,10 @@
   var greetEl = null;
   var spriteName = isNewYear ? "New Year Steven" : "Santa Steven";
   var greetText = isNewYear ? "Happy New Year!" : "Ho ho ho!";
+  var newYearFrames = [];
+  var spriteFrame = 0;
+  var spriteTimer = 0;
+  var spriteImgs = [];
 
   document.documentElement.classList.add("rc-holiday");
   if (isNewYear) document.documentElement.classList.add("rc-holiday-newyear");
@@ -158,17 +163,52 @@
     return next;
   }
 
-  function attachBubbles(host) {
+  function newYearFrameSrc(index) {
+    return santaSrc.replace(/f1\.png(?=$|\?)/, "f" + (index + 1) + ".png");
+  }
+
+  function preloadNewYearFrames() {
     if (!isNewYear) return;
-    var glass = document.createElement("span");
-    glass.className = "rc-holiday-flute";
-    glass.setAttribute("aria-hidden", "true");
     for (var i = 0; i < 4; i++) {
-      var bubble = document.createElement("i");
-      bubble.style.animationDelay = (i * 0.45) + "s";
-      glass.appendChild(bubble);
+      var src = newYearFrameSrc(i);
+      newYearFrames.push(src);
+      var preload = new Image();
+      preload.src = src;
     }
-    host.appendChild(glass);
+  }
+
+  function paintSpriteFrame() {
+    if (!isNewYear || !newYearFrames.length) return;
+    var src = newYearFrames[spriteFrame];
+    for (var i = 0; i < spriteImgs.length; i++) {
+      if (spriteImgs[i]) spriteImgs[i].src = src;
+    }
+  }
+
+  function stopSpriteLoop() {
+    if (spriteTimer) {
+      window.clearInterval(spriteTimer);
+      spriteTimer = 0;
+    }
+  }
+
+  function startSpriteLoop() {
+    stopSpriteLoop();
+    if (!isNewYear || reduceMotion || newYearFrames.length < 4) {
+      spriteFrame = 0;
+      paintSpriteFrame();
+      return;
+    }
+    spriteTimer = window.setInterval(function () {
+      if (document.hidden) return;
+      spriteFrame = (spriteFrame + 1) % newYearFrames.length;
+      paintSpriteFrame();
+    }, 150);
+  }
+
+  function trackSpriteImg(img) {
+    spriteImgs.push(img);
+    if (isNewYear) img.src = newYearFrames[spriteFrame] || santaSrc;
   }
 
   function buildSanta() {
@@ -184,7 +224,7 @@
     img.height = 176;
     img.decoding = "async";
     btn.appendChild(img);
-    attachBubbles(btn);
+    trackSpriteImg(img);
     return btn;
   }
 
@@ -213,17 +253,30 @@
     greetEl = document.createElement("div");
     greetEl.className = "rc-holiday-greet";
     greetEl.setAttribute("role", "status");
-    greetEl.textContent = greetText;
+    if (isNewYear) {
+      var greetImg = document.createElement("img");
+      greetImg.src = greetSrc;
+      greetImg.alt = "Happy New Year!";
+      greetImg.width = 610;
+      greetImg.height = 50;
+      greetImg.decoding = "async";
+      greetEl.appendChild(greetImg);
+      greetImg.addEventListener("load", placeGreeting);
+    } else {
+      greetEl.textContent = greetText;
+    }
     scene.root.appendChild(greetEl);
     placeGreeting();
     window.requestAnimationFrame(placeGreeting);
   }
 
+  preloadNewYearFrames();
   var lights = buildLights();
   var santa = buildSanta();
   header.appendChild(lights);
   header.appendChild(santa);
   startBulbBlinks();
+  startSpriteLoop();
 
   function isShown(el) {
     if (!el) return false;
@@ -486,7 +539,7 @@
     var cap = document.createElement("canvas");
     cap.className = "rc-holiday-santa-cap";
     riser.appendChild(img);
-    attachBubbles(riser);
+    trackSpriteImg(img);
     riser.appendChild(cap);
 
     root.appendChild(back);
@@ -880,6 +933,7 @@
     if (scene) {
       window.removeEventListener("resize", onSceneResize);
       document.removeEventListener("visibilitychange", onSceneVisibility);
+      spriteImgs = spriteImgs.filter(function (img) { return img !== scene.img; });
       clearNode(scene.root);
     }
     scene = null;

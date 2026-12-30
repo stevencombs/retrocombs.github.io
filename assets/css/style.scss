@@ -2098,25 +2098,6 @@ header.site .rc-holiday-santa img{
   image-rendering:pixelated;image-rendering:crisp-edges;
   pointer-events:none;display:block;
 }
-.rc-holiday-flute{
-  /* Placeholder glass bowl on the 160×176 New Year sprite. Recenter if Brand Kit frames move the glass. */
-  position:absolute;left:13.75%;top:35.8%;width:6.25%;height:5.7%;
-  overflow:hidden;pointer-events:none;z-index:2;
-}
-.rc-holiday-flute i{
-  position:absolute;bottom:-2px;width:2px;height:2px;border-radius:50%;
-  background:#fff;box-shadow:0 0 0 1px rgba(70,90,120,.55),0 0 2px rgba(255,255,255,.9);
-  animation:rc-holiday-bubble 2.4s linear infinite;
-}
-.rc-holiday-flute i:nth-child(1){left:18%}
-.rc-holiday-flute i:nth-child(2){left:42%;width:1px;height:1px;animation-duration:2.8s}
-.rc-holiday-flute i:nth-child(3){left:64%}
-.rc-holiday-flute i:nth-child(4){left:34%;animation-duration:3.1s}
-@keyframes rc-holiday-bubble{
-  0%{transform:translateY(0);opacity:0}
-  18%{opacity:.95}
-  100%{transform:translateY(-140%);opacity:0}
-}
 .rc-holiday-greet{
   position:absolute;bottom:188px;z-index:19;transform:translateX(-50%);
   padding:4px 8px;background:#1f1f1f;color:#ffe58a;
@@ -2124,7 +2105,11 @@ header.site .rc-holiday-santa img{
   pointer-events:none;box-shadow:0 0 10px rgba(255,214,90,.55);
 }
 html.rc-holiday-newyear .rc-holiday-greet{
-  color:#e8f4ff;box-shadow:0 0 10px rgba(120,190,255,.55);
+  padding:0;background:transparent;box-shadow:none;
+}
+html.rc-holiday-newyear .rc-holiday-greet img{
+  display:block;width:auto;height:20px;max-width:none;border:0;border-radius:0;
+  image-rendering:pixelated;image-rendering:crisp-edges;
 }
 .rc-holiday-scene{
   position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6;
@@ -2152,11 +2137,6 @@ html.rc-holiday-newyear .rc-holiday-greet{
   display:block;width:auto;height:176px;max-width:none;border:0;border-radius:0;
   image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none;
 }
-.rc-holiday-riser .rc-holiday-flute{
-  left:13.2%;top:34.6%;width:8.2%;height:8.4%;
-}
-.rc-holiday-riser .rc-holiday-flute i{width:5px;height:5px}
-.rc-holiday-riser .rc-holiday-flute i:nth-child(2){width:3px;height:3px}
 .rc-holiday-santa-cap{
   inset:auto;left:0;top:0;width:100%;height:100%;z-index:3;
 }
@@ -2167,6 +2147,7 @@ html.rc-holiday-newyear .rc-holiday-greet{
   .rc-holiday-riser{right:10px}
   .rc-holiday-riser img{height:132px}
   .rc-holiday-greet{bottom:148px;font-size:10px}
+  html.rc-holiday-newyear .rc-holiday-greet img{height:16px}
 }
 @media (prefers-reduced-motion:reduce){
   .rc-holiday-bulb,
@@ -2177,5 +2158,4 @@ html.rc-holiday-newyear .rc-holiday-greet{
   .rc-holiday-scene.is-leaving .rc-holiday-riser{transition:none}
   .rc-holiday-scene.is-static .rc-holiday-riser{transform:translateY(0)}
   .rc-holiday-scene.is-leaving{opacity:0}
-  .rc-holiday-flute i{animation:none;opacity:.9;transform:translateY(-5px)}
 }
