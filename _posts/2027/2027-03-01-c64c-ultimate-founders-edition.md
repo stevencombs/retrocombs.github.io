@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'Commodore 64C Ultimate Founders Edition: First Look, Editions, and Tips'
+title: 'Commodore 64C Ultimate Founders Edition: First Look and Tips'
 seo_title: 'C64C Ultimate Founders Edition: History, Specs, and Tips'
 date: 2027-03-01 06:00:00 -0500
 author: 'Steven B. Combs, Ph.D.'
@@ -43,16 +43,15 @@ I bought the [Commodore 64C Ultimate Founders Edition](https://checkout.commodor
 <p style="margin: 0;"><strong>Disclosure Statement:</strong> I bought this Commodore 64C Ultimate Founders Edition myself. When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.</p>
 </div>
 
-<div class="draft-note" style="display: block; width: 100%; box-sizing: border-box; padding: 1rem 1.25rem; border-left: 4px solid #B51E18; background: rgba(128,128,128,0.12); margin: 0 0 1.5rem 0;">
-<p style="margin: 0;"><strong>PENDING STEVEN:</strong> Proposed joystick rating of 4 out of 5. Remove this note before publishing.</p>
-</div>
+<!-- PENDING STEVEN: Proposed joystick rating of 4 out of 5. Remove this note before publishing. -->
 
 {% include review-box.html
    score="4"
    summary="A gorgeous white-and-gold revival of the slimmer 1986 C64C, with the same FPGA hardware as the breadbin C64 Ultimate. My unit arrived without its Founders extras in the box and with a crooked badge."
-   note="Proposed rating: 4 out of 5. PENDING STEVEN. I bought this computer myself."
+   note="I bought this computer myself."
    product="Commodore 64C Ultimate Founders Edition"
    channel="retrocombs" %}
+<!-- PENDING STEVEN: Proposed rating: 4 out of 5. -->
 
 ## TABLE OF CONTENTS {#table-of-contents}
 
@@ -114,14 +113,14 @@ If you enjoy watching me open retro computers on livestreams, you can [become a 
 
 As of December 30, 2026, I checked what I said in the video against Commodore's documentation and its launch announcements.
 
-- **The missing Founders extras (5:11 and 8:05).** I found no flag, certificate, or dog tags in my box, and at the end of that segment I told viewers not to buy the Founders Edition if they wanted the extras. That was too broad. Commodore's October 27, 2026 press release, [republished by Action Figure Insider](https://www.actionfigureinsider.com/commodore-slims-down-for-the-holidays-the-ultimate-version-of-the-slimline-commodore-64c-now-arriving-on-doorsteps-available-to-purchase-today/), lists the gold seal commemorative share certificate, the Commodore flag, and the 24k gold dog tags necklace as the Founders Edition extras and says they are sent separately and aren't included in the box. [Commodore's computer overview](https://commodore.net/computer/) still lists those accessories under its "What's In The Box!" heading, which is why I expected to find them there. My chat also suggested the extras might come separately. <!-- VERIFY: Ask Steven whether his extras have since arrived and whether he contacted Commodore. -->
+- **The missing Founders extras (5:11 and 8:05).** I found no flag, certificate, or dog tags in my box, and at the end of that segment I told viewers not to buy the Founders Edition if they wanted the extras. That was too broad. Commodore's October 27, 2026 press release, [republished by Action Figure Insider](https://www.actionfigureinsider.com/commodore-slims-down-for-the-holidays-the-ultimate-version-of-the-slimline-commodore-64c-now-arriving-on-doorsteps-available-to-purchase-today/), lists the gold seal commemorative share certificate, the Commodore flag, and the 24k gold dog tags necklace as the Founders Edition extras. The press release says they are sent separately and aren't included in the box. [Commodore's computer overview](https://commodore.net/computer/) still lists those accessories under its "What's In The Box!" heading, which is why I expected to find them there. My chat also suggested the extras might come separately. <!-- VERIFY: Ask Steven whether his extras have since arrived and whether he contacted Commodore. -->
 - **The USB cassette (4:11 and 5:04).** I wondered whether the cassette was exactly the same as the one that came with my original C64 Ultimate. Commodore says every 64C Ultimate ships with an updated USB cassette containing more than 100 games, demos, and other content. Its current [specifications](https://commodore.net/computer/) list a 128 MB USB cassette, while the [breadbin Founders Edition page](https://checkout.commodore.net/product-page/commodore-64-ultimate-collectible-founders-edition-batch1) lists a 64 MB "The Very Second" USB cassette with 50+ full games, plus music and demos. The name on the label doesn't mean the contents are identical.
 - **The User's Guide (3:05).** I guessed that Dan Sanderson had something to do with the updated guide. I haven't confirmed that. The [version 1.2 PDF](https://downloads.commodore-international.com/documentation/C64U/c64cu-user-guide-1.2.pdf) is published by Commodore International Corporation. <!-- VERIFY: Dan Sanderson's involvement in the version 1.2 guide. -->
 - **Confirmed: The case and the guide (2:18 and 3:46).** The box says the case was manufactured in the EU from the original 1986 molds, and Commodore's product page says the case uses the original injection tooling. The guide in my box is version 1.2, September 2026. Commodore's [Download Center](https://commodore.net/downloads) offers that PDF to everyone, alongside the first edition for the breadbin.
 
 ## BACKGROUND: FROM THE BREADBIN TO THE 64C {#background}
 
-Commodore introduced the original Commodore 64 at the start of 1982, and volume production began that summer. According to [Wikipedia's history of the Commodore 64](https://en.wikipedia.org/wiki/Commodore_64), the machine stayed in production until Commodore filed for bankruptcy in April 1994. That's a long run for one home computer, and the 1986 redesign kept it looking current for its later years.
+Commodore introduced the original Commodore 64 at the start of 1982, and volume production began that summer. According to [Wikipedia's history of the Commodore 64](https://en.wikipedia.org/wiki/Commodore_64), the machine stayed in production until Commodore filed for bankruptcy in April 1994. That's a long run for one home computer.
 
 That redesign arrived in 1986 as the **Commodore 64C**. By then Commodore was also selling the Commodore 128 and the Amiga, and some C64 owners worried that the company would drop the older machine. The 64C showed that the C64 was still part of the lineup. [C64-Wiki](https://www.c64-wiki.com/wiki/C64C) describes the new light beige case as resembling the C128 in both design and color. The keyboard kept the original C64 layout, with recolored keycaps, so unlike the C128 it has no numeric keypad. The 64C ran the same software as the original C64.
 
@@ -148,11 +147,11 @@ The 64C Ultimate comes in three editions. They share the same FPGA platform, so 
 
 - **BASIC Beige ($299.99).** The closest match to the original 64C. Commodore's specifications exclude the BASIC Beige model from the LED lighting.
 - **Starlight Edition ($349.99).** A translucent case with LEDs in the case and keyboard that react to what's happening in the game.
-- **Founders Edition ($499.99).** A gently translucent white case, PVD gold keycaps printed with UV printing, and real 24k gold-plated Commodore and power badges. It also comes with the commemorative share certificate, the Commodore flag, and the gold dog tags necklace, sent separately.
+- **Founders Edition ($499.99 at launch).** A gently translucent white case, PVD gold keycaps printed with UV printing, and real 24k gold-plated Commodore and power badges. It also comes with the commemorative share certificate, the Commodore flag, and the gold dog tags necklace, sent separately.
 
-<!-- VERIFY: Recheck prices before publishing. On Dec 30, 2026 the Founders product page showed $549.99 regular price and $499.99 sale price. -->
+<!-- VERIFY: Recheck prices before publishing. On Dec 30, 2026 the Founders product page showed $549.99 regular price. -->
 
-On December 30, 2026, the [Founders Edition product page](https://checkout.commodore.net/product-page/commodore-64c-ultimate-founders-edition) listed a sale price of $499.99 against a regular price of $549.99, before tax. Check the current price before you order.
+As of December 30, 2026, the [Founders Edition product page](https://checkout.commodore.net/product-page/commodore-64c-ultimate-founders-edition) listed a regular price of $549.99 before tax, so check the current price before you order.
 
 ![The translucent amber breadbin C64 Ultimate Founders Edition beside the white C64C Ultimate Founders Edition and the gold TAC-2 joystick](/images/posts/2026-12-30-c64c-ultimate-founders-edition/slimline-beside-breadbin-founders.jpg)
 
@@ -194,7 +193,7 @@ Most of these come from the [Commodore 64C Ultimate User's Guide 1.2](https://do
 
 - **Photograph the contents before you clean up the packaging.** If a badge is crooked or something is damaged, pictures help when you [contact Commodore support](https://commodore.net/contact-us/). Remember that the three Founders collectibles are sent separately.
 - **Use the supplied power supply.** The guide says to use only an approved power supply. The new computer takes 12V DC.
-- **Don't peel anything you don't need to hurry over.** The badge on mine came away when I pulled off its film. If a badge looks misaligned, take a photo before removing any film. <!-- VERIFY: Confirm this advice is acceptable; it is based only on Steven's experience. -->
+- **Take your time with the protective film.** If a badge looks misaligned, photograph it before you peel anything. The badge on mine came away with its film. <!-- VERIFY: Confirm this advice is acceptable; it is based only on Steven's experience. -->
 - **Check your firmware.** Version 1.2.1 fixes disk image and cartridge save problems, tape playback, and USB mouse input, among other things. Download the update from the [Download Center](https://commodore.net/downloads) and unzip it. The [changelog](https://downloads.commodore-international.com/documentation/changelog-1.2.1.txt) says to use the **.ue2** file when upgrading from 1.0.x or 1.1.x, and the **.cfw** file when upgrading from 1.2.0. Start the update with **Run Update** in the Disk File Browser, and don't switch off the computer while it updates.
 
 ### The Switch and the Menu {#switch-and-menu}
@@ -240,7 +239,7 @@ Most of these come from the [Commodore 64C Ultimate User's Guide 1.2](https://do
 
 ## CONCLUSION {#conclusion}
 
-The 64C Ultimate gives me the flatter computer I always preferred, in a finish that nobody is going to miss on a livestream. If you mainly want to play games and run old software, the BASIC Beige and Starlight editions use the same core hardware for less money. The Founders Edition is for collectors, and I'd still like every one of those collectibles to reach the people who paid for them. The crooked badge disappointed me, but once the lights went down and the white case lit up, I was happy to have this one on my desk.
+The 64C Ultimate gives me the flatter computer I always preferred, in a finish that nobody is going to miss on a livestream. If you mainly want to play games and run old software, the BASIC Beige and Starlight editions use the same core hardware for less money. The Founders Edition is for collectors, so if you order one, know that the certificate, flag, and dog tags ship separately from the computer. The crooked badge disappointed me, but once the lights went down and the white case lit up, I was happy to have this one on my desk.
 
 Which C64 did you have, the breadbin or the 64C? And if you've received a 64C Ultimate Founders Edition, did your extra package arrive? Tell me in the comments below this post. You can also reach me at [steven@retrocombs.com](mailto:steven@retrocombs.com).
 
