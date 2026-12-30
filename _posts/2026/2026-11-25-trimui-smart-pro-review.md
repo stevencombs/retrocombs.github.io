@@ -91,7 +91,7 @@ This post is the text companion to my video. It covers what's in the box, the de
 - 🧠 microSD Cards: <https://amzn.to/3IYL3Kn>
 - 🎮 TrimUI Smart Pro and carrying case: [MechDIY's TrimUI store](https://mechdiy.com/collections/trimui/products/trimui-brick-retro-handheld-game-console?ref=vpbwmzpy) (code RETROCOMBS16 for 15% off)
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ## SUPPORT THE BLOG AND CHANNEL {#support-the-blog-and-channel}
 

@@ -53,7 +53,7 @@ It's the VCR my Android TV boxes never had. The ClonerAlliance UHD Pro records a
 
 ![ClonerAlliance UHD Pro recorder with its blue H.264 status ring lit](/images/posts/2026-08-24-cloneralliance-uhd-pro.jpg)
 
-*Full disclosure: ClonerAlliance sent me the UHD Pro free for review. It was a product exchange with no payment, and ClonerAlliance did not see this post before it was published. Links in this post are affiliate links, so I may earn a commission if you buy through them.*
+*Full disclosure: ClonerAlliance sent me the UHD Pro free for review. It was a product exchange with no payment, and ClonerAlliance did not see this post before it was published. Links in this post are affiliate links, so I may earn a commission if you buy through them. As an Amazon Associate I earn from qualifying purchases.*
 
 {% include quick-picks.html items=page.quick_picks %}
 
@@ -126,7 +126,7 @@ These are the boxes I use when the source is analog. See [Better Boxes for VHS a
 - 🧠 microSD Cards: <https://amzn.to/3IYL3Kn>
 - 🔌 USB-C to Micro USB Adapter: <https://amzn.to/3Wkxxrr>
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ### My Related Videos {#my-related-videos}
 

@@ -36,7 +36,7 @@ Today, we have two cameras. One follows me around, and not in a creepy way, whil
 
 ![Insta360 Link 2 Pro on Steven Combs oak desk in front of a mechanical keyboard and Stream Deck, with a white Link 2 in the background](/images/posts/2026-12-22-insta360-link-2-pro-vs-link-2c.jpg)
 
-*Full disclosure: Insta360 sent the Link 2 Pro, Link 2C, Link 2 Series Carry Case, and Mini 2-in-1 Tripod 2.0 for this review. They didn't pay me and only asked to check it for accuracy. I bought the original Link and the Link 2 myself. Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network. As an Amazon Associate I earn from qualifying purchases.*
+*Full disclosure: Insta360 sent the Link 2 Pro, Link 2C, Link 2 Series Carry Case, and Mini 2-in-1 Tripod 2.0 for this review. They didn't pay me and only asked to check it for accuracy. I bought the original Link and the Link 2 myself. **Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 {% include review-box.html
    score="4.5"

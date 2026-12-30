@@ -70,7 +70,7 @@ I took a short break from my [MEGA65 User's Guide series](/mega65-users-guide) t
 - [MEGA65 User's Guide Chapter 5 - Upgrading the MEGA65](/mega65-ug-5) (installing alternate cores like the C64 core)
 - [MEGA65 User's Guide Chapter 6 - Using Disks and Disk Images](/mega65-ug-6)
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ## SUPPORT THE BLOG AND CHANNEL {#support-the-blog-and-channel}
 

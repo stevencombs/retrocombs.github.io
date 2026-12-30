@@ -43,7 +43,7 @@ None as of 2023-10-14.
 
 ## Links
 
-**Disclosure Statement:** When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations may include, but are not limited to Amazon and the eBay Partner Network.
+**Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.
 
 1. [MEGA≡65 Files Host](https://files.mega65.org)
 2. [Clockwork uConsole](https://www.clockworkpi.com/uconsole)

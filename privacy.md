@@ -59,7 +59,7 @@ This is what the site actually loads. It does not load Google Fonts. Typefaces (
 
 ## Affiliate links
 
-When you click links to merchants on this site and make a purchase, this site can earn a commission. Affiliate programs and affiliations include, but are not limited to, Amazon, the eBay Partner Network, and others. Those merchants have their own privacy policies.
+Some links on this page are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. Those merchants have their own privacy policies.
 
 ## Children
 

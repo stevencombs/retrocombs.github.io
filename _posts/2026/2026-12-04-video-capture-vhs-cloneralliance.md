@@ -67,7 +67,7 @@ Got a shoebox of VHS tapes, or a Commodore that deserves better than a phone poi
 - 🧠 microSD Cards: <https://amzn.to/3IYL3Kn>
 - 📺 USB HDMI capture device: <https://amzn.to/41iI9Kt>
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network. ClonerAlliance sent me all three devices; they had no input on the videos or this post.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. ClonerAlliance sent me all three devices; they had no input on the videos or this post.*
 
 ## SUPPORT THE BLOG AND CHANNEL {#support-the-blog-and-channel}
 

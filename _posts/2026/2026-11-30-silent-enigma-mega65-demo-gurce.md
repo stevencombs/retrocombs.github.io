@@ -75,7 +75,7 @@ You may know Gürçe from the [BASIC 65 primer](/mega65-primer) we made together
 - 🕹️ Hyperkin Trooper Controller: <https://amzn.to/3l1CHXj>
 - 🧠 microSD Cards: <https://amzn.to/3IYL3Kn>
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ## SUPPORT THE BLOG AND CHANNEL {#support-the-blog-and-channel}
 

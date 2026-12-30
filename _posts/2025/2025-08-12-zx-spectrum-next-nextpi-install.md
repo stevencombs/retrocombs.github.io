@@ -90,7 +90,7 @@ Below are the links you need to add a Pi Zero accelerator to your ZX Spectrum Ne
 - 🚠 HDMI Cables: <https://link.amazon/B0c7sAcRI>
 - 👚 Sew Ready Covers (tell Maggie retroCombs sent you!): <https://ebay.us/EFNZGp>
 
-*When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ### NextPi Resources {#nextpi-resources}
 

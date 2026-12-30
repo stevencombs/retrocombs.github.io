@@ -48,7 +48,7 @@ vSeeBox walked away from Android TV OS for this one. The α1 is a small Linux me
 
 ![vSeeBox α1 retail box highlighting 4K Ultra HD, dual-band Wi-Fi, OTA updates, and Linux OS](/images/posts/2026-11-05-vseebox-alpha1.jpg)
 
-*Full disclosure: vSeeBox provided this α1 free in exchange for an honest review. It was a product exchange with no payment, and vSeeBox did not see this post before it was published. Links in this post are affiliate links, so I may earn a commission if you buy through them. The official α1 link also includes an automatic $30 off at checkout (no code needed); verify the discount before you pay.*
+*Full disclosure: vSeeBox provided this α1 free in exchange for an honest review. It was a product exchange with no payment, and vSeeBox did not see this post before it was published. Links in this post are affiliate links, so I may earn a commission if you buy through them. The official α1 link also includes an automatic $30 off at checkout (no code needed); verify the discount before you pay. As an Amazon Associate I earn from qualifying purchases.*
 
 {% include quick-picks.html items=page.quick_picks %}
 
@@ -115,7 +115,7 @@ vSeeBox walked away from Android TV OS for this one. The α1 is a small Linux me
 - 🔌 3.5mm to RCA AV Cable: <https://amzn.to/4i3EHM4>
 - 💾 USB Flash Drive: <https://link.amazon/B0gCG6a06>
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ### My Related Videos {#my-related-videos}
 

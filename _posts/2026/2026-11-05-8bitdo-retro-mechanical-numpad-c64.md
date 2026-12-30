@@ -57,7 +57,7 @@ This post is the text companion to my video on retroCombs Tech (@retroCombs-tech
 - 🔢 8BitDo Retro 18 Mechanical Numpad (C64 colors): <https://link.amazon/B0aVIrrZj>
 - ⌨️ My keyboard post: [8BitDo Retro Mechanical Keyboard C64 Edition](/8bitdo-retro-mechanical-keyboard-c64) (video: <https://youtu.be/a8bsIpTdP1o>)
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 I bought this numpad and the matching keyboard myself.
 

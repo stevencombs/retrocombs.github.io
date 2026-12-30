@@ -60,7 +60,7 @@ This took two livestreams and more than four hours, troubleshooting included. Th
 - 🍓 Pi-Apps (I still need to install it on this Pi): <https://pi-apps.io/>
 - 📺 Livestream replay (the troubleshooting I cut from this video): <https://youtube.com/live/PvC35qfxzHg>
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ## SUPPORT THE BLOG AND CHANNEL {#support-the-blog-and-channel}
 

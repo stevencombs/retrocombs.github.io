@@ -154,6 +154,56 @@
     }
   }
 
+  function cardHasAffiliateLinks() {
+    var headings = cardBody.querySelectorAll("h2, h3");
+    var i;
+    for (i = 0; i < headings.length; i++) {
+      if (headingText(headings[i]) === "affiliate links") return true;
+    }
+    var links = cardBody.querySelectorAll("a[href]");
+    for (i = 0; i < links.length; i++) {
+      var rel = (links[i].getAttribute("rel") || "").toLowerCase();
+      var href = (links[i].getAttribute("href") || "").toLowerCase();
+      if (rel.indexOf("sponsored") !== -1) return true;
+      if (
+        href.indexOf("amzn.to") !== -1 ||
+        href.indexOf("link.amazon") !== -1 ||
+        href.indexOf("tag=") !== -1 ||
+        href.indexOf("ebay.us") !== -1 ||
+        href.indexOf("utm_medium=affiliate") !== -1 ||
+        href.indexOf("referral_code=") !== -1
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function addAffiliateNote() {
+    var existing = cardBody.querySelector(".post-links-card-note");
+    if (existing) existing.parentNode.removeChild(existing);
+    if (!cardHasAffiliateLinks()) return;
+    var note = document.createElement("p");
+    note.className = "post-links-card-note";
+    note.textContent = "I may earn a commission from these links.";
+    var affiliateHeading = null;
+    var headings = cardBody.querySelectorAll("h2, h3");
+    var i;
+    for (i = 0; i < headings.length; i++) {
+      if (headingText(headings[i]) === "affiliate links") {
+        affiliateHeading = headings[i];
+        break;
+      }
+    }
+    if (affiliateHeading && affiliateHeading.nextSibling) {
+      affiliateHeading.parentNode.insertBefore(note, affiliateHeading.nextSibling);
+    } else if (affiliateHeading) {
+      affiliateHeading.parentNode.appendChild(note);
+    } else {
+      cardBody.insertBefore(note, cardBody.firstChild);
+    }
+  }
+
   function moveToCard() {
     if (slots.length) return;
     var nodes = collectMovable();
@@ -168,6 +218,7 @@
       cardBody.appendChild(node);
     }
     hideBareLinksHeadings();
+    addAffiliateNote();
     card.hidden = false;
     card.classList.add("is-ready");
     setTocHidden(true);

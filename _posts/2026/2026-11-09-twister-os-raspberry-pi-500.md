@@ -67,7 +67,7 @@ This post is the text companion to that video on retroCombs Tech (@retroCombs-te
 - ⌨️ Raspberry Pi 500: <https://link.amazon/B0gdGnSDC>
 - 📝 My Pi 5 SSD build, which also uses Raspberry Pi Imager: [Raspberry Pi 5 and an M.2 SSD Hat](/raspberry-pi-5-m2-ssd-hat)
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ## SUPPORT THE BLOG AND CHANNEL {#support-the-blog-and-channel}
 

@@ -42,7 +42,7 @@ quick_picks:
     url: "https://www.amazon.com/dp/B0G636CXQM?tag=stevenccom-20"
 ---
 
-*Disclosure Statement: This is a paid partnership with OBSBOT. OBSBOT sponsored the video and sent me the Meet 2. I kept final cut, and the opinions are mine. Links in this post are affiliate links, so I may earn a commission if you buy through them.*
+*Disclosure Statement: This is a paid partnership with OBSBOT. OBSBOT sponsored the video and sent me the Meet 2. I kept final cut, and the opinions are mine. Links in this post are affiliate links, so I may earn a commission if you buy through them. As an Amazon Associate I earn from qualifying purchases.*
 
 {% include quick-picks.html items=page.quick_picks %}
 
@@ -93,7 +93,7 @@ Can one compact 4K webcam do face-camera duty on a monitor and then move to an o
 
 Promo code **269YUS10** is an exclusive 5% off at Amazon and the official OBSBOT store.
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ### Resources {#resources}
 
