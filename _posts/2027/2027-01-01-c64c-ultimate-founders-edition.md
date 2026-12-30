@@ -74,8 +74,13 @@ I bought the [Commodore 64C Ultimate Founders Edition](https://checkout.commodor
 ### Affiliate Links {#affiliate-links}
 
 - Commodore's store: [Commodore referral link](https://commodore.net/referral/?code=cvfDrS1fTQue&utm_source=referral_program)
-
-<!-- MORE AFFILIATE LINKS: Add Revenue-approved add-on links here when they arrive (Hyperkin joystick, microSD cards, HDMI cables, and similar). Do not invent links. -->
+- Hyperkin Trooper Atari-style 9-pin joystick: <https://amzn.to/3l1CHXj>
+- Amazon Basics 128GB microSD card: <https://link.amazon/B0iiPJJDr>
+- Amazon Basics 256GB microSD card: <https://link.amazon/B0haYWfIQ>
+- Amazon Basics HDMI cable, 6 ft, 3-pack: <https://link.amazon/B0c7sAcRI>
+- Amazon Basics 128GB USB flash drive: <https://link.amazon/B0gCG6a06>
+- 8BitDo Retro R8 Mouse C64 Edition (USB): <https://link.amazon/B02vDT6uK>
+- SABRENT 10-port powered USB 3.0 hub: <https://amzn.to/3JlryPK>
 
 ### Related retroCombs Posts {#related-posts}
 
@@ -190,7 +195,7 @@ Most of these come from the [Commodore 64C Ultimate User's Guide 1.2](https://do
 - **Photograph the contents before you clean up the packaging.** If a badge is crooked or something is damaged, pictures help when you [contact Commodore support](https://commodore.net/contact-us/). Remember that the three Founders collectibles are sent separately.
 - **Use the supplied power supply.** The guide says to use only an approved power supply. The new computer takes 12V DC.
 - **Take your time with the protective film.** If a badge looks misaligned, photograph it before you peel anything. The badge on mine came away with its film.
-- **Check your firmware.** Version 1.2.1 fixes disk image and cartridge save problems, tape playback, and USB mouse input, among other things. Download the update from the [Download Center](https://commodore.net/downloads) and unzip it. The [changelog](https://downloads.commodore-international.com/documentation/changelog-1.2.1.txt) says to use the **.ue2** file when upgrading from 1.0.x or 1.1.x, and the **.cfw** file when upgrading from 1.2.0. Start the update with **Run Update** in the Disk File Browser, and don't switch off the computer while it updates.
+- **Check your firmware.** Version 1.2.1 fixes disk image and cartridge save problems, tape playback, and [USB mouse](https://link.amazon/B02vDT6uK) input, among other things. Download the update from the [Download Center](https://commodore.net/downloads) and unzip it. The [changelog](https://downloads.commodore-international.com/documentation/changelog-1.2.1.txt) says to use the **.ue2** file when upgrading from 1.0.x or 1.1.x, and the **.cfw** file when upgrading from 1.2.0. Start the update with **Run Update** in the Disk File Browser, and don't switch off the computer while it updates.
 
 ### The Switch and the Menu {#switch-and-menu}
 
@@ -205,7 +210,7 @@ Most of these come from the [Commodore 64C Ultimate User's Guide 1.2](https://do
 - **Add scan lines.** **Video Setup → HDMI Scan Lines** simulates the look of a CRT on an HDMI display.
 - **Turn off the built-in speaker.** Set **Audio Setup → Speaker Mixer → Speaker Enable** to Disabled. Program sound still goes through HDMI and the audio jack.
 - **Swap joystick ports without moving the cable.** Many C64 games expect a joystick in port 2, but some use port 1. Set **Joystick & Controllers → Joystick Input** to **Swapped** to exchange the ports in software.
-- **Back up the USB cassette.** I'd copy its files to a modern computer before changing anything on the drive. The cassette is bulky, which is my complaint in the video, and you can use another USB drive formatted as FAT32 or exFAT instead.
+- **Back up the USB cassette.** I'd copy its files to a modern computer before changing anything on the drive. The cassette is bulky, which is my complaint in the video, and you can use another [USB drive](https://link.amazon/B0gCG6a06) formatted as FAT32 or exFAT instead.
 - **Navigate files faster.** In the Disk File Browser, **F3** and **F5** move up and down a page, and **SHIFT + a letter** jumps to the next entry starting with that letter.
 - **Start a game directly.** Select a disk image and choose **Run Disk**. For most game disks, this mounts the image and loads and runs the first program automatically. Use **Mount Disk** if you want to load files yourself.
 - **Power off before swapping cartridges.** The guide says to switch the computer completely off before connecting or disconnecting a cartridge.
