@@ -1,13 +1,50 @@
-/* Annual holiday header: Dec 1 through Jan 6, plus ?holiday=1 / ?holiday=0. */
+/* Annual holiday header.
+   Schedule lives in HOLIDAY_SCHEDULE so the dates stay easy to change.
+   Christmas: Dec 1 through Dec 30. New Year: Dec 31 through Jan 15.
+   Uses the visitor's local date. Preview: ?holiday=christmas | newyear | off.
+   Legacy ?holiday=1 / ?holiday=0 still force the dated mode on or off. */
 (function () {
   var script = document.currentScript;
   var header = document.querySelector("header.site");
   if (!header) return;
 
-  function queryFlag() {
+  var HOLIDAY_SCHEDULE = {
+    christmas: { startMonth: 12, startDay: 1, endMonth: 12, endDay: 30 },
+    newyear: { startMonth: 12, startDay: 31, endMonth: 1, endDay: 15 }
+  };
+
+  function monthDayValue(month, day) {
+    return month * 100 + day;
+  }
+
+  function inScheduleRange(month, day, range) {
+    var now = monthDayValue(month, day);
+    var start = monthDayValue(range.startMonth, range.startDay);
+    var end = monthDayValue(range.endMonth, range.endDay);
+    if (start <= end) return now >= start && now <= end;
+    return now >= start || now <= end;
+  }
+
+  function scheduledMode(now) {
+    var month = now.getMonth() + 1;
+    var day = now.getDate();
+    if (inScheduleRange(month, day, HOLIDAY_SCHEDULE.newyear)) return "newyear";
+    if (inScheduleRange(month, day, HOLIDAY_SCHEDULE.christmas)) return "christmas";
+    return "off";
+  }
+
+  function queryMode() {
     var q = window.location.search || "";
-    if (/(?:^|[?&])holiday=0(?:&|$)/.test(q)) return "off";
-    if (/(?:^|[?&])holiday=1(?:&|$)/.test(q)) return "on";
+    var match = /(?:^|[?&])holiday=([^&]*)/.exec(q);
+    if (!match) return "";
+    var value = decodeURIComponent(match[1] || "").toLowerCase();
+    if (value === "off" || value === "0") return "off";
+    if (value === "newyear") return "newyear";
+    if (value === "christmas") return "christmas";
+    if (value === "1" || value === "on") {
+      var dated = scheduledMode(new Date());
+      return dated === "off" ? "christmas" : dated;
+    }
     return "";
   }
 
@@ -15,25 +52,30 @@
     return /(?:^|[?&])snowsim=1(?:&|$)/.test(window.location.search || "");
   }
 
-  function inHolidayWindow(now) {
-    var month = now.getMonth();
-    var day = now.getDate();
-    return (month === 11 && day >= 1) || (month === 0 && day <= 6);
-  }
+  var mode = queryMode() || scheduledMode(new Date());
+  if (mode !== "christmas" && mode !== "newyear") return;
 
-  var flag = queryFlag();
-  if (flag === "off") return;
-  if (flag !== "on" && !inHolidayWindow(new Date())) return;
-
-  var santaSrc = (script && script.getAttribute("data-santa-src")) || "/assets/images/holiday/steven-8bit-santa.png";
+  var isNewYear = mode === "newyear";
+  var santaSrc = isNewYear
+    ? ((script && script.getAttribute("data-newyear-src")) || "/assets/images/holiday/new-year-steven-f1.png")
+    : ((script && script.getAttribute("data-santa-src")) || "/assets/images/holiday/steven-8bit-santa.png");
+  var greetSrc = (script && script.getAttribute("data-newyear-greet-src")) || "/assets/images/holiday/happy-new-year-greeting.png";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var busy = false;
   var sceneActive = false;
-  var colors = ["red", "gold", "green", "cyan"];
+  var colors = isNewYear ? ["blue", "white"] : ["red", "gold", "green", "cyan"];
   var blinkStates = [];
   var scene = null;
+  var greetEl = null;
+  var spriteName = isNewYear ? "New Year Steven" : "Santa Steven";
+  var greetText = isNewYear ? "Happy New Year!" : "Ho ho ho!";
+  var newYearFrames = [];
+  var spriteFrame = 0;
+  var spriteTimer = 0;
+  var spriteImgs = [];
 
   document.documentElement.classList.add("rc-holiday");
+  if (isNewYear) document.documentElement.classList.add("rc-holiday-newyear");
 
   function bulbCount() {
     var width = header.getBoundingClientRect().width || window.innerWidth;
@@ -121,11 +163,59 @@
     return next;
   }
 
+  function newYearFrameSrc(index) {
+    return santaSrc.replace(/f1\.png(?=$|\?)/, "f" + (index + 1) + ".png");
+  }
+
+  function preloadNewYearFrames() {
+    if (!isNewYear) return;
+    for (var i = 0; i < 4; i++) {
+      var src = newYearFrameSrc(i);
+      newYearFrames.push(src);
+      var preload = new Image();
+      preload.src = src;
+    }
+  }
+
+  function paintSpriteFrame() {
+    if (!isNewYear || !newYearFrames.length) return;
+    var src = newYearFrames[spriteFrame];
+    for (var i = 0; i < spriteImgs.length; i++) {
+      if (spriteImgs[i]) spriteImgs[i].src = src;
+    }
+  }
+
+  function stopSpriteLoop() {
+    if (spriteTimer) {
+      window.clearInterval(spriteTimer);
+      spriteTimer = 0;
+    }
+  }
+
+  function startSpriteLoop() {
+    stopSpriteLoop();
+    if (!isNewYear || reduceMotion || newYearFrames.length < 4) {
+      spriteFrame = 0;
+      paintSpriteFrame();
+      return;
+    }
+    spriteTimer = window.setInterval(function () {
+      if (document.hidden) return;
+      spriteFrame = (spriteFrame + 1) % newYearFrames.length;
+      paintSpriteFrame();
+    }, 150);
+  }
+
+  function trackSpriteImg(img) {
+    spriteImgs.push(img);
+    if (isNewYear) img.src = newYearFrames[spriteFrame] || santaSrc;
+  }
+
   function buildSanta() {
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "rc-holiday-santa";
-    btn.setAttribute("aria-label", "Santa Steven: click for a holiday surprise");
+    btn.setAttribute("aria-label", spriteName + ": click for a holiday surprise");
     btn.setAttribute("title", "Holiday surprise");
     var img = document.createElement("img");
     img.src = santaSrc;
@@ -134,14 +224,59 @@
     img.height = 176;
     img.decoding = "async";
     btn.appendChild(img);
+    trackSpriteImg(img);
     return btn;
   }
 
+  function clearGreeting() {
+    if (greetEl && greetEl.parentNode) greetEl.parentNode.removeChild(greetEl);
+    greetEl = null;
+  }
+
+  function placeGreeting() {
+    if (!greetEl || !scene || !scene.riser) return;
+    var riser = scene.riser.getBoundingClientRect();
+    var greetW = greetEl.offsetWidth || 168;
+    var greetH = greetEl.offsetHeight || 22;
+    var left = riser.left + riser.width / 2;
+    left = Math.max(greetW / 2 + 8, Math.min(left, window.innerWidth - greetW / 2 - 8));
+    var bottom = window.innerHeight - riser.top + 8;
+    var maxBottom = window.innerHeight - ((scene.ceilingY || 0) + greetH + 8);
+    if (bottom > maxBottom) bottom = Math.max(8, maxBottom);
+    greetEl.style.left = Math.round(left) + "px";
+    greetEl.style.bottom = Math.round(bottom) + "px";
+  }
+
+  function showGreeting() {
+    if (!scene || !scene.root) return;
+    clearGreeting();
+    greetEl = document.createElement("div");
+    greetEl.className = "rc-holiday-greet";
+    greetEl.setAttribute("role", "status");
+    if (isNewYear) {
+      var greetImg = document.createElement("img");
+      greetImg.src = greetSrc;
+      greetImg.alt = "Happy New Year!";
+      greetImg.width = 610;
+      greetImg.height = 50;
+      greetImg.decoding = "async";
+      greetEl.appendChild(greetImg);
+      greetImg.addEventListener("load", placeGreeting);
+    } else {
+      greetEl.textContent = greetText;
+    }
+    scene.root.appendChild(greetEl);
+    placeGreeting();
+    window.requestAnimationFrame(placeGreeting);
+  }
+
+  preloadNewYearFrames();
   var lights = buildLights();
   var santa = buildSanta();
   header.appendChild(lights);
   header.appendChild(santa);
   startBulbBlinks();
+  startSpriteLoop();
 
   function isShown(el) {
     if (!el) return false;
@@ -300,6 +435,7 @@
   function layout() {
     refreshLights();
     placeSanta();
+    placeGreeting();
   }
 
   layout();
@@ -403,6 +539,7 @@
     var cap = document.createElement("canvas");
     cap.className = "rc-holiday-santa-cap";
     riser.appendChild(img);
+    trackSpriteImg(img);
     riser.appendChild(cap);
 
     root.appendChild(back);
@@ -621,6 +758,7 @@
     scene.santaRide = bottom;
     scene.riser.style.bottom = Math.round(bottom) + "px";
     syncFrontDrift();
+    placeGreeting();
   }
 
   function fillTallDrift() {
@@ -795,14 +933,16 @@
     if (scene) {
       window.removeEventListener("resize", onSceneResize);
       document.removeEventListener("visibilitychange", onSceneVisibility);
+      spriteImgs = spriteImgs.filter(function (img) { return img !== scene.img; });
       clearNode(scene.root);
     }
     scene = null;
     sceneActive = false;
     busy = false;
     santa.classList.remove("is-busy");
-    santa.setAttribute("aria-label", "Santa Steven: click for a holiday surprise");
+    santa.setAttribute("aria-label", spriteName + ": click for a holiday surprise");
     santa.setAttribute("title", "Holiday surprise");
+    clearGreeting();
   }
 
   function dismissScene() {
@@ -851,8 +991,9 @@
     scene = createScene();
     sceneActive = true;
     santa.classList.add("is-busy");
-    santa.setAttribute("aria-label", "Santa Steven: click to end the holiday surprise");
+    santa.setAttribute("aria-label", spriteName + ": click to end the holiday surprise");
     santa.setAttribute("title", "End holiday surprise");
+    showGreeting();
     fitCanvas(scene.back);
     fitCanvas(scene.front);
     resetDrifts(false);

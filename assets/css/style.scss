@@ -2057,7 +2057,8 @@ input,select,button,textarea,.rcs-page input,.rcs-bar,
   .adblock-notice .tip-line{margin:8px 0 0;font-size:13px}
 }
 
-/* ---- Annual holiday header (Dec 1 – Jan 6). Injected only while active. ---- */
+/* ---- Annual holiday header. Injected only while a holiday window is active.
+   Christmas: Dec 1–Dec 30. New Year: Dec 31–Jan 15. Dates live in holiday-banner.js. ---- */
 html.rc-holiday header.site{position:relative;overflow:visible;z-index:7}
 .rc-holiday-lights{
   position:absolute;left:0;right:0;bottom:-1px;height:14px;
@@ -2081,6 +2082,8 @@ html.rc-holiday header.site{position:relative;overflow:visible;z-index:7}
 .rc-holiday-bulb--gold{background:#ffbf3c;color:#ffbf3c}
 .rc-holiday-bulb--green{background:#2ecc71;color:#2ecc71}
 .rc-holiday-bulb--cyan{background:#3cc8ff;color:#3cc8ff}
+.rc-holiday-bulb--blue{background:#2f8dff;color:#2f8dff}
+.rc-holiday-bulb--white{background:#f4f8ff;color:#d7e8ff}
 .rc-holiday-bulb.is-dim{box-shadow:0 0 2px 0 currentColor}
 .rc-holiday-bulb.is-bright{box-shadow:0 0 9px 2px currentColor}
 .rc-holiday-santa{
@@ -2094,6 +2097,19 @@ header.site .rc-holiday-santa img{
   width:auto;height:100%;max-width:none;border:0;border-radius:0;
   image-rendering:pixelated;image-rendering:crisp-edges;
   pointer-events:none;display:block;
+}
+.rc-holiday-greet{
+  position:absolute;bottom:188px;z-index:19;transform:translateX(-50%);
+  padding:4px 8px;background:#1f1f1f;color:#ffe58a;
+  font:700 12px var(--font-accent);letter-spacing:0;white-space:nowrap;
+  pointer-events:none;box-shadow:0 0 10px rgba(255,214,90,.55);
+}
+html.rc-holiday-newyear .rc-holiday-greet{
+  padding:0;background:transparent;box-shadow:none;
+}
+html.rc-holiday-newyear .rc-holiday-greet img{
+  display:block;width:auto;height:20px;max-width:none;border:0;border-radius:0;
+  image-rendering:pixelated;image-rendering:crisp-edges;
 }
 .rc-holiday-scene{
   position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6;
@@ -2130,6 +2146,8 @@ header.site .rc-holiday-santa img{
   .rc-holiday-bulb{width:7px;height:9px}
   .rc-holiday-riser{right:10px}
   .rc-holiday-riser img{height:132px}
+  .rc-holiday-greet{bottom:148px;font-size:10px}
+  html.rc-holiday-newyear .rc-holiday-greet img{height:16px}
 }
 @media (prefers-reduced-motion:reduce){
   .rc-holiday-bulb,
