@@ -1,12 +1,11 @@
 {%- comment -%}
   Short affiliate disclosure, shared by the footer and the gadgets page.
-  variant="footer" keeps the existing footer label. The sentence itself
-  is the same in both places, and uses "on this page" because those
-  surfaces are not posts.
+  These surfaces are not posts, so the sentence says "on this site"
+  and does not use the Disclosure Statement label.
 {%- endcomment -%}
-{%- capture aff_statement -%}Some links on this page are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.{%- endcapture -%}
+{%- capture aff_statement -%}Some links on this site are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.{%- endcapture -%}
 {%- if include.variant == "footer" -%}
-<i><b>Disclosure Statement:</b> {{ aff_statement }}</i>
+<i>{{ aff_statement }}</i>
 {%- else -%}
-<p class="affiliate-disclosure"><strong>Disclosure:</strong> {{ aff_statement }}</p>
+<p class="affiliate-disclosure">{{ aff_statement }}</p>
 {%- endif -%}
