@@ -1,6 +1,8 @@
 ---
 layout: post
-title: 'HOWTO: Connect Chromecast to hotel (captive portal) Wi-Fi'
+title: 'Connect Chromecast to Hotel Wi-Fi with a Captive Portal'
+seo_title: 'Connect Chromecast to Hotel Captive Portal Wi-Fi'
+description: 'Connect a Chromecast to hotel captive portal Wi-Fi from a Mac: match the Chromecast MAC address, log in, then restore the Mac.'
 date: '2015-11-29'
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
@@ -23,6 +25,16 @@ kind: how-to
 The Chromecast, while a great device, has one huge flaw. Unlike the [Amazon Fire TV (or Stick)][amazon], it does not have a way to authenticate into a hotel that has a captive portal web page. This is an omission I would like to see Google include. Without a remote, this could be difficult to include. No worries though. There is a way to use your Chromecast in **some** hotels and this post will show you how to do so using your Mac.
 
 > **NOTE:** This process will work for Linux users. Windows users with [Cygwin][cygwin] can likely follow along. I have not verified. This post is dated and while it works with older Chromecast devices, it may not work with a newer Google TV with Chromecast. I have a whole new process I use in 2022. I should post it!
+
+## Quick answer
+
+If you're trying to get a Chromecast onto hotel Wi-Fi that shows a login page, this is the short version of the Mac process I used:
+
+- The Chromecast itself has no way to authenticate a hotel captive portal page.
+- Note your Mac's MAC address from the `ether` line in `ifconfig`, and the Chromecast MAC from the setup screen or the back of the dongle.
+- Temporarily set the Mac Wi-Fi MAC to the Chromecast MAC, join the hotel network, and complete the login page.
+- Restore the Mac's original MAC with a reboot or the restore command, then plug the Chromecast back in and finish setup.
+- This worked for me in many independent hotels and Marriott properties. It may not work on every hotel network, and it may not work with a newer Google TV with Chromecast.
 
 # Determine your Mac's MAC address
 The first step is to determine the MAC address of your Mac. A MAC address is a unique device ID assigned to all network devices. Hotel captive portal Wi-Fi systems use this address to identify which devices connect and what rights they have on the network. Here's how to display the MAC address of your Mac's Wi-Fi adapter.
@@ -108,5 +120,12 @@ The Chromecast should automatically connect to the hotel Wi-Fi network without n
 * Use a compatible device that is on the same hotel Wi-Fi network and try to cast video or audio to the Chromecast
 
 I believe the process above is accurate. Give it a shot and let me know. Please remember, this may not work on all hotel Wi-Fi networks. I've found it works in many independent hotels and within Marriott properties. I cannot verify for other hotel chains. If it works or does not work for you, please leave a comment below and include the hotel chain so we all benefit.
+
+### Related retroCombs Posts {#related-posts}
+
+- [OPEN THE BOX and FIRST USE: Chromecast with Google TV (and the Google TV Android app)](/chromecast-googletv-unbox)
+- [What's in my technology travel bag?](/gadgets/2020/02/02/technology-travel-bag.html)
+- [Android TV Boxes I've Tested: vSeeBox, Colabox, Digibox, EVPad, SuperBOX and SeekBox Compared](/android-tv-box-comparison)
+- [SuperBOX S8 Ultra First Look: Aluminum Case, 128GB, and a Backlit Remote](/superbox-s8-ultra)
 
 *Photo: [@iannnnn](https://commons.wikimedia.org/wiki/File:View_of_HDMI_plug_of_first-generation_Chromecast_in_hand.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons.*
