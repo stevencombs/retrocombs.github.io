@@ -28,16 +28,90 @@
       text === "affiliate links" ||
       text === "related links" ||
       text === "recommended links" ||
-      text === "video mention links"
+      text === "video mention links" ||
+      text === "sources" ||
+      text === "resources" ||
+      text === "gear mentioned" ||
+      text === "related posts" ||
+      text === "related posts and videos" ||
+      text === "related retrocombs posts" ||
+      text === "my related videos"
     ) {
       return true;
     }
+    if (text.indexOf("official ") === 0 && text.indexOf("resources") !== -1) return true;
+    if (text.slice(-10) === " resources") return true;
     return (
       text.indexOf("links mentioned") === 0 ||
       text.indexOf("links in this") === 0 ||
       text.indexOf("links from") === 0 ||
       text.indexOf("links for this") === 0
     );
+  }
+
+  function needsPlainLinkList(el) {
+    var text = headingText(el);
+    return (
+      text === "sources" ||
+      text === "resources" ||
+      text === "gear mentioned" ||
+      text === "related posts" ||
+      text === "related posts and videos" ||
+      text === "related retrocombs posts" ||
+      text === "my related videos" ||
+      text.slice(-10) === " resources" ||
+      (text.indexOf("official ") === 0 && text.indexOf("resources") !== -1)
+    );
+  }
+
+  function linkListPrefix(nodes) {
+    var kept = [nodes[0]];
+    var i;
+    for (i = 1; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (!node || node.nodeType !== 1) continue;
+      if (node.tagName === "UL" || node.tagName === "OL" || node.tagName === "HR" || isDisclosure(node)) {
+        kept.push(node);
+        continue;
+      }
+      break;
+    }
+    return kept;
+  }
+
+  function isPlainLinkList(nodes) {
+    var links = 0;
+    var i;
+    for (i = 1; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (!node || node.nodeType !== 1) continue;
+      if (node.tagName === "HR") continue;
+      if (isDisclosure(node)) continue;
+      if (node.tagName === "UL" || node.tagName === "OL") {
+        links += node.querySelectorAll("a[href]").length;
+        if (!links) {
+          var items = node.querySelectorAll("li");
+          var k;
+          for (k = 0; k < items.length; k++) {
+            if (/https?:\/\//i.test(items[k].textContent || "")) links++;
+          }
+        }
+        continue;
+      }
+      if (node.tagName === "P") {
+        var text = (node.textContent || "").replace(/\s+/g, " ").trim();
+        var anchors = node.querySelectorAll("a[href]").length;
+        if (anchors && text.length < 280) {
+          links += anchors;
+          continue;
+        }
+        if (!text) continue;
+        return false;
+      }
+      if (/^H[1-6]$/.test(node.tagName)) return false;
+      return false;
+    }
+    return links > 0;
   }
 
   function isDisclosure(node) {
@@ -84,6 +158,10 @@
       var heading = headings[i];
       if (!isLinksHeading(heading) || alreadyClaimed(heading)) continue;
       var section = collectSection(heading);
+      if (needsPlainLinkList(heading)) {
+        section = linkListPrefix(section);
+        if (!isPlainLinkList(section)) continue;
+      }
       for (j = 0; j < section.length; j++) claimed.push(section[j]);
       for (j = 0; j < section.length; j++) {
         var node = section[j];
@@ -93,7 +171,33 @@
         movable.push(node);
       }
     }
-    return movable;
+    return orderAffiliateFirst(movable);
+  }
+
+  function orderAffiliateFirst(nodes) {
+    var start = 0;
+    if (nodes.length && nodes[0].tagName === "H2" && headingText(nodes[0]) === "links") start = 1;
+    while (start < nodes.length && !/^H[23]$/.test(nodes[start].tagName)) start++;
+    var affiliateStart = -1;
+    var affiliateEnd = -1;
+    var i;
+    for (i = start; i < nodes.length; i++) {
+      if (!/^H[23]$/.test(nodes[i].tagName)) continue;
+      if (headingText(nodes[i]) !== "affiliate links") continue;
+      affiliateStart = i;
+      affiliateEnd = nodes.length;
+      var level = Number(nodes[i].tagName.charAt(1));
+      var j;
+      for (j = i + 1; j < nodes.length; j++) {
+        if (/^H[1-6]$/.test(nodes[j].tagName) && Number(nodes[j].tagName.charAt(1)) <= level) {
+          affiliateEnd = j;
+          break;
+        }
+      }
+      break;
+    }
+    if (affiliateStart <= start) return nodes;
+    return nodes.slice(0, start).concat(nodes.slice(affiliateStart, affiliateEnd), nodes.slice(start, affiliateStart), nodes.slice(affiliateEnd));
   }
 
   function tocItems() {
@@ -154,38 +258,9 @@
     }
   }
 
-  function cardHasAffiliateLinks() {
-    var headings = cardBody.querySelectorAll("h2, h3");
-    var i;
-    for (i = 0; i < headings.length; i++) {
-      if (headingText(headings[i]) === "affiliate links") return true;
-    }
-    var links = cardBody.querySelectorAll("a[href]");
-    for (i = 0; i < links.length; i++) {
-      var rel = (links[i].getAttribute("rel") || "").toLowerCase();
-      var href = (links[i].getAttribute("href") || "").toLowerCase();
-      if (rel.indexOf("sponsored") !== -1) return true;
-      if (
-        href.indexOf("amzn.to") !== -1 ||
-        href.indexOf("link.amazon") !== -1 ||
-        href.indexOf("tag=") !== -1 ||
-        href.indexOf("ebay.us") !== -1 ||
-        href.indexOf("utm_medium=affiliate") !== -1 ||
-        href.indexOf("referral_code=") !== -1
-      ) {
-        return true;
-      }
-    }
-    return false;
-  }
-
   function addAffiliateNote() {
     var existing = cardBody.querySelector(".post-links-card-note");
     if (existing) existing.parentNode.removeChild(existing);
-    if (!cardHasAffiliateLinks()) return;
-    var note = document.createElement("p");
-    note.className = "post-links-card-note";
-    note.textContent = "I may earn a commission from these links.";
     var affiliateHeading = null;
     var headings = cardBody.querySelectorAll("h2, h3");
     var i;
@@ -195,12 +270,14 @@
         break;
       }
     }
-    if (affiliateHeading && affiliateHeading.nextSibling) {
+    if (!affiliateHeading) return;
+    var note = document.createElement("p");
+    note.className = "post-links-card-note";
+    note.textContent = "I may earn a commission from these links.";
+    if (affiliateHeading.nextSibling) {
       affiliateHeading.parentNode.insertBefore(note, affiliateHeading.nextSibling);
-    } else if (affiliateHeading) {
-      affiliateHeading.parentNode.appendChild(note);
     } else {
-      cardBody.insertBefore(note, cardBody.firstChild);
+      affiliateHeading.parentNode.appendChild(note);
     }
   }
 
