@@ -1,3 +1,15 @@
+{%- comment -%}
+  Printed when affiliate-links.html finds affiliate URLs.
+  If the page already has a Disclosure Statement paragraph, skip this
+  note so readers do not see two disclosures. Otherwise print Steven's
+  approved wording (Dec 30, 2026).
+{%- endcomment -%}
 {%- if has_affiliate_links -%}
-<p class="affiliate-note">Some links on this page are affiliate links. If you make a purchase through them, this site may earn a commission.</p>
+  {%- assign aff_disclosure_src = content | default: "" -%}
+  {%- if aff_disclosure_src == "" -%}
+    {%- assign aff_disclosure_src = page.content | default: "" -%}
+  {%- endif -%}
+  {%- unless aff_disclosure_src contains "Disclosure Statement" -%}
+<p class="affiliate-note"><strong>Disclosure Statement:</strong> Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
+  {%- endunless -%}
 {%- endif -%}
