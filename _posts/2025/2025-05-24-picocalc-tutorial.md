@@ -1,6 +1,7 @@
 ---
 layout: post
 title: 'PicoCalc Out-of-Box Tutorial: Assembly, BASIC, GPIO & Firmware'
+seo_title: 'PicoCalc Tutorial: Assembly, MMBasic, GPIO, and Firmware'
 date: '2025-05-24'
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
@@ -19,6 +20,7 @@ tags:
   - firmware
   - maker
   - video
+description: 'My PicoCalc out-of-box tutorial shows how I assembled the kit, used MMBasic, saved programs to the SD card, blinked an LED on GPIO, and loaded firmware.'
 image:
   path: /images/posts/2025-05-24-picocalc-tutorial.jpg
   width: 1280
@@ -48,9 +50,20 @@ This post is the text companion to my @retroCombs-tech video. It walks through e
 
 *Full disclosure: Clockwork sent me this PicoCalc kit.*
 
+## QUICK ANSWER {#quick-answer}
+
+If you just opened a PicoCalc kit, this is the short version of what I did:
+
+- It's a kit you build yourself: a Raspberry Pi Pico, a 320x320 IPS color screen, a backlit QWERTY keyboard, speakers, an SD card slot, and GPIO pins.
+- It runs on 18650 lithium cells, works with just one, and the kit ships without batteries.
+- Power on and it boots straight into MMBasic at a `>` prompt. `B:` is the SD card and `A:` is the Pico's internal flash.
+- Save your program before you run it, and press `Shift` + `Esc` if you need to stop a running program.
+- New firmware goes on through the Pico's micro USB port, not USB-C. After UF2 Loader is on the Pico, you can also pick firmware from the SD card.
+
 ## TABLE OF CONTENTS
 
 - [TABLE OF CONTENTS](#table-of-contents)
+- [QUICK ANSWER](#quick-answer)
 - [LINKS](#links)
   - [Video Mention Links](#video-mention-links)
   - [PicoCalc Accessories](#picocalc-accessories)
@@ -74,6 +87,7 @@ This post is the text companion to my @retroCombs-tech video. It walks through e
   - [A Blink Program](#a-blink-program)
 - [LOADING NEW FIRMWARE](#loading-new-firmware)
 - [EXTRA TIPS AND TRICKS](#extra-tips-and-tricks)
+- [Related retroCombs Posts](#related-posts)
 - [CONCLUSION](#conclusion)
 
 ---
@@ -404,6 +418,14 @@ A few extras I've picked up from the PicoMite manual and the community:
 - **Resistor values.** I use about 220 ohms in the video, and the PicoMite manual's own GP21 blink example uses 470 ohms. Both are safe for a typical LED at the Pico's 3.3 volts. The higher value just makes the LED a little dimmer.
 - **Be careful with the micro USB port while running on batteries.** Some forum members report that plugging the Pico's micro USB port into power while the PicoCalc is switched on with batteries installed can push current where it shouldn't. Others dispute this after reading the schematic, and Clockwork hasn't issued guidance. I flash firmware with the PicoCalc powered off, as in the video, and charge only through USB-C. (Unverified; see the [ClockworkPi Forum discussion](https://forum.clockworkpi.com/t/new-picocalc-battery-charging/22330).)
 - **Want Python?** Clockwork publishes MicroPython builds for the Pico, Pico 2, and Pico 2 W in the [GitHub Bin folder](https://github.com/clockworkpi/PicoCalc/tree/master/Bin/MicroPython). Flash one and you boot straight into a Python prompt.
+
+### Related retroCombs Posts {#related-posts}
+
+- [Clockwork Pi DevTerm A06 First Look: TRS-80 Model 100 Style](/clockwork-devterm-a06-first-look)
+- [How to Replace a Clockwork DevTerm LCD, Plus My Ribbon Hack](/devterm-replace-lcd)
+- [Can You Stream From the Clockwork uConsole? OBS Studio Tests](/uconsole-obs-streaming)
+- [Install the MEGA≡65 Emulator on the Clockwork uConsole](/mega65-uconsole)
+- [Hello Arduino! Your First Blink Sketch, Then and Now](/hello-arduino-blink)
 
 ## CONCLUSION
 

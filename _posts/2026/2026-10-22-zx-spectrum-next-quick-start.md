@@ -1,6 +1,7 @@
 ---
 layout: post
 title: 'ZX Spectrum Next Quick Start for the KS3 Issue 5 Board'
+seo_title: 'ZX Spectrum Next Quick Start: KS3 Issue 5 Setup'
 date: '2026-10-22'
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
@@ -18,7 +19,7 @@ tags:
   - raspberrypi
   - howto
   - video
-description: 'Set up a ZX Spectrum Next KS3 Issue 5 board: FAT32 SD card, Raspberry Pi Imager for the Pi accelerator, first boot, Wi-Fi, and NextBASIC.'
+description: 'ZX Spectrum Next quick start for a KS3 Issue 5 board: FAT32 SD card, first boot, video modes, Wi-Fi, NextBASIC, downloading games, and the Pi Zero accelerator.'
 image:
   path: /images/posts/2026-10-22-zx-spectrum-next-quick-start.jpg
   width: 1280
@@ -35,9 +36,20 @@ KS3 machines use the Issue 5 board. If yours is on the desk, this is the "now wh
 
 ![ZX Spectrum Next on my desk next to its Quick Start Guide card](/images/posts/2026-10-22-zx-spectrum-next-quick-start.jpg)
 
+## QUICK ANSWER {#quick-answer}
+
+If you just got a KS3 Next on the desk, this is the short version of what I worked through:
+
+- KS3 machines use the Issue 5 board, and the Next's own SD card is FAT32 (it does not read exFAT or NTFS).
+- On a new KS3 card, copy `sn-update-26.11a.dsu`, `install.bas`, and `updater.bas` into the root, then run the install and updater steps in this post.
+- Since there's no power button, plug everything in first, including the HDMI cable, then flip the inline switch on the power supply.
+- Wi-Fi is under **More > Tools**. The ESP module only connects to 2.4GHz networks, and the password can't contain spaces.
+- NextZXOS loads TAP and Z80 directly, while TZX files need a Raspberry Pi Zero accelerator or an external TZX player, and the Pi Zero 2 is not supported.
+
 ## TABLE OF CONTENTS {#table-of-contents}
 
 - [TABLE OF CONTENTS](#table-of-contents)
+- [QUICK ANSWER](#quick-answer)
 - [LINKS](#links)
   - [Video Mention Links](#video-mention-links)
   - [ZX Spectrum Next Accessories](#zx-spectrum-next-accessories)
@@ -62,6 +74,7 @@ KS3 machines use the Issue 5 board. If yours is on the desk, this is the "now wh
 - [ISSUE 3 / KS3: THE ISSUE 5 BOARD](#issue-3-what-new-owners-should-know)
 - [EXTRA TIPS AND TRICKS](#extra-tips-and-tricks)
 - [SOURCES](#sources)
+- [Related retroCombs Posts](#related-posts)
 - [CONCLUSION](#conclusion)
 
 ---
@@ -369,6 +382,12 @@ The KS3 Issue 5 steps, AlpineNext, and Raspberry Pi Imager notes were checked on
 - Wikipedia, VIC-20: <https://en.wikipedia.org/wiki/VIC-20>
 - em00k, ZXDB downloader: <https://github.com/em00k/next-zxdb-downloader>
 - My videos: Quick Start (<https://www.youtube.com/watch?v=v8Ts9xAVeJo>), unboxing (<https://www.youtube.com/watch?v=yuD-Q8eZbBQ>), and NextPi install (<https://www.youtube.com/watch?v=06S6ZSgc-w0>)
+
+### Related retroCombs Posts {#related-posts}
+
+- [ZX Spectrum Next NextPi Install Guide: Add a Raspberry Pi Zero Accelerator](/zx-spectrum-next-nextpi-install)
+- [ZX Spectrum Next KS2 to KS3: Motherboard Swap Step by Step](/zx-spectrum-next-ks2-to-ks3-swap)
+- [HOWTO: Install Super Retroboy on the Retroflag GPi Case](/gpicase)
 
 ## CONCLUSION {#conclusion}
 
