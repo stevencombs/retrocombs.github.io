@@ -8,6 +8,11 @@
   that is still open: Key to Keys, a User's Guide chapter list
   (guide-series / chlist), a topic board, a card row, or the Explore
   catalog.
+
+  Optional front matter first_ad_before names the h2 to place the first
+  in-article ad before. Posts without that key keep the default heading
+  index. The named heading still has to sit outside an open block. The
+  second in-article ad keeps its default heading index.
 {%- endcomment -%}
 {%- assign mode = include.mode | default: page.ads | default: "full" -%}
 {%- assign words = include.html | number_of_words -%}
@@ -22,9 +27,54 @@
   {%- endif -%}
   {%- if a < 2 and a != -1 -%}{%- assign a = 2 -%}{%- endif -%}
 {%- endif -%}
+{%- assign first_ad_before = page.first_ad_before | default: "" | append: "" | strip -%}
+{%- assign first_ad_before_cmp = first_ad_before | downcase -%}
+{%- assign override_first = false -%}
+{%- if first_ad_before != "" and a != -1 -%}
+  {%- for look in parts -%}
+    {%- unless forloop.first -%}
+      {%- assign look_heading = look | split: "</h2>" | first | downcase -%}
+      {%- if look_heading contains first_ad_before_cmp -%}{%- assign override_first = true -%}{%- endif -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- comment -%}
+  Keep the second ad on the heading the default first-ad landing would
+  have required. min_b is first-ad index plus 2, so moving the first ad
+  earlier must not pull the second ad forward.
+{%- endcomment -%}
+{%- assign default_first_i = -1 -%}
+{%- assign block_markers = "key-to-keys|guide-series|chlist|topic-board|cols|explore" | split: "|" -%}
+{%- if override_first -%}
+  {%- assign dry_so_far = parts.first -%}
+  {%- for part in parts -%}
+    {%- unless forloop.first -%}
+      {%- assign i = forloop.index0 -%}
+      {%- assign prev_index = i | minus: 1 -%}
+      {%- assign prev = parts[prev_index] -%}
+      {%- assign risky = false -%}
+      {%- if prev contains 'youtube' or prev contains '<iframe' or prev contains 'member-cta' or prev contains 'toc-box' -%}{%- assign risky = true -%}{%- endif -%}
+      {%- assign inside_block = false -%}
+      {%- for marker_name in block_markers -%}
+        {%- if inside_block == false -%}
+          {%- assign marker = 'class="' | append: marker_name | append: '"' -%}
+          {%- if dry_so_far contains marker -%}
+            {%- assign tail = dry_so_far | split: marker | last -%}
+            {%- assign open_divs = tail | split: '<div' | size | minus: 1 -%}
+            {%- assign close_divs = tail | split: '</div>' | size | minus: 1 -%}
+            {%- if open_divs >= close_divs -%}{%- assign inside_block = true -%}{%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if default_first_i == -1 and inside_block == false and a != -1 and i >= a and risky == false -%}
+        {%- assign default_first_i = i -%}
+      {%- endif -%}
+      {%- assign dry_so_far = dry_so_far | append: "<h2" | append: part -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endif -%}
 {%- assign placed_a = false -%}
 {%- assign so_far = "" -%}
-{%- assign block_markers = "key-to-keys|guide-series|chlist|topic-board|cols|explore" | split: "|" -%}
 {%- for part in parts -%}
   {%- if forloop.first -%}{{ part }}{%- assign so_far = part -%}{%- continue -%}{%- endif -%}
   {%- assign i = forloop.index0 -%}
@@ -44,10 +94,19 @@
       {%- endif -%}
     {%- endif -%}
   {%- endfor -%}
+  {%- if override_first -%}
+    {%- assign heading_chunk = part | split: "</h2>" | first | downcase -%}
+    {%- if inside_block == false and placed_a == false and heading_chunk contains first_ad_before_cmp -%}
+    {% include ad.html slot="in_article" %}{%- assign placed_a = true -%}{%- assign min_b = i | plus: 2 -%}{%- if default_first_i != -1 -%}{%- assign default_min_b = default_first_i | plus: 2 -%}{%- if default_min_b > min_b -%}{%- assign min_b = default_min_b -%}{%- endif -%}{%- endif -%}
+    {%- elsif inside_block == false and placed_a and b != -1 and i >= b and i >= min_b and risky == false -%}
+    {% include ad.html slot="in_article" %}{%- assign b = -1 -%}
+    {%- endif -%}
+  {%- else -%}
   {%- if inside_block == false and placed_a == false and a != -1 and i >= a and risky == false -%}
     {% include ad.html slot="in_article" %}{%- assign placed_a = true -%}{%- assign min_b = i | plus: 2 -%}
   {%- elsif inside_block == false and placed_a and b != -1 and i >= b and i >= min_b and risky == false -%}
     {% include ad.html slot="in_article" %}{%- assign b = -1 -%}
+  {%- endif -%}
   {%- endif -%}
   <h2{{ part }}
   {%- assign so_far = so_far | append: "<h2" | append: part -%}

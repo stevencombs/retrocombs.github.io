@@ -5,6 +5,7 @@ date: '2026-12-02'
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
 permalink: android-tv-box-comparison
+first_ad_before: THE BOXES AT A GLANCE
 channel: tech
 comments: yes
 categories: [gadgets, android]
