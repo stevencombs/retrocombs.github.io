@@ -20,7 +20,7 @@ tags:
   - firmware
   - maker
   - video
-description: 'PicoCalc out-of-box tutorial: assemble the kit, use MMBasic, save to the SD card, blink an LED on GPIO, and load firmware.'
+description: 'My PicoCalc out-of-box tutorial shows how I assembled the kit, used MMBasic, saved programs to the SD card, blinked an LED on GPIO, and loaded firmware.'
 image:
   path: /images/posts/2025-05-24-picocalc-tutorial.jpg
   width: 1280
@@ -57,7 +57,7 @@ If you just opened a PicoCalc kit, this is the short version of what I did:
 - It's a kit you build yourself: a Raspberry Pi Pico, a 320x320 IPS color screen, a backlit QWERTY keyboard, speakers, an SD card slot, and GPIO pins.
 - It runs on 18650 lithium cells, works with just one, and the kit ships without batteries.
 - Power on and it boots straight into MMBasic at a `>` prompt. `B:` is the SD card and `A:` is the Pico's internal flash.
-- Save before you run. `Shift` + `Esc` breaks a running program.
+- Save your program before you run it, and press `Shift` + `Esc` if you need to stop a running program.
 - New firmware goes on through the Pico's micro USB port, not USB-C. After UF2 Loader is on the Pico, you can also pick firmware from the SD card.
 
 ## TABLE OF CONTENTS

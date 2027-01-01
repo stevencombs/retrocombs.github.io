@@ -19,7 +19,7 @@ tags:
   - raspberrypi
   - howto
   - video
-description: 'ZX Spectrum Next quick start for a KS3 Issue 5 board: FAT32 SD card, first boot, Wi-Fi, NextBASIC, and the Pi Zero accelerator.'
+description: 'ZX Spectrum Next quick start for a KS3 Issue 5 board: FAT32 SD card, first boot, video modes, Wi-Fi, NextBASIC, downloading games, and the Pi Zero accelerator.'
 image:
   path: /images/posts/2026-10-22-zx-spectrum-next-quick-start.jpg
   width: 1280
@@ -40,11 +40,11 @@ KS3 machines use the Issue 5 board. If yours is on the desk, this is the "now wh
 
 If you just got a KS3 Next on the desk, this is the short version of what I worked through:
 
-- KS3 machines use the Issue 5 board. The Next's own SD card is FAT32. It does not read exFAT or NTFS.
+- KS3 machines use the Issue 5 board, and the Next's own SD card is FAT32 (it does not read exFAT or NTFS).
 - On a new KS3 card, copy `sn-update-26.11a.dsu`, `install.bas`, and `updater.bas` into the root, then run the install and updater steps in this post.
-- There's no power button. Plug everything in first, including the HDMI cable, then flip the inline switch on the power supply.
+- Since there's no power button, plug everything in first, including the HDMI cable, then flip the inline switch on the power supply.
 - Wi-Fi is under **More > Tools**. The ESP module only connects to 2.4GHz networks, and the password can't contain spaces.
-- NextZXOS loads TAP and Z80 directly. TZX files need a Raspberry Pi Zero accelerator. The Pi Zero 2 is not supported.
+- NextZXOS loads TAP and Z80 directly, while TZX files need a Raspberry Pi Zero accelerator or an external TZX player, and the Pi Zero 2 is not supported.
 
 ## TABLE OF CONTENTS {#table-of-contents}
 

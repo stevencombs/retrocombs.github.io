@@ -2,7 +2,7 @@
 layout: post
 title: 'Connect Chromecast to Hotel Wi-Fi with a Captive Portal'
 seo_title: 'Connect Chromecast to Hotel Captive Portal Wi-Fi'
-description: 'Connect a Chromecast to hotel captive portal Wi-Fi from a Mac: match the Chromecast MAC address, log in, then restore the Mac.'
+description: 'Connect an older Chromecast to hotel captive portal Wi-Fi from a Mac: match the Chromecast MAC address, log in, then restore the original Mac address.'
 date: '2015-11-29'
 author: 'Steven B. Combs, Ph.D.'
 email: 'steven@retrocombs.com'
@@ -26,11 +26,11 @@ The Chromecast, while a great device, has one huge flaw. Unlike the [Amazon Fire
 
 > **NOTE:** This process will work for Linux users. Windows users with [Cygwin][cygwin] can likely follow along. I have not verified. This post is dated and while it works with older Chromecast devices, it may not work with a newer Google TV with Chromecast. I have a whole new process I use in 2022. I should post it!
 
-## Quick answer
+## QUICK ANSWER {#quick-answer}
 
 If you're trying to get a Chromecast onto hotel Wi-Fi that shows a login page, this is the short version of the Mac process I used:
 
-- The Chromecast itself has no way to authenticate a hotel captive portal page.
+- The Chromecast itself has no way to sign in through a hotel captive portal page.
 - Note your Mac's MAC address from the `ether` line in `ifconfig`, and the Chromecast MAC from the setup screen or the back of the dongle.
 - Temporarily set the Mac Wi-Fi MAC to the Chromecast MAC, join the hotel network, and complete the login page.
 - Restore the Mac's original MAC with a reboot or the restore command, then plug the Chromecast back in and finish setup.
@@ -126,6 +126,6 @@ I believe the process above is accurate. Give it a shot and let me know. Please 
 - [OPEN THE BOX and FIRST USE: Chromecast with Google TV (and the Google TV Android app)](/chromecast-googletv-unbox)
 - [What's in my technology travel bag?](/gadgets/2020/02/02/technology-travel-bag.html)
 - [Android TV Boxes I've Tested: vSeeBox, Colabox, Digibox, EVPad, SuperBOX and SeekBox Compared](/android-tv-box-comparison)
-- [SuperBOX S8 Ultra First Look: Aluminum Case, 128GB, and a Backlit Remote](/superbox-s8-ultra)
+- [SuperBOX S8 Ultra First Look: Aluminum Case, 128 GB, and a Backlit Remote](/superbox-s8-ultra)
 
 *Photo: [@iannnnn](https://commons.wikimedia.org/wiki/File:View_of_HDMI_plug_of_first-generation_Chromecast_in_hand.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons.*
