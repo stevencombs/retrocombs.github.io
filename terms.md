@@ -6,6 +6,7 @@ permalink: /terms
 ads: false
 comments: false
 window: true
+hide_footer_disclosure: true
 ---
 
 Last updated: October 21, 2026

@@ -5,6 +5,7 @@ description: "Gadget posts from retroCombs: new acquisitions, honest takes, tips
 permalink: /gadgets
 ads: light
 wide: true
+hide_footer_disclosure: true
 ---
 
 <img class="category" src="/images/design/gadgets.svg" alt="" width="20%" />

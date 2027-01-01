@@ -21,7 +21,9 @@
     </div>
   </div>
   <div class="legal">
+    {% unless page.hide_footer_disclosure %}
     {% include affiliate-disclosure.html variant="footer" %}
+    {% endunless %}
     <p class="site-copy">© 2026 Steven B. Combs, Ph.D. All rights reserved.</p>
   </div>
 </footer>
