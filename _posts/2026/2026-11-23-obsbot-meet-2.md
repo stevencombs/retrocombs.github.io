@@ -93,7 +93,7 @@ Can one compact 4K webcam do face-camera duty on a monitor and then move to an o
 
 Promo code **269YUS10** is an exclusive 5% off at Amazon and the official OBSBOT store.
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ### Resources {#resources}
 

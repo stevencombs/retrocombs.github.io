@@ -30,7 +30,7 @@ Comments are stored in GitHub Discussions. Be civil. Do not post spam, harassmen
 
 ## Third-party and affiliate links
 
-The site links to other sites, including merchants. When you click links to merchants and make a purchase, this site can earn a commission. Affiliate programs and affiliations include, but are not limited to, Amazon, the eBay Partner Network, and others. Those sites have their own terms and privacy policies. Steven is not responsible for them.
+The site links to other sites, including merchants. Some links on this page are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. Those sites have their own terms and privacy policies. Steven is not responsible for them.
 
 ## retroCombs Channel Companion (YouTube API)
 

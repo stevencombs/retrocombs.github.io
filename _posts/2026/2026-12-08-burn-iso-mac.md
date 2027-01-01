@@ -53,7 +53,7 @@ People asked me this all the time in 2007: "I burned my .iso file to a CD, and i
 - 🐧 Ubuntu tutorial, How to burn a DVD on macOS: <https://ubuntu.com/tutorials/burn-a-dvd-on-macos>
 - 📰 OS X Daily, How to Burn Disc Images in Mac OS Without Disk Utility: <https://osxdaily.com/2015/11/22/burn-disc-images-os-x-finder/>
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ## SUPPORT THE BLOG AND CHANNEL {#support-the-blog-and-channel}
 

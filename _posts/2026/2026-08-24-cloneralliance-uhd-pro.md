@@ -126,7 +126,7 @@ These are the boxes I use when the source is analog. See [Better Boxes for VHS a
 - 🧠 microSD Cards: <https://amzn.to/3IYL3Kn>
 - 🔌 USB-C to Micro USB Adapter: <https://amzn.to/3Wkxxrr>
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ### My Related Videos {#my-related-videos}
 

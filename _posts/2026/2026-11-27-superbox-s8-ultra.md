@@ -99,7 +99,7 @@ On the carton I read 1000 Mbps Ethernet, Wi-Fi 6, 4 GB of RAM, 128 GB of storage
 
 The box already includes an HDMI cable and a USB-C power supply. I powered the Ultra from a USB-C source I already had on the bench so I did not have to use the included brick. The compact keyboard I used for a Bluetooth check was a handy USB-dongle unit, not my favorite sofa keyboard. The sofa keyboard I usually reach for is the [K809 Mini Wireless Keyboard with Touchpad](https://amzn.to/4ATykCI), which is also in the video description. The included remote is a different device: the SuperBOX **RC-200L**.
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ### Related posts and videos {#related-posts}
 

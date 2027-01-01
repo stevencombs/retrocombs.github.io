@@ -84,7 +84,7 @@ I spend long days at a desk with thin, single-speaker audio, and I finally wante
 
 The Ultra box already includes RCA, optical, and HDMI cables, plus a power cable and a phono ground adapter. I used the included optical cable for the permanent desk hookup and IKEA rechargeable batteries in the voice remote. I did not add a separate accessory purchase for this review.
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ### Resources {#resources}
 

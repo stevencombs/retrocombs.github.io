@@ -60,7 +60,7 @@ This post is the text companion to that unboxing. It covers what Arduino is, eve
 - 📝 The follow-up how-to: [Hello Arduino! Your First Blink Sketch, Then and Now](/hello-arduino-blink)
 - 📝 My later Arduino Hello World post (Elegoo kit): [BUILD & CODE: Arduino Hello World!](/arduino-hello-world)
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ## SUPPORT THE BLOG AND CHANNEL {#support-the-blog-and-channel}
 

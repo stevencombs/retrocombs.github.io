@@ -99,7 +99,7 @@ Below are the links you need to get the most out of your PicoCalc.
 - 🔋 18650 batteries: not included with the kit. Buy certified cells from a reputable seller, and see the battery notes below.
 - 💡 An LED, a resistor around 220 ohms, and a small breadboard for the GPIO project
 
-*When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ### PicoCalc and MMBasic Resources
 

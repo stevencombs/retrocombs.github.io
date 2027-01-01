@@ -80,7 +80,7 @@ This post is the text companion to my video. I edited it from my Halloween Eve l
 - 🕹️ Atari CX40+ Joystick: <https://amzn.to/479CFmD>
 - 💾 Floppy Disks: <https://amzn.to/3DrEOj1>
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ## SUPPORT THE BLOG AND CHANNEL {#support-the-blog-and-channel}
 

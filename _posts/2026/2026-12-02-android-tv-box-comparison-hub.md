@@ -91,7 +91,7 @@ Check each discount at checkout before you pay.
 - [vSeeBox α1 Review: A Linux Media Player That Walks Away From Android TV OS](/vseebox-alpha1)
 - [ClonerAlliance UHD Pro Review: A Standalone HDMI Recorder for Android TV Boxes](/cloneralliance-uhd-pro)
 
-*Disclosure Statement: When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to Amazon and the eBay Partner Network.*
+***Disclosure Statement:** Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.*
 
 ## SUPPORT THE BLOG AND CHANNEL {#support-the-blog-and-channel}
 
