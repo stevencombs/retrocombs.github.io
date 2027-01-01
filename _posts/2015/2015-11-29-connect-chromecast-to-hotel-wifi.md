@@ -126,6 +126,6 @@ I believe the process above is accurate. Give it a shot and let me know. Please 
 - [OPEN THE BOX and FIRST USE: Chromecast with Google TV (and the Google TV Android app)](/chromecast-googletv-unbox)
 - [What's in my technology travel bag?](/gadgets/2020/02/02/technology-travel-bag.html)
 - [Android TV Boxes I've Tested: vSeeBox, Colabox, Digibox, EVPad, SuperBOX and SeekBox Compared](/android-tv-box-comparison)
-- [SuperBOX S8 Ultra First Look: Aluminum Case, 128 GB, and a Backlit Remote](/superbox-s8-ultra)
+- [SuperBOX S8 Ultra First Look: Aluminum Case, 128GB, and a Backlit Remote](/superbox-s8-ultra)
 
 *Photo: [@iannnnn](https://commons.wikimedia.org/wiki/File:View_of_HDMI_plug_of_first-generation_Chromecast_in_hand.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons.*

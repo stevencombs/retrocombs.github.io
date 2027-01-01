@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'SuperBOX S8 Ultra First Look: Aluminum Case, 128 GB, and a Backlit Remote'
+title: 'SuperBOX S8 Ultra First Look: Aluminum Case, 128GB, and a Backlit Remote'
 seo_title: 'SuperBOX S8 Ultra First Look: Aluminum & 128GB'
 date: 2026-11-27 13:15:00 -0500
 author: 'Steven B. Combs, Ph.D.'
