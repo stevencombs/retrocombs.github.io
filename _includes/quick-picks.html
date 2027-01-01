@@ -16,10 +16,10 @@
   - url must come from Affiliate Links.txt (via Revenue). Leave it out when
     the product is marked "No affiliate link"; the card then shows no button.
   - No prices. Amazon prices change and the plan keeps static prices out.
-  - The block prints its own one-line disclosure above the cards whenever
-    any card has a url, so it never depends on the page. Inside a post or
-    page body, affiliate-links.html also adds rel="sponsored noopener" and
-    the top-of-post disclosure.
+  - The block prints Steven's approved disclosure above the cards whenever
+    any card has a url and the page does not already contain a Disclosure
+    Statement. Inside a post or page body, affiliate-links.html also adds
+    rel="sponsored noopener".
   - include.title overrides the heading.
 {%- endcomment -%}
 {%- assign qp_items = include.items -%}
@@ -33,7 +33,10 @@
 {%- assign qp_has_links = false -%}
 {%- for qp in qp_items -%}{%- if qp.url -%}{%- assign qp_has_links = true -%}{%- endif -%}{%- endfor -%}
 {%- if qp_has_links -%}
-<p class="quick-picks__disclosure">The buttons below are affiliate links. If you make a purchase through them, this site may earn a commission.</p>
+  {%- assign qp_disclosure_src = page.content | default: content | default: "" -%}
+  {%- unless qp_disclosure_src contains "Disclosure Statement" -%}
+<p class="quick-picks__disclosure"><strong>Disclosure Statement:</strong> Some links in this post are affiliate links, so I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
+  {%- endunless -%}
 {%- endif -%}
 <div class="quick-picks__grid">
 {%- for qp in qp_items -%}
