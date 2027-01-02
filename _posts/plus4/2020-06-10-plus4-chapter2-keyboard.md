@@ -82,17 +82,17 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 
 | Key     | Description   | Key  | Description |
 |:--------|:--------------|:-----|:------------|
-| `⇪`     | Caps Lock     | `F1` | Function 1  |
-| {% include cbm-key.html %}  | Commodore     | `F2` | Function 2  |
-| `⌃`     | Control       | `F3` | Function 3  |
-| `⎋`     | Escape        | `F4` | Function 4  |
-| `⌂`     | Clear/Home    | `F5` | Function 5  |
-| `⌫`     | Insert Delete | `F6` | Function 6  |
-| `⏎`     | Return        | `F7` | Function 7  |
-| `[R/S]` | Run/Stop      | `F8` | Help        |
-| `⇧`     | Shift         | `␣`  | Space       |
-| `↑`     | Cursor Up     | `↓`  | Cursor Down |
-| `→`     | Cursor Right  | `←`  | Cursor Left |
+| {% include key.html k="⇪" %}     | Caps Lock     | {% include key.html k="F1" %} | Function 1  |
+| {% include cbm-key.html %}  | Commodore     | {% include key.html k="F2" %} | Function 2  |
+| {% include key.html k="⌃" %}     | Control       | {% include key.html k="F3" %} | Function 3  |
+| {% include key.html k="⎋" %}     | Escape        | {% include key.html k="F4" %} | Function 4  |
+| {% include key.html k="⌂" %}     | Clear/Home    | {% include key.html k="F5" %} | Function 5  |
+| {% include key.html k="⌫" %}     | Insert Delete | {% include key.html k="F6" %} | Function 6  |
+| {% include key.html k="⏎" %}     | Return        | {% include key.html k="F7" %} | Function 7  |
+| {% include key.html k="[R/S]" %} | Run/Stop      | {% include key.html k="F8" %} | Help        |
+| {% include key.html k="⇧" %}     | Shift         | {% include key.html k="␣" %}  | Space       |
+| {% include key.html k="↑" %}     | Cursor Up     | {% include key.html k="↓" %}  | Cursor Down |
+| {% include key.html k="→" %}     | Cursor Right  | {% include key.html k="←" %}  | Cursor Left |
 
 ## Episode Errata
 
@@ -102,41 +102,41 @@ THANKS TO EVERYONE FOR THE FEEDBACK!!! It makes this project more fun and I'm (r
 
 In this episode I describe and demonstrate each of the items below:
 
-1. Upper-case versus lower-case mode: Default is upper-case graphics mode. Switch between them with `⇧` + {% include cbm-key.html %}.
+1. Upper-case versus lower-case mode: Default is upper-case graphics mode. Switch between them with {% include key.html k="⇧" %} + {% include cbm-key.html %}.
 
-    > **WARNING:** Don't use the ⇧ key when typing basic programs.
+    > **WARNING:** Don't use the {% include key.html k="⇧" %} key when typing basic programs.
 
-2. Run Stop `RS`: Stops a running program. `⇧` + `RS` loads and runs the first program on a disk drive
+2. Run Stop {% include key.html k="RS" %}: Stops a running program. {% include key.html k="⇧" %} + {% include key.html k="RS" %} loads and runs the first program on a disk drive
 
-    > **TIP:** If there is a program in memory, `⇧` + `RS` will also fail to load the first program on a disk drive, but will still execute the run command on the code in memory.
+    > **TIP:** If there is a program in memory, {% include key.html k="⇧" %} + {% include key.html k="RS" %} will also fail to load the first program on a disk drive, but will still execute the run command on the code in memory.
 
 3. Cursor Keys: Covered in last episode, but Plus/4 includes all four keys!
-4. Clear Home `⌂`: Home, clear, and clear window functions. Home moves the cursor to the top-left corner of the screen (home). `⇧` + `⌂` move to cursor to the home and clears the screen. 2 x `⌂` Clears the main and other windows (more on windowing in chapter 4).
-5. Control `⌃`: Works with other keys that we will learn throughout this series. `⌃` + S will pausing printing (!) and listing of a program. Any key resumes the listing.
+4. Clear Home {% include key.html k="⌂" %}: Home, clear, and clear window functions. Home moves the cursor to the top-left corner of the screen (home). {% include key.html k="⇧" %} + {% include key.html k="⌂" %} move to cursor to the home and clears the screen. 2 x {% include key.html k="⌂" %} Clears the main and other windows (more on windowing in chapter 4).
+5. Control {% include key.html k="⌃" %}: Works with other keys that we will learn throughout this series. {% include key.html k="⌃" %} + {% include key.html k="S" %} will pausing printing (!) and listing of a program. Any key resumes the listing.
 6. Commodore Key {% include cbm-key.html %}: Work with other keys. {% include cbm-key.html %} shift key for the left graphic characters on the keys, the bottom row of colors on the top number keys, and will slow down program scrolling.
 7. Color Controls:
 
-    * `⌃` + `9` = Reverse On
-    * `⌃` + `0` = Reverse Off
-    * `⌃` + `,` = Reverse On
-    * `⌃` + `.` = Reverse Off
+    * {% include key.html k="⌃" %} + {% include key.html k="9" %} = Reverse On
+    * {% include key.html k="⌃" %} + {% include key.html k="0" %} = Reverse Off
+    * {% include key.html k="⌃" %} + {% include key.html k="," %} = Reverse On
+    * {% include key.html k="⌃" %} + {% include key.html k="." %} = Reverse Off
 
-8. Escape Key `⎋`: Do not use like a shift (`⇧`) key. Tap `⎋` and then tap another key as shown below (I'm not covering them all but we will add in future chapters):
+8. Escape Key {% include key.html k="⎋" %}: Do not use like a shift ({% include key.html k="⇧" %}) key. Tap {% include key.html k="⎋" %} and then tap another key as shown below (I'm not covering them all but we will add in future chapters):
 
-    * `⎋`, `A` = Auto Insert
-    * `⎋`, `C` = Cancel Auto Insert
-    * `⎋`, `D` = Delete Line
-    * `⎋`, `I` = Insert Line
-    * `⎋`, `J` = Move to Beginning of Line
-    * `⎋`, `K` = Move to End of Line
-    * `⎋`, `L` = Screen Scrolling On
-    * `⎋`, `M` = Screen Scrolling Off
-    * `⎋`, `O` = Cancel Insert, Quote (Chapter 4), Reverse, and Flash
-    * `⎋`, `P` = Erase From Position to left
-    * `⎋`, `Q` = Erase from Position to Right
-    * `⎋`, `X` = Cancel an Escape functions
+    * {% include key.html k="⎋" %}, {% include key.html k="A" %} = Auto Insert
+    * {% include key.html k="⎋" %}, {% include key.html k="C" %} = Cancel Auto Insert
+    * {% include key.html k="⎋" %}, {% include key.html k="D" %} = Delete Line
+    * {% include key.html k="⎋" %}, {% include key.html k="I" %} = Insert Line
+    * {% include key.html k="⎋" %}, {% include key.html k="J" %} = Move to Beginning of Line
+    * {% include key.html k="⎋" %}, {% include key.html k="K" %} = Move to End of Line
+    * {% include key.html k="⎋" %}, {% include key.html k="L" %} = Screen Scrolling On
+    * {% include key.html k="⎋" %}, {% include key.html k="M" %} = Screen Scrolling Off
+    * {% include key.html k="⎋" %}, {% include key.html k="O" %} = Cancel Insert, Quote (Chapter 4), Reverse, and Flash
+    * {% include key.html k="⎋" %}, {% include key.html k="P" %} = Erase From Position to left
+    * {% include key.html k="⎋" %}, {% include key.html k="Q" %} = Erase from Position to Right
+    * {% include key.html k="⎋" %}, {% include key.html k="X" %} = Cancel an Escape functions
 
-9. Special Keys: Per the manual, the keyboard contains special keys such as: `£`, `π`, `<`, `>`, `[`, `]`, `←`, and `↑`.
+9. Special Keys: Per the manual, the keyboard contains special keys such as: {% include key.html k="£" %}, {% include key.html k="π" %}, {% include key.html k="<" %}, {% include key.html k=">" %}, {% include key.html k="[" %}, {% include key.html k="]" %}, {% include key.html k="←" %}, and {% include key.html k="↑" %}.
 10. Function Keys: Type the `KEY` command to display the functions of the keys as shown below:
 
     ```
@@ -151,9 +151,9 @@ In this episode I describe and demonstrate each of the items below:
     ```
     I demonstrate each function key.
 
-    > **TIP:** CHR$(34) = `"` and CHR$(13) = `⏎`
+    > **TIP:** CHR$(34) = `"` and CHR$(13) = {% include key.html k="⏎" %}
 
-    Function Keys `F4`, `F5`, `F6`, and `F7` require `⇧` and you can reprogram the keys as I demonstrate. A soft reset will retain the reprogramming and a hard reset will clear the reprogramming.
+    Function Keys {% include key.html k="F4" %}, {% include key.html k="F5" %}, {% include key.html k="F6" %}, and {% include key.html k="F7" %} require {% include key.html k="⇧" %} and you can reprogram the keys as I demonstrate. A soft reset will retain the reprogramming and a hard reset will clear the reprogramming.
 
 ## Random Thoughts
 

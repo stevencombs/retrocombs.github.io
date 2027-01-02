@@ -89,17 +89,17 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 
 | Key     | Description   | Key  | Description |
 |:--------|:--------------|:-----|:------------|
-| `⇪`     | Caps Lock     | `F1` | Function 1  |
-| {% include cbm-key.html %}  | Commodore     | `F2` | Function 2  |
-| `⌃`     | Control       | `F3` | Function 3  |
-| `⎋`     | Escape        | `F4` | Function 4  |
-| `⌂`     | Clear/Home    | `F5` | Function 5  |
-| `⌫`     | Insert Delete | `F6` | Function 6  |
-| `⏎`     | Return        | `F7` | Function 7  |
-| `[R/S]` | Run/Stop      | `F8` | Help        |
-| `⇧`     | Shift         | `␣`  | Space       |
-| `↑`     | Cursor Up     | `↓`  | Cursor Down |
-| `→`     | Cursor Right  | `←`  | Cursor Left |
+| {% include key.html k="⇪" %}     | Caps Lock     | {% include key.html k="F1" %} | Function 1  |
+| {% include cbm-key.html %}  | Commodore     | {% include key.html k="F2" %} | Function 2  |
+| {% include key.html k="⌃" %}     | Control       | {% include key.html k="F3" %} | Function 3  |
+| {% include key.html k="⎋" %}     | Escape        | {% include key.html k="F4" %} | Function 4  |
+| {% include key.html k="⌂" %}     | Clear/Home    | {% include key.html k="F5" %} | Function 5  |
+| {% include key.html k="⌫" %}     | Insert Delete | {% include key.html k="F6" %} | Function 6  |
+| {% include key.html k="⏎" %}     | Return        | {% include key.html k="F7" %} | Function 7  |
+| {% include key.html k="[R/S]" %} | Run/Stop      | {% include key.html k="F8" %} | Help        |
+| {% include key.html k="⇧" %}     | Shift         | {% include key.html k="␣" %}  | Space       |
+| {% include key.html k="↑" %}     | Cursor Up     | {% include key.html k="↓" %}  | Cursor Down |
+| {% include key.html k="→" %}     | Cursor Right  | {% include key.html k="←" %}  | Cursor Left |
 
 ## Episode Errata
 
@@ -115,7 +115,7 @@ THANKS TO EVERYONE FOR THE FEEDBACK!!! It makes this project more fun and I'm (r
 
 ## Built-In Software
 
-The Plus/4 includes four built-in software packages that are covered in their own user's manual that's even thicker than computer's user manual. To load built-in software, press the `F1` key ([see last episode](/plus4-3)). To exit this software you have to reset or power on/off the Plus/4.
+The Plus/4 includes four built-in software packages that are covered in their own user's manual that's even thicker than computer's user manual. To load built-in software, press the {% include key.html k="F1" %} key ([see last episode](/plus4-3)). To exit this software you have to reset or power on/off the Plus/4.
 
 ## Cartridges
 
@@ -133,7 +133,7 @@ The [Commodore 1531](https://www.c64-wiki.com/wiki/Commodore_1531) and tapes are
 
 * Insert a cassette into Datasette (cue up a .tap file on the Tapuino using the LCD screen an momentary switches)
 * Rewind tape to beginning or FFW or RW to a time code (no action required)
-* Type `LOAD` (or use the shortcut: `L` then `⇧ + o`) and press `⏎`. The computer will display:
+* Type `LOAD` (or use the shortcut: {% include key.html k="L" %} then {% include key.html k="⇧" %} + {% include key.html k="o" %}) and press {% include key.html k="⏎" %}. The computer will display:
 
     `PRESS PLAY ON TAPE`
 
@@ -151,14 +151,14 @@ If the program is a basic program, you can use the `LIST` command to view and mo
 
 * Insert a cassette into Datasette (Select the Save option on the Tapuino and choose manual or automatic naming of the .tap file)
 * Rewind tape to beginning or FFW or RW to a time code (no action required)
-* Type `SAVE "PROGRAM NAME"` (alpha-numeric up to 16 characters and you can get creative with upper-lower case modes) and press `⏎`. The computer will display:
+* Type `SAVE "PROGRAM NAME"` (alpha-numeric up to 16 characters and you can get creative with upper-lower case modes) and press {% include key.html k="⏎" %}. The computer will display:
 
     `PRESS RECORD AND PLAY ON TAPE`
 
 * Press the Play button (Select Play on the Tapuino)
 * The screen will blank and when the program is saved, will display `READY`
 
-> For both the `LOAD` and `SAVE` command, press `RS` to stop the process. For `SAVE`, press `RS` first then press stop on the Datasette.
+> For both the `LOAD` and `SAVE` command, press {% include key.html k="RS" %} to stop the process. For `SAVE`, press {% include key.html k="RS" %} first then press stop on the Datasette.
 
 ## Diskette
 
@@ -167,7 +167,7 @@ If the program is a basic program, you can use the `LIST` command to view and mo
 ### Load a program on diskette:
 
 * Insert a diskette into disk drive and close the protective door (load a .d64 image on the Pi1541)
-* Type `DLOAD "PROGRAM NAME"` or `F2` followed by the program name and press `⏎`.
+* Type `DLOAD "PROGRAM NAME"` or {% include key.html k="F2" %} followed by the program name and press {% include key.html k="⏎" %}.
 
 > **NOTE:** I believe the DSAVE, DLOAD, and DIRECTORY commands were added with the Commodore 128. The old muscle memory remembers, `LOAD "FILENAME",8,1`
 
@@ -206,7 +206,7 @@ More information on the `HEADER` command is on page 101 (The Plus/4 Encyclopedia
 ### Save a programs on diskette
 
 * Insert a diskette into the disk drive (load a .d64 image on the Pi1541)
-* Type `DSAVE "PROGRAM NAME"` (same name constraints as cassette drive storage) and press `⏎`. The computer will display:
+* Type `DSAVE "PROGRAM NAME"` (same name constraints as cassette drive storage) and press {% include key.html k="⏎" %}. The computer will display:
 
     `PRESS PLAY AND RECORD`
 
@@ -217,7 +217,7 @@ More information on the `HEADER` command is on page 101 (The Plus/4 Encyclopedia
 ## The DIRECTORY command
 
 * Insert a diskette into the disk drive
-* Type `DIRECTORY` + `⏎`, or press `F3`, and the Plus/4 will display the contents of a diskette drive
+* Type `DIRECTORY` + {% include key.html k="⏎" %}, or press {% include key.html k="F3" %}, and the Plus/4 will display the contents of a diskette drive
 
 > **TIP:** Type `DIRECTORY "MY*"`. The Plus/4 will display all files that start with `MY`.
 
@@ -225,7 +225,7 @@ More information on the `HEADER` command is on page 101 (The Plus/4 Encyclopedia
 
 The `SCRATCH` command deletes a program on the diskette.
 
-* Type `SCRATCH` `"PROGRAM NAME"` + `⏎`
+* Type `SCRATCH` `"PROGRAM NAME"` + {% include key.html k="⏎" %}
 * The program will be permanently deleted from the diskette
 
 ## Modern additions to Chapter 3

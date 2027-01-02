@@ -88,17 +88,17 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 
 | Key     | Description   | Key  | Description |
 |:--------|:--------------|:-----|:------------|
-| `⇪`     | Caps Lock     | `F1` | Function 1  |
-| {% include cbm-key.html %}  | Commodore     | `F2` | Function 2  |
-| `⌃`     | Control       | `F3` | Function 3  |
-| `⎋`     | Escape        | `F4` | Function 4  |
-| `⌂`     | Clear/Home    | `F5` | Function 5  |
-| `⌫`     | Insert Delete | `F6` | Function 6  |
-| `⏎`     | Return        | `F7` | Function 7  |
-| `[R/S]` | Run/Stop      | `F8` | Help        |
-| `⇧`     | Shift         | `␣`  | Space       |
-| `↑`     | Cursor Up     | `↓`  | Cursor Down |
-| `→`     | Cursor Right  | `←`  | Cursor Left |
+| {% include key.html k="⇪" %}     | Caps Lock     | {% include key.html k="F1" %} | Function 1  |
+| {% include cbm-key.html %}  | Commodore     | {% include key.html k="F2" %} | Function 2  |
+| {% include key.html k="⌃" %}     | Control       | {% include key.html k="F3" %} | Function 3  |
+| {% include key.html k="⎋" %}     | Escape        | {% include key.html k="F4" %} | Function 4  |
+| {% include key.html k="⌂" %}     | Clear/Home    | {% include key.html k="F5" %} | Function 5  |
+| {% include key.html k="⌫" %}     | Insert Delete | {% include key.html k="F6" %} | Function 6  |
+| {% include key.html k="⏎" %}     | Return        | {% include key.html k="F7" %} | Function 7  |
+| {% include key.html k="[R/S]" %} | Run/Stop      | {% include key.html k="F8" %} | Help        |
+| {% include key.html k="⇧" %}     | Shift         | {% include key.html k="␣" %}  | Space       |
+| {% include key.html k="↑" %}     | Cursor Up     | {% include key.html k="↓" %}  | Cursor Down |
+| {% include key.html k="→" %}     | Cursor Right  | {% include key.html k="←" %}  | Cursor Left |
 
 ## Video Introduction
 
@@ -267,7 +267,7 @@ Make music is as simple as programming your own piano on the Commodore Plus/4 as
 ```
 **💾 On Disk:** `08 PIANO`
 
-To use the your new 8-bit piano, hit keys 1 → 8. Press the space bar to exit the program. This simple piano is limited in musical range; however, with the information provided in the previous sections, can you figure out how to enhance this piano program? Notice the fun use of color to modify the screen as you type in your song.
+To use the your new 8-bit piano, hit keys {% include key.html k="1" %} → {% include key.html k="8" %}. Press the {% include key.html k="space bar" %} to exit the program. This simple piano is limited in musical range; however, with the information provided in the previous sections, can you figure out how to enhance this piano program? Notice the fun use of color to modify the screen as you type in your song.
 
 > **NOTE:** This was another program in the manual that had errors. The largest error was the omission of the `IF` statement in the second command in line `50`. I added a line that lets the program exit gracefully. Without the modification to line `100` the program can exit (pressing the space bar) and leave the screen unreadable. In addition to this change, I added a coordinating border color change to line 80.
 
