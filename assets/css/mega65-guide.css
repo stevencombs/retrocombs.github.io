@@ -112,6 +112,10 @@ blockquote{margin:16px 0;padding:12px 14px;border:2px solid var(--ink);backgroun
 .key{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-height:28px;padding:2px 8px;margin:0 2px 2px 0;border:2px solid var(--ink);border-bottom-width:4px;border-radius:0;background:#FFF8EA;font-family:var(--font-code);font-size:13px;line-height:1;white-space:nowrap;vertical-align:middle}
 .mega-glyph{display:inline-block;width:1em;height:1em;vertical-align:-0.12em;flex-shrink:0}
 .key .mega-glyph{width:1.05em;height:1.05em}
+/* Commodore key chip. Same shaded code background, padding, radius, and height as the other guide key chips. */
+.cbm-key{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:#E7D8BE;padding:0 4px;border:0;border-radius:0;color:inherit;font-family:var(--font-code);font-size:.92em;line-height:normal;vertical-align:baseline;white-space:nowrap}
+.cbm-key::before{content:"\200b";font:inherit;line-height:normal}
+.cbm-key svg{display:block;width:1.11em;height:1em;max-width:none;flex-shrink:0}
 
 .callout{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:stretch;margin:16px 0;border:2px solid var(--ink);background:#F5ECDD}
 .callout .art{display:grid;place-items:center;border-right:2px solid var(--ink);background:#F5ECDD;min-height:128px;padding:8px}

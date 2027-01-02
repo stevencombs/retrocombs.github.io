@@ -90,7 +90,7 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 | Key     | Description   | Key  | Description |
 |:--------|:--------------|:-----|:------------|
 | `⇪`     | Caps Lock     | `F1` | Function 1  |
-| `[C=]`  | Commodore     | `F2` | Function 2  |
+| {% include cbm-key.html %}  | Commodore     | `F2` | Function 2  |
 | `⌃`     | Control       | `F3` | Function 3  |
 | `⎋`     | Escape        | `F4` | Function 4  |
 | `⌂`     | Clear/Home    | `F5` | Function 5  |
@@ -141,7 +141,7 @@ The [Commodore 1531](https://www.c64-wiki.com/wiki/Commodore_1531) and tapes are
 
     `FOUND "PROGRAM NAME"`
 
-* Press `C=` to load the program or else wait 10 seconds for the program to be loaded automatically
+* Press {% include cbm-key.html %} to load the program or else wait 10 seconds for the program to be loaded automatically
 * When the program is loaded, `READY` will appear
 * Type `RUN` to run the program
 

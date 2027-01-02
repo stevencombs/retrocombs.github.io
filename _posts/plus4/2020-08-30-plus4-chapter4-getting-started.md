@@ -87,7 +87,7 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 | Key     | Description   | Key  | Description |
 |:--------|:--------------|:-----|:------------|
 | `⇪`     | Caps Lock     | `F1` | Function 1  |
-| `[C=]`  | Commodore     | `F2` | Function 2  |
+| {% include cbm-key.html %}  | Commodore     | `F2` | Function 2  |
 | `⌃`     | Control       | `F3` | Function 3  |
 | `⎋`     | Escape        | `F4` | Function 4  |
 | `⌂`     | Clear/Home    | `F5` | Function 5  |
@@ -114,9 +114,9 @@ THANKS TO EVERYONE FOR THE FEEDBACK!!! It makes this project more fun and I'm (r
 
 ## Keyboard Colors
 
-Changes to keyboard character colors are simple on the Plus/4 (and other Commodore computers for that matter). Hold down either the `⌃` or `C=` modifier key followed by one of the numbers below:
+Changes to keyboard character colors are simple on the Plus/4 (and other Commodore computers for that matter). Hold down either the `⌃` or {% include cbm-key.html %} modifier key followed by one of the numbers below:
 
-| Number | Modifier `⌃`                                | Modifier `C=`                                        |
+| Number | Modifier `⌃`                                | Modifier {% include cbm-key.html %}                                        |
 |:------ |:------------------------------------------- |:---------------------------------------------------- |
 | `1`    | <span style="color:black;">Black</span>     | <span style="color:orange;">Orange</span>            |
 | `2`    | <span style="color:lightgray;">White</span> | <span style="color:brown;">Brown</span>              |
@@ -153,7 +153,7 @@ TUTORIAL:
 3. `␣` four times to draw a thick <span style="color:black;">black</span> line.
 4. `^` + `3` to change the character color to <span style="color:red;">red</span>.
 5. `␣` four times to draw a thick red line.
-6. `C=` + `4` to change the character color to pink.
+6. {% include cbm-key.html %} + `4` to change the character color to pink.
 7. `␣` four times to draw a thick <span style="color:pink;">pink</span> line.
 8. `^` + `1` to change the character color to black.
 9. Type `RETRO`.
