@@ -86,17 +86,17 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 
 | Key     | Description   | Key  | Description |
 |:--------|:--------------|:-----|:------------|
-| `⇪`     | Caps Lock     | `F1` | Function 1  |
-| {% include cbm-key.html %}  | Commodore     | `F2` | Function 2  |
-| `⌃`     | Control       | `F3` | Function 3  |
-| `⎋`     | Escape        | `F4` | Function 4  |
-| `⌂`     | Clear/Home    | `F5` | Function 5  |
-| `⌫`     | Insert Delete | `F6` | Function 6  |
-| `⏎`     | Return        | `F7` | Function 7  |
-| `[R/S]` | Run/Stop      | `F8` | Help        |
-| `⇧`     | Shift         | `␣`  | Space       |
-| `↑`     | Cursor Up     | `↓`  | Cursor Down |
-| `→`     | Cursor Right  | `←`  | Cursor Left |
+| {% include key.html k="⇪" %}     | Caps Lock     | {% include key.html k="F1" %} | Function 1  |
+| {% include cbm-key.html %}  | Commodore     | {% include key.html k="F2" %} | Function 2  |
+| {% include key.html k="⌃" %}     | Control       | {% include key.html k="F3" %} | Function 3  |
+| {% include key.html k="⎋" %}     | Escape        | {% include key.html k="F4" %} | Function 4  |
+| {% include key.html k="⌂" %}     | Clear/Home    | {% include key.html k="F5" %} | Function 5  |
+| {% include key.html k="⌫" %}     | Insert Delete | {% include key.html k="F6" %} | Function 6  |
+| {% include key.html k="⏎" %}     | Return        | {% include key.html k="F7" %} | Function 7  |
+| {% include key.html k="[R/S]" %} | Run/Stop      | {% include key.html k="F8" %} | Help        |
+| {% include key.html k="⇧" %}     | Shift         | {% include key.html k="␣" %}  | Space       |
+| {% include key.html k="↑" %}     | Cursor Up     | {% include key.html k="↓" %}  | Cursor Down |
+| {% include key.html k="→" %}     | Cursor Right  | {% include key.html k="←" %}  | Cursor Left |
 
 ## Episode Errata
 
@@ -114,18 +114,18 @@ THANKS TO EVERYONE FOR THE FEEDBACK!!! It makes this project more fun and I'm (r
 
 ## Keyboard Colors
 
-Changes to keyboard character colors are simple on the Plus/4 (and other Commodore computers for that matter). Hold down either the `⌃` or {% include cbm-key.html %} modifier key followed by one of the numbers below:
+Changes to keyboard character colors are simple on the Plus/4 (and other Commodore computers for that matter). Hold down either the {% include key.html k="⌃" %} or {% include cbm-key.html %} modifier key followed by one of the numbers below:
 
-| Number | Modifier `⌃`                                | Modifier {% include cbm-key.html %}                                        |
+| Number | Modifier {% include key.html k="⌃" %}                                | Modifier {% include cbm-key.html %}                                        |
 |:------ |:------------------------------------------- |:---------------------------------------------------- |
-| `1`    | <span style="color:black;">Black</span>     | <span style="color:orange;">Orange</span>            |
-| `2`    | <span style="color:lightgray;">White</span> | <span style="color:brown;">Brown</span>              |
-| `3`    | <span style="color:red;">Red</span>         | <span style="color:yellowgreen;">Yellow-Green</span> |
-| `4`    | <span style="color:cyan;">Cyan</span>       | <span style="color:pink;">Pink</span>                |
-| `5`    | <span style="color:purple;">Purple</span>   | <span style="color:#30BFBF;">Blue-Green</span>       |
-| `6`    | <span style="color:green;">Green</span>     | <span style="color:lightblue;">Light Blue</span>     |
-| `7`    | <span style="color:blue;">Blue</span>       | <span style="color:darkblue;">Dark Blue</span>       |
-| `8`    | <span style="color:yellow;">Yellow</span>   | <span style="color:lightgreen;">Light Green</span>   |
+| {% include key.html k="1" %}    | <span style="color:black;">Black</span>     | <span style="color:orange;">Orange</span>            |
+| {% include key.html k="2" %}    | <span style="color:lightgray;">White</span> | <span style="color:brown;">Brown</span>              |
+| {% include key.html k="3" %}    | <span style="color:red;">Red</span>         | <span style="color:yellowgreen;">Yellow-Green</span> |
+| {% include key.html k="4" %}    | <span style="color:cyan;">Cyan</span>       | <span style="color:pink;">Pink</span>                |
+| {% include key.html k="5" %}    | <span style="color:purple;">Purple</span>   | <span style="color:#30BFBF;">Blue-Green</span>       |
+| {% include key.html k="6" %}    | <span style="color:green;">Green</span>     | <span style="color:lightblue;">Light Blue</span>     |
+| {% include key.html k="7" %}    | <span style="color:blue;">Blue</span>       | <span style="color:darkblue;">Dark Blue</span>       |
+| {% include key.html k="8" %}    | <span style="color:yellow;">Yellow</span>   | <span style="color:lightgreen;">Light Green</span>   |
 
 Once a color is selected, type away!
 
@@ -134,30 +134,30 @@ Once a color is selected, type away!
 Before reversing and printing characters in color, clear the screen. There are two ways to do this on the Plus/4:
 
 1. `SCNCLR` command - Clears screen and displays `READY` prompt.
-2. `F4` (`SCNCLR` command) - Same results as number 1.
-3. `⇧` + `CH` (Clear/Home) - Clears screen and moves cursor to top left-hand corner (no prompt).
+2. {% include key.html k="F4" %} (`SCNCLR` command) - Same results as number 1.
+3. {% include key.html k="⇧" %} + {% include key.html k="CH" %} (Clear/Home) - Clears screen and moves cursor to top left-hand corner (no prompt).
 
 ## Color and Reverse Printing
 
 They keys below toggle reverse characters:
 
-1. `^` + `9` (Rvs On)
-2. `^` + `0` (Rvs Off)
+1. {% include key.html k="^" %} + {% include key.html k="9" %} (Rvs On)
+2. {% include key.html k="^" %} + {% include key.html k="0" %} (Rvs Off)
 
 Turn reverse on and type characters.
 
 TUTORIAL:
 
-1. `⇧` + `CH` to clear the screen.
-2. `^` + `9` (Rvs On).
-3. `␣` four times to draw a thick <span style="color:black;">black</span> line.
-4. `^` + `3` to change the character color to <span style="color:red;">red</span>.
-5. `␣` four times to draw a thick red line.
-6. {% include cbm-key.html %} + `4` to change the character color to pink.
-7. `␣` four times to draw a thick <span style="color:pink;">pink</span> line.
-8. `^` + `1` to change the character color to black.
+1. {% include key.html k="⇧" %} + {% include key.html k="CH" %} to clear the screen.
+2. {% include key.html k="^" %} + {% include key.html k="9" %} (Rvs On).
+3. {% include key.html k="␣" %} four times to draw a thick <span style="color:black;">black</span> line.
+4. {% include key.html k="^" %} + {% include key.html k="3" %} to change the character color to <span style="color:red;">red</span>.
+5. {% include key.html k="␣" %} four times to draw a thick red line.
+6. {% include cbm-key.html %} + {% include key.html k="4" %} to change the character color to pink.
+7. {% include key.html k="␣" %} four times to draw a thick <span style="color:pink;">pink</span> line.
+8. {% include key.html k="^" %} + {% include key.html k="1" %} to change the character color to black.
 9. Type `RETRO`.
-10. `^` + `0` (Rvs Off).
+10. {% include key.html k="^" %} + {% include key.html k="0" %} (Rvs Off).
 11. Type `COMBS`.
 
 The keystrokes result in the following:
@@ -166,7 +166,7 @@ The keystrokes result in the following:
 
 You can draw on the screen, but you cannot save the characters or include them in a basic program. Let's integrate these codes into a BASIC program statement:
 
-1. `F4` - clear the screen with a `READY` prompt
+1. {% include key.html k="F4" %} - clear the screen with a `READY` prompt
 
 2. Type `PRINT "` - remember the second video where I said, "what's going on?" After the quotation mark, the Plus/4 enters QUOTE mode where some keys work differently. For instance, pressing a cursor key will input a symbol, not move the cursor key. When the program is executed, the cursor will then move. More on this later.
 
@@ -174,7 +174,7 @@ You can draw on the screen, but you cannot save the characters or include them i
 
      `? "{RVS ON}COMMODRE{RVS OFF} PLUS/4"`
 
-   > Note my use of the `{` and `}` characters above to specify the keys. You do not type these brackets and you substitute the command for the keystrokes. In this example `^` + `9` and `^` + `0` respectively. I will use this convention going forward since there are not modern keyboard equivalents.
+   > Note my use of the `{` and `}` characters above to specify the keys. You do not type these brackets and you substitute the command for the keystrokes. In this example {% include key.html k="^" %} + {% include key.html k="9" %} and {% include key.html k="^" %} + {% include key.html k="0" %} respectively. I will use this convention going forward since there are not modern keyboard equivalents.
 
 The keystrokes result in the following:
 
@@ -184,7 +184,7 @@ Even though we typed a line of BASIC code, that code is not saved because it is 
 
 Now try the same thing using the flash feature:
 
-1. `F4` - clear the screen with a `READY` prompt
+1. {% include key.html k="F4" %} - clear the screen with a `READY` prompt
 
 2. Type the line below:
 
@@ -208,7 +208,7 @@ All right! Time to program. Clear the screen and type in the following BASIC pro
 
 Notice the line numbers at the beginning of each line? Those lines of code are now saved. Type `LIST` and the Plus/4 will "list" the program lines.
 
-Type `RUN` and the Plus/4 will execute the BASIC program. "JANE! STOP THIS CRAZY THING!" is probably what you are thinking. The Plus/4 continues to print the "PLUS/4" characters continuously. It seems any key you typed won't stop it, except for the `RS` {Run Stop} key. Tap it to stop the program.
+Type `RUN` and the Plus/4 will execute the BASIC program. "JANE! STOP THIS CRAZY THING!" is probably what you are thinking. The Plus/4 continues to print the "PLUS/4" characters continuously. It seems any key you typed won't stop it, except for the {% include key.html k="RS" %} {Run Stop} key. Tap it to stop the program.
 
 Let's try another program. We could type the command `NEW` but there is a one line of code, line 10, that we don't need to retype. Let's just replace line 20. At the READY prompt, type the line of code below:
 
@@ -248,7 +248,7 @@ type the line of code below:
 
 `?SYNTAX ERROR IN 10`
 
-Well, of course! Hit the `HELP` function key and the Plus/4 will display and flash the line of code with the error. This is a great way to step through lines of code that have errors (again, there will be many).
+Well, of course! Hit the {% include key.html k="HELP" %} function key and the Plus/4 will display and flash the line of code with the error. This is a great way to step through lines of code that have errors (again, there will be many).
 
 Use the cursor keys to scroll up to the flashing line and replace the line with the one below:
 
@@ -256,7 +256,7 @@ Use the cursor keys to scroll up to the flashing line and replace the line with 
 10 COLOR 0,2
 ```
 
-Remember to hit the `⏎` {Return} after you correct the line and `RUN` the program again. The background will turn white and `PLUS/4` will appear.
+Remember to hit the {% include key.html k="⏎" %} {Return} after you correct the line and `RUN` the program again. The background will turn white and `PLUS/4` will appear.
 
 You can replace line 10 by typing over the command or creating a new line with the same line number. Type the line below:
 
@@ -279,9 +279,9 @@ COMMODORE
 PLUS/4
 ```
 
-Replace `PLUS/4` with `VIC-20` by using the cursor keys to move up to the `P` in `PLUS-4` and replacing the following characters with VIC-20. Don't worry about moving to the end of the line. Once the changes are made, hit `⏎`. You do not have to be at the end of the line to store the entire line.
+Replace `PLUS/4` with `VIC-20` by using the cursor keys to move up to the `P` in `PLUS-4` and replacing the following characters with VIC-20. Don't worry about moving to the end of the line. Once the changes are made, hit {% include key.html k="⏎" %}. You do not have to be at the end of the line to store the entire line.
 
-If you want to remove the PLUS/4 line, just enter a blank line 20 by entering `20` followed by `⏎`.
+If you want to remove the PLUS/4 line, just enter a blank line 20 by entering `20` followed by {% include key.html k="⏎" %}.
 
 Let's make more advanced edits on a line of code rather than just typing over characters. Use the `NEW` command and then type the line below:
 
@@ -291,11 +291,11 @@ Let's make more advanced edits on a line of code rather than just typing over ch
 
 See what I did there? Instead of typing `PRINT`, I used `?`. `LIST` the program and you will see that the `?` is replaced by the command `PRINT`. Serious time saver.
 
-To change the word `CORE` to `COMMODORE`, you can simply type over the words or retype the line; however, let's use the power of the `⌫` {Inst Del} key. By itself, `⌫` will delete the character one space before the cursor. Use `⇧` + `⌫` to insert a blank character one space to the right of the cursor.
+To change the word `CORE` to `COMMODORE`, you can simply type over the words or retype the line; however, let's use the power of the {% include key.html k="⌫" %} {Inst Del} key. By itself, {% include key.html k="⌫" %} will delete the character one space before the cursor. Use {% include key.html k="⇧" %} + {% include key.html k="⌫" %} to insert a blank character one space to the right of the cursor.
 
-Use cursor key to move on top of the letter `O` in line 10. Hold `⇧` and press the `⌫` key the number of spaces need to insert the letters `ommod`, or five times.
+Use cursor key to move on top of the letter `O` in line 10. Hold {% include key.html k="⇧" %} and press the {% include key.html k="⌫" %} key the number of spaces need to insert the letters `ommod`, or five times.
 
-> TIP: Although not covered in Chapter 4, we did cover a way in Chapter 2 to toggle between insert and overwrite mode. This is especially handy if you don't want to count or don't know the number of characters to insert. Tap (don't hold) `⎋` {Escape} followed by the `A` key to enter Automatic Insert Mode. Tap `⎋` followed by the `C` key to Cancel Automatic Insert Mode. Try adding `PLUS/4` after the word `COMMODORE` and before the `"`.
+> TIP: Although not covered in Chapter 4, we did cover a way in Chapter 2 to toggle between insert and overwrite mode. This is especially handy if you don't want to count or don't know the number of characters to insert. Tap (don't hold) {% include key.html k="⎋" %} {Escape} followed by the {% include key.html k="A" %} key to enter Automatic Insert Mode. Tap {% include key.html k="⎋" %} followed by the {% include key.html k="C" %} key to Cancel Automatic Insert Mode. Try adding `PLUS/4` after the word `COMMODORE` and before the `"`.
 
 Time to enter a longer program and use our editing skills along the way. Type the program below after you use the `NEW` command:
 
@@ -310,7 +310,7 @@ Time to enter a longer program and use our editing skills along the way. Type th
 ```
 **💾 On Disk:** `04 A FUNNY THING`
 
-> **TIP:** `⇧` + `S` = `♥`
+> **TIP:** {% include key.html k="⇧" %} + {% include key.html k="S" %} = `♥`
 
 Before you use the `RUN` command, anticipate the output. Now `RUN` the program. Character placement is different than before. Each new line of text begins next to the previous instead of on a new line thanks to the `;` character at the end of each `PRINT` statement. We'll explore that more in just a bit.
 
@@ -452,11 +452,11 @@ The last concept in Chapter 4 is screen windows. The most interesting feature of
 An example is the best way to describe this feature that confines a specific area of the screen to use as a "work space." Use the steps below to create a screen window on the Commodore Plus/4:
 
 1. Move cursor on the screen to top-left corner of the screen window to create.
-2. Press `⎋` + `T`.
+2. Press {% include key.html k="⎋" %} + {% include key.html k="T" %}.
 3. Move cursor on the screen to bottom-right corner of the screen window to create.
-4. Press `⎋` + `B`.
+4. Press {% include key.html k="⎋" %} + {% include key.html k="B" %}.
 
-Now when you type any commands or code, it will all be contained in the screen window. To remove the screen window, press `⌂` twice. The cursor will then move to the top-left corner of the screen.
+Now when you type any commands or code, it will all be contained in the screen window. To remove the screen window, press {% include key.html k="⌂" %} twice. The cursor will then move to the top-left corner of the screen.
 
 
 Here's a fun example that combines much of what we've learned today:
@@ -469,15 +469,15 @@ Here's a fun example that combines much of what we've learned today:
 3. `RUN` the code
 4. Using the cursor keys, move to the top-left corner of the screen.
 5. Move the cursor down 10 characters and to the right 10 characters.
-6. Press `⎋` + `T`.
+6. Press {% include key.html k="⎋" %} + {% include key.html k="T" %}.
 7. Move the cursor down 15 characters and to the right 20 characters.
-8. Press `⎋` + `B`.
+8. Press {% include key.html k="⎋" %} + {% include key.html k="B" %}.
 9. `SCNCLR` to clear the screen.
-10. `^` + `2` to change to black characters.
+10. {% include key.html k="^" %} + {% include key.html k="2" %} to change to black characters.
 
 The screen will clear, a thick purple border will appears, and you now have a smaller 20 x 15 window to work within. Play around in that window. To clear the screen window:
 
-1. Press `⌂` twice
+1. Press {% include key.html k="⌂" %} twice
 2. `SCNCLR` to clear the screen.
 
 **\[2021-03-23\]** The BASIC program below demonstrates how to create a screen window using BASIC.

@@ -81,17 +81,17 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 
 | Key     | Description   | Key  | Description |
 | :------ | :------------ | :--- | :---------- |
-| `⇪`     | Caps Lock     | `F1` | Function 1  |
-| {% include cbm-key.html %}  | Commodore     | `F2` | Function 2  |
-| `⌃`     | Control       | `F3` | Function 3  |
-| `⎋`     | Escape        | `F4` | Function 4  |
-| `⌂`     | Clear/Home    | `F5` | Function 5  |
-| `⌫`     | Insert Delete | `F6` | Function 6  |
-| `⏎`     | Return        | `F7` | Function 7  |
-| `[R/S]` | Run/Stop      | `F8` | Help        |
-| `⇧`     | Shift         | `␣`  | Space       |
-| `↑`     | Cursor Up     | `↓`  | Cursor Down |
-| `→`     | Cursor Right  | `←`  | Cursor Left |
+| {% include key.html k="⇪" %}     | Caps Lock     | {% include key.html k="F1" %} | Function 1  |
+| {% include cbm-key.html %}  | Commodore     | {% include key.html k="F2" %} | Function 2  |
+| {% include key.html k="⌃" %}     | Control       | {% include key.html k="F3" %} | Function 3  |
+| {% include key.html k="⎋" %}     | Escape        | {% include key.html k="F4" %} | Function 4  |
+| {% include key.html k="⌂" %}     | Clear/Home    | {% include key.html k="F5" %} | Function 5  |
+| {% include key.html k="⌫" %}     | Insert Delete | {% include key.html k="F6" %} | Function 6  |
+| {% include key.html k="⏎" %}     | Return        | {% include key.html k="F7" %} | Function 7  |
+| {% include key.html k="[R/S]" %} | Run/Stop      | {% include key.html k="F8" %} | Help        |
+| {% include key.html k="⇧" %}     | Shift         | {% include key.html k="␣" %}  | Space       |
+| {% include key.html k="↑" %}     | Cursor Up     | {% include key.html k="↓" %}  | Cursor Down |
+| {% include key.html k="→" %}     | Cursor Right  | {% include key.html k="←" %}  | Cursor Left |
 
 ## Introduction
 
@@ -363,7 +363,7 @@ The program below prints all the characters:
 
 Change line 20 to 14 to display the lower case character set. You cannot display both at the same time.
 
-> **REMEMBER:** `⇧` + {% include cbm-key.html %} keys toggles between upper and lower case mode.
+> **REMEMBER:** {% include key.html k="⇧" %} + {% include cbm-key.html %} keys toggles between upper and lower case mode.
 
 Use the PEEK command to view characters in positions. For example, run the program above and then type:
 

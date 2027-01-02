@@ -99,17 +99,17 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 
 | Key    | Description   | Key  | Description |
 |:-------|:--------------|:-----|:------------|
-| `⇪`    | Caps Lock     | `F1` | Function 1  |
-| {% include cbm-key.html %} | Commodore     | `F2` | Function 2  |
-| `⌃`    | Control       | `F3` | Function 3  |
-| `⎋`    | Escape        | `F4` | Function 4  |
-| `⌂`    | Clear/Home    | `F5` | Function 5  |
-| `⌫`    | Insert Delete | `F6` | Function 6  |
-| `⏎`    | Return        | `F7` | Function 7  |
-| `[R/S]` | Run/Stop      | `F8` | Help        |
-| `⇧`    | Shift         | `␣`  | Space       |
-| `↑`    | Cursor Up     | `↓`  | Cursor Down |
-| `→`    | Cursor Right  | `←`  | Cursor Left |
+| {% include key.html k="⇪" %}    | Caps Lock     | {% include key.html k="F1" %} | Function 1  |
+| {% include cbm-key.html %} | Commodore     | {% include key.html k="F2" %} | Function 2  |
+| {% include key.html k="⌃" %}    | Control       | {% include key.html k="F3" %} | Function 3  |
+| {% include key.html k="⎋" %}    | Escape        | {% include key.html k="F4" %} | Function 4  |
+| {% include key.html k="⌂" %}    | Clear/Home    | {% include key.html k="F5" %} | Function 5  |
+| {% include key.html k="⌫" %}    | Insert Delete | {% include key.html k="F6" %} | Function 6  |
+| {% include key.html k="⏎" %}    | Return        | {% include key.html k="F7" %} | Function 7  |
+| {% include key.html k="[R/S]" %} | Run/Stop      | {% include key.html k="F8" %} | Help        |
+| {% include key.html k="⇧" %}    | Shift         | {% include key.html k="␣" %}  | Space       |
+| {% include key.html k="↑" %}    | Cursor Up     | {% include key.html k="↓" %}  | Cursor Down |
+| {% include key.html k="→" %}    | Cursor Right  | {% include key.html k="←" %}  | Cursor Left |
 
 ## Introduction
 
@@ -129,7 +129,7 @@ The two programming modes are DIRECT (IMMEDIATE) and INDIRECT (PROGRAM).
 
 ### DIRECT (IMMEDIATE) Mode
 
-Type syntax correct commands on an empty line followed the `⏎`. Examples of DIRECT mode commands include:
+Type syntax correct commands on an empty line followed the {% include key.html k="⏎" %}. Examples of DIRECT mode commands include:
 
 ```realbasic
 LIST
@@ -142,7 +142,7 @@ RUN
 
 ### INDIRECT (PROGRAM) Mode
 
-Use this mode to create BASIC programs. Preface each program statement with a line number, followed by a single command or multiple commands separated by a `:`. Store the program in memory by hitting the `⏎`. Execute a program with the `RUN` command.
+Use this mode to create BASIC programs. Preface each program statement with a line number, followed by a single command or multiple commands separated by a `:`. Store the program in memory by hitting the {% include key.html k="⏎" %}. Execute a program with the `RUN` command.
 
 > **TIP:** Typically, programmers number BASIC lines beginning with 10 and then work their way up in increments of 10. That is, the next line would be `20`. This allows the programmer to easily insert additional code between lines `10` and `20`.
 
@@ -206,7 +206,7 @@ You may wonder why there isn't a `?` at the end of line 10. The `INPUT` command 
 
 Line 40 includes a variable after the line to collect the numeric data whereas lines 10 and line 20 separated these functions. You can combine lines 10 and 20 as follows: `10 INPUT "WHAT IS YOUR NAME?";A$`
 
-The `GETKEY` input statement accepts a single key press and requires a string variable such as `A$`. The command does not require `⏎`. Below is an example:
+The `GETKEY` input statement accepts a single key press and requires a string variable such as `A$`. The command does not require {% include key.html k="⏎" %}. Below is an example:
 
 ```realbasic
 1000 ? "PLEASE CHOOSE A,B,C,D,E, OR F."
@@ -244,7 +244,7 @@ Is there any better example of the use of the `READ` and `DATA` commands?
 
 ## Control Statements and Loops
 
-We can execute a line of code, one after another, but we can also jump around within code lines using control statements. Using loops, we run code over and over until we hit the [R/S] key or we specify, in the code for a group of code lines, to stop after a specific number of times.
+We can execute a line of code, one after another, but we can also jump around within code lines using control statements. Using loops, we run code over and over until we hit the {% include key.html k="[R/S]" %} key or we specify, in the code for a group of code lines, to stop after a specific number of times.
 
 In previous chapters, I would demonstrate a program that continually displays a line of text until the [R/S] key is hit. Remember that code? Here it is again:
 

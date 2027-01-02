@@ -94,15 +94,15 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 
 | Key  | Description   | Key  | Description |
 |:---- |:------------- |:---- |:----------- |
-| `⇪`  | Caps Lock     | `F1` | Function 1  |
-| {% include cbm-key.html %} | Commodore     | `F2` | Function 2  |
-| `⌃`  | Control       | `F3` | Function 3  |
-| `⎋`  | Escape        | `F4` | Function 4  |
-| `⌂`  | Home          | `F5` | Function 5  |
-| `⌫`  | Insert Delete | `F6` | Function 6  |
-| `⏎`  | Return        | `F7` | Function 7  |
-| `RS` | Run/Stop      | `F8` | Help        |
-| `⇧`  | Shift         | `␣`  | Space       |
+| {% include key.html k="⇪" %}  | Caps Lock     | {% include key.html k="F1" %} | Function 1  |
+| {% include cbm-key.html %} | Commodore     | {% include key.html k="F2" %} | Function 2  |
+| {% include key.html k="⌃" %}  | Control       | {% include key.html k="F3" %} | Function 3  |
+| {% include key.html k="⎋" %}  | Escape        | {% include key.html k="F4" %} | Function 4  |
+| {% include key.html k="⌂" %}  | Home          | {% include key.html k="F5" %} | Function 5  |
+| {% include key.html k="⌫" %}  | Insert Delete | {% include key.html k="F6" %} | Function 6  |
+| {% include key.html k="⏎" %}  | Return        | {% include key.html k="F7" %} | Function 7  |
+| {% include key.html k="RS" %} | Run/Stop      | {% include key.html k="F8" %} | Help        |
+| {% include key.html k="⇧" %}  | Shift         | {% include key.html k="␣" %}  | Space       |
 
 ## Episode Errata
 
@@ -126,7 +126,7 @@ I'm going to feel a bit like a math teacher in this episode! But an easy one. No
 ## Fractions and Decimals
 
 1. Fractions are not native to the Commodore Basic 3.5. A fraction such as 1/2 is converted to decimal form (.5). The Plus/4 will never display a result in fraction format.
-2. Pi, or `π`, is a key on the Plus/4 keyboard (which is unique since most keyboards today don't have this key). Press it to represent the value of π in a calculation.
+2. Pi, or {% include key.html k="π" %}, is a key on the Plus/4 keyboard (which is unique since most keyboards today don't have this key). Press it to represent the value of π in a calculation.
 
 ## Scientific Notation
 
@@ -256,7 +256,7 @@ Text String    | $      | Letters, Numbers, Characters    | X$, MS$   | "TOTAL:"
     ```
     **💾 On Disk:** `05 FUNCTION`
 
-    > HINT: The DO/LOOP commands create an infinite loop. Press `RS` to stop the program.
+    > HINT: The DO/LOOP commands create an infinite loop. Press {% include key.html k="RS" %} to stop the program.
 
 ## Final Thoughts
 

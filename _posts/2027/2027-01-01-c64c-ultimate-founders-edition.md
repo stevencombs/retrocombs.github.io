@@ -200,18 +200,18 @@ Most of these come from the [Commodore 64C Ultimate User's Guide 1.2](https://do
 ### The Switch and the Menu {#switch-and-menu}
 
 - **Learn the Multi Function Switch.** With the computer off, pressing the right-side rocker switch either way turns it on. A quick press upward opens or closes the C64U Menu. Holding it upward for one second and releasing it resets the computer, and holding it downward for four seconds turns it off.
-- **Open the menu from the keyboard.** Press **{% include cbm-key.html %} + RESTORE**. Opening the menu pauses a running program, so it doubles as a pause button for games.
-- **Save your settings.** When you leave the menu after changing something, press **Y** to save or **N** to skip saving.
-- **Recover from a bad display setting.** Switch the computer off by holding the switch down for four seconds, then hold **RESTORE** while you switch it back on. This resets all saved settings to factory defaults but doesn't change files on your storage devices.
+- **Open the menu from the keyboard.** Press **{% include cbm-key.html %} + {% include key.html k="RESTORE" %}**. Opening the menu pauses a running program, so it doubles as a pause button for games.
+- **Save your settings.** When you leave the menu after changing something, press **{% include key.html k="Y" %}** to save or **{% include key.html k="N" %}** to skip saving.
+- **Recover from a bad display setting.** Switch the computer off by holding the switch down for four seconds, then hold **{% include key.html k="RESTORE" %}** while you switch it back on. This resets all saved settings to factory defaults but doesn't change files on your storage devices.
 
 ### Video, Games, and Files {#video-games-files}
 
-- **Switch between PAL and NTSC.** If a game's music or action runs at the wrong speed, try changing **Video Setup → System Mode**. Commodore's guide says most software runs correctly in PAL and suggests PAL as the default if your display supports it. At startup, holding **{% include cbm-key.html %} + N** selects NTSC and **{% include cbm-key.html %} + P** selects PAL.
+- **Switch between PAL and NTSC.** If a game's music or action runs at the wrong speed, try changing **Video Setup → System Mode**. Commodore's guide says most software runs correctly in PAL and suggests PAL as the default if your display supports it. At startup, holding **{% include cbm-key.html %} + {% include key.html k="N" %}** selects NTSC and **{% include cbm-key.html %} + {% include key.html k="P" %}** selects PAL.
 - **Add scan lines.** **Video Setup → HDMI Scan Lines** simulates the look of a CRT on an HDMI display.
 - **Turn off the built-in speaker.** Set **Audio Setup → Speaker Mixer → Speaker Enable** to Disabled. Program sound still goes through HDMI and the audio jack.
 - **Swap joystick ports without moving the cable.** Many C64 games expect a joystick in port 2, but some use port 1. Set **Joystick & Controllers → Joystick Input** to **Swapped** to exchange the ports in software.
 - **Back up the USB cassette.** I'd copy its files to a modern computer before changing anything on the drive. The cassette is bulky, which is my complaint in the video, and you can use another [USB drive](https://link.amazon/B0gCG6a06) formatted as FAT32 or exFAT instead.
-- **Navigate files faster.** In the Disk File Browser, **F3** and **F5** move up and down a page, and **SHIFT + a letter** jumps to the next entry starting with that letter.
+- **Navigate files faster.** In the Disk File Browser, **{% include key.html k="F3" %}** and **{% include key.html k="F5" %}** move up and down a page, and **{% include key.html k="SHIFT" %} + a letter** jumps to the next entry starting with that letter.
 - **Start a game directly.** Select a disk image and choose **Run Disk**. For most game disks, this mounts the image and loads and runs the first program automatically. Use **Mount Disk** if you want to load files yourself.
 - **Power off before swapping cartridges.** The guide says to switch the computer completely off before connecting or disconnecting a cartridge.
 - **Avoid drive number conflicts.** The two virtual drives are unit 8 and unit 9 by default. If you connect a real 1541 or another IEC device, give every device its own unit number. You can change the virtual ones under **Disk Drive A Options** or **Disk Drive B Options → Drive Bus ID**.

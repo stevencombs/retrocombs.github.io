@@ -93,17 +93,17 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 
 | Key     | Description   | Key  | Description |
 |:--------|:--------------|:-----|:------------|
-| `⇪`     | Caps Lock     | `F1` | Function 1  |
-| {% include cbm-key.html %}  | Commodore     | `F2` | Function 2  |
-| `⌃`     | Control       | `F3` | Function 3  |
-| `⎋`     | Escape        | `F4` | Function 4  |
-| `⌂`     | Clear/Home    | `F5` | Function 5  |
-| `⌫`     | Insert Delete | `F6` | Function 6  |
-| `⏎`     | Return        | `F7` | Function 7  |
-| `[R/S]` | Run/Stop      | `F8` | Help        |
-| `⇧`     | Shift         | `␣`  | Space       |
-| `↑`     | Cursor Up     | `↓`  | Cursor Down |
-| `→`     | Cursor Right  | `←`  | Cursor Left |
+| {% include key.html k="⇪" %}     | Caps Lock     | {% include key.html k="F1" %} | Function 1  |
+| {% include cbm-key.html %}  | Commodore     | {% include key.html k="F2" %} | Function 2  |
+| {% include key.html k="⌃" %}     | Control       | {% include key.html k="F3" %} | Function 3  |
+| {% include key.html k="⎋" %}     | Escape        | {% include key.html k="F4" %} | Function 4  |
+| {% include key.html k="⌂" %}     | Clear/Home    | {% include key.html k="F5" %} | Function 5  |
+| {% include key.html k="⌫" %}     | Insert Delete | {% include key.html k="F6" %} | Function 6  |
+| {% include key.html k="⏎" %}     | Return        | {% include key.html k="F7" %} | Function 7  |
+| {% include key.html k="[R/S]" %} | Run/Stop      | {% include key.html k="F8" %} | Help        |
+| {% include key.html k="⇧" %}     | Shift         | {% include key.html k="␣" %}  | Space       |
+| {% include key.html k="↑" %}     | Cursor Up     | {% include key.html k="↓" %}  | Cursor Down |
+| {% include key.html k="→" %}     | Cursor Right  | {% include key.html k="←" %}  | Cursor Left |
 
 ## Introduction
 
@@ -114,9 +114,9 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 
 ## Graphics Characters
 
-You will notice on the Plus/4 keyboard that not only does the keyboard allow for lower and upper case characters, but there's a whole host of graphic characters available on each letter key, `@`, `-`, and `*`.
+You will notice on the Plus/4 keyboard that not only does the keyboard allow for lower and upper case characters, but there's a whole host of graphic characters available on each letter key, {% include key.html k="@" %}, {% include key.html k="-" %}, and {% include key.html k="*" %}.
 
-In upper-case mode, press and hold the `⇧` (right character) or {% include cbm-key.html %} (left character) key, followed by one of the keys listed above to place graphics characters on the screen. The characters are known as PETSCII (similar to ASCII on later computers) and each one can be displayed using the `PRINT CHR$()` command if you know the right address.
+In upper-case mode, press and hold the {% include key.html k="⇧" %} (right character) or {% include cbm-key.html %} (left character) key, followed by one of the keys listed above to place graphics characters on the screen. The characters are known as PETSCII (similar to ASCII on later computers) and each one can be displayed using the `PRINT CHR$()` command if you know the right address.
 
 **PETSCII** (PET Standard Code of Information Interchange), known as CBM ASCII, is the character set used in Commodore Business Machines (CBM)'s 8-bit home computers, starting with the PET from 1977 and including the C16, C64, C116, C128[1], CBM-II, Plus/4, and VIC-20. - [Wikipedia](https://en.wikipedia.org/wiki/PETSCII).
 
@@ -124,7 +124,7 @@ The character set expands when both shifted and unshifted modes are used. You ca
 
 The majority of PETSCII codes have been absorbed into ASCII; however, they can be difficult to find on modern keyboards. This makes a Commodore 8-bit computer much more adept at creating BASIC programs with animated characters.
 
-I wrote a BASIC program that will display PETSCII characters on the screen. `DLOAD` or type the program and then `RUN` the program. The screen will clear and the PETSCII characters will fill the top of the screen. and then tap the `⇧` + {% include cbm-key.html %} keys to cycle between upper and lower-case modes as shown in the images below the code. Right-side graphics characters are available in both upper and lower-case modes. Left-side characters include lines and angles used to draw tables and charts.
+I wrote a BASIC program that will display PETSCII characters on the screen. `DLOAD` or type the program and then `RUN` the program. The screen will clear and the PETSCII characters will fill the top of the screen. and then tap the {% include key.html k="⇧" %} + {% include cbm-key.html %} keys to cycle between upper and lower-case modes as shown in the images below the code. Right-side graphics characters are available in both upper and lower-case modes. Left-side characters include lines and angles used to draw tables and charts.
 
 ```realbasic
 5 SCNCLR
@@ -168,7 +168,7 @@ Frequent contributor to the comments and YouTube watcher, [Jeffrey Phipps](http:
 
 Use combinations of the PETSCII characters to create lines, shapes, environments, characters, and even animations as we will cover next.
 
-> **NOTE:** When you "draw" images on the screen using PETSCII, holding down the `⇧` or `⇧-Lock` while drawing and then following each line with `⏎` will not yield a syntax error. This is a great tip for prototyping screen designs.
+> **NOTE:** When you "draw" images on the screen using PETSCII, holding down the {% include key.html k="⇧" %} or {% include key.html k="⇧-Lock" %} while drawing and then following each line with {% include key.html k="⏎" %} will not yield a syntax error. This is a great tip for prototyping screen designs.
 
 ## Character Animation
 
@@ -325,7 +325,7 @@ This BASIC program will create a series of intersecting lines using the `GRAPHIC
 
 Notice that the color of lines change as they intersect other lines due to the fact that each character can only contain two colors and the black background takes one of those colors.
 
-If you want to experiment with graphic commands in immediate mode, type `GRAPHIC 2, 1` followed by `⏎`. The screen will go blank and the `READY.` prompt will appear at the fourth line from the bottom of the screen as shown in the image below.
+If you want to experiment with graphic commands in immediate mode, type `GRAPHIC 2, 1` followed by {% include key.html k="⏎" %}. The screen will go blank and the `READY.` prompt will appear at the fourth line from the bottom of the screen as shown in the image below.
 
 ![Graphic Mode](/plus4/images/graphic-mode.png)
 
@@ -345,17 +345,17 @@ You can switch between modes using `GRAPHIC 0` (text) and `GRAPHIC 2` (high-res)
 
 ## Points, Lines, and Labels
 
-Now the fun begins. Let's use BASIC commands to draw shapes in high-res mode. Type `GRAPHIC2,1:DRAW1,0,0` and hit `⏎`. Look very closely at the top left corner of the screen. You just drew your first pixel (dot) on the Plus/4. Every line begins at the beginning.
+Now the fun begins. Let's use BASIC commands to draw shapes in high-res mode. Type `GRAPHIC2,1:DRAW1,0,0` and hit {% include key.html k="⏎" %}. Look very closely at the top left corner of the screen. You just drew your first pixel (dot) on the Plus/4. Every line begins at the beginning.
 
-Let's try another one. Type `DRAW1,1,1 TO 100,100` and hit `⏎`. A line is drawn that connects to our dot (at coordinates X=0 and Y=0) beginning at X=1 and Y=1 to the end of the line at X=100 and Y=100. In theory (math that is) this should be a 45° line; however, because of the 8 x 8 character matrix, it's distorted.
+Let's try another one. Type `DRAW1,1,1 TO 100,100` and hit {% include key.html k="⏎" %}. A line is drawn that connects to our dot (at coordinates X=0 and Y=0) beginning at X=1 and Y=1 to the end of the line at X=100 and Y=100. In theory (math that is) this should be a 45° line; however, because of the 8 x 8 character matrix, it's distorted.
 
 > **REMEMBER** Unlike an axis in algebra or geometry, coordinates 0,0 is the upper left-hand corner, not the lower-left hand corner and positive values down and to the right.
 
-Want to draw a line that continues from the previous? No need to remember or type the ending coordinates. Type `DRAW 1 to 150,50` and hit `⏎`. A new line, using absolute coordinates, will be drawn headed toward the upper right-hand corner as shown in the image below:
+Want to draw a line that continues from the previous? No need to remember or type the ending coordinates. Type `DRAW 1 to 150,50` and hit {% include key.html k="⏎" %}. A new line, using absolute coordinates, will be drawn headed toward the upper right-hand corner as shown in the image below:
 
 ![Continue the previous line](/plus4/images/continue-line.png)
 
-Want to complete the triangle? Type `DRAW 1 TO 0,0` and hit `⏎`. We will learn how we can fill in that area in the [Squares, Circles, Polygons, and Painting](#squares-circles-polygons-and-painting) section below.
+Want to complete the triangle? Type `DRAW 1 TO 0,0` and hit {% include key.html k="⏎" %}. We will learn how we can fill in that area in the [Squares, Circles, Polygons, and Painting](#squares-circles-polygons-and-painting) section below.
 
 Let's break down the `DRAW` command syntax:
 
@@ -388,7 +388,7 @@ Let's use our new found graphics commands, combined with some math (or "maths" f
 ```
 **💾 On Disk:** `07 SINE WAVE`
 
-> **NOTE:** This is the first indication of how slow 8-bit computers were when running BASIC programs. Modern computers will spit out the results of programs like this one almost immediately after hitting the `⏎` key.
+> **NOTE:** This is the first indication of how slow 8-bit computers were when running BASIC programs. Modern computers will spit out the results of programs like this one almost immediately after hitting the {% include key.html k="⏎" %} key.
 
 Without clearing the screen and immediately after running the program, replace line 70 by typing:
 
