@@ -510,8 +510,10 @@ footer.site .rc-follow>p{margin:0 0 10px;color:#fff;font-weight:700;font-size:15
 .prose iframe[src*="youtube.com"],.prose iframe[src*="youtube-nocookie.com"],.prose iframe[src*="youtu.be"]{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin:0 0 1em}
 .prose table{display:block;max-width:100%;overflow-x:auto}
 .prose img,.prose video,.prose svg{max-width:100%;height:auto}
-/* Inline Commodore keycap. currentColor follows surrounding text in light and dark. */
-.cbm-key,.prose svg.cbm-key{display:inline-block;width:1.15em;height:1.15em;max-width:none;margin:0 .05em;vertical-align:-0.18em;overflow:visible;flex-shrink:0}
+/* Commodore key chip. Same shaded code background, padding, radius, and height as the other prose key chips. */
+.cbm-key,.prose .cbm-key{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:#F1E9D8;border:1px solid #e3d9c3;border-radius:0;padding:.08em .38em;color:#2b2b2b;font-family:"JetBrains Mono",monospace;font-size:.86em;line-height:normal;vertical-align:baseline;white-space:nowrap}
+.cbm-key::before,.prose .cbm-key::before{content:"\200b";font:inherit;line-height:normal}
+.cbm-key svg,.prose .cbm-key svg{display:block;width:1.11em;height:1em;max-width:none;flex-shrink:0}
 .prose code{white-space:normal;overflow-wrap:anywhere}
 .prose pre,.prose pre code{white-space:pre}
 @media (max-width:1100px){
@@ -1833,7 +1835,7 @@ footer.site .foot-h{font-weight:700}
 .btn,.btn.ghost,.btn.primary,.btn.red,.btn.green,
 .menu-btn,.rss-btn,.rcs-btn,.rcs-btn kbd,.rc-join,
 .chip,.chip.hot,.chip.all,.pill,.explore-chip,.st,.st.page,.st.soon,
-.prose code,.prose pre,.prose pre.highlight,.prose kbd,kbd,code,pre,
+.prose code,.prose pre,.prose pre.highlight,.prose kbd,kbd,code,pre,.cbm-key,
 .prose blockquote,.prose blockquote.tip,.prose blockquote.warn,.prose blockquote.warning,
 .toc-box,.toc-jump,.rc-404-basic,
 input,select,button,textarea,.rcs-page input,.rcs-bar,
