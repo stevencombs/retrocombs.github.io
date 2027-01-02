@@ -83,7 +83,7 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 | Key     | Description   | Key  | Description |
 |:--------|:--------------|:-----|:------------|
 | `⇪`     | Caps Lock     | `F1` | Function 1  |
-| `[C=]`  | Commodore     | `F2` | Function 2  |
+| {% include cbm-key.html %}  | Commodore     | `F2` | Function 2  |
 | `⌃`     | Control       | `F3` | Function 3  |
 | `⎋`     | Escape        | `F4` | Function 4  |
 | `⌂`     | Clear/Home    | `F5` | Function 5  |
@@ -102,7 +102,7 @@ THANKS TO EVERYONE FOR THE FEEDBACK!!! It makes this project more fun and I'm (r
 
 In this episode I describe and demonstrate each of the items below:
 
-1. Upper-case versus lower-case mode: Default is upper-case graphics mode. Switch between them with `⇧` + `C=`.
+1. Upper-case versus lower-case mode: Default is upper-case graphics mode. Switch between them with `⇧` + {% include cbm-key.html %}.
 
     > **WARNING:** Don't use the ⇧ key when typing basic programs.
 
@@ -113,7 +113,7 @@ In this episode I describe and demonstrate each of the items below:
 3. Cursor Keys: Covered in last episode, but Plus/4 includes all four keys!
 4. Clear Home `⌂`: Home, clear, and clear window functions. Home moves the cursor to the top-left corner of the screen (home). `⇧` + `⌂` move to cursor to the home and clears the screen. 2 x `⌂` Clears the main and other windows (more on windowing in chapter 4).
 5. Control `⌃`: Works with other keys that we will learn throughout this series. `⌃` + S will pausing printing (!) and listing of a program. Any key resumes the listing.
-6. Commodore Key `C=`: Work with other keys. `C=` shift key for the left graphic characters on the keys, the bottom row of colors on the top number keys, and will slow down program scrolling.
+6. Commodore Key {% include cbm-key.html %}: Work with other keys. {% include cbm-key.html %} shift key for the left graphic characters on the keys, the bottom row of colors on the top number keys, and will slow down program scrolling.
 7. Color Controls:
 
     * `⌃` + `9` = Reverse On

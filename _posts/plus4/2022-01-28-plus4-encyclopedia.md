@@ -82,7 +82,7 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 | Key     | Description   | Key  | Description |
 | :------ | :------------ | :--- | :---------- |
 | `⇪`     | Caps Lock     | `F1` | Function 1  |
-| `[C=]`  | Commodore     | `F2` | Function 2  |
+| {% include cbm-key.html %}  | Commodore     | `F2` | Function 2  |
 | `⌃`     | Control       | `F3` | Function 3  |
 | `⎋`     | Escape        | `F4` | Function 4  |
 | `⌂`     | Clear/Home    | `F5` | Function 5  |
@@ -363,7 +363,7 @@ The program below prints all the characters:
 
 Change line 20 to 14 to display the lower case character set. You cannot display both at the same time.
 
-> **REMEMBER:** `⇧` + `C=` keys toggles between upper and lower case mode.
+> **REMEMBER:** `⇧` + {% include cbm-key.html %} keys toggles between upper and lower case mode.
 
 Use the PEEK command to view characters in positions. For example, run the program above and then type:
 

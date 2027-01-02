@@ -510,6 +510,8 @@ footer.site .rc-follow>p{margin:0 0 10px;color:#fff;font-weight:700;font-size:15
 .prose iframe[src*="youtube.com"],.prose iframe[src*="youtube-nocookie.com"],.prose iframe[src*="youtu.be"]{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin:0 0 1em}
 .prose table{display:block;max-width:100%;overflow-x:auto}
 .prose img,.prose video,.prose svg{max-width:100%;height:auto}
+/* Inline Commodore keycap. currentColor follows surrounding text in light and dark. */
+.cbm-key,.prose svg.cbm-key{display:inline-block;width:1.15em;height:1.15em;max-width:none;margin:0 .05em;vertical-align:-0.18em;overflow:visible;flex-shrink:0}
 .prose code{white-space:normal;overflow-wrap:anywhere}
 .prose pre,.prose pre code{white-space:pre}
 @media (max-width:1100px){

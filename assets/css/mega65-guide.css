@@ -112,6 +112,8 @@ blockquote{margin:16px 0;padding:12px 14px;border:2px solid var(--ink);backgroun
 .key{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-height:28px;padding:2px 8px;margin:0 2px 2px 0;border:2px solid var(--ink);border-bottom-width:4px;border-radius:0;background:#FFF8EA;font-family:var(--font-code);font-size:13px;line-height:1;white-space:nowrap;vertical-align:middle}
 .mega-glyph{display:inline-block;width:1em;height:1em;vertical-align:-0.12em;flex-shrink:0}
 .key .mega-glyph{width:1.05em;height:1.05em}
+/* Inline Commodore keycap. currentColor follows surrounding text in light and dark. */
+.cbm-key{display:inline-block;width:1.15em;height:1.15em;margin:0 .05em;vertical-align:-0.18em;overflow:visible;flex-shrink:0}
 
 .callout{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:stretch;margin:16px 0;border:2px solid var(--ink);background:#F5ECDD}
 .callout .art{display:grid;place-items:center;border-right:2px solid var(--ink);background:#F5ECDD;min-height:128px;padding:8px}

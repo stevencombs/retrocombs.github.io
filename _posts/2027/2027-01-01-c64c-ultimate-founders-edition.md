@@ -188,7 +188,7 @@ I love this joystick. It's my new favorite for retro gaming, and if I were ratin
 
 ## TIPS AND TRICKS {#tips-and-tricks}
 
-Most of these come from the [Commodore 64C Ultimate User's Guide 1.2](https://downloads.commodore-international.com/documentation/C64U/c64cu-user-guide-1.2.pdf). C= is the Commodore key.
+Most of these come from the [Commodore 64C Ultimate User's Guide 1.2](https://downloads.commodore-international.com/documentation/C64U/c64cu-user-guide-1.2.pdf). {% include cbm-key.html %} is the Commodore key.
 
 ### First Things to Check {#first-things}
 
@@ -200,13 +200,13 @@ Most of these come from the [Commodore 64C Ultimate User's Guide 1.2](https://do
 ### The Switch and the Menu {#switch-and-menu}
 
 - **Learn the Multi Function Switch.** With the computer off, pressing the right-side rocker switch either way turns it on. A quick press upward opens or closes the C64U Menu. Holding it upward for one second and releasing it resets the computer, and holding it downward for four seconds turns it off.
-- **Open the menu from the keyboard.** Press **C= + RESTORE**. Opening the menu pauses a running program, so it doubles as a pause button for games.
+- **Open the menu from the keyboard.** Press **{% include cbm-key.html %} + RESTORE**. Opening the menu pauses a running program, so it doubles as a pause button for games.
 - **Save your settings.** When you leave the menu after changing something, press **Y** to save or **N** to skip saving.
 - **Recover from a bad display setting.** Switch the computer off by holding the switch down for four seconds, then hold **RESTORE** while you switch it back on. This resets all saved settings to factory defaults but doesn't change files on your storage devices.
 
 ### Video, Games, and Files {#video-games-files}
 
-- **Switch between PAL and NTSC.** If a game's music or action runs at the wrong speed, try changing **Video Setup → System Mode**. Commodore's guide says most software runs correctly in PAL and suggests PAL as the default if your display supports it. At startup, holding **C= + N** selects NTSC and **C= + P** selects PAL.
+- **Switch between PAL and NTSC.** If a game's music or action runs at the wrong speed, try changing **Video Setup → System Mode**. Commodore's guide says most software runs correctly in PAL and suggests PAL as the default if your display supports it. At startup, holding **{% include cbm-key.html %} + N** selects NTSC and **{% include cbm-key.html %} + P** selects PAL.
 - **Add scan lines.** **Video Setup → HDMI Scan Lines** simulates the look of a CRT on an HDMI display.
 - **Turn off the built-in speaker.** Set **Audio Setup → Speaker Mixer → Speaker Enable** to Disabled. Program sound still goes through HDMI and the audio jack.
 - **Swap joystick ports without moving the cable.** Many C64 games expect a joystick in port 2, but some use port 1. Set **Joystick & Controllers → Joystick Input** to **Swapped** to exchange the ports in software.

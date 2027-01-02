@@ -95,7 +95,7 @@ Because the Commodore Plus/4 keyboard is so different from modern keyboards, I d
 | Key  | Description   | Key  | Description |
 |:---- |:------------- |:---- |:----------- |
 | `⇪`  | Caps Lock     | `F1` | Function 1  |
-| `C=` | Commodore     | `F2` | Function 2  |
+| {% include cbm-key.html %} | Commodore     | `F2` | Function 2  |
 | `⌃`  | Control       | `F3` | Function 3  |
 | `⎋`  | Escape        | `F4` | Function 4  |
 | `⌂`  | Home          | `F5` | Function 5  |
